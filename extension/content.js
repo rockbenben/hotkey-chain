@@ -403,7 +403,10 @@ function buildChainProgressEl() {
     bottom: 20px;
     min-width: 250px;
     max-width: 340px;
-    background: #1c1d28;
+    background: rgba(28, 29, 40, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #fff;
     padding: 12px 14px;
     border-radius: 12px;
@@ -562,7 +565,10 @@ function showNotification(message, isError = false, duration = 2500) {
     position: fixed;
     top: 20px;
     right: 20px;
-    background: ${isError ? "#e11d48" : "#1c1d28"};
+    background: ${isError ? "#e11d48" : "rgba(28, 29, 40, 0.95)"};
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid ${isError ? "rgba(255, 255, 255, 0.25)" : "rgba(255, 255, 255, 0.14)"};
     color: #fff;
     padding: 12px 18px;
     border-radius: 12px;
@@ -746,7 +752,7 @@ function showExtensionInfoModal(extensionName, extensionInfo) {
 
     // 关闭按钮
     const closeButton = document.createElement("button");
-    closeButton.textContent = t("content_close", "关闭");
+    closeButton.textContent = t("content_close", "Close");
     closeButton.style.cssText = `
       background: #6155f5 !important;
       color: #fff !important;

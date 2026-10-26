@@ -175,6 +175,85 @@ test("代码里静态引用的 i18n key 都存在于 en", () => {
   assert.deepEqual(missing, [], "代码用到但 _locales/en 里没有的 key");
 });
 
+test("没有无人引用的死 i18n key", () => {
+  // 改文案时很容易先写一个 key、用另一个：info_countdown_short 就是这么攒下来的
+  // （代码里用的是 info_countdown）。死 key 不会报错，只是让每个语言目录
+  // 白背一份文案，也让「key 齐平」这条测试失去意义 —— 齐平只保证数量对得上，
+  // 不保证每一份都有人用。
+  //
+  // 有些 key 是给 manifest 用的（__MSG_extName__ 之类），或被 scripts 里的
+  // 词典引用，因此判定范围要覆盖「扩展源文件 + HTML + manifest + scripts」：
+  // 任一处出现该 key 字符串即视为在用。
+  const used = new Set();
+  const scan = (src) => {
+    for (const k of EN_KEYS) if (src.includes(k)) used.add(k);
+  };
+  // 扩展源文件
+  for (const name of readdirSync(new URL("./extension", import.meta.url))) {
+    if (!name.endsWith(".js")) continue;
+    scan(read(`extension/${name}`));
+  }
+  // 扩展 HTML（data-i18n / data-i18n-placeholder / title 等）
+  for (const name of readdirSync(new URL("./extension", import.meta.url))) {
+    if (!name.endsWith(".html")) continue;
+    scan(read(`extension/${name}`));
+  }
+  // manifest 通过 __MSG_xxx__ 引用
+  for (const m of read("extension/manifest.json").matchAll(/__MSG_([\w.]+)__/g)) used.add(m[1]);
+
+  // scripts/update-*-locales.mjs 的词典里出现也算在用：那些脚本长期保留，
+  // 它们记录了各轮文案变更的来源，是仓库的一部分而不是临时代码。
+  for (const name of readdirSync(new URL("./scripts", import.meta.url))) {
+    if (!name.endsWith(".mjs")) continue;
+    scan(read(`scripts/${name}`));
+  }
+
+  // 运行时拼出来的 key：源码里只有前缀，没有全名（options.js 里是
+  // t(`browserPage_${page}`)）。这类没法用字符串命中，按前缀放行。
+  // 改动这些前缀时记得同步下面那条测试。
+  for (const prefix of ["browserPage_", "cmd_execute_chain_"]) {
+    for (const k of EN_KEYS) if (k.startsWith(prefix)) used.add(k);
+  }
+
+  const dead = [...EN_KEYS].filter((k) => !used.has(k));
+  assert.deepEqual(dead, [], `_locales/en 里有无人引用的 key：${dead.join(", ")}`);
+});
+
+test("动态拼接的 i18n key 前缀在此登记，且来源说得清", () => {
+  // 有些 key 是运行时拼出来的，源码里只有前缀，查不到全名：
+  //   options.js   t(`browserPage_${page}`, page)      → 全名确实存在于 en
+  //   background.js t(`cmd_execute_chain_${n}`) 再解一层 → 全名不在 en，是
+  //                命令描述的 key（cmd_execute_chain_1 等）由别处查
+  // 两类都列在这里：漏掉哪一类，死 key 检查就会误报；登记错了则反过来漏检。
+  const dynamicPrefixes = ["browserPage_", "cmd_execute_chain_"];
+  const src = ["background.js", "options.js", "content.js", "sidepanel.js"]
+    .map((f) => read(`extension/${f}`))
+    .join("\n");
+  const en = JSON.parse(read("extension/_locales/en/messages.json"));
+  const enKeys = Object.keys(en);
+
+  // 反向：en 里以这些前缀开头的 key，源码里必须真有对应的拼接点
+  const found = new Set([...src.matchAll(/t\(\s*`([a-zA-Z_]+)\$\{/g)].map((m) => m[1]));
+  for (const prefix of dynamicPrefixes) {
+    if (!found.has(prefix)) {
+      assert.fail(`登记了动态前缀 ${prefix}，但源码里已经找不到它的拼接点 —— 应当从登记里删掉`);
+    }
+  }
+  for (const key of enKeys) {
+    for (const prefix of dynamicPrefixes) {
+      if (key.startsWith(prefix)) {
+        assert.ok(
+          src.includes(prefix) || src.includes(key),
+          `${key} 以动态前缀 ${prefix} 开头，但源码里找不到对应的拼接点`,
+        );
+      }
+    }
+  }
+  // browserPage_* 必须在 en 里有全名（options 直接取用）
+  const bp = enKeys.filter((k) => k.startsWith("browserPage_"));
+  assert.ok(bp.length > 0, "browserPage_ 前缀在 en 里没有任何对应 key，可能已改名");
+});
+
 test("语言目录数量没有意外增减", () => {
   assert.equal(LOCALES.length, 18);
 });
@@ -247,6 +326,175 @@ test("不存在非法的 chrome.windows.query 调用", () => {
   for (const file of ["extension/background.js", "extension/options.js", "extension/content.js", "extension/sidepanel.js"]) {
     assert.equal(read(file).includes("windows.query"), false, `${file} 中包含了不存在的 chrome.windows.query API`);
   }
+});
+
+test("右键菜单只列用户勾选的链，并按右键上下文分组", () => {
+  const bg = read("extension/background.js");
+  const menu = bg.slice(bg.indexOf("async function buildContextMenus"), bg.indexOf("function getOrderedChainKeys"));
+
+  // B：进菜单的必须是显式勾选的链。原先是无条件取 chainOrder 前 N 条，
+  // 而 chainOrder 把新链插在最前 —— 加到第 11 条时，最老的链会静默消失。
+  assert.ok(
+    /\.pinToMenu/.test(menu),
+    "菜单必须只收录 pinToMenu 为真的链",
+  );
+  assert.ok(
+    !/getOrderedChainKeys\(config\)\s*\n?\s*\.slice\(0, MAX_MENU_CHAINS\)/.test(menu),
+    "菜单不得再无条件取 chainOrder 前 N 条（那会挤掉老链）",
+  );
+
+  // C：分组。选区类动作不该出现在图片右键里。
+  for (const group of ["selection", "media", "link", "page"]) {
+    assert.ok(menu.includes(`"${group}"`) || menu.includes(`hotkey-chain-parent-${group}`), `缺少 ${group} 分组`);
+  }
+  assert.ok(menu.includes("chainContextKey"), "缺少按动作推断上下文的 chainContextKey");
+
+  // 卡片上要有勾选入口
+  assert.ok(read("extension/options.js").includes("pin-menu-btn"), "设置页缺少 pin-menu-btn");
+});
+
+test("任何面向用户的界面都不得回退到显示 chainKey 编号", () => {
+  // 链 key 是 chain_<时间戳>。导入的旧配置、手工改过的配置都可能没有 name，
+  // 一旦回退成 key，用户在右键菜单、侧边栏、流水线下拉里看到的是
+  // 「chain_1760000000000」这种机器编号，认不出是哪条链。
+  for (const file of ["extension/background.js", "extension/options.js", "extension/sidepanel.js"]) {
+    const src = read(file);
+    const bad = [...src.matchAll(/\.name\s*\|\|\s*(k|key|chainKey|currentKey)\b/g)];
+    assert.deepEqual(
+      bad.map((m) => m[0]),
+      [],
+      `${file} 仍有 .name || <chainKey> 的兜底，会把 chainKey 编号显示给用户`,
+    );
+  }
+  // 显示名逻辑必须只有一份：shortcuts.js 里实现，service worker 用
+  // importScripts 引入，options / sidepanel 用 <script src> 引入。
+  // 以前是三份拷贝，改一处忘另一处就会静默漂移。
+  const shortcuts = read("extension/shortcuts.js");
+  const bg = read("extension/background.js");
+  const opt = read("extension/options.js");
+  assert.ok(shortcuts.includes("function chainDisplayNameWith"), "shortcuts.js 缺少 chainDisplayNameWith");
+  assert.ok(/importScripts\(["']shortcuts\.js["']\)/.test(bg), "service worker 必须 importScripts('shortcuts.js')");
+  assert.ok(opt.includes("displayNameOf"), "options 缺少 displayNameOf");
+  assert.ok(read("extension/sidepanel.js").includes("chainDisplayNameWith"), "sidepanel 未使用共享函数");
+  // 除了 shortcuts.js，其余文件都不该再定义这个函数
+  for (const file of ["extension/background.js", "extension/options.js", "extension/sidepanel.js"]) {
+    assert.equal(
+      /function chainDisplayNameWith\s*\(/.test(read(file)),
+      false,
+      `${file} 不该自带 chainDisplayNameWith 的实现，应只用 shortcuts.js 那份`,
+    );
+  }
+  // shortcuts.js 是被 importScripts 进 service worker 的，必须保持纯函数：
+  // 一旦引用了 chrome.*，在三个上下文里的可用性就不同，会出难查的错。
+  // 先剥掉行注释再判断，否则本文件里「不引用 chrome.*」这句说明自己会误报。
+  const shortcutsCode = shortcuts.replace(/^\s*\/\/.*$/gm, "");
+  assert.equal(
+    /\bchrome\./.test(shortcutsCode),
+    false,
+    "shortcuts.js 不得引用 chrome.* —— 它在 service worker 里被 importScripts，API 可用性与页面不同",
+  );
+  // 文案本身也要有 i18n，别硬编码中文
+  const en = JSON.parse(read("extension/_locales/en/messages.json"));
+  assert.ok(en.label_unnamedChain, "_locales/en 缺少 label_unnamedChain");
+
+  // 实测踩过的坑：args 必须直接交给 t()。仓库的 i18n 条目一律不声明
+  // placeholders，chrome.i18n.getMessage 会把没有对应占位符的 $1 直接吞掉，
+  // 于是 substituteArgs(t(key)) 拿到的串里已经没有 $1 了 —— 显示成
+  // 「未命名动作链 」这种末尾空缺，看起来像序号算错了。
+  // 同样先剥注释：本文件与 shortcuts.js 里都写了这段说明，别把自己拦下。
+  assert.ok(
+    !/substituteArgs\(\s*t\(/.test(
+      (shortcuts + "\n" + bg).replace(/^\s*\/\/.*$/gm, ""),
+    ),
+    "不得用 substituteArgs(t(...))：t() 已把无占位符声明的 $1 吞掉",
+  );
+});
+
+test("page-execute 菜单 id 带分组前缀，点击时必须剥掉分组再取 chainKey", () => {
+  // id 形如 page-execute-<group>-<chainKey>。实测踩过的坑：
+  //   1) 按 indexOf("-") 切会停在 group 名内部的连字符上，剥出来的不是 chainKey；
+  //      chainKey 自己也可能带 "-"（例如 chain_1-2），所以按分隔符位置切根本不成立。
+  //   2) 分组 id 必须与 chainContextKey 的返回值一致 —— 写成 "sel" 而返回值是
+  //      "selection" 时，选区型链会静默地不出现在任何菜单里。
+  const bg = read("extension/background.js");
+  assert.ok(
+    /page-execute-\$\{group\.id\}-\$\{chainKey\}/.test(bg),
+    "菜单 id 必须带上分组前缀",
+  );
+
+  // 分组清单必须在模块级，供构建与解析共用，且 id 与 chainContextKey 返回值一致
+  const groupsSrc = bg.slice(bg.indexOf("const MENU_CONTEXT_GROUPS"), bg.indexOf("async function buildContextMenus"));
+  const groupIds = [...groupsSrc.matchAll(/id:\s*"(\w+)"/g)].map((m) => m[1]);
+  for (const want of ["selection", "media", "link", "page"]) {
+    assert.ok(groupIds.includes(want), `MENU_CONTEXT_GROUPS 缺少 ${want} 分组`);
+  }
+
+  // 解析必须遍历已知分组前缀，不能按连字符位置猜
+  const handler = bg.slice(bg.indexOf('menuItemId.startsWith("page-execute-")'));
+  assert.ok(handler.includes("MENU_CONTEXT_GROUPS"), "点击处理必须复用 MENU_CONTEXT_GROUPS");
+  assert.ok(
+    /rest\.slice\(prefix\.length\)/.test(handler),
+    "必须按分组前缀长度切分 chainKey",
+  );
+  assert.ok(
+    !/rest\.indexOf\("-"\)/.test(handler),
+    "不得按连字符位置切分：group 名与 chainKey 都可能含连字符",
+  );
+});
+
+test("声明的最低 Chrome 版本不低于代码实际用到的 API", () => {
+  // chrome.readingList 要 Chrome 120+。不声明 minimum_chrome_version 的话，
+  // 老版本用户装得上、跑起来才发现「稍后读」不可用 —— 代码虽有守卫会提示，
+  // 但商店页面看不出端倪，像是 bug。声明之后装不了，总比装了不能用好。
+  const manifest = JSON.parse(read("extension/manifest.json"));
+  assert.ok(manifest.minimum_chrome_version, "manifest 未声明 minimum_chrome_version");
+  const declared = Number(manifest.minimum_chrome_version);
+  assert.ok(Number.isFinite(declared), "minimum_chrome_version 不是数字");
+
+  // 代码里直接调用、无守卫的较新 API，逐一核对它们各自的最低版本
+  const requirements = [
+    { api: "readingList", since: 120, guarded: /if \(!chrome\.readingList\)/.test(read("extension/background.js")) },
+  ];
+  for (const { api, since, guarded } of requirements) {
+    assert.ok(
+      declared >= since,
+      `声明的最低版本 ${declared} 低于 chrome.${api} 需要的 ${since}` +
+        (guarded ? "（虽然代码有守卫会降级提示，但用户装上才发现功能不可用）" : ""),
+    );
+  }
+});
+
+test("静音其它标签：没有正在发声的标签时不得全静音", () => {
+  // 实测发现的缺陷：原先只要 audible 集合为空，keepIds 就是空集，
+  // 于是「静音其它」退化成了 mute_all_tabs —— 把用户正在用的标签也静掉。
+  // 前提不成立（没有「那个」）时应当什么都不做。
+  const bg = read("extension/background.js");
+  const start = bg.indexOf("case ACTION_TYPES.MUTE_OTHER_TABS: {");
+  assert.notEqual(start, -1, "缺少 MUTE_OTHER_TABS 分支");
+  const seg = bg.slice(start, start + 900);
+
+  const audibleAt = seg.indexOf("audible: true");
+  assert.notEqual(audibleAt, -1, "MUTE_OTHER_TABS 必须先查询 audible 标签");
+  const guardAt = seg.indexOf("audibleTabs.length === 0");
+  assert.notEqual(guardAt, -1, "缺少「没有 audible 标签则不作为」的守卫");
+  // 守卫必须在构造 keepIds 之前，否则空集合会先被当成「全部都要静音」
+  const keepAt = seg.indexOf("keepIds");
+  assert.ok(guardAt < keepAt, "守卫必须早于 keepIds 构造");
+  // 先查 audible 再改静音状态：反过来做就查不到了
+  const firstUpdate = seg.indexOf("chrome.tabs.update");
+  assert.ok(audibleAt < firstUpdate, "必须先取 audible 再改静音状态");
+});
+
+test("倒计时走 when 计时，不受周期 alarm 的 1 分钟下限影响", () => {
+  const bg = read("extension/background.js");
+  assert.ok(bg.includes('countdown:'), "缺少 countdown: alarm 前缀");
+  assert.ok(
+    /chrome\.alarms\.create\(name, \{ when: Date\.now\(\) \+ seconds \* 1000 \}\)/.test(bg),
+    "倒计时必须用 when（一次性）而不是 periodInMinutes",
+  );
+  assert.ok(bg.includes('alarm.name.startsWith("countdown:")'), "缺少 countdown 的 onAlarm 分支");
+  // 触发后清零，避免设置面板留一个不会再触发的数字
+  assert.ok(bg.includes("delete config.chains[key].countdownSeconds"), "倒计时触发后应清零配置");
 });
 
 test("CHROMEWEBSTORE.md 存在且包含所有必要章节", () => {
@@ -413,7 +661,16 @@ test("queryPromptAI 在隔离世界拿不到 API 时改用主世界重试", asyn
     },
   );
 
-  const ctx = vm.createContext({ chrome: chromeMock, console, fetch: async () => ({ ok: false }) });
+  // importScripts 只在真实 service worker 里存在；这里给一个 stub，
+  // 顺带确认 background.js 没有往共享模块里塞自己独有的依赖
+  // （否则真机上 importScripts 之后那些函数会 ReferenceError）。
+  const imported = [];
+  const ctx = vm.createContext({
+    chrome: chromeMock,
+    console,
+    fetch: async () => ({ ok: false }),
+    importScripts: (f) => imported.push(f),
+  });
   new vm.Script(background, { filename: "background.js" }).runInContext(ctx);
 
   // 隔离世界没有 API，主世界有结果 → 应该两个世界都试，最终拿到结果
@@ -1294,4 +1551,53 @@ test("跑起来的链要能在页面上叫停", () => {
   const fn = background.slice(background.indexOf("async function executeChain("), background.indexOf("async function sendToContent("));
   const decl = fn.indexOf("let cancelledRun");
   assert.ok(decl > -1 && decl < fn.indexOf("try {"), "cancelledRun 声明在 try 里面，finally 读不到");
+});
+
+test("编辑页自动保存只提交当前链，不覆盖其他链", () => {
+  // Editor autosave used to send the whole config; a template added from the
+  // side panel was silently overwritten by the next name keystroke.
+  assert.match(options, /action: "saveChains"/, "编辑页没有按链保存");
+  assert.match(options, /pendingChainSaves/, "编辑页没有记录待保存的链");
+  assert.match(background, /request\.action === "saveChains"/, "后台不认按链保存");
+  const saveChains = background.slice(background.indexOf('request.action === "saveChains"'), background.indexOf('request.action === "executeChain"'));
+  assert.match(saveChains, /const config = await getConfig\(\)/, "按链保存没有读取最新配置");
+  assert.match(saveChains, /config\.chains\[key\] = chain/, "按链保存没有合并到最新配置");
+  assert.match(saveChains, /if \(!config\.chains\[key\]\) continue/, "按链保存会复活已删除的链");
+});
+
+test("整份保存要保留外部新增链并串行化", () => {
+  assert.match(options, /knownChainKeys:\s*\[\.\.\.knownChainKeys\]/, "设置页整份保存没有携带已知链快照");
+  assert.match(options, /deletedChainKeys:\s*\[\.\.\.pendingDeletedChainKeys\]/, "设置页整份保存没有携带删除意图");
+  assert.match(background, /knownChainKeys/, "后台整份保存没有接收已知链快照");
+  assert.match(background, /known\.has\(key\).*incoming\.chains\[key\]/, "后台没有区分本地删除与外部新增");
+  assert.match(background, /let configWriteQueue = Promise\.resolve\(\)/, "后台配置写入没有串行队列");
+  assert.match(background, /await withConfigWrite\(/, "后台读写没有走串行队列");
+});
+
+test("子链失败必须累计到父链", () => {
+  assert.match(background, /case ACTION_TYPES\.RUN_CHAIN:/, "缺少运行另一条链的分支");
+  const runChain = background.slice(background.indexOf("case ACTION_TYPES.RUN_CHAIN:"), background.indexOf("case ACTION_TYPES.MOVE_TAB_LEFT:"));
+  assert.match(runChain, /nestedErrors/, "run_chain 没有把子链错误带回父链");
+  const executeChain = background.slice(background.indexOf("async function executeChain("), background.indexOf("async function sendToContent("));
+  assert.match(executeChain, /if \(result && result\.nestedErrors\) errorCount \+= result\.nestedErrors/, "父链没有累加 run_chain 错误");
+  assert.match(executeChain, /const nested = await executeChain\(chain\.nextChainKey/, "nextChain 结果被丢弃");
+  assert.match(executeChain, /if \(nested\?\.errorCount\) errorCount \+= nested\.errorCount/, "nextChain 错误没有累计");
+});
+
+test("定时/倒计时必须落到最后真实网页", () => {
+  const alarm = background.slice(background.indexOf("chrome.alarms.onAlarm.addListener"), background.indexOf("// --- Auto-run trigger"));
+  assert.ok((alarm.match(/resolveUserRunContext\(/g) || []).length >= 2, "alarm 没有解析真实网页目标");
+  assert.match(alarm, /tabId: ctx\.tabId/, "alarm 没有把目标 tab 传给链");
+  assert.match(alarm, /toast_noWebTarget/, "倒计时没有网页目标时没有提示");
+  assert.match(alarm, /withConfigWrite/, "倒计时清理没有走配置写队列");
+});
+
+test("侧边栏保留行间键盘导航", () => {
+  const side = read("extension/sidepanel.js");
+  assert.match(side, /bindListKeyboardNavigation\("chainsList"\)/, "我的动作链没有键盘行间导航");
+  assert.match(side, /bindListKeyboardNavigation\("templatesList"\)/, "模板列表没有键盘行间导航");
+  const block = side.slice(side.indexOf("const bindListKeyboardNavigation"), side.indexOf("searchInput?.addEventListener(\"input\""));
+  assert.match(block, /ArrowDown/, "缺少向下导航");
+  assert.match(block, /ArrowUp/, "缺少向上导航");
+  assert.match(block, /\.btn-run/, "导航没有落到显式运行按钮");
 });

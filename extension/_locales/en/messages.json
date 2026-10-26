@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Shortcuts for your browser: chain 103+ actions and run them by hotkey, address bar, right-click, schedule, or URL match."
+    "message": "Shortcuts for your browser: chain 104+ actions and run them by hotkey, address bar, right-click, schedule, or URL match."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "No web page to act on — open a page in a tab first"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "Archive page & open downloads"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "Save the whole page as one .mhtml file, then reveal the download folder"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "30s focus keep-awake"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "Turn on keep-awake for 30 seconds, then switch it off (the toggle reports its own state); good for debugging or a short focus burst"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "Mute other tabs"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "Keep the sound playing"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "Mute every tab in this window except the ones playing audio, so background music takes over"
+  },
+  "info_countdown": {
+    "message": "Run once after a countdown (seconds, 0 = off)"
+  },
+  "info_countdown_hint": {
+    "message": "Runs once when the time is up. Use “Schedule” above for a repeating 25-minute cycle."
+  },
+  "tooltip_pinToMenu": {
+    "message": "Show in right-click menu"
+  },
+  "menu_contextSelection": {
+    "message": "Run on selected text"
+  },
+  "menu_contextMedia": {
+    "message": "Run on image or media"
+  },
+  "menu_contextLink": {
+    "message": "Run on link"
+  },
+  "menu_contextPage": {
+    "message": "Run on page"
+  },
+  "label_unnamedChain": {
+    "message": "Unnamed chain $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "Test Run"
+  },
+  "toast_templateTesting": {
+    "message": "Testing template: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "Template executed successfully"
+  },
+  "sidepanel_tab_chains": {
+    "message": "My Chains"
+  },
+  "sidepanel_tab_templates": {
+    "message": "Templates"
+  },
+  "sidepanel_addTemplate": {
+    "message": "Add to My Chains"
+  },
+  "sidepanel_templateAdded": {
+    "message": "Template added to your chains"
+  },
+  "sidepanel_editChain": {
+    "message": "Edit chain"
+  },
+  "sidepanel_filterAll": {
+    "message": "All"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "Search templates or actions..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "No matching templates"
+  },
+  "omnibox_tagTemplate": {
+    "message": "Template"
+  },
+  "settings_actionClick": {
+    "message": "Toolbar icon click"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "Open side panel"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "Run default chain"
+  },
+  "settings_actionClick_options": {
+    "message": "Open settings"
   }
 }

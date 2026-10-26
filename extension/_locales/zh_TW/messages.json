@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "瀏覽器快捷工具：串接 103+ 種動作，透過快速鍵、網址列、右鍵選單、排程或網址比對來執行。"
+    "message": "瀏覽器快捷工具：串接 104+ 種動作，透過快速鍵、網址列、右鍵選單、排程或網址比對來執行。"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "沒有可作用的網頁：請先開啟一個網頁分頁再執行"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "整頁封存並開啟下載目錄"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "把目前頁面連同圖片樣式打包成一個 .mhtml 單一檔案封存，並立刻開啟下載目錄"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "專注 30 秒防休眠"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "開啟防休眠並計時 30 秒，到點自動關閉防休眠（開關動作自帶通知）；適合除錯或短暫專注"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "靜音其他分頁"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "只保留正在發聲"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "靜音目前視窗裡除正在播放聲音以外的所有分頁，讓背景音樂獨占輸出"
+  },
+  "info_countdown": {
+    "message": "倒數計時後執行一次（秒，0 = 關閉）"
+  },
+  "info_countdown_hint": {
+    "message": "到點只跑一次。想每 25 分鐘循環請用上面的「定時執行」。"
+  },
+  "tooltip_pinToMenu": {
+    "message": "固定到右鍵選單"
+  },
+  "menu_contextSelection": {
+    "message": "作用於選取文字"
+  },
+  "menu_contextMedia": {
+    "message": "作用於圖片或媒體"
+  },
+  "menu_contextLink": {
+    "message": "作用於連結"
+  },
+  "menu_contextPage": {
+    "message": "作用於頁面"
+  },
+  "label_unnamedChain": {
+    "message": "未命名動作鏈 $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "試跑"
+  },
+  "toast_templateTesting": {
+    "message": "正在試跑範本：$1..."
+  },
+  "toast_templateSuccess": {
+    "message": "範本已成功執行"
+  },
+  "sidepanel_tab_chains": {
+    "message": "我的動作鏈"
+  },
+  "sidepanel_tab_templates": {
+    "message": "精選範本"
+  },
+  "sidepanel_addTemplate": {
+    "message": "新增至動作鏈"
+  },
+  "sidepanel_templateAdded": {
+    "message": "範本已新增至動作鏈"
+  },
+  "sidepanel_editChain": {
+    "message": "編輯動作鏈"
+  },
+  "sidepanel_filterAll": {
+    "message": "全部"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "搜尋範本或動作..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "沒有相符的範本"
+  },
+  "omnibox_tagTemplate": {
+    "message": "範本"
+  },
+  "settings_actionClick": {
+    "message": "擴充圖示點擊行為"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "開啟側邊欄助理"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "執行預設動作鏈"
+  },
+  "settings_actionClick_options": {
+    "message": "開啟設定頁面"
   }
 }

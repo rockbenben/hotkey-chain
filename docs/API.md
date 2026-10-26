@@ -41,6 +41,7 @@
 | 页面右键菜单 | 页面/选中文字/链接/图片/音视频上的「运行动作链」子菜单，在被点击的标签页上运行 |
 | 地址栏 | 输入 `hc` + 空格 + 链名称搜索并运行（omnibox；空查询不运行任何链，避免误触发破坏性链） |
 | 定时 | 每条链可设 N 分钟周期运行（`chrome.alarms`，最小 1 分钟） |
+| 倒计时（一次性） | 每条链可设 N 秒后运行**一次**（`chrome.alarms` 的 `when`，不受 1 分钟下限限制，适合 25 分钟番茄钟这类一次性倒计时）。到点触发后自动清零，避免设置面板里残留一个不会再触发的数字。想每 25 分钟循环请用「定时」 |
 | 网址与 SPA 自动运行 | 页面加载完成或单页应用（SPA 如 GitHub、YouTube、Next.js）路由切换且 URL 匹配规则时自动运行（`webNavigation` 监听，同一标签页同一链 10 秒冷却防循环） |
 
 ## 🧪 模板变量
@@ -179,6 +180,7 @@
 - `pin_tab` - 固定/取消固定标签
 - `mute_tab` - 静音/取消静音标签
 - `mute_all_tabs` / `unmute_all_tabs` - 静音/恢复当前窗口所有标签
+- `mute_other_tabs` - 只静音当前窗口里除「正在发声」以外的标签（保留背景音乐）。注意与 `mute_all_tabs` 的区别：后者是窗口级全静音，会连正在出声的一起静掉，之后再用 `goto_audible_tab` 也找不到它了
 - `reload_all_tabs` - 刷新当前窗口所有标签
 - `move_tab_left` - 标签左移
 - `move_tab_right` - 标签右移
@@ -373,7 +375,7 @@
 
 ## 🧰 动作链模板库
 
-选项页「从模板新建」提供 28 个开箱即用的现代化自动化动作链，支持按分类筛选（AI 智能、标签与内存、阅读与视听、网页与开发、隐私与清理、日常工作流）与关键词即时检索。其中两款以双链成对下发，用来演示流水线编排（`nextChainKey`）与条件分支（`elseChainKey`）：
+选项页「从模板新建」与侧边栏「精选模板」提供 31 个开箱即用的现代化自动化动作链，支持按分类筛选（AI 智能、标签与内存、阅读与视听、网页与开发、隐私与清理、日常工作流）与关键词即时检索。所有模板均支持免添加一键「试跑」，并可通过地址栏（omnibox `hc`）直接搜寻执行。其中两款以双链成对下发，用来演示流水线编排（`nextChainKey`）与条件分支（`elseChainKey`）：
 
 | 模板 | 分类 | 动作序列 | 说明 |
 | --- | --- | --- | --- |
@@ -384,6 +386,7 @@
 | **长文提炼与朗读流水线** | AI 智能 | `ai_summarize`（`noCopy`） → `copy_text`（多行格式化模板） ⇢ 伴侣链 `speak_selection`（`preferOutput`） | 端侧 AI 提炼摘要 ➔ 自动流转到第二条链朗读（`nextChainKey` + `passOutput` 流水线示例） |
 | **内存暴降与标签整理** | 标签与内存 | `close_duplicate_tabs` → `discard_other_tabs` → `group_tabs_by_domain` → `collapse_all_groups` | 去重、休眠冻结释放 RAM、按域名折叠 |
 | **标签大扫除** | 标签与内存 | `close_duplicate_tabs` → `sort_tabs_by_url` → `group_tabs_by_domain` | 清理重复标签页，按网址排序并域名分组 |
+| **只保留正在发声** | 标签与内存 | `mute_other_tabs` → `goto_audible_tab` | 静音其它标签，让背景音乐独占输出并自动切到该标签 |
 | **关闭其他标签页（先确认）** | 标签与内存 | `confirm` → `close_other_tabs` | 弹窗二次确认，防止误触关闭其他所有标签页 |
 | **视频播放与全屏** | 阅读与视听 | `media_play` → `toggle_fullscreen` | 确保视频处于播放状态（只播放不切换）➔ 切入全屏 |
 | **朗读选中内容** | 阅读与视听 | `speak_selection` | 调用浏览器原生语音合成引擎朗读高亮选中文本 |
@@ -405,6 +408,8 @@
 | **独占任务专注沙盒** | 日常工作流 | `move_tab_to_new_window` → `maximize_window` → `discard_other_tabs` | 标签页移入独立窗口并最大化 ➔ 后台标签冻结释放内存 |
 | **常访工作台启航流水线** | 日常工作流 | `open_top_sites` → `close_duplicate_tabs` → `open_side_panel` | 打开常访网站 ➔ 清理重复标签 ➔ 唤出侧边栏伴侣 |
 | **划词即搜（条件分支）** | 日常工作流 | `if_has_selection`（`elseChainKey`） → `search_selection`（`preferOutput`） ⇢ 伴侣链 `show_notification` | 有选中就搜索；没有则由第二条链提示先划词（条件分支示例） |
+| **整页存档并打开下载目录** | 日常工作流 | `save_page_mhtml` → `show_downloads_folder` | 整页打包成单个 .mhtml 存档 ➔ 立刻打开下载目录 |
+| **专注 30 秒防休眠** | 日常工作流 | `toggle_keep_awake` → `wait`（30s） → `toggle_keep_awake` | 计时期间防休眠，到点自动关闭（开关动作自带通知） |
 
 ## 🌍 国际化
 
@@ -431,7 +436,7 @@
 - `downloads` - 保存截图/MHTML、打开下载文件夹
 - `notifications` - 系统通知
 - `tts` - 文字朗读
-- `alarms` - 定时运行动作链
+- `alarms` - 定时与倒计时运行动作链
 - `browsingData` - 清除缓存/站点数据
 - `history` - 从历史记录删除页面
 - `power` - 保持系统唤醒

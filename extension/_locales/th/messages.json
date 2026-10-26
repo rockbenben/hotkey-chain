@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "ทางลัดสำหรับเบราว์เซอร์ของคุณ: ร้อยเรียงการกระทำ 103+ รายการแล้วเรียกใช้ด้วยปุ่มลัด แถบที่อยู่ คลิกขวา กำหนดเวลา หรือการจับคู่ URL"
+    "message": "ทางลัดสำหรับเบราว์เซอร์ของคุณ: ร้อยเรียงการกระทำ 104+ รายการแล้วเรียกใช้ด้วยปุ่มลัด แถบที่อยู่ คลิกขวา กำหนดเวลา หรือการจับคู่ URL"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "ไม่มีหน้าเว็บให้ทำงาน — เปิดแท็บก่อน"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "เก็บหน้าเว็บและเปิดโฟลเดอร์ดาวน์โหลด"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "บันทึกทั้งหน้าเป็นไฟล์ .mhtml ไฟล์เดียว แล้วเปิดโฟลเดอร์ดาวน์โหลด"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "โฟกัส 30 วินาที กันเครื่องหลับ"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "เปิดกันเครื่องหลับ 30 วินาที แล้วปิดอัตโนมัติ (สวิตช์แจ้งสถานะเอง) เหมาะกับการทดสอบหรือการโฟกัสสั้น ๆ"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "ปิดเสียงแท็บอื่น"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "คงเฉพาะเสียง"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "ปิดเสียงทุกแท็บในหน้าต่างนี้ ยกเว้นแท็บที่กำลังเล่นเสียง เหลือเพียงเสียงเพลงเบื้องหลัง"
+  },
+  "info_countdown": {
+    "message": "รันครั้งเดียวหลังนับถอยหลัง (วินาที, 0 = ปิด)"
+  },
+  "info_countdown_hint": {
+    "message": "จะรันเพียงครั้งเดียวเมื่อถึงเวลา หากต้องการทำซ้ำทุก 25 นาทีให้ใช้ 'ตั้งเวลา' ด้านบน"
+  },
+  "tooltip_pinToMenu": {
+    "message": "แสดงในเมนูคลิกขวา"
+  },
+  "menu_contextSelection": {
+    "message": "ทำงานกับข้อความที่เลือก"
+  },
+  "menu_contextMedia": {
+    "message": "ทำงานกับรูปภาพหรือสื่อ"
+  },
+  "menu_contextLink": {
+    "message": "ทำงานกับลิงก์"
+  },
+  "menu_contextPage": {
+    "message": "ทำงานกับหน้าเว็บ"
+  },
+  "label_unnamedChain": {
+    "message": "โซ่ที่ยังไม่ตั้งชื่อ $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "ทดลองใช้"
+  },
+  "toast_templateTesting": {
+    "message": "กำลังทดสอบเทมเพลต: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "ดำเนินการเทมเพลตสำเร็จแล้ว"
+  },
+  "sidepanel_tab_chains": {
+    "message": "ชุดการกระทำของฉัน"
+  },
+  "sidepanel_tab_templates": {
+    "message": "เทมเพลตแนะนำ"
+  },
+  "sidepanel_addTemplate": {
+    "message": "เพิ่มลงในชุดการกระทำ"
+  },
+  "sidepanel_templateAdded": {
+    "message": "เพิ่มเทมเพลตไปยังชุดของคุณแล้ว"
+  },
+  "sidepanel_editChain": {
+    "message": "แก้ไขชุด"
+  },
+  "sidepanel_filterAll": {
+    "message": "ทั้งหมด"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "ค้นหาเทมเพลตหรือการกระทำ..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "ไม่พบเทมเพลตที่ตรงกัน"
+  },
+  "omnibox_tagTemplate": {
+    "message": "เทมเพลต"
+  },
+  "settings_actionClick": {
+    "message": "คลิกไอคอนแถบเครื่องมือ"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "เปิดแผงด้านข้าง"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "เรียกใช้ชุดเริ่มต้น"
+  },
+  "settings_actionClick_options": {
+    "message": "เปิดการตั้งค่า"
   }
 }

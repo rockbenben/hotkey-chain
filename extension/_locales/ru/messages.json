@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Ярлыки для браузера: объедините 103+ действий и запускайте их горячей клавишей, адресной строкой или по расписанию."
+    "message": "Ярлыки для браузера: объедините 104+ действий и запускайте их горячей клавишей, адресной строкой или по расписанию."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "Нет веб-страницы для действий — сначала откройте вкладку"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "Сохранить страницу и открыть загрузки"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "Сохраняет всю страницу одним файлом .mhtml и открывает папку загрузок"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "Фокус 30 с без засыпания"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "Не даёт системе заснуть 30 секунд, затем выключает (само переключение сообщает о состоянии); удобно для отладки или короткой концентрации"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "Заглушить другие вкладки"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "Оставить только звук"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "Заглушает все вкладки окна, кроме тех, что воспроизводят звук — остаётся только фоновая музыка"
+  },
+  "info_countdown": {
+    "message": "Запустить один раз по таймеру (секунды, 0 = выкл.)"
+  },
+  "info_countdown_hint": {
+    "message": "Срабатывает один раз по истечении времени. Для повтора каждые 25 минут используйте «Расписание»."
+  },
+  "tooltip_pinToMenu": {
+    "message": "Показывать в контекстном меню"
+  },
+  "menu_contextSelection": {
+    "message": "Выполнить для выделенного текста"
+  },
+  "menu_contextMedia": {
+    "message": "Выполнить для изображения или медиа"
+  },
+  "menu_contextLink": {
+    "message": "Выполнить для ссылки"
+  },
+  "menu_contextPage": {
+    "message": "Выполнить на странице"
+  },
+  "label_unnamedChain": {
+    "message": "Безымянная цепочка $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "Пробный запуск"
+  },
+  "toast_templateTesting": {
+    "message": "Тестирование шаблона: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "Шаблон успешно выполнен"
+  },
+  "sidepanel_tab_chains": {
+    "message": "Мои цепочки"
+  },
+  "sidepanel_tab_templates": {
+    "message": "Шаблоны"
+  },
+  "sidepanel_addTemplate": {
+    "message": "Добавить в цепочки"
+  },
+  "sidepanel_templateAdded": {
+    "message": "Шаблон добавлен в ваши цепочки"
+  },
+  "sidepanel_editChain": {
+    "message": "Редактировать цепочку"
+  },
+  "sidepanel_filterAll": {
+    "message": "Все"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "Поиск шаблонов или действий..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "Нет совпадающих шаблонов"
+  },
+  "omnibox_tagTemplate": {
+    "message": "Шаблон"
+  },
+  "settings_actionClick": {
+    "message": "Клик по значку панели"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "Открыть боковую панель"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "Выполнить цепочку по умолчанию"
+  },
+  "settings_actionClick_options": {
+    "message": "Открыть настройки"
   }
 }

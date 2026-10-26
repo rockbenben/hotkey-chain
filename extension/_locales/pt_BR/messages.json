@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Atalhos para o navegador: encadeie 103+ ações e execute por atalho, barra de endereço, clique direito ou agendamento."
+    "message": "Atalhos para o navegador: encadeie 104+ ações e execute por atalho, barra de endereço, clique direito ou agendamento."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "Nenhuma página web para agir — abra uma aba primeiro"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "Arquivar página e abrir downloads"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "Salva a página inteira em um único arquivo .mhtml e abre a pasta de downloads"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "Foco de 30 s sem suspender"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "Mantém o sistema acordado por 30 s e desliga ao final (a própria alternância avisa); bom para depurar ou focar por um instante"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "Silenciar outras abas"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "Manter só o som"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "Silencia todas as abas desta janela exceto as que reproduzem áudio, deixando só a música de fundo"
+  },
+  "info_countdown": {
+    "message": "Executar uma vez após a contagem (segundos, 0 = desativado)"
+  },
+  "info_countdown_hint": {
+    "message": "Executa uma única vez no fim do tempo. Para repetir a cada 25 minutos use «Agendar»."
+  },
+  "tooltip_pinToMenu": {
+    "message": "Mostrar no menu de contexto"
+  },
+  "menu_contextSelection": {
+    "message": "Executar no texto selecionado"
+  },
+  "menu_contextMedia": {
+    "message": "Executar na imagem ou mídia"
+  },
+  "menu_contextLink": {
+    "message": "Executar no link"
+  },
+  "menu_contextPage": {
+    "message": "Executar na página"
+  },
+  "label_unnamedChain": {
+    "message": "Cadeia sem nome $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "Testar"
+  },
+  "toast_templateTesting": {
+    "message": "Testando modelo: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "Modelo executado com sucesso"
+  },
+  "sidepanel_tab_chains": {
+    "message": "Minhas cadeias"
+  },
+  "sidepanel_tab_templates": {
+    "message": "Modelos"
+  },
+  "sidepanel_addTemplate": {
+    "message": "Adicionar às cadeias"
+  },
+  "sidepanel_templateAdded": {
+    "message": "Modelo adicionado às suas cadeias"
+  },
+  "sidepanel_editChain": {
+    "message": "Editar cadeia"
+  },
+  "sidepanel_filterAll": {
+    "message": "Tudo"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "Pesquisar modelos ou ações..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "Nenhum modelo correspondente"
+  },
+  "omnibox_tagTemplate": {
+    "message": "Modelo"
+  },
+  "settings_actionClick": {
+    "message": "Clique no ícone da barra"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "Abrir painel lateral"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "Executar cadeia padrão"
+  },
+  "settings_actionClick_options": {
+    "message": "Abrir configurações"
   }
 }

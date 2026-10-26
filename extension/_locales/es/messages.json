@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Atajos para tu navegador: encadena 103+ acciones y ejecútalas con atajo, barra de direcciones, clic derecho o programación."
+    "message": "Atajos para tu navegador: encadena 104+ acciones y ejecútalas con atajo, barra de direcciones, clic derecho o programación."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "No hay ninguna página web sobre la que actuar; abra primero una pestaña"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "Archivar página y abrir descargas"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "Guarda la página entera como un único archivo .mhtml y muestra la carpeta de descargas"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "Concentración 30 s sin suspensión"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "Activa la suspensión durante 30 s y la desactiva al terminar (el propio cambio avisa); útil para depurar o concentrarte un rato"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "Silenciar otras pestañas"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "Dejar solo el sonido activo"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "Silencia todas las pestañas de esta ventana salvo las que reproducen audio, para que solo suene la música de fondo"
+  },
+  "info_countdown": {
+    "message": "Ejecutar una vez tras la cuenta atrás (segundos, 0 = desactivado)"
+  },
+  "info_countdown_hint": {
+    "message": "Se ejecuta una sola vez al cumplirse el tiempo. Para repetir cada 25 minutos usa «Programar»."
+  },
+  "tooltip_pinToMenu": {
+    "message": "Mostrar en el menú contextual"
+  },
+  "menu_contextSelection": {
+    "message": "Ejecutar en el texto seleccionado"
+  },
+  "menu_contextMedia": {
+    "message": "Ejecutar en imagen o medio"
+  },
+  "menu_contextLink": {
+    "message": "Ejecutar en el enlace"
+  },
+  "menu_contextPage": {
+    "message": "Ejecutar en la página"
+  },
+  "label_unnamedChain": {
+    "message": "Cadena sin nombre $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "Probar"
+  },
+  "toast_templateTesting": {
+    "message": "Probando plantilla: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "Plantilla ejecutada con éxito"
+  },
+  "sidepanel_tab_chains": {
+    "message": "Mis cadenas"
+  },
+  "sidepanel_tab_templates": {
+    "message": "Plantillas"
+  },
+  "sidepanel_addTemplate": {
+    "message": "Añadir a cadenas"
+  },
+  "sidepanel_templateAdded": {
+    "message": "Plantilla añadida a tus cadenas"
+  },
+  "sidepanel_editChain": {
+    "message": "Editar cadena"
+  },
+  "sidepanel_filterAll": {
+    "message": "Todo"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "Buscar plantillas o acciones..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "No hay plantillas que coincidan"
+  },
+  "omnibox_tagTemplate": {
+    "message": "Plantilla"
+  },
+  "settings_actionClick": {
+    "message": "Clic en icono de barra"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "Abrir panel lateral"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "Ejecutar cadena predeterminada"
+  },
+  "settings_actionClick_options": {
+    "message": "Abrir configuración"
   }
 }

@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Phím tắt cho trình duyệt: nối 103+ hành động, chạy bằng phím nóng, thanh địa chỉ, chuột phải hoặc lịch trình."
+    "message": "Phím tắt cho trình duyệt: nối 104+ hành động, chạy bằng phím nóng, thanh địa chỉ, chuột phải hoặc lịch trình."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "Không có trang web để tác động — hãy mở một tab trước"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "Lưu trang & mở tải về"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "Lưu toàn bộ trang thành một tệp .mhtml rồi mở thư mục tải về"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "Tập trung 30 giây, chống ngủ"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "Giữ màn hình sáng 30 giây, rồi tắt kèm thông báo (bản thao tác tự báo trạng thái); hợp để gỡ lỗi hoặc tập trung ngắn"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "Tắt tiếng các thẻ khác"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "Chỉ giữ âm thanh"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "Tắt tiếng mọi thẻ trong cửa sổ này trừ những thẻ đang phát âm thanh, chỉ còn nhạc nền"
+  },
+  "info_countdown": {
+    "message": "Chạy một lần sau khi đếm ngược (giây, 0 = tắt)"
+  },
+  "info_countdown_hint": {
+    "message": "Chạy đúng một lần khi hết thời gian. Muốn lặp mỗi 25 phút hãy dùng 'Hẹn giờ' ở trên."
+  },
+  "tooltip_pinToMenu": {
+    "message": "Hiển thị trong menu chuột phải"
+  },
+  "menu_contextSelection": {
+    "message": "Chạy trên văn bản đã chọn"
+  },
+  "menu_contextMedia": {
+    "message": "Chạy trên ảnh hoặc media"
+  },
+  "menu_contextLink": {
+    "message": "Chạy trên liên kết"
+  },
+  "menu_contextPage": {
+    "message": "Chạy trên trang"
+  },
+  "label_unnamedChain": {
+    "message": "Chuỗi chưa đặt tên $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "Chạy thử"
+  },
+  "toast_templateTesting": {
+    "message": "Đang chạy thử mẫu: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "Mẫu đã chạy thành công"
+  },
+  "sidepanel_tab_chains": {
+    "message": "Chuỗi của tôi"
+  },
+  "sidepanel_tab_templates": {
+    "message": "Mẫu chọn lọc"
+  },
+  "sidepanel_addTemplate": {
+    "message": "Thêm vào chuỗi"
+  },
+  "sidepanel_templateAdded": {
+    "message": "Mẫu đã được thêm vào chuỗi của bạn"
+  },
+  "sidepanel_editChain": {
+    "message": "Sửa chuỗi"
+  },
+  "sidepanel_filterAll": {
+    "message": "Tất cả"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "Tìm kiếm mẫu hoặc hành động..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "Không có mẫu phù hợp"
+  },
+  "omnibox_tagTemplate": {
+    "message": "Mẫu"
+  },
+  "settings_actionClick": {
+    "message": "Nhấp biểu tượng thanh công cụ"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "Mở bảng điều khiển bên"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "Chạy chuỗi mặc định"
+  },
+  "settings_actionClick_options": {
+    "message": "Mở cài đặt"
   }
 }

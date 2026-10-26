@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "اختصارات لمتصفحك: اربط 103+ إجراءً ونفّذها عبر مفتاح اختصار أو شريط العنوان أو النقر بالزر الأيمن أو الجدولة أو مطابقة عنوان URL."
+    "message": "اختصارات لمتصفحك: اربط 104+ إجراءً ونفّذها عبر مفتاح اختصار أو شريط العنوان أو النقر بالزر الأيمن أو الجدولة أو مطابقة عنوان URL."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "لا توجد صفحة ويب للتفاعل معها — افتح علامة تبويب أولاً"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "أرشفة الصفحة وفتح التنزيلات"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "يحفظ الصفحة كاملة في ملف .mhtml واحد ثم يفتح مجلد التنزيلات"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "تركيز 30 ثانية دون إيقاف"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "يمنع إيقاف الشاشة 30 ثانية ثم يعيد التشغيل (التبديل نفسه يُبلّغ عن حالته)؛ مفيد للتجارب أو لتركيز قصير"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "كتم علامات التبويب الأخرى"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "أبقِ الصوت فقط"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "يكتم كل علامات التبويب في هذه النافذة عدا التي تشغّل صوتًا، فتبقى الموسيقى الخلفية وحدها"
+  },
+  "info_countdown": {
+    "message": "التشغيل مرة واحدة بعد العد التنازلي (ثوانٍ، 0 = متوقف)"
+  },
+  "info_countdown_hint": {
+    "message": "يعمل مرة واحدة عند انتهاء الوقت. للتكرار كل 25 دقيقة استخدم «جدولة» أعلاه."
+  },
+  "tooltip_pinToMenu": {
+    "message": "إظهار في قائمة النقر بزر الفأرة"
+  },
+  "menu_contextSelection": {
+    "message": "تشغيل على النص المحدد"
+  },
+  "menu_contextMedia": {
+    "message": "تشغيل على الصورة أو الوسائط"
+  },
+  "menu_contextLink": {
+    "message": "تشغيل على الرابط"
+  },
+  "menu_contextPage": {
+    "message": "تشغيل على الصفحة"
+  },
+  "label_unnamedChain": {
+    "message": "سلسلة بلا اسم $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "تشغيل تجريبي"
+  },
+  "toast_templateTesting": {
+    "message": "جارٍ اختبار القالب: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "تم تنفيذ القالب بنجاح"
+  },
+  "sidepanel_tab_chains": {
+    "message": "سلاسل الإجراءات"
+  },
+  "sidepanel_tab_templates": {
+    "message": "القوالب"
+  },
+  "sidepanel_addTemplate": {
+    "message": "إضافة إلى السلاسل"
+  },
+  "sidepanel_templateAdded": {
+    "message": "تمت إضافة القالب إلى سلاسلك"
+  },
+  "sidepanel_editChain": {
+    "message": "تعديل السلسلة"
+  },
+  "sidepanel_filterAll": {
+    "message": "الكل"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "البحث في القوالب أو الإجراءات..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "لا توجد قوالب مطابقة"
+  },
+  "omnibox_tagTemplate": {
+    "message": "قالب"
+  },
+  "settings_actionClick": {
+    "message": "النقر على أيقونة الشريط"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "فتح اللوحة الجانبية"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "تشغيل السلسلة الافتراضية"
+  },
+  "settings_actionClick_options": {
+    "message": "فتح الإعدادات"
   }
 }

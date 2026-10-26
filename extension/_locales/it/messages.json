@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Scorciatoie per il browser: concatena 103+ azioni ed eseguile con scorciatoia, barra indirizzi, clic destro o pianificazione."
+    "message": "Scorciatoie per il browser: concatena 104+ azioni ed eseguile con scorciatoia, barra indirizzi, clic destro o pianificazione."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "Nessuna pagina web su cui agire: apri prima una scheda"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "Archivia pagina e apri download"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "Salva l'intera pagina in un unico file .mhtml e apre la cartella dei download"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "Concentrazione 30 s senza sospensione"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "Mantiene il sistema attivo per 30 s, poi lo disattiva (il interruttore avvisa da sé); utile per il debug o una breve sessione"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "Muta le altre schede"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "Tieni solo l'audio"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "Muta tutte le schede di questa finestra tranne quelle che riproducono audio: resta solo la musica di sottofondo"
+  },
+  "info_countdown": {
+    "message": "Esegui una volta dopo il countdown (secondi, 0 = disattivato)"
+  },
+  "info_countdown_hint": {
+    "message": "Viene eseguito una sola volta allo scadere. Per ripetere ogni 25 minuti usa «Pianifica»."
+  },
+  "tooltip_pinToMenu": {
+    "message": "Mostra nel menu contestuale"
+  },
+  "menu_contextSelection": {
+    "message": "Esegui sul testo selezionato"
+  },
+  "menu_contextMedia": {
+    "message": "Esegui su immagine o media"
+  },
+  "menu_contextLink": {
+    "message": "Esegui sul collegamento"
+  },
+  "menu_contextPage": {
+    "message": "Esegui sulla pagina"
+  },
+  "label_unnamedChain": {
+    "message": "Catena senza nome $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "Prova"
+  },
+  "toast_templateTesting": {
+    "message": "Test modello: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "Modello eseguito con successo"
+  },
+  "sidepanel_tab_chains": {
+    "message": "Le mie catene"
+  },
+  "sidepanel_tab_templates": {
+    "message": "Modelli"
+  },
+  "sidepanel_addTemplate": {
+    "message": "Aggiungi alle catene"
+  },
+  "sidepanel_templateAdded": {
+    "message": "Modello aggiunto alle tue catene"
+  },
+  "sidepanel_editChain": {
+    "message": "Modifica catena"
+  },
+  "sidepanel_filterAll": {
+    "message": "Tutti"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "Cerca modelli o azioni..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "Nessun modello corrispondente"
+  },
+  "omnibox_tagTemplate": {
+    "message": "Modello"
+  },
+  "settings_actionClick": {
+    "message": "Clic sull'icona della barra"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "Apri pannello laterale"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "Esegui catena predefinita"
+  },
+  "settings_actionClick_options": {
+    "message": "Apri impostazioni"
   }
 }

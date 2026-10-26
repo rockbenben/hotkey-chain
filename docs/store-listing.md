@@ -18,15 +18,15 @@
 
 **中文**（47 字符）
 
-> 浏览器里的快捷指令：把 103+ 个动作编排成链，用快捷键、地址栏、右键、定时或网址匹配触发。
+> 浏览器里的快捷指令：把 104+ 个动作编排成链，用快捷键、地址栏、右键、定时或网址匹配触发。
 
 **English**（120 characters）
 
-> Shortcuts for your browser: chain 103+ actions and run them by hotkey, address bar, right-click, schedule, or URL match.
+> Shortcuts for your browser: chain 104+ actions and run them by hotkey, address bar, right-click, schedule, or URL match.
 
 > [!IMPORTANT]
 > 上面这两句必须与 `extension/_locales/en|zh_CN/messages.json` 的 `extDescription` **逐字一致** —— 那份才是真正打包进扩展、显示在商店里的文案，本节只是方便你复制。
-> 简短说明有 **132 字符**硬上限（manifest `description` 的限制），18 种语言都必须卡在这条线内。德语、俄语、法语等语种天然更长，翻译时优先砍触发方式的枚举，别砍「103+ 个动作」这个事实。
+> 简短说明有 **132 字符**硬上限（manifest `description` 的限制），18 种语言都必须卡在这条线内。德语、俄语、法语等语种天然更长，翻译时优先砍触发方式的枚举，别砍「104+ 个动作」这个事实。
 
 ---
 
@@ -54,7 +54,7 @@
 - **定时** —— 每 N 分钟自动跑一次，适合「整理标签页」这类维护性工作
 - **网址与单页应用匹配** —— 打开符合规则的页面或 SPA（GitHub/YouTube 等）路由切换时自动运行，比如进邮箱就自动进入专注模式
 
-**103+ 个动作，十个分组**
+**104+ 个动作，十个分组**
 
 动作按用途分成十组：页面、标签页、窗口、媒体、内容与端侧 AI、缩放、流程控制、高级工具与扩展管理。关闭重复标签页、按域名分组、朗读选中文字、把页面存成 MHTML，都只是其中的一项。完整清单在选项页的动作选择器里，可按分类浏览或直接搜索。
 
@@ -100,7 +100,7 @@ A chain is a list of actions that run in order, with an optional wait between st
 - **Schedule** — every N minutes, for housekeeping like tidying tabs
 - **URL & SPA match** — runs itself when a matching page loads or single-page app route changes (GitHub, YouTube, Next.js); open your inbox and focus mode is already on
 
-**103+ actions in ten groups**
+**104+ actions in ten groups**
 
 The actions are grouped by purpose: pages, tabs, windows, media, content and on-device AI, zoom, flow control, advanced tools, and extension control. Closing duplicate tabs, grouping tabs by domain, reading the selection aloud or saving a page as MHTML are each one entry in that list. The full set lives in the action picker in the options page, browsable by category or searchable by name.
 

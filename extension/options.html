@@ -52,6 +52,14 @@
                     <option value="pl">Polski</option>
                   </select>
                 </div>
+                <div class="d-flex align-items-center gap-2">
+                  <label for="actionClickSelect" class="small text-muted" data-i18n="settings_actionClick">图标点击</label>
+                  <select id="actionClickSelect" class="form-select form-select-sm" data-i18n-aria="settings_actionClick" aria-label="Toolbar icon click">
+                    <option value="sidePanel" data-i18n="settings_actionClick_sidePanel">打开侧边栏</option>
+                    <option value="defaultChain" data-i18n="settings_actionClick_defaultChain">运行默认链</option>
+                    <option value="options" data-i18n="settings_actionClick_options">打开设置页</option>
+                  </select>
+                </div>
                 <div class="toolbar-sep" aria-hidden="true"></div>
                 <button id="shortcutsBtn" class="btn btn-outline-secondary" data-i18n-title="toolbar_shortcuts" data-i18n-aria="toolbar_shortcuts" title="快捷键设置" aria-label="快捷键设置">
                   <i class="bi bi-keyboard" aria-hidden="true"></i>
@@ -163,6 +171,11 @@
                   <div class="mb-3">
                     <label class="form-label" for="chainScheduleInput" data-i18n="info_schedule">定时运行（分钟，0 = 关闭）</label>
                     <input type="number" class="form-control" id="chainScheduleInput" min="0" max="10080" step="1" value="0" />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label" for="chainCountdownInput" data-i18n="info_countdown">倒计时后运行一次（秒，0 = 关闭）</label>
+                    <input type="number" class="form-control" id="chainCountdownInput" min="0" max="86400" step="1" value="0" />
+                    <div class="form-text small" data-i18n="info_countdown_hint">到点只跑一次。想每 25 分钟循环请用上面的「定时运行」。</div>
                   </div>
                   <div class="mb-3">
                     <label class="form-label" for="chainAutoRunInput" data-i18n="info_autoRun">页面加载时自动运行（网址规则）</label>

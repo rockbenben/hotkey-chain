@@ -136,14 +136,6 @@ body {
   border: 1px solid var(--border-color);
   border-radius: 8px;
   transition: all 0.15s ease;
-  cursor: pointer;
-}
-
-.chain-item:hover {
-  border-color: var(--accent);
-  background-color: var(--bg-secondary);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
 }
 
 .chain-info {
@@ -208,6 +200,21 @@ body {
   transform: scale(0.96);
 }
 
+.btn-run.is-running {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.btn-run.is-running i {
+  display: inline-block;
+  animation: runSpin 0.8s linear infinite;
+}
+
+@keyframes runSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -265,3 +272,112 @@ body {
   #addChainLink { color: #93c5fd; }
   .empty-state .text-muted { color: var(--text-secondary) !important; }
 }
+
+/* Nav tabs segmented control */
+.sidepanel-nav-tabs {
+  display: flex;
+  background-color: var(--bg-secondary);
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  gap: 2px;
+}
+
+.nav-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.nav-tab:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+
+.nav-tab.active {
+  background-color: var(--card-bg);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Category filter pills */
+.sidepanel-categories {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.sidepanel-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-pill {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cat-pill:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.cat-pill.active {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-weight: 500;
+}
+
+/* Template and chain item buttons */
+.chain-actions-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-edit-chain, .btn-add-template {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-edit-chain:hover, .btn-add-template:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.keyboard-focused {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+

@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Tarayıcınız için kısayollar: 103+ eylemi zincirleyin; kısayol tuşu, adres çubuğu, sağ tık veya zamanlama ile çalıştırın."
+    "message": "Tarayıcınız için kısayollar: 104+ eylemi zincirleyin; kısayol tuşu, adres çubuğu, sağ tık veya zamanlama ile çalıştırın."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "Etkinilecek web sayfası yok — önce bir sekme açın"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "Sayfayı arşivle, indirmeleri aç"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "Sayfayı tek bir .mhtml dosyası olarak kaydeder ve indirme klasörünü açar"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "30 sn odak, uyku önleme"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "Ekranı 30 saniye açık tutar, sonra kapatır (anahtar kendi durumunu bildirir); hata ayıklama veya kısa odak için"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "Diğer sekmeleri sessize al"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "Sadece sesi bırak"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "Bu penceredeki ses çalan sekmeler dışındaki tüm sekmeleri sessize alır; yalnızca arka plan müziği kalır"
+  },
+  "info_countdown": {
+    "message": "Geri sayım sonrası bir kez çalıştır (saniye, 0 = kapalı)"
+  },
+  "info_countdown_hint": {
+    "message": "Süre dolunca yalnızca bir kez çalışır. Her 25 dakikada tekrarlamak için yukarıdaki 'Zamanla'yı kullanın."
+  },
+  "tooltip_pinToMenu": {
+    "message": "Sağ tık menüsünde göster"
+  },
+  "menu_contextSelection": {
+    "message": "Seçili metinde çalıştır"
+  },
+  "menu_contextMedia": {
+    "message": "Görsel veya medyada çalıştır"
+  },
+  "menu_contextLink": {
+    "message": "Bağlantıda çalıştır"
+  },
+  "menu_contextPage": {
+    "message": "Sayfada çalıştır"
+  },
+  "label_unnamedChain": {
+    "message": "Adsız zincir $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "Test Et"
+  },
+  "toast_templateTesting": {
+    "message": "Şablon test ediliyor: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "Şablon başarıyla çalıştırıldı"
+  },
+  "sidepanel_tab_chains": {
+    "message": "Zincirlerim"
+  },
+  "sidepanel_tab_templates": {
+    "message": "Şablonlar"
+  },
+  "sidepanel_addTemplate": {
+    "message": "Zincirlere Ekle"
+  },
+  "sidepanel_templateAdded": {
+    "message": "Şablon zincirlerinize eklendi"
+  },
+  "sidepanel_editChain": {
+    "message": "Zinciri düzenle"
+  },
+  "sidepanel_filterAll": {
+    "message": "Tümü"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "Şablonları veya eylemleri ara..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "Eşleşen şablon yok"
+  },
+  "omnibox_tagTemplate": {
+    "message": "Şablon"
+  },
+  "settings_actionClick": {
+    "message": "Araç çubuğu simgesine tıklama"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "Yan paneli aç"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "Varsayılan zinciri çalıştır"
+  },
+  "settings_actionClick_options": {
+    "message": "Ayarları aç"
   }
 }

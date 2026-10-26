@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "आपके ब्राउज़र के लिए शॉर्टकट: 103+ क्रियाओं को चेन करें और उन्हें हॉटकी, एड्रेस बार, राइट-क्लिक, शेड्यूल या URL मैच से चलाएँ।"
+    "message": "आपके ब्राउज़र के लिए शॉर्टकट: 104+ क्रियाओं को चेन करें और उन्हें हॉटकी, एड्रेस बार, राइट-क्लिक, शेड्यूल या URL मैच से चलाएँ।"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "कार्रवाई के लिए कोई वेब पेज नहीं — पहले एक टैब खोलें"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "पेज संग्रह करें और डाउनलोड खोलें"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "पूरे पेज को एक .mhtml फ़ाइल में सेव करके डाउनलोड फ़ोल्डर खोलता है"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "30 सेकंड फ़ोकस, स्क्रीन जागृत"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "स्क्रीन 30 सेकंड जाग रखता है, फिर बंद कर देता है (स्विच खुद स्थिति बताता है); डिबगिंग या छोटे फ़ोकस के लिए"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "अन्य टैब म्यूट करें"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "सिर्फ़ ध्वनि रखें"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "इस विंडो के सभी टैब म्यूट करता है, सिवाय जो ऑडियो चला रहे हैं — ताकि केवल बैकग्राउंड संगीत सुनाई दे"
+  },
+  "info_countdown": {
+    "message": "काउंटडाउन के बाद एक बार चलाएँ (सेकंड, 0 = बंद)"
+  },
+  "info_countdown_hint": {
+    "message": "समय पूरा होने पर एक ही बार चलता है। हर 25 मिनट में दोहराने के लिए ऊपर 'शेड्यूल' का उपयोग करें।"
+  },
+  "tooltip_pinToMenu": {
+    "message": "राइट-क्लिक मेन्यू में दिखाएँ"
+  },
+  "menu_contextSelection": {
+    "message": "चयनित पाठ पर चलाएँ"
+  },
+  "menu_contextMedia": {
+    "message": "चित्र या मीडिया पर चलाएँ"
+  },
+  "menu_contextLink": {
+    "message": "लिंक पर चलाएँ"
+  },
+  "menu_contextPage": {
+    "message": "पृष्ठ पर चलाएँ"
+  },
+  "label_unnamedChain": {
+    "message": "बेनाम चेन $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "परीक्षण चलाएं"
+  },
+  "toast_templateTesting": {
+    "message": "टेम्पलेट का परीक्षण किया जा रहा है: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "टेम्पलेट सफलतापूर्वक निष्पादित हुआ"
+  },
+  "sidepanel_tab_chains": {
+    "message": "मेरी श्रृंखलाएं"
+  },
+  "sidepanel_tab_templates": {
+    "message": "टेम्पलेट्स"
+  },
+  "sidepanel_addTemplate": {
+    "message": "श्रृंखला में जोड़ें"
+  },
+  "sidepanel_templateAdded": {
+    "message": "टेम्पलेट आपकी श्रृंखला में जुड़ गया"
+  },
+  "sidepanel_editChain": {
+    "message": "श्रृंखला संपादित करें"
+  },
+  "sidepanel_filterAll": {
+    "message": "सभी"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "टेम्पलेट या क्रियाएं खोजें..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "कोई मेल खाता टेम्पलेट नहीं"
+  },
+  "omnibox_tagTemplate": {
+    "message": "टेम्पलेट"
+  },
+  "settings_actionClick": {
+    "message": "टूलबार आइकन पर क्लिक"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "साइड पैनल खोलें"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "डिफ़ॉल्ट श्रृंखला चलाएं"
+  },
+  "settings_actionClick_options": {
+    "message": "सेटिंग्स खोलें"
   }
 }

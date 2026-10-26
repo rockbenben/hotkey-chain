@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "浏览器里的快捷指令：把 103+ 个动作编排成链，用快捷键、地址栏、右键、定时或网址匹配触发。"
+    "message": "浏览器里的快捷指令：把 104+ 个动作编排成链，用快捷键、地址栏、右键、定时或网址匹配触发。"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "没有可作用的网页：请先打开一个网页标签页再运行"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "整页存档并打开下载目录"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "把当前页面连同图片样式打包成一个 .mhtml 单文件存档，并立刻打开下载目录"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "专注 30 秒防休眠"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "开启防休眠并计时 30 秒，到点自动关闭防休眠（开关动作自带通知）；适合调试或短时专注"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "静音其它标签页"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "只保留正在发声"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "静音当前窗口里除正在播放声音以外的所有标签页，让背景音乐独占输出"
+  },
+  "info_countdown": {
+    "message": "倒计时后运行一次（秒，0 = 关闭）"
+  },
+  "info_countdown_hint": {
+    "message": "到点只跑一次。想每 25 分钟循环请用上面的「定时运行」。"
+  },
+  "tooltip_pinToMenu": {
+    "message": "固定到右键菜单"
+  },
+  "menu_contextSelection": {
+    "message": "作用于选中文字"
+  },
+  "menu_contextMedia": {
+    "message": "作用于图片或媒体"
+  },
+  "menu_contextLink": {
+    "message": "作用于链接"
+  },
+  "menu_contextPage": {
+    "message": "作用于页面"
+  },
+  "label_unnamedChain": {
+    "message": "未命名动作链 $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "试跑"
+  },
+  "toast_templateTesting": {
+    "message": "正在试跑模板：$1..."
+  },
+  "toast_templateSuccess": {
+    "message": "模板已成功执行"
+  },
+  "sidepanel_tab_chains": {
+    "message": "我的动作链"
+  },
+  "sidepanel_tab_templates": {
+    "message": "精选模板"
+  },
+  "sidepanel_addTemplate": {
+    "message": "添加到动作链"
+  },
+  "sidepanel_templateAdded": {
+    "message": "模板已添加至动作链"
+  },
+  "sidepanel_editChain": {
+    "message": "编辑动作链"
+  },
+  "sidepanel_filterAll": {
+    "message": "全部"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "搜索模板或动作..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "没有匹配的模板"
+  },
+  "omnibox_tagTemplate": {
+    "message": "模板"
+  },
+  "settings_actionClick": {
+    "message": "扩展图标点击行为"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "打开侧边栏伴侣"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "执行默认动作链"
+  },
+  "settings_actionClick_options": {
+    "message": "打开设置页面"
   }
 }

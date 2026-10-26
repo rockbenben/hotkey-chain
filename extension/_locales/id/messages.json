@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Pintasan untuk browser Anda: rangkai 103+ tindakan dan jalankan via hotkey, bilah alamat, klik kanan, jadwal, atau pencocokan URL."
+    "message": "Pintasan untuk browser Anda: rangkai 104+ tindakan dan jalankan via hotkey, bilah alamat, klik kanan, jadwal, atau pencocokan URL."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "Tidak ada halaman web untuk bertindak — buka tab terlebih dahulu"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "Arsipkan halaman & buka unduhan"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "Menyimpan seluruh halaman sebagai satu berkas .mhtml lalu membuka folder unduhan"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "Fokus 30 detik tanpa tidur"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "Menahan layar tetap menyala 30 detik lalu mematikannya (sakelar itu sendiri melapor); cocok untuk debug atau fokus singkat"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "Bisukan tab lain"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "Biarkan hanya suara"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "Membisukan semua tab di jendela ini kecuali yang sedang memutar audio, sehingga hanya musik latar yang terdengar"
+  },
+  "info_countdown": {
+    "message": "Jalankan sekali setelah hitung mundur (detik, 0 = mati)"
+  },
+  "info_countdown_hint": {
+    "message": "Berjalan sekali saat waktu habis. Untuk berulang tiap 25 menit gunakan 'Jadwalkan' di atas."
+  },
+  "tooltip_pinToMenu": {
+    "message": "Tampilkan di menu klik kanan"
+  },
+  "menu_contextSelection": {
+    "message": "Jalankan pada teks terpilih"
+  },
+  "menu_contextMedia": {
+    "message": "Jalankan pada gambar atau media"
+  },
+  "menu_contextLink": {
+    "message": "Jalankan pada tautan"
+  },
+  "menu_contextPage": {
+    "message": "Jalankan pada halaman"
+  },
+  "label_unnamedChain": {
+    "message": "Rantai tanpa nama $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "Uji Coba"
+  },
+  "toast_templateTesting": {
+    "message": "Menguji templat: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "Templat berhasil dijalankan"
+  },
+  "sidepanel_tab_chains": {
+    "message": "Rantai Saya"
+  },
+  "sidepanel_tab_templates": {
+    "message": "Templat"
+  },
+  "sidepanel_addTemplate": {
+    "message": "Tambahkan ke Rantai"
+  },
+  "sidepanel_templateAdded": {
+    "message": "Templat ditambahkan ke rantai Anda"
+  },
+  "sidepanel_editChain": {
+    "message": "Edit rantai"
+  },
+  "sidepanel_filterAll": {
+    "message": "Semua"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "Cari templat atau tindakan..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "Tidak ada templat yang cocok"
+  },
+  "omnibox_tagTemplate": {
+    "message": "Templat"
+  },
+  "settings_actionClick": {
+    "message": "Klik ikon bilah alat"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "Buka panel samping"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "Jalankan rantai default"
+  },
+  "settings_actionClick_options": {
+    "message": "Buka pengaturan"
   }
 }

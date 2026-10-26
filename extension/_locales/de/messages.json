@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Tastenkürzel für deinen Browser: 103+ Aktionen verketten und per Hotkey, Adressleiste, Rechtsklick oder Zeitplan ausführen."
+    "message": "Tastenkürzel für deinen Browser: 104+ Aktionen verketten und per Hotkey, Adressleiste, Rechtsklick oder Zeitplan ausführen."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "Keine Webseite zum Ausführen – bitte zuerst einen Tab öffnen"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "Seite archivieren & Downloads öffnen"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "Speichert die ganze Seite als einzelne .mhtml-Datei und öffnet den Download-Ordner"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "30 Sekunden Fokus ohne Ruhezustand"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "Hält das System 30 Sekunden wach und schaltet danach ab (der Schalter meldet seinen Zustand selbst) – gut zum Debuggen oder für kurze Fokusphasen"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "Andere Tabs stummschalten"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "Nur Ton behalten"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "Schaltet alle Tabs dieses Fensters stumm außer denen, die Ton wiedergeben – nur die Hintergrundmusik bleibt hörbar"
+  },
+  "info_countdown": {
+    "message": "Einmal nach Countdown ausführen (Sekunden, 0 = aus)"
+  },
+  "info_countdown_hint": {
+    "message": "Läuft beim Ablauf genau einmal. Für alle 25 Minuten „Zeitplan“ verwenden."
+  },
+  "tooltip_pinToMenu": {
+    "message": "Im Kontextmenü anzeigen"
+  },
+  "menu_contextSelection": {
+    "message": "Auf ausgewähltem Text ausführen"
+  },
+  "menu_contextMedia": {
+    "message": "Auf Bild oder Medium ausführen"
+  },
+  "menu_contextLink": {
+    "message": "Auf Link ausführen"
+  },
+  "menu_contextPage": {
+    "message": "Auf Seite ausführen"
+  },
+  "label_unnamedChain": {
+    "message": "Unbenannte Kette $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "Testlauf"
+  },
+  "toast_templateTesting": {
+    "message": "Teste Vorlage: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "Vorlage erfolgreich ausgeführt"
+  },
+  "sidepanel_tab_chains": {
+    "message": "Meine Ketten"
+  },
+  "sidepanel_tab_templates": {
+    "message": "Vorlagen"
+  },
+  "sidepanel_addTemplate": {
+    "message": "Zu Ketten hinzufügen"
+  },
+  "sidepanel_templateAdded": {
+    "message": "Vorlage zu Ihren Ketten hinzugefügt"
+  },
+  "sidepanel_editChain": {
+    "message": "Kette bearbeiten"
+  },
+  "sidepanel_filterAll": {
+    "message": "Alle"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "Vorlagen oder Aktionen suchen..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "Keine passenden Vorlagen"
+  },
+  "omnibox_tagTemplate": {
+    "message": "Vorlage"
+  },
+  "settings_actionClick": {
+    "message": "Klick auf Symbolleisten-Symbol"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "Seitenleiste öffnen"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "Standardkette ausführen"
+  },
+  "settings_actionClick_options": {
+    "message": "Einstellungen öffnen"
   }
 }

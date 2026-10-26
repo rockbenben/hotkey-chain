@@ -1,6 +1,6 @@
 # 🔗 Hotkey Chain (Chrome Extension)
 
-> Chain 103+ browser actions and run them by hotkey, side panel, address bar, right-click, schedule, or URL match
+> Chain 104+ browser actions and run them by hotkey, side panel, address bar, right-click, schedule, or URL match
 
 **English** · [简体中文](README.zh.md)
 
@@ -19,7 +19,7 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 - [Triggers](#-triggers)
 - [Actions](#-actions)
 - [Flow control & variables](#-flow-control--variables)
-- [Curated Template Library (28 Presets)](#-curated-template-library-28-presets)
+- [Curated Template Library (31 Presets)](#-curated-template-library-31-presets)
 - [On-Device AI Requirements](#-on-device-ai-requirements)
 - [Permissions & privacy](#-permissions--privacy)
 - [Installation](#-installation)
@@ -39,14 +39,14 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 
 ## ✨ Highlights
 
-- **103+ actions**: across pages, tabs, windows, media, content, on-device AI, site content permissions, and browser automation
+- **104+ actions**: across pages, tabs, windows, media, content, on-device AI, site content permissions, and browser automation
 - **Built-in On-Device AI (Prompt API)**: summarize, explain, and translate selection or page content locally via Gemini Nano with zero data leakage; fully configurable target language (English, Chinese, Japanese, French, German, etc.) and format styles (concise, detailed, bullet points, casual, formal); chain cards feature distinct **Needs Chrome's built-in AI** badge indicators
 - **System Speech Synthesis (TTS) & Pipeline**: native voice engine with adjustable speech rate (0.5x~2.0x), custom voice language, and direct consumption of upstream pipeline outputs
 - **Workflow Automation Pipeline**: orchestrate multi-chain execution (`Chain A ➔ Chain B`) with automatic success transitions, failure fallback routes, and seamless context data piping (`{output}` / `{{output}}`)
-- **Seven ways to trigger** a chain: hotkey, toolbar icon, side panel companion, right-click context menu, address bar (omnibox), scheduled timer, and URL & SPA auto-run
-- **Dedicated Side Panel companion**: browse any webpage while triggering, inspecting, and monitoring chains with live AI dependency badges side-by-side
+- **Seven ways to trigger** a chain: hotkey, customizable toolbar icon click (open side panel / run default chain / open settings), side panel companion, right-click context menu, address bar (omnibox `hc`), scheduled timer & countdown, and URL & SPA auto-run
+- **Dedicated Side Panel companion**: browse any webpage while triggering, inspecting, and monitoring chains with live AI dependency badges side-by-side, plus a curated template showcase with instant test-run and one-click add
 - **Site permissions & content controls**: toggle per-site JavaScript, images, and popups on the fly; wait for page navigation and single-page app (SPA) loading completion
-- **Modern template gallery**: 28 categorized ready-to-run presets (AI knowledge card, workstation launch, dev reset pipeline, pure reader, focus sandbox, tab cleanup, …), including two that ship as a chain *pair* to show off pipeline orchestration and conditional branching
+- **Modern template gallery**: 31 categorized ready-to-run presets (AI knowledge card, workstation launch, dev reset pipeline, pure reader, focus sandbox, tab cleanup, …), with zero-configuration instant test-running, including two that ship as a chain *pair* to show off pipeline orchestration and conditional branching
 - **Visual editor**: build chains with grouped action pickers, per-step delays (ms), drag-and-drop ordering, and visual timeline previews — it saves as you type and says so in the header, and the destructive steps come back with an undo
 - **Follows your system theme**: the settings page and the side panel go dark with the OS, no setting to hunt for
 - **Backup & share**: export/import the whole config as JSON, or share a single chain as its own file
@@ -57,16 +57,16 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 | Trigger | How |
 | --- | --- |
 | **Hotkey** | `Ctrl+Shift+H` runs the default chain; `Ctrl+Shift+1/2/3` run chains 1–3; chains 4–9 have bindable slots |
-| **Toolbar icon** | Click to run the default chain; right-click for a menu of your chains |
-| **Side panel** | Open the Hotkey Chain side panel companion to search and execute any chain with one click |
+| **Toolbar icon** | Configurable click action (open side panel, run default chain, or open settings); right-click for a menu of your chains |
+| **Side panel** | Open the Hotkey Chain side panel companion with dual tabs for "My Chains" and "Templates", with instant search and one-click execution |
 | **In-page right-click** | Run a chain from the page, a text selection, a link, an image, or media |
-| **Address bar** | Type `hc` + space + a chain name to find and run it (omnibox) |
-| **Schedule** | Run a chain every N minutes in the background (`chrome.alarms`) |
+| **Address bar** | Type `hc` + space + keyword to find and run any chain or preset template (omnibox) |
+| **Schedule & Countdown** | Run a chain every N minutes in the background or trigger once after an exact N-second countdown (`chrome.alarms`) |
 | **URL & SPA auto-run** | Run a chain automatically when a page loads or when single-page app routes change (GitHub, YouTube, Next.js) matching your URL patterns |
 
 ## 🎬 Actions
 
-103+ actions across ten groups. The extension lists every one of them, in your language, under **Available actions** on the options page — this table outlines the core capabilities:
+104+ actions across ten groups. The extension lists every one of them, in your language, under **Available actions** on the options page — this table outlines the core capabilities:
 
 | Group | Features & Key Configurations |
 | --- | --- |
@@ -106,9 +106,9 @@ A chain is not just a linear list — it is a versatile automation pipeline:
 - **Sub-chain Execution** — `Run another chain` invokes modular chains as steps, guarded by recursion depth and circular loop protection
 - **Visual Feedback** — the toolbar badge shows live step progress (`3/5`) while a chain runs, hovering it names the action being executed, and an in-page HUD shows which action is running right now plus how far along the chain is; the HUD carries a **Stop** button so a long chain can be ended from the page. Errors surface a warning badge and a system notification
 
-## 📚 Curated Template Library (28 Presets)
+## 📚 Curated Template Library (31 Presets)
 
-Hotkey Chain includes 28 pre-configured, production-ready workflow templates across 6 major productivity categories. Two of them ship as a **pair of chains** to demonstrate pipeline orchestration.
+Hotkey Chain includes 31 pre-configured, production-ready workflow templates across 6 major productivity categories, all capable of instant test-running without prior setup. Two of them ship as a **pair of chains** to demonstrate pipeline orchestration.
 
 ### 🤖 1. AI Intelligence & Assistance
 - **AI Smart Page Summarizer**: extracts core page summaries locally via on-device AI and shows them in the side panel
@@ -219,7 +219,7 @@ Working on the extension — tests, packaging, releasing, brand assets — is in
 
 - **18 languages**: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, Italiano, العربية, हिन्दी, Bahasa Indonesia, Türkçe, Tiếng Việt, ไทย, Polski — default follows the browser
 - The options page has a language selector that overrides the entire extension — background, menus, notifications, and commands; right-to-left layout is applied automatically for Arabic
-- Locale files live in `extension/_locales/<code>/messages.json` (e.g. `en`, `zh_CN`, `ja`, `ar`), 555+ keys each — `npm test` fails if any locale drifts out of sync
+- Locale files live in `extension/_locales/<code>/messages.json` (e.g. `en`, `zh_CN`, `ja`, `ar`), 586+ keys each — `npm test` fails if any locale drifts out of sync
 - Chrome's i18n has no plural rules, so counts that vary use a pair of keys (`actions_count_one` / `actions_count`); languages without a plural distinction simply repeat the same string
 
 ## About the 365 Open Source Plan

@@ -2,11 +2,24 @@
 
 // Global variables
 let currentConfig = {};
+let configLoaded = false;
 let editingChainId = null;
 let userLocale = null; // 'auto' or any _locales/<code> (en, zh_CN, ja, ar, …)
 let i18nCache = {}; // options page override cache
 let currentActionPickerCategory = "all";
 let actionPickerSearchQuery = "";
+// 链的显示名 —— 逻辑在 shortcuts.js 的 chainDisplayNameWith（右键菜单的
+// service worker 也 importScripts 了同一份），这里只补上「序号从哪来」。
+// 链 key 是 chain_<时间戳>，直接亮出来用户认不出是哪条链；无名时给
+// 「未命名动作链 N」，N 是它在链列表里的序号。
+function displayNameOf(chainKey, orderedKeys) {
+  // orderedKeys 没传就用配置里的显示顺序，保证序号稳定
+  const order = orderedKeys && orderedKeys.length
+    ? orderedKeys
+    : currentConfig.chainOrder || Object.keys(currentConfig.chains);
+  return chainDisplayNameWith(currentConfig.chains[chainKey], chainKey, order.indexOf(chainKey), t);
+}
+
 let actionPickerTargetChainKey = null;
 
 // Action types mapping (same as background.js)
@@ -60,6 +73,7 @@ const ACTION_TYPES = {
   GROUP_TABS_BY_DOMAIN: "group_tabs_by_domain",
   UNGROUP_ALL_TABS: "ungroup_all_tabs",
   MUTE_ALL_TABS: "mute_all_tabs",
+  MUTE_OTHER_TABS: "mute_other_tabs",
   UNMUTE_ALL_TABS: "unmute_all_tabs",
   RELOAD_ALL_TABS: "reload_all_tabs",
   MOVE_TAB_FIRST: "move_tab_first",
@@ -202,6 +216,7 @@ const ACTION_NAMES = {
   [ACTION_TYPES.GROUP_TABS_BY_DOMAIN]: () => t("actionName_group_tabs_by_domain", "按网站分组标签页"),
   [ACTION_TYPES.UNGROUP_ALL_TABS]: () => t("actionName_ungroup_all_tabs", "取消所有标签分组"),
   [ACTION_TYPES.MUTE_ALL_TABS]: () => t("actionName_mute_all_tabs", "静音所有标签页"),
+  [ACTION_TYPES.MUTE_OTHER_TABS]: () => t("actionName_mute_other_tabs", "静音其它标签页"),
   [ACTION_TYPES.UNMUTE_ALL_TABS]: () => t("actionName_unmute_all_tabs", "取消所有静音"),
   [ACTION_TYPES.RELOAD_ALL_TABS]: () => t("actionName_reload_all_tabs", "刷新所有标签页"),
   [ACTION_TYPES.MOVE_TAB_FIRST]: () => t("actionName_move_tab_first", "标签页移到最左"),
@@ -400,6 +415,7 @@ const ACTION_CATEGORIES = {
     ACTION_TYPES.PIN_TAB,
     ACTION_TYPES.MUTE_TAB,
     ACTION_TYPES.MUTE_ALL_TABS,
+    ACTION_TYPES.MUTE_OTHER_TABS,
     ACTION_TYPES.UNMUTE_ALL_TABS,
     ACTION_TYPES.RELOAD_ALL_TABS,
     ACTION_TYPES.MOVE_TAB_LEFT,
@@ -581,6 +597,7 @@ const ACTION_ICON_KEYS = {
   [ACTION_TYPES.PIN_TAB]: "pin",
   [ACTION_TYPES.MUTE_TAB]: "volumeX",
   [ACTION_TYPES.MUTE_ALL_TABS]: "volumeX",
+  [ACTION_TYPES.MUTE_OTHER_TABS]: "volumeDown",
   [ACTION_TYPES.UNMUTE_ALL_TABS]: "volume",
   [ACTION_TYPES.RELOAD_ALL_TABS]: "refresh",
   [ACTION_TYPES.MOVE_TAB_LEFT]: "arrowLeft",
@@ -1142,6 +1159,58 @@ const CHAIN_TEMPLATES = [
       { type: ACTION_TYPES.EXTRACT_ALL_LINKS, delay: 200 },
     ],
   },
+  {
+    // 替代「自动静音其它标签页」一类扩展。必须靠 mute_other_tabs：
+    // mute_all_tabs 是窗口级全静音，会连正在出声的一起静掉，之后再想用
+    // goto_audible_tab 找它也找不到了（audible 标签已经不存在）。
+    // 末尾不挂通知：静音结果用户直接听得见。
+    key: "keepAudibleOnly",
+    category: "tabs",
+    nameKey: "tmpl_keepAudibleOnly",
+    fallback: "只保留正在发声",
+    descKey: "tmpl_keepAudibleOnly_desc",
+    descFallback: "静音当前窗口里除正在播放声音以外的所有标签页，让背景音乐独占输出",
+    icon: "bi-volume-down",
+    build: () => [
+      { type: ACTION_TYPES.MUTE_OTHER_TABS, delay: 0 },
+      { type: ACTION_TYPES.GOTO_AUDIBLE_TAB, delay: 200 },
+    ],
+  },
+  {
+    // 替代 SingleFile / Save Page WE 一类扩展的核心动作：把整页存成一个 .mhtml。
+    // show_downloads_folder 紧跟其后，用户立刻能看到文件落到了哪。
+    key: "archivePageAndReveal",
+    category: "workflow",
+    nameKey: "tmpl_archivePageAndReveal",
+    fallback: "整页存档并打开下载目录",
+    descKey: "tmpl_archivePageAndReveal_desc",
+    descFallback: "把当前页面连同图片样式打包成一个 .mhtml 单文件存档，并立刻打开下载目录",
+    icon: "bi-file-earmark-zip",
+    build: () => [
+      { type: ACTION_TYPES.SAVE_PAGE_MHTML, delay: 0 },
+      { type: ACTION_TYPES.SHOW_DOWNLOADS_FOLDER, delay: 800 },
+    ],
+  },
+  {
+    // 防休眠短时专注：keepAwake 是全局开关且不会自己恢复，所以这里成对开关，
+    // 到点必须再 toggle 一次关掉，否则屏幕会一直不熄。
+    // 25 分钟做不了：delay 被 Math.min(..., 30000) 钳在 30 秒上限，动作链等不了那么久。
+    // 要真番茄钟得走 chrome.alarms 的定时触发（链级 schedule），不是链内 delay。
+    key: "focusKeepAwake",
+    category: "workflow",
+    nameKey: "tmpl_focusKeepAwake",
+    fallback: "专注 30 秒防休眠",
+    descKey: "tmpl_focusKeepAwake_desc",
+    descFallback: "开启防休眠并计时 30 秒，到点自动关闭防休眠（开关动作自带通知）；适合调试或短时专注",
+    icon: "bi-cup-hot",
+    build: () => [
+      { type: ACTION_TYPES.TOGGLE_KEEP_AWAKE, delay: 0 },
+      { type: ACTION_TYPES.WAIT, delay: 30000 },
+      // 末尾不挂 show_notification：toggle_keep_awake 自己已经弹了开关状态，
+      // 再弹一次是重复打扰（test.mjs 的「模板不再重复弹系统通知」守着这条）。
+      { type: ACTION_TYPES.TOGGLE_KEEP_AWAKE, delay: 300 },
+    ],
+  },
 ];
 
 // Generate grouped action options
@@ -1212,14 +1281,37 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   await loadExtensionCommands();
   await loadConfig();
+  configLoaded = true;
+  knownChainKeys = new Set(Object.keys(currentConfig.chains || {}));
   await loadInstalledExtensions();
   // 快捷键徽章要显示 Chrome 实际登记的值，所以渲染前先读一次
   await refreshCommandShortcuts();
   setupEventListeners();
+
+  const actionClickSelect = document.getElementById("actionClickSelect");
+  if (actionClickSelect) {
+    actionClickSelect.value = currentConfig.actionClickBehavior || "sidePanel";
+    actionClickSelect.addEventListener("change", async (e) => {
+      currentConfig.actionClickBehavior = e.target.value;
+      await saveConfig();
+    });
+  }
+
   renderMainView();
   renderActionsHelp();
   populateTemplateMenu();
   renderFooterVersion();
+
+  // 支持从外部（如侧边栏）直接跳入编辑某条动作链
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const editParam = urlParams.get("edit");
+    if (editParam && currentConfig.chains && currentConfig.chains[editParam]) {
+      setTimeout(() => {
+        editChain(editParam);
+      }, 150);
+    }
+  } catch (e) {}
 
   // 用户可能刚从 chrome://extensions/shortcuts 改完快捷键回来 ——
   // 回到本页时重读一次并重绘，否则徽章还是旧的。
@@ -1370,6 +1462,11 @@ function setupEventListeners() {
   const cardsContainer = document.getElementById("templateCardsContainer");
   if (cardsContainer) {
     cardsContainer.addEventListener("click", (e) => {
+      const runBtn = e.target.closest(".template-run-btn");
+      if (runBtn && runBtn.dataset.templateKey) {
+        runTemplateFromGallery(runBtn.dataset.templateKey);
+        return;
+      }
       const customizeBtn = e.target.closest(".template-customize-btn");
       if (customizeBtn && customizeBtn.dataset.templateKey) {
         addChainFromTemplate(customizeBtn.dataset.templateKey, true);
@@ -1656,6 +1753,19 @@ function setupEventListeners() {
       if (setDefaultBtn) {
         const chainKey = setDefaultBtn.dataset.chainKey;
         setDefaultChain(chainKey);
+        return;
+      }
+
+      // 固定到右键菜单。勾选与否完全由用户决定 —— 菜单项有 Chrome 上限，
+      // 默认全放会让最老的链被挤掉且无人察觉。
+      const pinMenuBtn = e.target.closest(".pin-menu-btn");
+      if (pinMenuBtn) {
+        const chainKey = pinMenuBtn.dataset.chainKey;
+        if (currentConfig.chains[chainKey]) {
+          currentConfig.chains[chainKey].pinToMenu = !currentConfig.chains[chainKey].pinToMenu;
+          saveConfig();
+          renderMainView();
+        }
         return;
       }
 
@@ -2087,13 +2197,32 @@ function setupEventListeners() {
     });
   }
 
+  // 倒计时（一次性）。改数值会重新 arm，saveConfig 落到 background 后由
+  // syncScheduleAlarms 重建 when。归零 = 取消，background 会清掉 alarm。
+  const chainCountdownInput = document.getElementById("chainCountdownInput");
+  if (chainCountdownInput) {
+    chainCountdownInput.addEventListener("input", (e) => {
+      if (editingChainId) {
+        const seconds = parseInt(e.target.value, 10);
+        const valid = Number.isFinite(seconds) && seconds > 0;
+        currentConfig.chains[editingChainId].countdownSeconds = valid ? seconds : 0;
+        saveConfig();
+      }
+    });
+    // If the one-shot fired while this field had focus, show the consumed state
+    // when the user leaves it instead of leaving a stale number on screen.
+    chainCountdownInput.addEventListener("blur", () => {
+      if (!editingChainId) return;
+      chainCountdownInput.value = readCountdownSeconds(currentConfig.chains[editingChainId]);
+    });
+  }
+
   const chainAutoRunInput = document.getElementById("chainAutoRunInput");
   if (chainAutoRunInput) {
     chainAutoRunInput.addEventListener("input", (e) => {
       if (editingChainId) {
         currentConfig.chains[editingChainId].autoRunPatterns = e.target.value;
-        saveConfig();
-      }
+        saveConfig();      }
     });
   }
 }
@@ -2126,6 +2255,18 @@ function showEditView() {
 }
 
 // Edit chain function
+// The default chain is required. A checkbox that can be visually unchecked but
+// keeps writing defaultChain leaves the user with a state the UI does not honor.
+function syncDefaultCheckboxState() {
+  const box = document.getElementById("setAsDefaultCheck");
+  if (!box) return;
+  const isDefault = !!editingChainId && currentConfig.defaultChain === editingChainId;
+  box.checked = isDefault;
+  box.disabled = isDefault;
+  if (isDefault) box.setAttribute("title", t("tooltip_defaultChain", "默认动作链"));
+  else box.removeAttribute("title");
+}
+
 function editChain(chainKey) {
   showEditView();
   editingChainId = chainKey;
@@ -2139,15 +2280,16 @@ function editChain(chainKey) {
   // Fill in the form fields
   const chainNameInput = document.getElementById("chainNameInput");
   const chainDescInput = document.getElementById("chainDescInput");
-  const setAsDefaultCheck = document.getElementById("setAsDefaultCheck");
 
   if (chainNameInput) chainNameInput.value = chain.name || "";
   if (chainDescInput) chainDescInput.value = chain.description || "";
-  if (setAsDefaultCheck) setAsDefaultCheck.checked = currentConfig.defaultChain === chainKey;
+  syncDefaultCheckboxState();
 
   const chainScheduleInput = document.getElementById("chainScheduleInput");
   const chainAutoRunInput = document.getElementById("chainAutoRunInput");
+  const chainCountdownInput = document.getElementById("chainCountdownInput");
   if (chainScheduleInput) chainScheduleInput.value = Number(chain.scheduleMinutes) > 0 ? chain.scheduleMinutes : 0;
+  if (chainCountdownInput) chainCountdownInput.value = Number(chain.countdownSeconds) > 0 ? chain.countdownSeconds : 0;
   if (chainAutoRunInput) chainAutoRunInput.value = chain.autoRunPatterns || "";
 
   // Populate workflow pipeline options
@@ -2155,13 +2297,13 @@ function editChain(chainKey) {
   const nextStepSelect = document.getElementById("chainNextStepSelect");
   if (nextStepSelect) {
     nextStepSelect.innerHTML = `<option value="">${t("workflow_noNextChain", "（无 - 执行完毕即终止）")}</option>` +
-      otherChains.map((k) => `<option value="${k}" ${chain.nextChainKey === k ? "selected" : ""}>${escapeHtmlAttr(currentConfig.chains[k].name || k)}</option>`).join("");
+      otherChains.map((k) => `<option value="${k}" ${chain.nextChainKey === k ? "selected" : ""}>${escapeHtmlAttr(displayNameOf(k))}</option>`).join("");
   }
 
   const fallbackStepSelect = document.getElementById("chainFallbackStepSelect");
   if (fallbackStepSelect) {
     fallbackStepSelect.innerHTML = `<option value="">${t("workflow_noFallbackChain", "（无 - 遇错停止）")}</option>` +
-      otherChains.map((k) => `<option value="${k}" ${chain.fallbackChainKey === k ? "selected" : ""}>${escapeHtmlAttr(currentConfig.chains[k].name || k)}</option>`).join("");
+      otherChains.map((k) => `<option value="${k}" ${chain.fallbackChainKey === k ? "selected" : ""}>${escapeHtmlAttr(displayNameOf(k))}</option>`).join("");
   }
 
   const passOutputCheck = document.getElementById("chainPassOutputCheck");
@@ -2195,7 +2337,7 @@ function renderWorkflowMiniPipeline(chainKey) {
     visited.add(currentKey);
     steps.push({
       key: currentKey,
-      name: currentConfig.chains[currentKey].name || currentKey,
+      name: displayNameOf(currentKey),
       isCurrent: currentKey === chainKey,
     });
     currentKey = currentConfig.chains[currentKey].nextChainKey;
@@ -2204,10 +2346,10 @@ function renderWorkflowMiniPipeline(chainKey) {
   // Also find if another chain flows into this one
   const incomingChains = Object.entries(currentConfig.chains)
     .filter(([k, c]) => k !== chainKey && c.nextChainKey === chainKey)
-    .map(([k, c]) => ({ key: k, name: c.name || k }));
+    .map(([k, c]) => ({ key: k, name: displayNameOf(k) }));
 
   const fallbackChain = chain.fallbackChainKey && currentConfig.chains[chain.fallbackChainKey]
-    ? { key: chain.fallbackChainKey, name: currentConfig.chains[chain.fallbackChainKey].name || chain.fallbackChainKey }
+    ? { key: chain.fallbackChainKey, name: displayNameOf(chain.fallbackChainKey) }
     : null;
 
   let incomingHtml = "";
@@ -2264,6 +2406,10 @@ async function loadConfig() {
     if (!currentConfig.chainOrder) {
       currentConfig.chainOrder = Object.keys(currentConfig.chains);
     }
+    const actionClickSelect = document.getElementById("actionClickSelect");
+    if (actionClickSelect) {
+      actionClickSelect.value = currentConfig.actionClickBehavior || "sidePanel";
+    }
   } catch (error) {
     console.error("Failed to load config:", error);
     // Use default config if loading fails
@@ -2290,34 +2436,160 @@ async function loadConfig() {
 // edits avoids that churn.
 let saveConfigTimer = null;
 let saveConfigDirty = false;
+let saveConfigInFlight = false;
+let saveConfigQueued = false;
+let pendingFullSave = false;
+let pendingReplaceAll = false;
+let knownChainKeys = new Set();
+const pendingChainSaves = new Set();
+const pendingDeletedChainKeys = new Set();
 
-function saveConfig() {
+function saveConfig(options = {}) {
+  if (editingChainId && !options.full) {
+    pendingChainSaves.add(editingChainId);
+  } else {
+    // A full-config save includes every chain edit, so it supersedes patches.
+    pendingFullSave = true;
+    pendingChainSaves.clear();
+    if (options.replaceAll) pendingReplaceAll = true;
+  }
   saveConfigDirty = true;
   clearTimeout(saveConfigTimer);
   saveConfigTimer = setTimeout(flushSaveConfig, 400);
 }
 
+function mergeExternalAdditions(next) {
+  if (!next?.chains || !currentConfig.chains) return;
+  for (const [key, chain] of Object.entries(next.chains)) {
+    if (!chain || typeof chain !== "object") continue;
+    if (currentConfig.chains[key] || pendingDeletedChainKeys.has(key)) continue;
+    // Only additions. Existing chains may have local edits or pending patches;
+    // the storage listener already merges their background-owned countdown.
+    currentConfig.chains[key] = JSON.parse(JSON.stringify(chain));
+    knownChainKeys.add(key);
+    if (!Array.isArray(currentConfig.chainOrder)) currentConfig.chainOrder = [];
+    if (!currentConfig.chainOrder.includes(key)) currentConfig.chainOrder.push(key);
+  }
+}
+
 async function flushSaveConfig() {
+  if (saveConfigInFlight) {
+    saveConfigQueued = true;
+    return;
+  }
   if (!saveConfigDirty) return;
+
+  const full = pendingFullSave;
+  const chainKeys = [...pendingChainSaves];
+  pendingFullSave = false;
+  pendingChainSaves.clear();
   saveConfigDirty = false;
   clearTimeout(saveConfigTimer);
+  saveConfigInFlight = true;
   setSaveStatus("pending");
+
   try {
-    const response = await chrome.runtime.sendMessage({
-      action: "saveConfig",
-      config: currentConfig,
-    });
+    let response;
+    if (full) {
+      response = await chrome.runtime.sendMessage({
+        action: "saveConfig",
+        config: currentConfig,
+        knownChainKeys: [...knownChainKeys],
+        deletedChainKeys: [...pendingDeletedChainKeys],
+        replaceAll: pendingReplaceAll,
+      });
+    } else {
+      const chains = {};
+      for (const key of chainKeys) {
+        if (currentConfig.chains?.[key]) chains[key] = currentConfig.chains[key];
+      }
+      if (Object.keys(chains).length === 0) {
+        setSaveStatus("saved");
+        return;
+      }
+      response = await chrome.runtime.sendMessage({
+        action: "saveChains",
+        chains,
+      });
+    }
     if (response && response.success === false) {
       throw new Error(response.error || "unknown error");
     }
+    if (full) pendingDeletedChainKeys.clear();
+    if (full) {
+      pendingReplaceAll = false;
+      knownChainKeys = new Set(Object.keys(currentConfig.chains || {}));
+    }
     setSaveStatus("saved");
   } catch (error) {
-    // Surface unexpected storage failures instead of silently losing edits
+    // Keep the failed work pending so the next edit (or pagehide) retries it and
+    // the storage listener cannot replace the user's unsaved changes.
+    if (full) pendingFullSave = true;
+    chainKeys.forEach((key) => pendingChainSaves.add(key));
+    saveConfigDirty = true;
     console.error("Failed to save config:", error);
     setSaveStatus("failed");
     showMessage(t("toast_saveFailed", "保存失败: $1", error.message), true);
+  } finally {
+    saveConfigInFlight = false;
+    if (saveConfigQueued) {
+      saveConfigQueued = false;
+      if (saveConfigDirty) setTimeout(flushSaveConfig, 0);
+    }
   }
 }
+
+function readCountdownSeconds(chain) {
+  const seconds = Number(chain && chain.countdownSeconds);
+  return Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
+}
+
+// The background consumes one-shot countdowns and other surfaces add/rename
+// chains. Without observing storage, this page keeps a stale copy and its next
+// autosave writes the consumed countdown back, re-arming a "run once" timer.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== "local" || !changes.hotkeyChainConfig || document.readyState === "loading") return;
+  if (!configLoaded) return;
+  const next = changes.hotkeyChainConfig.newValue;
+  if (!next || !next.chains) return;
+
+  if (document.body?.classList.contains("editing")) {
+    if (!editingChainId) return;
+    if (!currentConfig.chains) return;
+    mergeExternalAdditions(next);
+    // Merge only timer state for every chain: a one-shot on another chain can
+    // fire while this editor is open, and a stale copy would re-arm it on the
+    // next unrelated save. Names/descriptions/actions stay untouched.
+    for (const key of Object.keys(next.chains)) {
+      const local = currentConfig.chains[key];
+      if (!local) continue;
+      const incomingCountdown = readCountdownSeconds(next.chains[key]);
+      if (incomingCountdown === readCountdownSeconds(local)) continue;
+      local.countdownSeconds = incomingCountdown;
+      if (key === editingChainId) {
+        const input = document.getElementById("chainCountdownInput");
+        if (input && document.activeElement !== input) input.value = incomingCountdown;
+      }
+    }
+    return;
+  }
+
+  // Never replace the list while a local write is still pending. Keep external
+  // additions so the pending save includes them instead of overwriting them.
+  if (saveConfigDirty || saveConfigInFlight) {
+    mergeExternalAdditions(next);
+    return;
+  }
+  if (JSON.stringify(next) === JSON.stringify(currentConfig)) return;
+
+  currentConfig = next;
+  if (!currentConfig.chainOrder) currentConfig.chainOrder = Object.keys(currentConfig.chains);
+  knownChainKeys = new Set(Object.keys(currentConfig.chains || {}));
+  const clickSelect = document.getElementById("actionClickSelect");
+  if (clickSelect) clickSelect.value = currentConfig.actionClickBehavior || "sidePanel";
+  renderMainView();
+  setTimeout(() => initializeSortableDragDrop(), 100);
+});
 
 // The editor has no save button on purpose — it writes as you type. That is only
 // reassuring if the screen says so, so the header carries a live receipt.
@@ -2483,14 +2755,16 @@ function renderMainView() {
       }
 
       const scheduleMin = Number(chain.scheduleMinutes) > 0 ? Number(chain.scheduleMinutes) : 0;
+      const countdownSec = Number(chain.countdownSeconds) > 0 ? Number(chain.countdownSeconds) : 0;
       const hasAutoRun = !!(chain.autoRunPatterns && String(chain.autoRunPatterns).trim());
       const triggerChips =
         (scheduleMin ? `<span class="cc-chip" title="${t("info_schedule", "Schedule")}"><i class="bi bi-clock me-1"></i>${scheduleMin}m</span>` : "") +
+        (countdownSec ? `<span class="cc-chip" title="${t("info_countdown", "Countdown")}"><i class="bi bi-hourglass-split me-1"></i>${countdownSec}s</span>` : "") +
         (hasAutoRun ? `<span class="cc-chip" title="${t("info_autoRun", "Auto-run")}"><i class="bi bi-lightning-charge"></i></span>` : "");
 
       let workflowChips = "";
       if (chain.nextChainKey && currentConfig.chains[chain.nextChainKey]) {
-        const nextName = currentConfig.chains[chain.nextChainKey].name || chain.nextChainKey;
+        const nextName = displayNameOf(chain.nextChainKey, chainOrder);
         const tooltip = t("workflow_chipTooltip", "工作流：执行完毕后自动流转至 $1", nextName);
         workflowChips += `<span class="cc-chip workflow-chip" data-workflow-target="${chain.nextChainKey}" title="${escapeHtmlAttr(tooltip)}"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>➔ ${escapeHtmlAttr(nextName)}</span>`;
       }
@@ -2527,6 +2801,7 @@ function renderMainView() {
               ? `<button class="set-default-btn" data-chain-key="${chainKey}" title="${t("tooltip_setDefaultChain", "Set as default chain")}" aria-label="${t("tooltip_setDefaultChain", "Set as default chain")}"><i class="bi bi-star" aria-hidden="true"></i></button>`
               : ""
           }
+          <button class="pin-menu-btn${chain.pinToMenu ? " active" : ""}" data-chain-key="${chainKey}" title="${t("tooltip_pinToMenu", "Show in right-click menu")}" aria-label="${t("tooltip_pinToMenu", "Show in right-click menu")}" aria-pressed="${chain.pinToMenu ? "true" : "false"}"><i class="bi bi-pin-angle${chain.pinToMenu ? "-fill" : ""}" aria-hidden="true"></i></button>
         </div>
         <div class="chain-card-body">
           <div class="chain-actions">
@@ -2839,7 +3114,7 @@ function generateActionSpecificControls(chainKey, index, action) {
             <label class="form-label small">${t("workflow_elseChain", "取消时分支 (可选)")}:</label>
             <select class="form-select form-select-sm condition-else-select" data-chain-key="${chainKey}" data-action-index="${index}">
               <option value="">${t("workflow_noElseChain", "（无 - 终止后续动作）")}</option>
-              ${otherChains.map((key) => `<option value="${key}" ${action.elseChainKey === key ? "selected" : ""}>${escapeHtmlAttr(currentConfig.chains[key].name || key)}</option>`).join("")}
+              ${otherChains.map((key) => `<option value="${key}" ${action.elseChainKey === key ? "selected" : ""}>${escapeHtmlAttr(displayNameOf(key))}</option>`).join("")}
             </select>
           </div>
         </div>
@@ -2861,7 +3136,7 @@ function generateActionSpecificControls(chainKey, index, action) {
             <label class="form-label small">${t("workflow_elseChain", "不满足时分支 (可选)")}:</label>
             <select class="form-select form-select-sm condition-else-select" data-chain-key="${chainKey}" data-action-index="${index}">
               <option value="">${t("workflow_noElseChain", "（无 - 终止后续动作）")}</option>
-              ${otherChains.map((key) => `<option value="${key}" ${action.elseChainKey === key ? "selected" : ""}>${escapeHtmlAttr(currentConfig.chains[key].name || key)}</option>`).join("")}
+              ${otherChains.map((key) => `<option value="${key}" ${action.elseChainKey === key ? "selected" : ""}>${escapeHtmlAttr(displayNameOf(key))}</option>`).join("")}
             </select>
           </div>
         </div>
@@ -2879,7 +3154,7 @@ function generateActionSpecificControls(chainKey, index, action) {
             <label class="form-label small">${t("workflow_elseChain", "未选中时分支 (可选)")}:</label>
             <select class="form-select form-select-sm condition-else-select" data-chain-key="${chainKey}" data-action-index="${index}">
               <option value="">${t("workflow_noElseChain", "（无 - 终止后续动作）")}</option>
-              ${otherChains.map((key) => `<option value="${key}" ${action.elseChainKey === key ? "selected" : ""}>${escapeHtmlAttr(currentConfig.chains[key].name || key)}</option>`).join("")}
+              ${otherChains.map((key) => `<option value="${key}" ${action.elseChainKey === key ? "selected" : ""}>${escapeHtmlAttr(displayNameOf(key))}</option>`).join("")}
             </select>
           </div>
         </div>
@@ -2894,14 +3169,14 @@ function generateActionSpecificControls(chainKey, index, action) {
             <label class="form-label small">${t("label_runChain", "选择动作链")}:</label>
             <select class="form-select form-select-sm run-chain-select" data-chain-key="${chainKey}" data-action-index="${index}">
               <option value="">${t("placeholder_selectChain", "-- 选择动作链 --")}</option>
-              ${otherChains.map((key) => `<option value="${key}" ${action.chainKey === key ? "selected" : ""}>${escapeHtmlAttr(currentConfig.chains[key].name || key)}</option>`).join("")}
+              ${otherChains.map((key) => `<option value="${key}" ${action.chainKey === key ? "selected" : ""}>${escapeHtmlAttr(displayNameOf(key))}</option>`).join("")}
             </select>
           </div>
           <div class="col-md-5">
             <label class="form-label small">${t("workflow_elseChain", "出错备用链 (可选)")}:</label>
             <select class="form-select form-select-sm run-chain-else-select" data-chain-key="${chainKey}" data-action-index="${index}">
               <option value="">${t("workflow_noElseChain", "（无 - 遇错停止）")}</option>
-              ${otherChains.map((key) => `<option value="${key}" ${action.elseChainKey === key ? "selected" : ""}>${escapeHtmlAttr(currentConfig.chains[key].name || key)}</option>`).join("")}
+              ${otherChains.map((key) => `<option value="${key}" ${action.elseChainKey === key ? "selected" : ""}>${escapeHtmlAttr(displayNameOf(key))}</option>`).join("")}
             </select>
           </div>
         </div>
@@ -3208,6 +3483,17 @@ async function executeChain(chainKey) {
       showMessage(t("toast_noWebTarget", "没有可作用的网页：请先打开一个网页标签页再运行"), true);
       return;
     }
+    if (res && res.hadErrors) {
+      showMessage(
+        t("msg_chainErrors", `Chain ${name}: ${res.errorCount} action(s) failed`, [name, String(res.errorCount)]),
+        true
+      );
+      return;
+    }
+    if (res && res.cancelled) {
+      showMessage(t("progress_cancelled", "Stopped"));
+      return;
+    }
     if (res && res.success === false) {
       throw new Error(res.error || "unknown error");
     }
@@ -3221,7 +3507,8 @@ async function executeChain(chainKey) {
 // Set default chain
 async function setDefaultChain(chainKey) {
   currentConfig.defaultChain = chainKey;
-  await saveConfig();
+  syncDefaultCheckboxState();
+  await saveConfig({ full: true });
   renderMainView();
   showMessage(t("toast_defaultSet", "默认链已设置"));
 }
@@ -3241,7 +3528,7 @@ async function addNewChain() {
     currentConfig.chainOrder = [chainKey, ...currentConfig.chainOrder];
   }
 
-  await saveConfig();
+  await saveConfig({ full: true });
   renderMainView();
   showMessage(t("toast_newChainAdded", "新链已添加"));
 
@@ -3376,6 +3663,9 @@ function renderTemplateGallery() {
                 <i class="bi bi-layers me-1" aria-hidden="true"></i>${escapeHtmlAttr(countText)}
               </span>
               <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success btn-sm template-run-btn" data-template-key="${tpl.key}" title="${escapeHtmlAttr(t("tmpl_gallery_run_now", "试跑"))}">
+                  <i class="bi bi-play-fill me-1" aria-hidden="true"></i>${escapeHtmlAttr(t("tmpl_gallery_run_now", "试跑"))}
+                </button>
                 <button type="button" class="btn btn-outline-primary btn-sm template-customize-btn" data-template-key="${tpl.key}" title="${escapeHtmlAttr(t("tmpl_gallery_add_and_edit", "添加并改参数"))}">
                   <i class="bi bi-pencil me-1" aria-hidden="true"></i>${escapeHtmlAttr(t("tmpl_gallery_add_and_edit", "添加并改参数"))}
                 </button>
@@ -3394,6 +3684,36 @@ function renderTemplateGallery() {
 // Backward-compatible alias
 function populateTemplateMenu() {
   renderTemplateGallery();
+}
+
+// Test run a template directly on active web tab
+async function runTemplateFromGallery(templateKey) {
+  const template = CHAIN_TEMPLATES.find((tpl) => tpl.key === templateKey);
+  const templateName = template ? t(template.nameKey, template.fallback) : templateKey;
+  showMessage(t("toast_templateTesting", "正在试跑模板：$1...", templateName));
+  try {
+    const response = await chrome.runtime.sendMessage({
+      action: "executeTemplate",
+      templateKey,
+      expectWebTab: true,
+    });
+    if (response && response.reason === "noWebTab") {
+      showMessage(t("toast_noWebTarget", "没有可作用的网页：请先打开一个网页标签页再运行"), true);
+    } else if (response?.hadErrors) {
+      showMessage(
+        t("msg_chainErrors", `Chain ${templateName}: ${response.errorCount} action(s) failed`, [templateName, String(response.errorCount)]),
+        true
+      );
+    } else if (response?.cancelled) {
+      showMessage(t("progress_cancelled", "Stopped"));
+    } else if (response && response.success) {
+      showMessage(t("toast_templateSuccess", "模板已成功执行"));
+    } else if (response?.error) {
+      showMessage(response.error, true);
+    }
+  } catch (e) {
+    showMessage(t("toast_executeFailed", "运行失败"), true);
+  }
 }
 
 // Create a new chain from a built-in template
@@ -3450,7 +3770,7 @@ async function addChainFromTemplate(templateKey, openEditor = false) {
     currentConfig.chainOrder = [...newKeys, ...currentConfig.chainOrder];
   }
 
-  await saveConfig();
+  await saveConfig({ full: true });
   renderMainView();
 
   if (openEditor) {
@@ -3487,7 +3807,7 @@ async function duplicateChain(chainKey) {
     }
   }
 
-  await saveConfig();
+  await saveConfig({ full: true });
   renderMainView();
   setTimeout(() => initializeSortableDragDrop(), 100);
   showMessage(t("toast_chainDuplicated", "动作链已复制"));
@@ -3551,7 +3871,7 @@ async function importSingleChain(chainData) {
   } else {
     currentConfig.chainOrder = [chainKey, ...currentConfig.chainOrder];
   }
-  await saveConfig();
+  await saveConfig({ full: true });
   renderMainView();
   setTimeout(() => initializeSortableDragDrop(), 100);
   showMessage(t("toast_chainImported", "已导入动作链: $1", chainData.name));
@@ -3606,13 +3926,15 @@ async function importConfig(file) {
     }
 
     currentConfig = imported;
-    await saveConfig();
+    await saveConfig({ full: true, replaceAll: true });
     renderMainView();
     setTimeout(() => initializeSortableDragDrop(), 100);
     showMessage(t("toast_configImported", "配置已导入"));
   } catch (error) {
     console.error("Failed to import config:", error);
-    showMessage(t("toast_importFailed", "导入失败: $1", error.message), true);
+    // JSON.parse 的英文报错对普通用户没有可操作性；文件选错时统一说「无效配置文件」。
+    const reason = error instanceof SyntaxError ? t("error_invalidConfigFile", "无效的配置文件") : error.message;
+    showMessage(t("toast_importFailed", "导入失败: $1", reason), true);
   }
 }
 
@@ -3627,6 +3949,15 @@ async function restoreDefaults() {
     }
     currentConfig = response.config;
     if (!currentConfig.chainOrder) currentConfig.chainOrder = Object.keys(currentConfig.chains);
+    // The background already replaced storage; drop any pending local save so
+    // its timer cannot overwrite the restored defaults with the old config.
+    clearTimeout(saveConfigTimer);
+    saveConfigDirty = false;
+    pendingFullSave = false;
+    pendingReplaceAll = false;
+    pendingChainSaves.clear();
+    pendingDeletedChainKeys.clear();
+    knownChainKeys = new Set(Object.keys(currentConfig.chains || {}));
     showMainView(); // re-renders the grid and re-inits drag-and-drop
     showMessage(t("toast_defaultsRestored", "已恢复默认动作链"));
   } catch (error) {
@@ -3656,6 +3987,7 @@ async function deleteChain(chainKey) {
   };
 
   delete currentConfig.chains[chainKey];
+  pendingDeletedChainKeys.add(chainKey);
 
   // Clean up any workflow references to this deleted chain across all other chains
   for (const c of Object.values(currentConfig.chains)) {
@@ -3680,7 +4012,7 @@ async function deleteChain(chainKey) {
     currentConfig.defaultChain = remainingChains[0];
   }
 
-  await saveConfig();
+  await saveConfig({ full: true });
   renderMainView();
   // "删除" alone reads as a button label, not as news; and the default chain may
   // have just moved, which changes what Ctrl+Shift+H does.
@@ -3695,7 +4027,8 @@ async function deleteChain(chainKey) {
         currentConfig.chains[removed.key] = removed.chain;
         if (removed.order) currentConfig.chainOrder = removed.order;
         currentConfig.defaultChain = removed.defaultChain;
-        saveConfig();
+        pendingDeletedChainKeys.delete(removed.key);
+        saveConfig({ full: true });
         renderMainView();
       },
     }
@@ -4388,7 +4721,7 @@ async function updateChainOrderFromSort() {
 
   // 保存新的顺序
   currentConfig.chainOrder = newOrder;
-  await saveConfig();
+  await saveConfig({ full: true });
 }
 
 // 更新动作顺序（配置页面）

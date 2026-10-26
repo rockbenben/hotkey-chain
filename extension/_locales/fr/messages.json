@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Raccourcis pour votre navigateur : enchaînez 103+ actions et lancez-les par raccourci, barre d'adresse, clic droit ou planning."
+    "message": "Raccourcis pour votre navigateur : enchaînez 104+ actions et lancez-les par raccourci, barre d'adresse, clic droit ou planning."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "Aucune page web sur laquelle agir — ouvrez d'abord un onglet"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "Archiver la page et ouvrir les téléchargements"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "Enregistre la page entière dans un seul fichier .mhtml puis ouvre le dossier de téléchargement"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "Concentration 30 s sans mise en veille"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "Active la mise en veille pendant 30 s puis la désactive (le basculement signale déjà son état) ; utile pour déboguer ou se concentrer brièvement"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "Muet les autres onglets"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "Garder uniquement le son"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "Coupe le son de tous les onglets de cette fenêtre sauf ceux qui lisent du son, pour ne laisser que la musique de fond"
+  },
+  "info_countdown": {
+    "message": "Exécuter une fois après un compte à rebours (secondes, 0 = désactivé)"
+  },
+  "info_countdown_hint": {
+    "message": "S'exécute une seule fois à l'échéance. Pour une répétition toutes les 25 minutes, utilisez « Planifier »."
+  },
+  "tooltip_pinToMenu": {
+    "message": "Afficher dans le menu contextuel"
+  },
+  "menu_contextSelection": {
+    "message": "Exécuter sur le texte sélectionné"
+  },
+  "menu_contextMedia": {
+    "message": "Exécuter sur l'image ou le média"
+  },
+  "menu_contextLink": {
+    "message": "Exécuter sur le lien"
+  },
+  "menu_contextPage": {
+    "message": "Exécuter sur la page"
+  },
+  "label_unnamedChain": {
+    "message": "Chaîne sans nom $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "Tester"
+  },
+  "toast_templateTesting": {
+    "message": "Test du modèle : $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "Modèle exécuté avec succès"
+  },
+  "sidepanel_tab_chains": {
+    "message": "Mes chaînes"
+  },
+  "sidepanel_tab_templates": {
+    "message": "Modèles"
+  },
+  "sidepanel_addTemplate": {
+    "message": "Ajouter aux chaînes"
+  },
+  "sidepanel_templateAdded": {
+    "message": "Modèle ajouté à vos chaînes"
+  },
+  "sidepanel_editChain": {
+    "message": "Modifier la chaîne"
+  },
+  "sidepanel_filterAll": {
+    "message": "Tout"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "Rechercher des modèles ou des actions..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "Aucun modèle correspondant"
+  },
+  "omnibox_tagTemplate": {
+    "message": "Modèle"
+  },
+  "settings_actionClick": {
+    "message": "Clic sur l'icône"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "Ouvrir le panneau latéral"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "Exécuter la chaîne par défaut"
+  },
+  "settings_actionClick_options": {
+    "message": "Ouvrir les paramètres"
   }
 }

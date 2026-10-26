@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "ブラウザ用のショートカット。103+種類のアクションを連鎖させ、ホットキー、アドレスバー、右クリック、スケジュール、URLマッチで実行できます。"
+    "message": "ブラウザ用のショートカット。104+種類のアクションを連鎖させ、ホットキー、アドレスバー、右クリック、スケジュール、URLマッチで実行できます。"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "作用先の Web ページがありません。まずタブを開いてください"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "ページ全体を保存してダウンロードを開く"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "ページ全体を .mhtml の単一ファイルとして保存し、ダウンロードフォルダを表示"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "30 秒集中（スリープ防止）"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "スリープ防止を 30 秒間オンにし、自動的にオフにします（切り替え自体が通知を出します）。デバッグや短時間の集中に"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "他のタブをミュート"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "再生中の音だけ残す"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "音声を再生中のタブ以外すべてミュートし、バックグラウンド音楽だけ聞こえるようにします"
+  },
+  "info_countdown": {
+    "message": "カウントダウン後に 1 回実行（秒、0 = 無効）"
+  },
+  "info_countdown_hint": {
+    "message": "時間になると 1 回だけ実行します。25 分ごとの繰り返しは上の「定期実行」を使ってください。"
+  },
+  "tooltip_pinToMenu": {
+    "message": "右クリックメニューに表示"
+  },
+  "menu_contextSelection": {
+    "message": "選択した文字列に実行"
+  },
+  "menu_contextMedia": {
+    "message": "画像やメディアに実行"
+  },
+  "menu_contextLink": {
+    "message": "リンクに実行"
+  },
+  "menu_contextPage": {
+    "message": "ページに実行"
+  },
+  "label_unnamedChain": {
+    "message": "無名チェーン $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "テスト実行"
+  },
+  "toast_templateTesting": {
+    "message": "テンプレート「$1」をテスト実行中..."
+  },
+  "toast_templateSuccess": {
+    "message": "テンプレートの実行が完了しました"
+  },
+  "sidepanel_tab_chains": {
+    "message": "マイチェーン"
+  },
+  "sidepanel_tab_templates": {
+    "message": "厳選テンプレート"
+  },
+  "sidepanel_addTemplate": {
+    "message": "チェーンに追加"
+  },
+  "sidepanel_templateAdded": {
+    "message": "テンプレートをチェーンに追加しました"
+  },
+  "sidepanel_editChain": {
+    "message": "チェーンを編集"
+  },
+  "sidepanel_filterAll": {
+    "message": "すべて"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "テンプレートまたはアクションを検索..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "一致するテンプレートはありません"
+  },
+  "omnibox_tagTemplate": {
+    "message": "テンプレート"
+  },
+  "settings_actionClick": {
+    "message": "ツールバーアイコンのクリック"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "サイドパネルを開く"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "デフォルトチェーンを実行"
+  },
+  "settings_actionClick_options": {
+    "message": "設定を開く"
   }
 }

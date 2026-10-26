@@ -26,10 +26,24 @@
           <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Search chains..." data-i18n-placeholder="sidepanel_searchPlaceholder" />
           <button id="clearSearchBtn" class="btn-clear d-none" data-i18n-aria="tmpl_gallery_empty_reset" aria-label="Clear search">&times;</button>
         </div>
+        <div class="sidepanel-nav-tabs mt-2" role="tablist">
+          <button type="button" class="nav-tab active" id="tabMyChains" role="tab" aria-selected="true" data-tab="chains">
+            <i class="bi bi-link-45deg me-1" aria-hidden="true"></i><span data-i18n="sidepanel_tab_chains">我的动作链</span>
+          </button>
+          <button type="button" class="nav-tab" id="tabTemplates" role="tab" aria-selected="false" data-tab="templates">
+            <i class="bi bi-stars me-1" aria-hidden="true"></i><span data-i18n="sidepanel_tab_templates">精选模板</span>
+          </button>
+        </div>
+        <div id="sidepanelCategories" class="sidepanel-categories d-none mt-2">
+          <!-- Populated by JavaScript -->
+        </div>
       </header>
 
       <main class="sidepanel-main">
         <div id="chainsList" class="chains-list">
+          <!-- Populated by JavaScript -->
+        </div>
+        <div id="templatesList" class="templates-list d-none">
           <!-- Populated by JavaScript -->
         </div>
         <!-- Two different empties: nothing to search, and nothing found. -->

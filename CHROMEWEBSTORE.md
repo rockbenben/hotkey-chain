@@ -6,13 +6,13 @@
 Hotkey Chain
 
 **Short Description** [REQUIRED]
-Shortcuts for your browser: chain 103+ actions and run them by hotkey, address bar, right-click, schedule, or URL match.
+Shortcuts for your browser: chain 104+ actions and run them by hotkey, address bar, right-click, schedule, or URL match.
 
 **Detailed Description** [REQUIRED]
 Hotkey Chain turns everyday browsing into one-click automations. Compose a chain of browser actions, then run the whole chain from a single keystroke.
 
 Key Features:
-- Chain 103+ built-in actions spanning tabs, windows, pages, media, on-device AI, and extension control.
+- Chain 104+ built-in actions spanning tabs, windows, pages, media, on-device AI, and extension control.
 - Trigger a chain however suits you: a keyboard shortcut (Ctrl+Shift+H runs the default chain, Ctrl+Shift+1/2/3 run chains 1–3), the toolbar icon, the side panel, an address-bar command, the right-click menu, a recurring schedule, or automatically when a matching page or single-page-app route loads.
 - Dedicated side panel: browse any webpage while triggering and inspecting chains beside it.
 - On-device AI: summarize, explain, or translate page content and text selections with the browser's built-in model. Nothing is sent to a server.
@@ -171,6 +171,7 @@ https://github.com/rockbenben/hotkey-chain
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.7.0 | 2026-10-27 | The Side Panel companion is now two tabs — **My Chains** and **Curated Templates** — with instant category filters, run and add buttons on each row, search that also matches descriptions and action names, and arrow-key navigation between rows; templates run straight from the gallery without adding them first; the toolbar icon's click behavior is configurable (side panel / run default chain / settings); Omnibox `hc <keyword>` searches and launches chains from the address bar; each chain can also fire **once** after a countdown in seconds, for one-shot timers such as a Pomodoro, on top of the existing repeating schedule; a `mute_other_tabs` action keeps background audio audible while silencing everything else in the window, bringing the library to 104 actions and 31 templates. Reliability: editing a chain in one surface no longer overwrites changes made in another; a failure inside a chained or branched sub-chain now rolls up into the parent's error count instead of the run reporting success; scheduled and countdown runs target the last real web page rather than whichever tab happens to be focused; stopped runs are reported as stopped; glassmorphism in-page execution HUD, responsive gallery cards, keyboard focus states and high-contrast styling across 18 languages. | Draft |
 | 1.6.0 | 2026-10-04 | Live step progress in the toolbar badge and an in-page HUD that names the action being executed — with a **Stop** button, so a long chain can be ended from the page; the settings page now follows the OS light/dark theme instead of staying white next to a dark side panel; shortcut badges show the shortcut Chrome actually registered instead of assuming the suggested key; on-device AI failures stop the chain and say why instead of silently building an empty card; trimmed redundant system notifications from the templates; the editor shows a save receipt and offers undo on delete/remove; destructive prompts moved from the browser's native dialog into the page, in one localised sentence; empty chains open the editor instead of running nothing; placeholders substituted wherever a message is read; the side panel mirrors for RTL too; every store screenshot re-shot. | Draft |
 | 1.4.0 | 2026-09-11 | Full Chrome open APIs expansion (Side Panel companion, Prompt API / built-in AI summarize/explain/translate, tab discard, collapse/expand tab groups, close other windows, cookie/download cleanup, design mode, link/image extractors, speech TTS, and MV3 async/await compliance). | Draft |
 | 1.3.0 | 2026-06-20 | Added URL auto-run triggers and recurring alarm schedule execution. | Published |
@@ -180,5 +181,5 @@ https://github.com/rockbenben/hotkey-chain
 ## Review Notes
 
 ### Known Issues / Limitations
-- Built-in Chrome AI Prompt API actions (`ai_summarize`, `ai_explain`, `ai_translate`) run on Chrome's on-device `LanguageModel` (Gemini Nano). No `chrome://flags` setting and no API key are required — the API ships with Chrome — but it is desktop-only (Windows 10/11, macOS 13+, Linux, Chromebook Plus; not Android/iOS) and needs about 22 GB free disk plus either over 4 GB VRAM or 16 GB RAM with 4+ cores. The model downloads on first use; progress is visible at `chrome://on-device-internals`. When the API is missing, the model is still downloading, or the hardware is unsupported, a system notification states which of those it is and the chain stops there — it does not silently continue and let later steps build a card out of stale output. 22 of the 28 templates never use AI, so they are unaffected.
+- Built-in Chrome AI Prompt API actions (`ai_summarize`, `ai_explain`, `ai_translate`) run on Chrome's on-device `LanguageModel` (Gemini Nano). No `chrome://flags` setting and no API key are required — the API ships with Chrome — but it is desktop-only (Windows 10/11, macOS 13+, Linux, Chromebook Plus; not Android/iOS) and needs about 22 GB free disk plus either over 4 GB VRAM or 16 GB RAM with 4+ cores. The model downloads on first use; progress is visible at `chrome://on-device-internals`. When the API is missing, the model is still downloading, or the hardware is unsupported, a system notification states which of those it is and the chain stops there — it does not silently continue and let later steps build a card out of stale output. 25 of the 31 templates never use AI, so they are unaffected.
 - Calling external extensions (`call_extension`) requires the target extension to have `externally_connectable` configured in its manifest.

@@ -1,5 +1,12 @@
 // Background Service Worker for Hotkey Chain Extension
 
+// Shared pure functions (hotkeyChainCommandName / chainDisplayNameWith) live in
+// shortcuts.js, which the options page and the side panel also load via a <script>
+// tag. Importing it here is what keeps those from drifting into three copies.
+// Safe because this worker is a classic script: the manifest declares no
+// "type": "module" and the source has no import/export.
+importScripts("shortcuts.js");
+
 // Override-able i18n support (driven by options-selected language)
 let localeOverride = "auto";
 let i18nOverrideMap = null; // { key: message }
@@ -110,6 +117,7 @@ const ACTION_TYPES = {
   GROUP_TABS_BY_DOMAIN: "group_tabs_by_domain",
   UNGROUP_ALL_TABS: "ungroup_all_tabs",
   MUTE_ALL_TABS: "mute_all_tabs",
+  MUTE_OTHER_TABS: "mute_other_tabs",
   UNMUTE_ALL_TABS: "unmute_all_tabs",
   RELOAD_ALL_TABS: "reload_all_tabs",
   MOVE_TAB_FIRST: "move_tab_first",
@@ -265,8 +273,46 @@ function createDefaultConfig() {
   };
 }
 
+// Serialize every background config read-modify-write (options saves, side panel
+// template adds, countdown cleanup, restore defaults). Without this, two writes
+// can interleave their get/set and a full save can drop a chain added meanwhile.
+let configWriteQueue = Promise.resolve();
+async function withConfigWrite(task) {
+  const previous = configWriteQueue;
+  let release;
+  configWriteQueue = new Promise((resolve) => {
+    release = resolve;
+  });
+  await previous;
+  try {
+    return await task();
+  } finally {
+    release();
+  }
+}
+
 // Maximum number of chains listed in the icon context menu
 const MAX_MENU_CHAINS = 10;
+
+// Right-click contexts a chain can be filed under. Module-level because both
+// the menu builder and the onClicked parser need the same list — the parser has
+// to strip the group prefix off `page-execute-<group>-<chainKey>` to recover the
+// chain key, and guessing the split point by indexOf("-") gets it wrong whenever
+// the group name or the chain key itself contains a dash.
+const MENU_CONTEXT_GROUPS = [
+  { contexts: ["selection"], id: "selection", parent: "menu_contextSelection" },
+  { contexts: ["image", "video", "audio"], id: "media", parent: "menu_contextMedia" },
+  { contexts: ["link"], id: "link", parent: "menu_contextLink" },
+  { contexts: ["page"], id: "page", parent: "menu_contextPage" },
+];
+
+// 链的显示名走 shortcuts.js 的共享实现（顶部 importScripts 进来），
+// 这样右键菜单 / 侧边栏 / 设置页用的是同一份逻辑。
+//
+// 适配器：页面侧的 t() 收标量 args，本文件的 t() 收数组（见文件头的
+// substituteArgs 约定），这里包一层，共享实现就不用关心两边差异。
+const chainDisplayName = (chain, chainKey, index) =>
+  chainDisplayNameWith(chain, chainKey, index, (key, fallback, arg) => t(key, fallback, [arg]));
 
 async function buildContextMenus() {
   try {
@@ -288,26 +334,32 @@ async function buildContextMenus() {
     contexts: ["action"],
   });
 
-  // List actual chains by name (in the order shown on the options page).
-  // They live in a submenu because Chrome caps the action context menu at
-  // ACTION_MENU_TOP_LEVEL_LIMIT (6) top-level items — extras are silently
-  // dropped if listed flat.
   const config = await getConfig();
-  chrome.contextMenus.create({
-    id: "hotkey-chain-action-chains",
-    title: t("menu_pageParent", "Run action chain"),
-    contexts: ["action"],
-  });
-  getOrderedChainKeys(config)
-    .slice(0, MAX_MENU_CHAINS)
-    .forEach((chainKey) => {
+
+  // 只有用户自己勾了「固定到右键」的链才进菜单。菜单项有 Chrome 上限，
+  // 而 chainOrder 最新的排最前 —— 全都放进去的话，第 11 条链会把最老的挤掉，
+  // 而且没有任何提示。改成显式勾选，菜单内容完全由用户决定。
+  const pinned = getOrderedChainKeys(config).filter((k) => config.chains[k] && config.chains[k].pinToMenu);
+  // 菜单里按显示顺序编号，供无名链兜底用；不要亮 chain_<时间戳> 这种编号
+  const pinnedIndex = new Map(pinned.map((k, i) => [k, i]));
+  const titleFor = (key) => chainDisplayName(config.chains[key], key, pinnedIndex.get(key));
+
+  // Toolbar icon context menu
+  if (pinned.length) {
+    chrome.contextMenus.create({
+      id: "hotkey-chain-action-chains",
+      title: t("menu_pageParent", "Run action chain"),
+      contexts: ["action"],
+    });
+    pinned.slice(0, MAX_MENU_CHAINS).forEach((chainKey) => {
       chrome.contextMenus.create({
         id: `execute-${chainKey}`,
         parentId: "hotkey-chain-action-chains",
-        title: config.chains[chainKey].name || chainKey,
+        title: titleFor(chainKey),
         contexts: ["action"],
       });
     });
+  }
 
   chrome.contextMenus.create({
     id: "hotkey-chain-separator-2",
@@ -321,24 +373,40 @@ async function buildContextMenus() {
     contexts: ["action"],
   });
 
-  // In-page right-click trigger: a submenu listing chains, available on
-  // pages, selections, links and media so chains can be run in context
-  const pageContexts = ["page", "selection", "link", "image", "video", "audio"];
-  chrome.contextMenus.create({
-    id: "hotkey-chain-page-parent",
-    title: t("menu_pageParent", "Run action chain"),
-    contexts: pageContexts,
-  });
-  getOrderedChainKeys(config)
-    .slice(0, MAX_MENU_CHAINS)
-    .forEach((chainKey) => {
+  // In-page right-click. Chains are split by which right-click context they need,
+  // so a selection-only chain (朗读/搜索选区) doesn't clutter the image menu.
+  const GROUPS = MENU_CONTEXT_GROUPS;
+  const chainContextKey = (chain) => {
+    const acts = chain.actions || [];
+    const has = (t) => acts.some((a) => a.type === t);
+    if (has(ACTION_TYPES.SPEAK_SELECTION) || has(ACTION_TYPES.COPY_SELECTED_TEXT) || has(ACTION_TYPES.SEARCH_SELECTION)) {
+      return "selection";
+    }
+    if (has(ACTION_TYPES.EXTRACT_ALL_IMAGES) || has(ACTION_TYPES.MEDIA_PLAY) || has(ACTION_TYPES.MEDIA_PLAY_PAUSE)) {
+      return "media";
+    }
+    return "page";
+  };
+
+  for (const group of GROUPS) {
+    // link 组复用 page 那批链：在链接上右键时，能做的动作和空白处基本一致
+    const matchId = group.id === "link" ? "page" : group.id;
+    const inGroup = pinned.filter((k) => chainContextKey(config.chains[k]) === matchId);
+    if (!inGroup.length) continue;
+    chrome.contextMenus.create({
+      id: `hotkey-chain-parent-${group.id}`,
+      title: t(group.parent, "Run action chain"),
+      contexts: group.contexts,
+    });
+    inGroup.slice(0, MAX_MENU_CHAINS).forEach((chainKey) => {
       chrome.contextMenus.create({
-        id: `page-execute-${chainKey}`,
-        parentId: "hotkey-chain-page-parent",
-        title: config.chains[chainKey].name || chainKey,
-        contexts: pageContexts,
+        id: `page-execute-${group.id}-${chainKey}`,
+        parentId: `hotkey-chain-parent-${group.id}`,
+        title: titleFor(chainKey),
+        contexts: group.contexts,
       });
     });
+  }
 }
 
 // Ordered chain keys, skipping entries that no longer exist
@@ -424,31 +492,87 @@ async function syncScheduleAlarms() {
 
   // Drop alarms whose chain is gone or no longer scheduled
   for (const alarm of alarms) {
-    if (!alarm.name.startsWith("chain:")) continue;
-    const key = alarm.name.slice("chain:".length);
-    const chain = config.chains[key];
-    if (!chain || !(Number(chain.scheduleMinutes) > 0)) {
-      await chrome.alarms.clear(alarm.name);
+    if (alarm.name.startsWith("chain:")) {
+      const key = alarm.name.slice("chain:".length);
+      const chain = config.chains[key];
+      if (!chain || !(Number(chain.scheduleMinutes) > 0)) {
+        await chrome.alarms.clear(alarm.name);
+      }
+    } else if (alarm.name.startsWith("countdown:")) {
+      const key = alarm.name.slice("countdown:".length);
+      const chain = config.chains[key];
+      if (!chain || !(Number(chain.countdownSeconds) > 0)) {
+        await chrome.alarms.clear(alarm.name);
+      }
     }
   }
 
   // Create/update alarms for scheduled chains (Chrome enforces a minimum period)
   for (const [key, chain] of Object.entries(config.chains)) {
     const minutes = Number(chain.scheduleMinutes);
-    if (!(minutes > 0)) continue;
-    const period = Math.max(1, minutes);
-    const existing = alarms.find((a) => a.name === `chain:${key}`);
-    if (!existing || existing.periodInMinutes !== period) {
-      await chrome.alarms.create(`chain:${key}`, { periodInMinutes: period });
+    if (minutes > 0) {
+      const period = Math.max(1, minutes);
+      const existing = alarms.find((a) => a.name === `chain:${key}`);
+      if (!existing || existing.periodInMinutes !== period) {
+        await chrome.alarms.create(`chain:${key}`, { periodInMinutes: period });
+      }
+    }
+
+    // One-shot countdown, in seconds. `when` (not periodInMinutes) is what makes
+    // it fire once — and unlike the chain: path, Chrome does not clamp this to a
+    // 1-minute floor, so a 25-minute pomodoro survives as one alarm.
+    //
+    // Re-arming on every sync would restart the countdown each time the config is
+    // saved, so only (re)create when the stored value differs from what we last
+    // armed. scheduledTime is the timestamp the alarm was set for.
+    const seconds = Number(chain.countdownSeconds);
+    if (seconds > 0) {
+      const name = `countdown:${key}`;
+      const existing = alarms.find((a) => a.name === name);
+      if (!existing || existing.periodInMinutes !== undefined) {
+        await chrome.alarms.create(name, { when: Date.now() + seconds * 1000 });
+      }
     }
   }
 }
 
 chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (alarm.name.startsWith("chain:")) {
-    // noFocus: a periodic background run must not yank the Chrome window
-    // in front of whatever application the user is working in
-    await executeChain(alarm.name.slice("chain:".length), { noFocus: true });
+    // A scheduled run must use the last real web page, not whatever extension
+    // page happens to be active when the alarm fires. noFocus still applies.
+    const ctx = await resolveUserRunContext();
+    if (ctx.tabId == null) return;
+    await executeChain(alarm.name.slice("chain:".length), { noFocus: true, tabId: ctx.tabId });
+  } else if (alarm.name.startsWith("countdown:")) {
+    // One-shot countdown. Fired by a `when` alarm (no period), so it runs exactly
+    // once and Chrome drops it afterwards — unlike the periodic chain: alarms.
+    // Clear first so a re-armed countdown from within the chain is not wiped.
+    await chrome.alarms.clear(alarm.name);
+    const key = alarm.name.slice("countdown:".length);
+    try {
+      const ctx = await resolveUserRunContext();
+      if (ctx.tabId == null) {
+        await showSystemNotification(
+          t("toast_noWebTarget", "没有可作用的网页：请先打开一个网页标签页再运行"),
+          t("extName", "Hotkey Chain"),
+        );
+      } else {
+        await executeChain(key, { noFocus: true, tabId: ctx.tabId });
+      }
+    } finally {
+      // The chain may deliberately re-arm a new countdown while running.
+      // Preserve that one; only clear the value that was consumed by this alarm.
+      try {
+        await withConfigWrite(async () => {
+          if (await chrome.alarms.get(alarm.name)) return;
+          const config = await getConfig();
+          if (config.chains[key]) {
+            delete config.chains[key].countdownSeconds;
+            await chrome.storage.local.set({ hotkeyChainConfig: config });
+          }
+        });
+      } catch {}
+    }
   }
 });
 
@@ -530,20 +654,43 @@ if (chrome.omnibox) {
     try {
       const config = await getConfig();
       const query = text.trim().toLowerCase();
-      const suggestions = getOrderedChainKeys(config)
-        .filter((key) => !query || (config.chains[key].name || "").toLowerCase().includes(query))
-        .slice(0, 8)
-        .map((key) => ({
+      const ordered = getOrderedChainKeys(config);
+      const chainSuggestions = ordered
+        .map((key, i) => ({ key, name: chainDisplayName(config.chains[key], key, i) }))
+        .filter(({ name }) => !query || name.toLowerCase().includes(query))
+        .slice(0, 5)
+        .map(({ key, name }) => ({
           content: key,
-          description: escapeXml(config.chains[key].name || key),
+          description: escapeXml(name),
         }));
-      suggest(suggestions);
+
+      const tplTag = t("omnibox_tagTemplate", "模板");
+      const metas = typeof CHAIN_TEMPLATES_METAS !== "undefined" ? CHAIN_TEMPLATES_METAS : [];
+      const templateSuggestions = metas
+        .filter((tpl) => {
+          if (!query) return false;
+          const name = t(tpl.nameKey, tpl.fallback).toLowerCase();
+          const desc = t(tpl.descKey, tpl.descFallback).toLowerCase();
+          return name.includes(query) || desc.includes(query) || tpl.key.toLowerCase().includes(query);
+        })
+        .slice(0, 4)
+        .map((tpl) => ({
+          content: `template:${tpl.key}`,
+          description: `[${escapeXml(tplTag)}] ${escapeXml(t(tpl.nameKey, tpl.fallback))} - ${escapeXml(t(tpl.descKey, tpl.descFallback))}`,
+        }));
+
+      suggest([...chainSuggestions, ...templateSuggestions]);
     } catch (e) {
       console.warn("Omnibox suggest failed:", e);
     }
   });
 
   chrome.omnibox.onInputEntered.addListener(async (text) => {
+    if (text.startsWith("template:")) {
+      const templateKey = text.slice("template:".length);
+      await executeTemplate(templateKey);
+      return;
+    }
     const config = await getConfig();
     // Selected suggestion passes the chain key; free text matches by name
     if (config.chains[text]) {
@@ -556,11 +703,20 @@ if (chrome.omnibox) {
     const match = query ? getOrderedChainKeys(config).find((key) => (config.chains[key].name || "").toLowerCase().includes(query)) : null;
     if (match) {
       await executeChain(match);
-    } else {
-      // No matching chain — do nothing rather than running an arbitrary
-      // (possibly destructive) chain on a typo
-      console.warn(`Omnibox: no chain matches "${text}"`);
+      return;
     }
+    const metas = typeof CHAIN_TEMPLATES_METAS !== "undefined" ? CHAIN_TEMPLATES_METAS : [];
+    const tplMatch = query ? metas.find((tpl) => {
+      const name = t(tpl.nameKey, tpl.fallback).toLowerCase();
+      return name.includes(query) || tpl.key.toLowerCase() === query;
+    }) : null;
+    if (tplMatch) {
+      await executeTemplate(tplMatch.key);
+      return;
+    }
+    // No matching chain or template — do nothing rather than running an arbitrary
+    // (possibly destructive) chain on a typo
+    console.warn(`Omnibox: no chain or template matches "${text}"`);
   });
 }
 
@@ -573,8 +729,19 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     // Open options page
     chrome.runtime.openOptionsPage();
   } else if (menuItemId.startsWith("page-execute-")) {
-    // In-page trigger: pin the run to the tab that was right-clicked
-    const chainKey = menuItemId.replace("page-execute-", "");
+    // In-page trigger: pin the run to the tab that was right-clicked.
+    // id 形如 page-execute-<group>-<chainKey>。分组名后面紧跟的就是分隔符，
+    // 按分隔符位置切是错的（indexOf 会停在 group 里的连字符上，
+    // 而 chainKey 自己也可能带 -）。所以按已知分组集合逐个试前缀。
+    const rest = menuItemId.slice("page-execute-".length);
+    let chainKey = rest;
+    for (const g of MENU_CONTEXT_GROUPS) {
+      const prefix = `${g.id}-`;
+      if (rest.startsWith(prefix)) {
+        chainKey = rest.slice(prefix.length);
+        break;
+      }
+    }
     await executeChain(chainKey, tab && tab.id ? { tabId: tab.id } : {});
   } else if (menuItemId.startsWith("execute-")) {
     const chainKey = menuItemId.replace("execute-", "");
@@ -622,6 +789,21 @@ async function executeChainByNumber(n, ctx = {}) {
 
 // Handle extension icon click
 chrome.action.onClicked.addListener(async (tab) => {
+  const config = await getConfig();
+  const behavior = config.actionClickBehavior || "sidePanel";
+  if (behavior === "sidePanel") {
+    if (chrome.sidePanel?.open && tab?.windowId) {
+      try {
+        await chrome.sidePanel.open({ windowId: tab.windowId });
+        return;
+      } catch (e) {
+        console.warn("Failed to open sidePanel:", e);
+      }
+    }
+  } else if (behavior === "options") {
+    chrome.runtime.openOptionsPage();
+    return;
+  }
   await executeDefaultChain();
 });
 
@@ -638,6 +820,28 @@ async function executeDefaultChain() {
   } else {
     console.warn("No chains configured");
   }
+}
+
+// Execute template directly without saving to user chains
+async function executeTemplate(templateKey, context = {}) {
+  const meta = typeof findTemplateMeta === "function" ? findTemplateMeta(templateKey) : null;
+  if (!meta) {
+    console.warn(`Template ${templateKey} not found`);
+    return { success: false, error: `Template ${templateKey} not found` };
+  }
+  const name = t(meta.nameKey, meta.fallback);
+  const actions = typeof buildTemplateActions === "function" ? buildTemplateActions(templateKey, t) : null;
+  if (!actions || actions.length === 0) {
+    console.warn(`Template ${templateKey} has no actions`);
+    return { success: false, error: `Template ${templateKey} has no actions` };
+  }
+  const fakeChain = {
+    name,
+    description: t(meta.descKey, meta.descFallback),
+    actions,
+  };
+  const run = await executeChain(`template:${templateKey}`, { ...context, chain: fakeChain });
+  return { success: !run?.errorCount, errorCount: run?.errorCount || 0, cancelled: !!run?.cancelled };
 }
 
 // Get the current active tab (re-queried because chain actions can close,
@@ -821,12 +1025,13 @@ async function executeChain(chainKey, context = {}) {
   // finally 里也要用，所以必须在 try 之外声明
   let progressTabId = context.tabId || null;
   let cancelledRun = false;
+  let stoppedEarly = false;
   let stepsDone = 0;
   let totalSteps = 0;
   let stepIndex = 0;
   try {
     const config = await getConfig();
-    chain = config.chains[chainKey];
+    chain = context.chain || (chainKey ? config.chains[chainKey] : null);
 
     if (!chain) {
       console.error(`Chain ${chainKey} not found`);
@@ -864,7 +1069,6 @@ async function executeChain(chainKey, context = {}) {
     // Execute actions sequentially. Each action's delay is the wait applied
     // BEFORE that action runs (including the first one, if configured).
     // Cap at 30 s so crafted imports can't hang the service worker indefinitely.
-    let stoppedEarly = false;
     totalSteps = chain.actions.length;
     const checkCancelled = () => {
       if (!chainCancelled) return false;
@@ -928,6 +1132,7 @@ async function executeChain(chainKey, context = {}) {
       // 先计错误再判 stop：一个动作可以同时「失败」和「要求中止」。
       // 原来 stop 先 break，导致这类结果不会被计入错误数，
       // 链结束时既不报错、也不触发 fallbackChainKey，看起来像正常完成。
+      if (result && result.nestedErrors) errorCount += result.nestedErrors;
       if (result && result.error) errorCount++;
       if (result && result.stop) {
         stoppedEarly = true;
@@ -938,22 +1143,27 @@ async function executeChain(chainKey, context = {}) {
     // Workflow Pipeline Continuation: execute next chained workflow stage
     if (!stoppedEarly && errorCount === 0 && chain.nextChainKey) {
       const passData = chain.passOutput !== false;
-      await executeChain(chain.nextChainKey, {
+      const nested = await executeChain(chain.nextChainKey, {
         tabId: context.tabId,
         noFocus: context.noFocus,
         callStack: [...callStack, chainKey],
         variables: passData ? { ...context.variables } : {},
         lastOutput: passData ? context.lastOutput : "",
       });
+      // A failed next stage must not make the parent report success. The parent
+      // fallback stays reserved for the parent's own action failures; child
+      // chains have their own fallback semantics.
+      if (nested?.errorCount) errorCount += nested.errorCount;
     } else if (errorCount > 0 && chain.fallbackChainKey && !cancelledRun) {
       // Fallback branch upon error（用户主动停止不算出错，不该接着跑备用链）
-      await executeChain(chain.fallbackChainKey, {
+      const nested = await executeChain(chain.fallbackChainKey, {
         tabId: context.tabId,
         noFocus: context.noFocus,
         callStack: [...callStack, chainKey],
         variables: { ...context.variables, errorCount },
         lastOutput: context.lastOutput,
       });
+      if (nested?.errorCount) errorCount += nested.errorCount;
     }
 
   } catch (error) {
@@ -967,16 +1177,18 @@ async function executeChain(chainKey, context = {}) {
         chainName: chain?.name || "",
         // 叫停时报告真正跑完的步数：stepIndex 会指向被跳过的那一步，
         // 而「刚执行完」的那一步才是用户看到的进度（否则 HUD 会少报一步）。
-        index: cancelledRun ? stepsDone : totalSteps,
+        // 因错误/条件提前结束时同理，不能把没跑的步骤算成完成。
+        index: cancelledRun || stoppedEarly ? stepsDone : totalSteps,
         total: totalSteps,
         hadErrors: errorCount > 0,
         cancelled: cancelledRun,
       });
     }
-    if (errorCount > 0 && chain) {
+    if (errorCount > 0 && chain && isOutermost) {
       await showSystemNotification(t("msg_chainErrors", `Chain ${chain.name}: ${errorCount} action(s) failed`, [chain.name, String(errorCount)]));
     }
   }
+  return { errorCount, cancelled: cancelledRun, stoppedEarly };
 }
 
 // Send a message to the page's content script. If the content script is not
@@ -1758,7 +1970,26 @@ async function executeAction(tab, action, ctx = {}) {
       }
 
       case ACTION_TYPES.MUTE_ALL_TABS:
-      case ACTION_TYPES.UNMUTE_ALL_TABS: {
+      case ACTION_TYPES.UNMUTE_ALL_TABS:
+      case ACTION_TYPES.MUTE_OTHER_TABS: {
+        if (action.type === ACTION_TYPES.MUTE_OTHER_TABS) {
+          // 静音除「正在出声」以外的标签。先取 audible 再改状态：反过来做，
+          // 全部静音后 audible 就查不到了（正是 mute_all_tabs 做不到这件事的原因）。
+          // 保护所有 audible 标签而不只是当前标签 —— 后台播放的音乐也该留着。
+          const audibleTabs = await chrome.tabs.query({ windowId: tab.windowId, audible: true });
+          // 没有正在发声的标签时不做任何事。「静音其它」的前提是存在「那个」，
+          // 没有的话全静音等于「静音所有」——那正是 mute_all_tabs 的语义，
+          // 用户按的却是这个按钮，会把正在用的标签也一起静掉。
+          if (audibleTabs.length === 0) break;
+          const keepIds = new Set(audibleTabs.map((tb) => tb.id));
+          const tabs = await chrome.tabs.query({ windowId: tab.windowId });
+          await Promise.all(
+            tabs
+              .filter((tb) => !keepIds.has(tb.id))
+              .map((tb) => chrome.tabs.update(tb.id, { muted: true }).catch(() => {})),
+          );
+          break;
+        }
         const muted = action.type === ACTION_TYPES.MUTE_ALL_TABS;
         const tabs = await chrome.tabs.query({ windowId: tab.windowId });
         await Promise.all(tabs.map((tb) => chrome.tabs.update(tb.id, { muted }).catch(() => {})));
@@ -1841,18 +2072,26 @@ async function executeAction(tab, action, ctx = {}) {
         const selection = await getSelectionText(tab.id);
         const text = (action.preferOutput && ctx.lastOutput)
           ? String(ctx.lastOutput)
-          : (selection || (ctx.lastOutput ? String(ctx.lastOutput) : (tab.title || "")));
-        if (text) {
-          chrome.tts.stop();
-          const ttsOptions = { enqueue: false };
-          if (action.rate) {
-            ttsOptions.rate = Math.max(0.5, Math.min(2.0, parseFloat(action.rate) || 1.0));
-          }
-          if (action.lang && action.lang !== "auto") {
-            ttsOptions.lang = BCP47_LANGUAGE_TAGS[action.lang] || action.lang;
-          }
-          chrome.tts.speak(text.slice(0, 10000), ttsOptions);
+          : (selection || (ctx.lastOutput ? String(ctx.lastOutput) : ""));
+        if (!text) {
+          // 动作名是「朗读选中文字」。没有选区时读页面标题会让用户以为
+          // 自己选中的内容被读了，或者根本没听见却显示成功。
+          await sendToContent(tab.id, {
+            action: "show_extension_notification",
+            message: t("content_noSelection", "No text selected"),
+            isError: true,
+          });
+          return { error: "no-selection", stop: true };
         }
+        chrome.tts.stop();
+        const ttsOptions = { enqueue: false };
+        if (action.rate) {
+          ttsOptions.rate = Math.max(0.5, Math.min(2.0, parseFloat(action.rate) || 1.0));
+        }
+        if (action.lang && action.lang !== "auto") {
+          ttsOptions.lang = BCP47_LANGUAGE_TAGS[action.lang] || action.lang;
+        }
+        chrome.tts.speak(text.slice(0, 10000), ttsOptions);
         return { output: text };
       }
 
@@ -2072,12 +2311,13 @@ async function executeAction(tab, action, ctx = {}) {
       case ACTION_TYPES.RUN_CHAIN:
         if (action.chainKey) {
           const passData = action.passOutput !== false;
-          await executeChain(action.chainKey, {
+          const nested = await executeChain(action.chainKey, {
             tabId: ctx.tabId,
             callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
             variables: passData ? { ...(ctx.variables || {}) } : {},
             lastOutput: passData ? ctx.lastOutput : "",
           });
+          return { nestedErrors: nested?.errorCount || 0 };
         }
         break;
 
@@ -2876,10 +3116,76 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   } else if (request.action === "saveConfig") {
     (async () => {
       try {
-        await chrome.storage.local.set({ hotkeyChainConfig: request.config });
+        const incoming = request.config;
+        if (!incoming || typeof incoming !== "object" || !incoming.chains || typeof incoming.chains !== "object") {
+          throw new Error("Invalid config");
+        }
+        await withConfigWrite(async () => {
+          if (request.replaceAll) {
+            await chrome.storage.local.set({ hotkeyChainConfig: incoming });
+            return;
+          }
+          // Merge a full save into what is currently stored. `knownChainKeys` is
+          // the client's snapshot: keys it knew about that are absent from the
+          // incoming config were intentionally deleted. Keys that appeared in
+          // storage after that snapshot (e.g. a template added from the side
+          // panel) are preserved instead of being overwritten by a stale save.
+          const latest = await getConfig();
+          const known = new Set(Array.isArray(request.knownChainKeys) ? request.knownChainKeys : Object.keys(incoming.chains));
+          const explicitDeletes = new Set(Array.isArray(request.deletedChainKeys) ? request.deletedChainKeys : []);
+          const merged = { ...latest, ...incoming, chains: { ...latest.chains } };
+          for (const key of Object.keys(merged.chains)) {
+            if ((known.has(key) || explicitDeletes.has(key)) && !incoming.chains[key]) delete merged.chains[key];
+          }
+          for (const [key, chain] of Object.entries(incoming.chains)) {
+            merged.chains[key] = chain;
+          }
+          for (const key of explicitDeletes) delete merged.chains[key];
+          const order = [];
+          for (const key of (Array.isArray(incoming.chainOrder) ? incoming.chainOrder : [])) {
+            if (merged.chains[key] && !order.includes(key)) order.push(key);
+          }
+          for (const key of (Array.isArray(latest.chainOrder) ? latest.chainOrder : Object.keys(latest.chains))) {
+            if (merged.chains[key] && !order.includes(key)) order.push(key);
+          }
+          for (const key of Object.keys(merged.chains)) {
+            if (!order.includes(key)) order.push(key);
+          }
+          merged.chainOrder = order;
+          if (!merged.defaultChain || !merged.chains[merged.defaultChain]) merged.defaultChain = order[0];
+          await chrome.storage.local.set({ hotkeyChainConfig: merged });
+        });
         sendResponse({ success: true });
       } catch (error) {
         console.error("Failed to save config:", error);
+        sendResponse({ success: false, error: String(error?.message || error) });
+      }
+    })();
+    return true;
+  } else if (request.action === "saveChains") {
+    // Editor autosave sends only the chains it changed. Merging into the
+    // latest stored config keeps a chain added from the side panel from being
+    // overwritten by an unrelated name/action edit in an open editor.
+    (async () => {
+      try {
+        const patches = request.chains;
+        if (!patches || typeof patches !== "object") throw new Error("Missing chains");
+        await withConfigWrite(async () => {
+          const config = await getConfig();
+          if (!config.chains) throw new Error("Invalid config");
+          for (const [key, chain] of Object.entries(patches)) {
+            if (!/^[\w-]+$/.test(key) || !chain || typeof chain !== "object") continue;
+            if (typeof chain.name !== "string" || !Array.isArray(chain.actions)) continue;
+            // A chain deleted from another surface must not be resurrected by a
+            // late autosave from an editor that still has it open.
+            if (!config.chains[key]) continue;
+            config.chains[key] = chain;
+          }
+          await chrome.storage.local.set({ hotkeyChainConfig: config });
+        });
+        sendResponse({ success: true });
+      } catch (error) {
+        console.error("Failed to save chains:", error);
         sendResponse({ success: false, error: String(error?.message || error) });
       }
     })();
@@ -2891,18 +3197,74 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         // asking page passes its own window so the fallback can look in it.
         const windowId = request.windowId != null ? request.windowId : (sender && sender.tab ? sender.tab.windowId : undefined);
         const ctx = await resolveUserRunContext(windowId);
+        if (request.chain) ctx.chain = request.chain;
         // An extension page asking for a run with no web page to run on must not
         // fall back onto itself: measured, 放大 left the settings tab zoomed.
         if (request.expectWebTab && ctx.tabId == null) {
           sendResponse({ success: false, reason: "noWebTab" });
           return;
         }
-        await executeChain(request.chainKey, ctx);
-        // Report where it ran so the settings page can say so too: with no web
-        // page anywhere the actions quietly do nothing on the settings tab.
-        sendResponse({ success: true, tabId: ctx && ctx.tabId != null ? ctx.tabId : null });
+        const run = await executeChain(request.chainKey, ctx);
+        const errorCount = run?.errorCount || 0;
+        // 有动作失败时不能回 success: true —— 侧边栏/设置页会把「已运行」当成成功，
+        // 而用户可能只看到一条系统通知，或者在通知被系统静音时什么都没看到。
+        sendResponse({
+          success: errorCount === 0,
+          hadErrors: errorCount > 0,
+          errorCount,
+          cancelled: !!run?.cancelled,
+          tabId: ctx && ctx.tabId != null ? ctx.tabId : null,
+        });
       } catch (error) {
         console.error("Failed to execute chain:", error);
+        sendResponse({ success: false, error: String(error?.message || error) });
+      }
+    })();
+    return true;
+  } else if (request.action === "executeTemplate") {
+    (async () => {
+      try {
+        const windowId = request.windowId != null ? request.windowId : (sender && sender.tab ? sender.tab.windowId : undefined);
+        const ctx = await resolveUserRunContext(windowId);
+        if (request.expectWebTab && ctx.tabId == null) {
+          sendResponse({ success: false, reason: "noWebTab" });
+          return;
+        }
+        const result = await executeTemplate(request.templateKey, ctx);
+        sendResponse({
+          ...result,
+          hadErrors: (result?.errorCount || 0) > 0,
+          tabId: ctx && ctx.tabId != null ? ctx.tabId : null,
+        });
+      } catch (error) {
+        console.error("Failed to execute template:", error);
+        sendResponse({ success: false, error: String(error?.message || error) });
+      }
+    })();
+    return true;
+  } else if (request.action === "addTemplateToChains") {
+    (async () => {
+      try {
+        const meta = typeof findTemplateMeta === "function" ? findTemplateMeta(request.templateKey) : null;
+        if (!meta) {
+          sendResponse({ success: false, error: "Template not found" });
+          return;
+        }
+        const chainKey = `chain_${Date.now()}`;
+        const actions = typeof buildTemplateActions === "function" ? buildTemplateActions(request.templateKey, t) : [];
+        await withConfigWrite(async () => {
+          const config = await getConfig();
+          config.chains[chainKey] = {
+            name: t(meta.nameKey, meta.fallback),
+            description: t(meta.descKey, meta.descFallback),
+            actions: actions || [],
+          };
+          config.chainOrder = [chainKey, ...(config.chainOrder || Object.keys(config.chains).filter((k) => k !== chainKey))];
+          await chrome.storage.local.set({ hotkeyChainConfig: config });
+        });
+        sendResponse({ success: true, chainKey });
+      } catch (error) {
+        console.error("Failed to add template to chains:", error);
         sendResponse({ success: false, error: String(error?.message || error) });
       }
     })();
@@ -2916,7 +3278,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     (async () => {
       try {
         const fresh = createDefaultConfig();
-        await chrome.storage.local.set({ hotkeyChainConfig: fresh });
+        await withConfigWrite(() => chrome.storage.local.set({ hotkeyChainConfig: fresh }));
         sendResponse({ success: true, config: fresh });
       } catch (error) {
         console.error("Failed to restore defaults:", error);

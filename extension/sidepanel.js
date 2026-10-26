@@ -3,12 +3,20 @@
 let currentConfig = { chains: {}, chainOrder: [] };
 let localeOverrideMap = null;
 
-// Which key runs which chain. This used to read chain.hotkey, a field nothing
-// in the project ever wrote, so the badge could never appear while the options
-// page showed the same information. Ask Chrome what it actually registered and
-// resolve through the shared helper so both pages agree.
 let commandShortcuts = new Map();
 let panelLocale = "auto";
+let currentTab = "chains"; // "chains" | "templates"
+let currentTemplateCategory = "all";
+
+const TEMPLATE_CATEGORIES = [
+  { id: "all", nameKey: "sidepanel_filterAll", fallback: "全部" },
+  { id: "ai", nameKey: "tmpl_cat_ai", fallback: "端侧 AI" },
+  { id: "tabs", nameKey: "tmpl_cat_tabs", fallback: "标签管理" },
+  { id: "reading", nameKey: "tmpl_cat_reading", fallback: "阅读与媒体" },
+  { id: "developer", nameKey: "tmpl_cat_developer", fallback: "开发调试" },
+  { id: "privacy", nameKey: "tmpl_cat_privacy", fallback: "隐私安全" },
+  { id: "workflow", nameKey: "tmpl_cat_workflow", fallback: "工作流协同" },
+];
 
 async function refreshCommandShortcuts() {
   try {
@@ -84,7 +92,7 @@ async function loadChains() {
       currentConfig = config;
     }
     await refreshCommandShortcuts();
-    renderChains();
+    renderCurrentView();
   } catch (e) {
     console.error("Failed to load chains in side panel:", e);
   }
@@ -98,6 +106,32 @@ function getOrderedKeys() {
   return [...inOrder, ...remaining];
 }
 
+function renderCurrentView() {
+  if (currentTab === "chains") {
+    renderChains();
+  } else {
+    renderTemplates();
+  }
+}
+
+function renderTemplateCategories() {
+  const container = document.getElementById("sidepanelCategories");
+  if (!container) return;
+  container.innerHTML = TEMPLATE_CATEGORIES.map((cat) => {
+    const active = currentTemplateCategory === cat.id ? "active" : "";
+    const label = t(cat.nameKey, cat.fallback);
+    return `<button type="button" class="cat-pill ${active}" data-category="${escapeHtml(cat.id)}">${escapeHtml(label)}</button>`;
+  }).join("");
+
+  container.querySelectorAll(".cat-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentTemplateCategory = btn.dataset.category;
+      renderTemplateCategories();
+      renderTemplates();
+    });
+  });
+}
+
 function renderChains() {
   const chainsList = document.getElementById("chainsList");
   const emptyState = document.getElementById("emptyState");
@@ -109,9 +143,13 @@ function renderChains() {
     const chain = currentConfig.chains[k];
     if (!chain) return false;
     if (!query) return true;
-    const nameMatch = (chain.name || k).toLowerCase().includes(query);
-    const actionMatch = (chain.actions || []).some((a) => (a.type || "").toLowerCase().includes(query));
-    return nameMatch || actionMatch;
+    const nameMatch = chainDisplayNameWith(chain, k, allKeys.indexOf(k), t).toLowerCase().includes(query);
+    const descMatch = String(chain.description || "").toLowerCase().includes(query);
+    const actionMatch = (chain.actions || []).some((a) => {
+      if ((a.type || "").toLowerCase().includes(query)) return true;
+      return t(`actionName_${a.type}`, a.type).toLowerCase().includes(query);
+    });
+    return nameMatch || descMatch || actionMatch;
   });
 
   if (chainCountEl) {
@@ -142,28 +180,134 @@ function renderChains() {
       ? `<span class="chain-badge ai-chip" title="${escapeHtml(t("badge_requiresAi", "需浏览器内置 AI"))}"><i class="bi bi-cpu me-1" aria-hidden="true"></i>AI</span>`
       : "";
 
+    const scheduleBadge = Number(chain.scheduleMinutes) > 0
+      ? `<span class="chain-badge" title="⏰ ${chain.scheduleMinutes}m"><i class="bi bi-clock me-1"></i>${chain.scheduleMinutes}m</span>`
+      : "";
+    const countdownBadge = Number(chain.countdownSeconds) > 0
+      ? `<span class="chain-badge" title="⏳ ${chain.countdownSeconds}s"><i class="bi bi-stopwatch me-1"></i>${chain.countdownSeconds}s</span>`
+      : "";
+    const autoRunBadge = chain.autoRunPatterns
+      ? `<span class="chain-badge" title="⚡ URL"><i class="bi bi-lightning-charge"></i></span>`
+      : "";
+
+    const chainName = chainDisplayNameWith(chain, key, allKeys.indexOf(key), t);
+    const description = String(chain.description || "").trim();
+    const actionLabels = (chain.actions || []).map((a) => t(`actionName_${a.type}`, a.type));
+    const stepSummary = actionLabels.join(" · ");
+    // Default chains carry no description. A bare "3 个动作" hides what will run;
+    // the first steps (with a full-length tooltip) let a new user judge before clicking.
+    const shownSteps = actionLabels.slice(0, 3).join(" · ") + (actionLabels.length > 3 ? ` +${actionLabels.length - 3}` : "");
+    const metaText = description || shownSteps || `${actionCount} ${t("sidepanel_actionsSuffix", "actions")}`;
+    const fullText = description || stepSummary || metaText;
     item.innerHTML = `
       <div class="chain-info">
         <div class="chain-title-row">
-          <span class="chain-name">${escapeHtml(chain.name || key)}</span>
+          <span class="chain-name" title="${escapeHtml(chainName)}">${escapeHtml(chainName)}</span>
           ${aiBadge}
           ${shortcutText ? `<span class="chain-badge">${escapeHtml(shortcutText)}</span>` : ""}
+          ${scheduleBadge}
+          ${countdownBadge}
+          ${autoRunBadge}
         </div>
-        <div class="chain-desc">${actionCount} ${t("sidepanel_actionsSuffix", "actions")}</div>
+        <div class="chain-desc" title="${escapeHtml(fullText)}">${escapeHtml(metaText)}</div>
       </div>
-      <button class="btn-run" data-chain-key="${escapeHtml(key)}" aria-label="${t("sidepanel_runChain", "Run")}">
-        <i class="bi bi-play-fill"></i>
-        <span>${t("sidepanel_runChain", "Run")}</span>
-      </button>
+      <div class="chain-actions-btns">
+        <button type="button" class="btn-edit-chain" data-chain-key="${escapeHtml(key)}" title="${escapeHtml(t("sidepanel_editChain", "编辑动作链"))}" aria-label="${escapeHtml(t("sidepanel_editChain", "编辑动作链"))}">
+          <i class="bi bi-pencil" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn-run" data-chain-key="${escapeHtml(key)}" aria-label="${t("sidepanel_runChain", "Run")}">
+          <i class="bi bi-play-fill" aria-hidden="true"></i>
+          <span>${t("sidepanel_runChain", "Run")}</span>
+        </button>
+      </div>
     `;
 
-    // Click anywhere on item or button executes chain
-    item.addEventListener("click", async (e) => {
+    item.querySelector(".btn-edit-chain").addEventListener("click", (e) => {
       e.stopPropagation();
-      await runChain(key, chain.name || key);
+      openOptions(key);
+    });
+
+    item.querySelector(".btn-run").addEventListener("click", async (e) => {
+      e.stopPropagation();
+      await runChain(key, chainName);
     });
 
     chainsList.appendChild(item);
+  });
+}
+
+function renderTemplates() {
+  const templatesList = document.getElementById("templatesList");
+  const emptyState = document.getElementById("emptyState");
+  const chainCountEl = document.getElementById("chainCount");
+  const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+
+  const allMetas = typeof CHAIN_TEMPLATES_METAS !== "undefined" ? CHAIN_TEMPLATES_METAS : [];
+  const filtered = allMetas.filter((tpl) => {
+    if (currentTemplateCategory !== "all" && tpl.category !== currentTemplateCategory) return false;
+    if (!query) return true;
+    const name = t(tpl.nameKey, tpl.fallback).toLowerCase();
+    const desc = t(tpl.descKey, tpl.descFallback).toLowerCase();
+    return name.includes(query) || desc.includes(query) || tpl.key.toLowerCase().includes(query);
+  });
+
+  if (chainCountEl) {
+    chainCountEl.textContent = `${filtered.length} / ${allMetas.length} ${t("sidepanel_tab_templates", "模板")}`;
+  }
+
+  if (filtered.length === 0) {
+    templatesList.innerHTML = "";
+    showTemplateEmptyState();
+    return;
+  }
+
+  emptyState.classList.add("d-none");
+  templatesList.innerHTML = "";
+
+  filtered.forEach((tpl) => {
+    const item = document.createElement("div");
+    item.className = "chain-item template-item";
+    item.dataset.templateKey = tpl.key;
+
+    const tplName = t(tpl.nameKey, tpl.fallback);
+    const tplDesc = t(tpl.descKey, tpl.descFallback);
+    const catLabel = t(`tmpl_cat_${tpl.category}`, tpl.category);
+    const aiBadge = tpl.requiresAi
+      ? `<span class="chain-badge ai-chip" title="${escapeHtml(t("badge_requiresAi", "需浏览器内置 AI"))}"><i class="bi bi-cpu me-1" aria-hidden="true"></i>AI</span>`
+      : "";
+
+    item.innerHTML = `
+      <div class="chain-info">
+        <div class="chain-title-row">
+          <i class="bi ${escapeHtml(tpl.icon || "bi-stars")} text-primary me-1" aria-hidden="true"></i>
+          <span class="chain-name" title="${escapeHtml(tplName)}">${escapeHtml(tplName)}</span>
+          ${aiBadge}
+          <span class="chain-badge">${escapeHtml(catLabel)}</span>
+        </div>
+        <div class="chain-desc" title="${escapeHtml(tplDesc)}">${escapeHtml(tplDesc)}</div>
+      </div>
+      <div class="chain-actions-btns">
+        <button type="button" class="btn-add-template" data-template-key="${escapeHtml(tpl.key)}" title="${escapeHtml(t("sidepanel_addTemplate", "添加到动作链"))}" aria-label="${escapeHtml(t("sidepanel_addTemplate", "添加到动作链"))}">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn-run" data-template-key="${escapeHtml(tpl.key)}" aria-label="${t("sidepanel_runChain", "Run")}">
+          <i class="bi bi-play-fill" aria-hidden="true"></i>
+          <span>${t("sidepanel_runChain", "Run")}</span>
+        </button>
+      </div>
+    `;
+
+    item.querySelector(".btn-add-template").addEventListener("click", async (e) => {
+      e.stopPropagation();
+      await addTemplate(tpl.key);
+    });
+
+    item.querySelector(".btn-run").addEventListener("click", async (e) => {
+      e.stopPropagation();
+      await runTemplate(tpl.key, tplName);
+    });
+
+    templatesList.appendChild(item);
   });
 }
 
@@ -171,8 +315,6 @@ function escapeHtml(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-// "Nothing here yet" and "nothing matches" are different problems, so they get
-// different words and different exits.
 function showEmptyState(noChainsAtAll) {
   const box = document.getElementById("emptyState");
   if (!box) return;
@@ -188,16 +330,37 @@ function showEmptyState(noChainsAtAll) {
   if (btn) {
     btn.textContent = t("sidepanel_openInSettings", "在设置中打开");
     btn.classList.toggle("d-none", !noChainsAtAll);
-    btn.onclick = openOptions;
+    btn.onclick = () => openOptions();
   }
   box.classList.remove("d-none");
 }
 
-function openOptions() {
+function showTemplateEmptyState() {
+  const box = document.getElementById("emptyState");
+  if (!box) return;
+  const icon = box.querySelector("i");
+  const text = box.querySelector("p");
+  const btn = document.getElementById("emptyActionBtn");
+  if (icon) icon.className = "bi text-muted fs-1 mb-2 bi-search";
+  if (text) {
+    text.textContent = t("sidepanel_noTemplatesMatches", "没有匹配的模板");
+  }
+  if (btn) {
+    btn.classList.add("d-none");
+  }
+  box.classList.remove("d-none");
+}
+
+function openOptions(editChainKey = null) {
+  const url = editChainKey ? `options.html?edit=${encodeURIComponent(editChainKey)}` : "options.html";
   try {
-    chrome.runtime.openOptionsPage();
+    if (editChainKey) {
+      window.open(url, "_blank");
+    } else {
+      chrome.runtime.openOptionsPage();
+    }
   } catch (e) {
-    window.open("options.html", "_blank");
+    window.open(url, "_blank");
   }
 }
 
@@ -218,9 +381,9 @@ function showToast(text, isError = false) {
 }
 
 async function runChain(chainKey, chainName) {
+  const btn = document.querySelector(`[data-chain-key="${chainKey}"] .btn-run`);
+  if (btn) btn.classList.add("is-running");
   try {
-    // The panel is not a tab either, so tell the background which window to
-    // look in for the page this run should act on.
     const win = await chrome.windows.getCurrent();
     const response = await chrome.runtime.sendMessage({
       action: "executeChain",
@@ -230,8 +393,68 @@ async function runChain(chainKey, chainName) {
     });
     if (response && response.reason === "noWebTab") {
       showToast(t("toast_noWebTarget", "没有可作用的网页：请先打开一个网页标签页再运行"), true);
+    } else if (response?.hadErrors) {
+      showToast(
+        t("msg_chainErrors", `Chain ${chainName}: ${response.errorCount} action(s) failed`, [chainName, String(response.errorCount)]),
+        true
+      );
+    } else if (response?.cancelled) {
+      showToast(t("progress_cancelled", "Stopped"));
     } else if (response && response.success) {
       showToast(`${t("sidepanel_executedPrefix", "Executed:")} ${chainName}`);
+    } else if (response?.error) {
+      showToast(response.error, true);
+    }
+  } catch (e) {
+    showToast(t("sidepanel_executionFailed", "Execution failed"), true);
+  } finally {
+    if (btn) btn.classList.remove("is-running");
+  }
+}
+
+async function runTemplate(templateKey, templateName) {
+  const btn = document.querySelector(`[data-template-key="${templateKey}"] .btn-run`);
+  if (btn) btn.classList.add("is-running");
+  try {
+    showToast(t("toast_templateTesting", "正在试跑模板：$1...", templateName));
+    const win = await chrome.windows.getCurrent();
+    const response = await chrome.runtime.sendMessage({
+      action: "executeTemplate",
+      templateKey,
+      windowId: win && win.id,
+      expectWebTab: true,
+    });
+    if (response && response.reason === "noWebTab") {
+      showToast(t("toast_noWebTarget", "没有可作用的网页：请先打开一个网页标签页再运行"), true);
+    } else if (response?.hadErrors) {
+      showToast(
+        t("msg_chainErrors", `Chain ${templateName}: ${response.errorCount} action(s) failed`, [templateName, String(response.errorCount)]),
+        true
+      );
+    } else if (response?.cancelled) {
+      showToast(t("progress_cancelled", "Stopped"));
+    } else if (response && response.success) {
+      showToast(t("toast_templateSuccess", "模板已成功执行"));
+    } else if (response?.error) {
+      showToast(response.error, true);
+    }
+  } catch (e) {
+    showToast(t("sidepanel_executionFailed", "Execution failed"), true);
+  } finally {
+    if (btn) btn.classList.remove("is-running");
+  }
+}
+
+async function addTemplate(templateKey) {
+  try {
+    const response = await chrome.runtime.sendMessage({
+      action: "addTemplateToChains",
+      templateKey,
+    });
+    if (response && response.success) {
+      showToast(t("sidepanel_templateAdded", "模板已添加至动作链"));
+      await loadChains();
+      switchTab("chains");
     } else if (response?.error) {
       showToast(response.error, true);
     }
@@ -240,10 +463,43 @@ async function runChain(chainKey, chainName) {
   }
 }
 
+function switchTab(tab) {
+  currentTab = tab;
+  const tabChainsBtn = document.getElementById("tabMyChains");
+  const tabTplsBtn = document.getElementById("tabTemplates");
+  const chainsList = document.getElementById("chainsList");
+  const tplsList = document.getElementById("templatesList");
+  const catFilters = document.getElementById("sidepanelCategories");
+  const searchInput = document.getElementById("searchInput");
+  const searchLabel = document.querySelector('label[for="searchInput"]');
+
+  if (tab === "chains") {
+    tabChainsBtn?.classList.add("active");
+    tabChainsBtn?.setAttribute("aria-selected", "true");
+    tabTplsBtn?.classList.remove("active");
+    tabTplsBtn?.setAttribute("aria-selected", "false");
+    chainsList?.classList.remove("d-none");
+    tplsList?.classList.add("d-none");
+    catFilters?.classList.add("d-none");
+    if (searchInput) searchInput.setAttribute("placeholder", t("sidepanel_searchPlaceholder", "Search chains..."));
+    if (searchLabel) searchLabel.textContent = t("sidepanel_searchPlaceholder", "Search chains...");
+  } else {
+    tabTplsBtn?.classList.add("active");
+    tabTplsBtn?.setAttribute("aria-selected", "true");
+    tabChainsBtn?.classList.remove("active");
+    tabChainsBtn?.setAttribute("aria-selected", "false");
+    tplsList?.classList.remove("d-none");
+    chainsList?.classList.add("d-none");
+    catFilters?.classList.remove("d-none");
+    renderTemplateCategories();
+    if (searchInput) searchInput.setAttribute("placeholder", t("sidepanel_searchTemplatesPlaceholder", "Search templates or actions..."));
+    if (searchLabel) searchLabel.textContent = t("sidepanel_searchTemplatesPlaceholder", "Search templates or actions...");
+  }
+  renderCurrentView();
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   await loadLocaleMessages();
-  // The options page mirrors RTL locales; the panel has to agree or the same
-  // Arabic strings lay out two different ways in the two surfaces.
   applyTextDirection(panelLocale);
   applyI18n();
   await loadChains();
@@ -251,24 +507,84 @@ document.addEventListener("DOMContentLoaded", async () => {
   const searchInput = document.getElementById("searchInput");
   const clearBtn = document.getElementById("clearSearchBtn");
 
+  // Rows execute only through their explicit buttons, but keyboard users should
+  // still move between rows with the arrow keys.
+  const bindListKeyboardNavigation = (listId) => {
+    const list = document.getElementById(listId);
+    if (!list) return;
+    list.addEventListener("keydown", (e) => {
+      const item = e.target.closest?.(".chain-item");
+      if (!item || !list.contains(item)) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        searchInput?.focus();
+        return;
+      }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      const items = [...list.querySelectorAll(".chain-item")];
+      const index = items.indexOf(item);
+      const next = items[index + (e.key === "ArrowDown" ? 1 : -1)];
+      if (!next) {
+        if (e.key === "ArrowUp") searchInput?.focus();
+        return;
+      }
+      const selector = e.target.classList.contains("btn-edit-chain")
+        ? ".btn-edit-chain"
+        : e.target.classList.contains("btn-add-template")
+          ? ".btn-add-template"
+          : ".btn-run";
+      (next.querySelector(selector) || next.querySelector(".btn-run"))?.focus();
+    });
+  };
+  bindListKeyboardNavigation("chainsList");
+  bindListKeyboardNavigation("templatesList");
+
   searchInput?.addEventListener("input", () => {
     if (searchInput.value.trim()) {
       clearBtn?.classList.remove("d-none");
     } else {
       clearBtn?.classList.add("d-none");
     }
-    renderChains();
+    renderCurrentView();
+  });
+
+  searchInput?.addEventListener("keydown", async (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      // Execute the first item in current view
+      const firstRunBtn = document.querySelector(
+        currentTab === "chains" ? "#chainsList .chain-item .btn-run" : "#templatesList .chain-item .btn-run"
+      );
+      if (firstRunBtn) firstRunBtn.click();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      // Cards are not focusable anymore (only their buttons are); move keyboard
+      // focus to the first explicit action instead of a non-focusable row.
+      const firstRunBtn = document.querySelector(
+        currentTab === "chains" ? "#chainsList .chain-item .btn-run" : "#templatesList .chain-item .btn-run"
+      );
+      firstRunBtn?.focus();
+    } else if (e.key === "Escape") {
+      if (searchInput.value) {
+        searchInput.value = "";
+        clearBtn?.classList.add("d-none");
+        renderCurrentView();
+      }
+    }
   });
 
   clearBtn?.addEventListener("click", () => {
     if (searchInput) searchInput.value = "";
     clearBtn.classList.add("d-none");
-    renderChains();
+    renderCurrentView();
   });
 
-  document.getElementById("openOptionsBtn")?.addEventListener("click", openOptions);
+  document.getElementById("tabMyChains")?.addEventListener("click", () => switchTab("chains"));
+  document.getElementById("tabTemplates")?.addEventListener("click", () => switchTab("templates"));
 
-  document.getElementById("addChainLink")?.addEventListener("click", openOptions);
+  document.getElementById("openOptionsBtn")?.addEventListener("click", () => openOptions());
+  document.getElementById("addChainLink")?.addEventListener("click", () => openOptions());
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "local") {
@@ -278,6 +594,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             await loadLocaleMessages();
             applyTextDirection(panelLocale);
             applyI18n();
+            // Rows and template cards were built with the previous locale;
+            // re-render them (and the tab-specific search placeholder) too.
+            switchTab(currentTab);
           }
           if (changes.hotkeyChainConfig) {
             await loadChains();

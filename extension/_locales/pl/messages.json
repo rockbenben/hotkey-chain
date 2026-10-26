@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Skróty dla przeglądarki: połącz 103+ akcji i uruchamiaj je skrótem, paskiem adresu, menu kontekstowym lub harmonogramem."
+    "message": "Skróty dla przeglądarki: połącz 104+ akcji i uruchamiaj je skrótem, paskiem adresu, menu kontekstowym lub harmonogramem."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1663,5 +1663,98 @@
   },
   "toast_noWebTarget": {
     "message": "Brak strony internetowej do działania — najpierw otwórz kartę"
+  },
+  "tmpl_archivePageAndReveal": {
+    "message": "Archiwizuj stronę i otwórz pobieranie"
+  },
+  "tmpl_archivePageAndReveal_desc": {
+    "message": "Zapisuje całą stronę jako jeden plik .mhtml i otwiera folder pobierania"
+  },
+  "tmpl_focusKeepAwake": {
+    "message": "30 sekund skupienia bez uśpienia"
+  },
+  "tmpl_focusKeepAwake_desc": {
+    "message": "Utrzymuje ekran aktywny przez 30 s, potem wyłącza (przełącznik sam zgłasza stan); dobre do debugowania i krótkiej sesji"
+  },
+  "actionName_mute_other_tabs": {
+    "message": "Wycisz pozostałe karty"
+  },
+  "tmpl_keepAudibleOnly": {
+    "message": "Zostaw tylko dźwięk"
+  },
+  "tmpl_keepAudibleOnly_desc": {
+    "message": "Wycisza wszystkie karty w tym oknie poza tymi, które odtwarzają dźwięk — zostaje tylko muzyka w tle"
+  },
+  "info_countdown": {
+    "message": "Uruchom raz po odliczaniu (sekundy, 0 = wyłączone)"
+  },
+  "info_countdown_hint": {
+    "message": "Uruchamia się raz po upływie czasu. Aby powtarzać co 25 minut, uży „Harmonogramu” powyżej."
+  },
+  "tooltip_pinToMenu": {
+    "message": "Pokaż w menu kontekstowym"
+  },
+  "menu_contextSelection": {
+    "message": "Uruchom na zaznaczonym tekście"
+  },
+  "menu_contextMedia": {
+    "message": "Uruchom na obrazie lub mediach"
+  },
+  "menu_contextLink": {
+    "message": "Uruchom na linku"
+  },
+  "menu_contextPage": {
+    "message": "Uruchom na stronie"
+  },
+  "label_unnamedChain": {
+    "message": "Łańcuch bez nazwy $1"
+  },
+  "tmpl_gallery_run_now": {
+    "message": "Przetestuj"
+  },
+  "toast_templateTesting": {
+    "message": "Testowanie szablonu: $1..."
+  },
+  "toast_templateSuccess": {
+    "message": "Szablon został pomyślnie wykonany"
+  },
+  "sidepanel_tab_chains": {
+    "message": "Moje łańcuchy"
+  },
+  "sidepanel_tab_templates": {
+    "message": "Szablony"
+  },
+  "sidepanel_addTemplate": {
+    "message": "Dodaj do łańcuchów"
+  },
+  "sidepanel_templateAdded": {
+    "message": "Szablon dodany do twoich łańcuchów"
+  },
+  "sidepanel_editChain": {
+    "message": "Edytuj łańcuch"
+  },
+  "sidepanel_filterAll": {
+    "message": "Wszystkie"
+  },
+  "sidepanel_searchTemplatesPlaceholder": {
+    "message": "Szukaj szablonów lub akcji..."
+  },
+  "sidepanel_noTemplatesMatches": {
+    "message": "Brak pasujących szablonów"
+  },
+  "omnibox_tagTemplate": {
+    "message": "Szablon"
+  },
+  "settings_actionClick": {
+    "message": "Kliknięcie ikony paska narzędzi"
+  },
+  "settings_actionClick_sidePanel": {
+    "message": "Otwórz panel boczny"
+  },
+  "settings_actionClick_defaultChain": {
+    "message": "Uruchom domyślny łańcuch"
+  },
+  "settings_actionClick_options": {
+    "message": "Otwórz ustawienia"
   }
 }

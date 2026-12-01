@@ -7,23 +7,24 @@
     <link rel="stylesheet" href="assets/bootstrap.min.css" />
     <link rel="stylesheet" href="assets/bootstrap-icons.css" />
     <link rel="stylesheet" href="sidepanel.css" />
+    <script src="theme.js"></script>
   </head>
   <body>
     <div class="sidepanel-container">
       <header class="sidepanel-header">
         <div class="d-flex align-items-center justify-content-between mb-2">
-          <div class="d-flex align-items-center gap-2">
-            <span class="fs-5">🔗</span>
-            <h1 class="h6 mb-0 fw-bold" data-i18n="sidepanel_title">Hotkey Chain</h1>
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <img src="icons/icon32.png" alt="" width="20" height="20" class="brand-mark" aria-hidden="true" />
+            <h1 class="h6 mb-0 fw-bold text-truncate" data-i18n="sidepanel_title">Hotkey Chain</h1>
           </div>
           <button id="openOptionsBtn" class="btn btn-sm btn-icon" data-i18n-title="sidepanel_openSettings" data-i18n-aria="sidepanel_openSettings" title="Settings" aria-label="Settings">
-            <i class="bi bi-gear"></i>
+            <i class="bi bi-sliders2" aria-hidden="true"></i>
           </button>
         </div>
         <div class="search-box">
           <label class="visually-hidden" for="searchInput" data-i18n="sidepanel_searchPlaceholder">Search chains…</label>
-          <i class="bi bi-search search-icon"></i>
-          <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Search chains..." data-i18n-placeholder="sidepanel_searchPlaceholder" />
+          <i class="bi bi-search search-icon" aria-hidden="true"></i>
+          <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Search chains..." data-i18n-placeholder="sidepanel_searchPlaceholder" autocomplete="off" />
           <button id="clearSearchBtn" class="btn-clear d-none" data-i18n-aria="tmpl_gallery_empty_reset" aria-label="Clear search">&times;</button>
         </div>
         <div class="sidepanel-nav-tabs mt-2" role="tablist">

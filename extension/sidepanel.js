@@ -78,11 +78,31 @@ function applyI18n() {
     const msg = t(key);
     if (msg) el.setAttribute("title", msg);
   });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria");
+    const msg = t(key);
+    if (msg) el.setAttribute("aria-label", msg);
+  });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     const key = el.getAttribute("data-i18n-placeholder");
     const msg = t(key);
     if (msg) el.setAttribute("placeholder", msg);
   });
+}
+
+function sidepanelCategoryOf(actionType) {
+  if (!actionType) return "advanced";
+  if (actionType.startsWith("ai_")) return "ai";
+  if (actionType === "execute_command") return "execute_command";
+  if (actionType === "call_extension") return "extension";
+  if (["if_url_matches", "if_has_selection", "confirm", "run_chain", "wait", "wait_for_navigation"].includes(actionType)) return "flow";
+  if (actionType.includes("zoom")) return "zoom";
+  if (actionType.startsWith("media_") || actionType === "speak_selection" || actionType === "stop_speaking" || actionType === "speak_text") return "media";
+  if (actionType.includes("window") || actionType === "open_side_panel" || actionType === "move_tab_to_new_window" || actionType === "duplicate_tab_to_new_window") return "window_mgmt";
+  if (actionType.includes("tab") || actionType.includes("group") || actionType === "open_top_sites") return "tab_mgmt";
+  if (["copy_url", "copy_title", "copy_as_markdown", "copy_selected_text", "copy_text", "copy_page_html", "extract_all_links", "extract_all_images", "search_selection", "bookmark_page", "read_later"].includes(actionType)) return "content";
+  if (["scroll_to_top", "scroll_to_bottom", "scroll_page_up", "scroll_page_down", "reload_page", "toggle_fullscreen", "toggle_dark_mode", "toggle_design_mode", "toggle_site_javascript", "toggle_site_images", "toggle_site_popups", "translate_page", "go_back", "go_forward", "print_page", "open_url"].includes(actionType)) return "page_ops";
+  return "advanced";
 }
 
 async function loadChains() {
@@ -190,6 +210,8 @@ function renderChains() {
       ? `<span class="chain-badge" title="⚡ URL"><i class="bi bi-lightning-charge"></i></span>`
       : "";
 
+    const firstType = (chain.actions || [])[0]?.type;
+    const cat = sidepanelCategoryOf(firstType);
     const chainName = chainDisplayNameWith(chain, key, allKeys.indexOf(key), t);
     const description = String(chain.description || "").trim();
     const actionLabels = (chain.actions || []).map((a) => t(`actionName_${a.type}`, a.type));
@@ -202,9 +224,10 @@ function renderChains() {
     item.innerHTML = `
       <div class="chain-info">
         <div class="chain-title-row">
+          <span class="chain-cat-dot" data-cat="${escapeHtml(cat)}" aria-hidden="true"></span>
           <span class="chain-name" title="${escapeHtml(chainName)}">${escapeHtml(chainName)}</span>
           ${aiBadge}
-          ${shortcutText ? `<span class="chain-badge">${escapeHtml(shortcutText)}</span>` : ""}
+          ${shortcutText ? `<kbd class="chain-kbd" dir="ltr">${escapeHtml(shortcutText)}</kbd>` : ""}
           ${scheduleBadge}
           ${countdownBadge}
           ${autoRunBadge}
@@ -279,7 +302,7 @@ function renderTemplates() {
     item.innerHTML = `
       <div class="chain-info">
         <div class="chain-title-row">
-          <i class="bi ${escapeHtml(tpl.icon || "bi-stars")} text-primary me-1" aria-hidden="true"></i>
+          <i class="bi ${escapeHtml(tpl.icon || "bi-stars")} me-1" aria-hidden="true"></i>
           <span class="chain-name" title="${escapeHtml(tplName)}">${escapeHtml(tplName)}</span>
           ${aiBadge}
           <span class="chain-badge">${escapeHtml(catLabel)}</span>

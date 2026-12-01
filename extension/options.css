@@ -1240,9 +1240,61 @@ optgroup { font-weight: 700; color: var(--ink-2); }
   font-variant-numeric: tabular-nums;
 }
 
+.edit-tile-btn {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-inline-end: 10px;
+  border-radius: 8px;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.edit-tile-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(1.06);
+}
+
+.edit-tile-btn .edit-tile {
+  margin-inline-end: 0;
+}
+
+.action-row-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+.action-row .step-util-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-3);
+  border-radius: 7px;
+  font-size: 0.82rem;
+}
+
+.action-row .step-util-btn:hover:not(:disabled) {
+  background: var(--bg-tint);
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+
+.action-row .step-util-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
 .action-row .remove-action-btn {
   flex: 0 0 auto;
-  margin-inline-start: auto;
   border-color: transparent;
   background: transparent;
   color: var(--ink-3);
@@ -1252,6 +1304,111 @@ optgroup { font-weight: 700; color: var(--ink-2); }
   background: var(--danger-soft);
   border-color: rgba(220, 38, 38, 0.28);
   color: var(--danger);
+}
+
+/* Clickable template variable chips */
+.var-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.var-chip {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-tint);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.var-chip:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}
+
+.dom-selector-input,
+.dom-css-input {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.pick-element-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* Run history modal */
+.run-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.run-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.run-history-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.run-history-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+
+.run-history-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.run-status-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.run-status-pill.is-success { color: #0F6B3F; background: #E4F6EC; }
+.run-status-pill.is-error { color: #9F1239; background: var(--danger-soft); }
+.run-status-pill.is-cancelled,
+.run-status-pill.is-stopped { color: #92400E; background: #FEF3C7; }
+
+.run-history-meta {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.run-history-err {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--danger);
+  margin-top: 4px;
+  word-break: break-word;
 }
 
 /* Bottom Add Step CTA */
@@ -1996,3 +2153,12 @@ html[data-bs-theme="dark"] .text-muted { color: var(--ink-2) !important; }
 html[data-bs-theme="dark"] hr { border-color: var(--line); opacity: 1; }
 html[data-bs-theme="dark"] .save-status[data-state="saved"] { color: #6EE7A8; background: #14301F; }
 html[data-bs-theme="dark"] .save-status[data-state="failed"] { color: #FF9C9C; background: #3A1D28; }
+html[data-bs-theme="dark"] .run-history-item { background: var(--surface-2); border-color: var(--line-3); }
+html[data-bs-theme="dark"] .run-status-pill.is-success { color: #6EE7A8; background: #14301F; }
+html[data-bs-theme="dark"] .run-status-pill.is-error { color: #FF9C9C; background: #3A1D28; }
+html[data-bs-theme="dark"] .run-status-pill.is-cancelled,
+html[data-bs-theme="dark"] .run-status-pill.is-stopped { color: #FFD77A; background: #3A2F14; }
+html[data-bs-theme="dark"] .var-chip { background: var(--card); border-color: var(--line-3); color: var(--ink-2); }
+html[data-bs-theme="dark"] .var-chip:hover { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-ink); }
+html[data-bs-theme="dark"] .action-row .step-util-btn { color: var(--ink-3); background: transparent; border-color: transparent; }
+html[data-bs-theme="dark"] .action-row .step-util-btn:hover:not(:disabled) { background: var(--bg-tint); border-color: var(--line-3); color: var(--ink); }

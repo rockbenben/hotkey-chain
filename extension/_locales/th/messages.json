@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "ทางลัดสำหรับเบราว์เซอร์ของคุณ: ร้อยเรียงการกระทำ 104+ รายการแล้วเรียกใช้ด้วยปุ่มลัด แถบที่อยู่ คลิกขวา กำหนดเวลา หรือการจับคู่ URL"
+    "message": "ทางลัดสำหรับเบราว์เซอร์ของคุณ: ร้อยเรียงการกระทำ 111+ รายการแล้วเรียกใช้ด้วยปุ่มลัด แถบที่อยู่ คลิกขวา กำหนดเวลา หรือการจับคู่ URL"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "เปิดการตั้งค่า"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "คัดลอกรายการแท็บทั้งหมด"
+  },
+  "actionName_prompt_input": {
+    "message": "แสดงกล่องรับข้อความ"
+  },
+  "actionName_if_output_matches": {
+    "message": "เงื่อนไข: ผลลัพธ์ตรงกัน"
+  },
+  "actionName_click_element": {
+    "message": "คลิกองค์ประกอบบนหน้า"
+  },
+  "actionName_fill_input": {
+    "message": "กรอกข้อมูลลงในช่อง"
+  },
+  "actionName_extract_selector": {
+    "message": "ดึงข้อความจากตัวเลือก"
+  },
+  "actionName_inject_css": {
+    "message": "สลับใช้ CSS กำหนดเอง"
+  },
+  "tmpl_bossKey": {
+    "message": "ปิดเสียงและย่อหน้าต่างด่วน"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "ปิดเสียงทุกแท็บในหน้าต่างปัจจุบันและย่อหน้าต่างทันที"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "อ่านเทียบคู่กับหน้าแปล"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "ทำสำเนาแท็บในหน้าต่างใหม่และแปลภาษาเพื่ออ่านเทียบคู่กัน"
+  },
+  "tmpl_noteClipper": {
+    "message": "ตัดข้อความลงโน้ต Markdown"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "จัดรูปแบบข้อความที่เลือกพร้อมที่มาและวันที่เป็น Markdown แล้วบันทึกเข้า Reading List"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "โหมดดูวิดีโอเรียนเร็ว 1.5x"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "เริ่มเล่นวิดีโอ เร่งความเร็วเป็น 1.5x และเปิดโหมดมืดถนอมสายตา"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "บุ๊กมาร์กทุกแท็บและปิดแท็บอื่น"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "ลบแท็บซ้ำ บันทึกทุกแท็บลงบุ๊กมาร์ก และปิดแท็บอื่นหลังยืนยัน"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "พิมพ์หน้าเว็บ / บันทึกเป็น PDF"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "รีเซ็ตการซูม เลื่อนขึ้นบนสุด และเปิดหน้าต่างพิมพ์ / บันทึก PDF"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "คัดลอกทุกแท็บเป็นรายการ Markdown"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "ปิดแท็บซ้ำและส่งออกทุกแท็บในหน้าต่างเป็นรายการ Markdown"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "กรอกคำค้นหาหลายเว็บพร้อมกัน"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "ป้อนคำค้นหา:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "รับคำค้นหาแล้วเปิดหน้าค้นหา Google และ GitHub ในแท็บใหม่พร้อมกัน"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "รีเฟรชและแจ้งเตือนเมื่อพบคำสำคัญ"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "รีเฟรช ดึงข้อความตามตัวเลือก และอ่านออกเสียงเตือนเมื่อตรงคำสำคัญ"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "สไตล์อ่านบทความแบบมินิมอล (CSS)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "แทรก CSS ซ่อนแถบข้างและขยายเนื้อหาหลัก รันอีกครั้งเพื่อยกเลิก"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "เปลี่ยนการทำงาน"
+  },
+  "actions_moveUp": {
+    "message": "เลื่อนขึ้น"
+  },
+  "actions_moveDown": {
+    "message": "เลื่อนลง"
+  },
+  "actions_duplicateStep": {
+    "message": "ทำซ้ำขั้นตอนนี้"
+  },
+  "btn_pickElement": {
+    "message": "เลือก"
+  },
+  "content_cssApplied": {
+    "message": "ใช้ CSS กำหนดเองแล้ว"
+  },
+  "content_cssRemoved": {
+    "message": "นำ CSS กำหนดเองออกแล้ว"
+  },
+  "content_elementNotFound": {
+    "message": "ไม่พบองค์ประกอบที่ระบุ"
+  },
+  "content_invalidSelector": {
+    "message": "ตัวเลือก CSS ไม่ถูกต้อง"
+  },
+  "hint_promptInput": {
+    "message": "แสดงช่องกรอกข้อความเมื่อทำงาน ค่าที่ป้อนจะอยู่ใน {{output}}"
+  },
+  "history_title": {
+    "message": "ประวัติการทำงาน"
+  },
+  "history_subtitle": {
+    "message": "แสดง 20 รายการล่าสุดพร้อมจำนวนขั้น ระยะเวลา และข้อผิดพลาด"
+  },
+  "history_empty": {
+    "message": "ยังไม่มีประวัติการทำงาน"
+  },
+  "history_clear": {
+    "message": "ล้างประวัติ"
+  },
+  "history_status_success": {
+    "message": "สำเร็จ"
+  },
+  "history_status_error": {
+    "message": "ล้มเหลว"
+  },
+  "history_status_cancelled": {
+    "message": "หยุดแล้ว"
+  },
+  "history_status_stopped": {
+    "message": "หยุดก่อนกำหนด"
+  },
+  "label_buttonTextFallback": {
+    "message": "ข้อความปุ่มสำรอง (ไม่บังคับ)"
+  },
+  "label_copyTabsFormat": {
+    "message": "รูปแบบผลลัพธ์"
+  },
+  "label_cssSelector": {
+    "message": "ตัวเลือก CSS"
+  },
+  "label_customCss": {
+    "message": "CSS กำหนดเอง (รันซ้ำเพื่อนำออก)"
+  },
+  "label_fillValue": {
+    "message": "ข้อความที่จะกรอก"
+  },
+  "label_negateMatch": {
+    "message": "กลับเงื่อนไข (ทำต่อเมื่อไม่ตรงเท่านั้น)"
+  },
+  "label_promptDefault": {
+    "message": "ค่าเริ่มต้น (ไม่บังคับ)"
+  },
+  "label_promptText": {
+    "message": "ข้อความแจ้งให้กรอก"
+  },
+  "picker_bannerHint": {
+    "message": "คลิกองค์ประกอบที่ต้องการ · กด Esc เพื่อยกเลิก"
+  },
+  "placeholder_buttonText": {
+    "message": "เช่น โหลดเพิ่มเติม / ถัดไป"
+  },
+  "placeholder_fillValue": {
+    "message": "รองรับตัวแปร เช่น {clipboard} หรือ {output}"
+  },
+  "placeholder_outputPattern": {
+    "message": "คำสำคัญ (คั่นด้วยจุลภาค), * หรือ /regex/"
+  },
+  "placeholder_promptText": {
+    "message": "เช่น ป้อนคำค้นหา"
+  },
+  "prompt_defaultText": {
+    "message": "ป้อนข้อความ"
+  },
+  "toast_selectorPicked": {
+    "message": "กรอกตัวเลือกแล้ว: $1"
   }
 }

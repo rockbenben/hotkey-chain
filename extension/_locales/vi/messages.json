@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Phím tắt cho trình duyệt: nối 104+ hành động, chạy bằng phím nóng, thanh địa chỉ, chuột phải hoặc lịch trình."
+    "message": "Phím tắt cho trình duyệt: nối 111+ hành động, chạy bằng phím nóng, thanh địa chỉ, chuột phải hoặc lịch trình."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "Mở cài đặt"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "Sao chép danh sách tất cả thẻ"
+  },
+  "actionName_prompt_input": {
+    "message": "Hộp thoại nhập văn bản"
+  },
+  "actionName_if_output_matches": {
+    "message": "Điều kiện: đầu ra khớp"
+  },
+  "actionName_click_element": {
+    "message": "Nhấp phần tử trang"
+  },
+  "actionName_fill_input": {
+    "message": "Điền vào ô nhập liệu"
+  },
+  "actionName_extract_selector": {
+    "message": "Trích xuất văn bản phần tử"
+  },
+  "actionName_inject_css": {
+    "message": "Bật/tắt CSS tùy chỉnh"
+  },
+  "tmpl_bossKey": {
+    "message": "Tắt tiếng & thu nhỏ khẩn cấp"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "Tắt tiếng toàn bộ thẻ trong cửa sổ hiện tại và thu nhỏ ngay"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "Đọc song ngữ cửa sổ mới"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "Nhân đôi thẻ sang cửa sổ mới và dịch để đọc đối chiếu"
+  },
+  "tmpl_noteClipper": {
+    "message": "Trích xuất thẻ ghi chú Markdown"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "Định dạng đoạn chọn kèm nguồn, ngày thành trích dẫn Markdown và thêm vào Danh sách đọc"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "Chế độ học video tốc độ 1.5x"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "Phát video, tăng tốc lên 1.5x và bật chế độ tối dịu mắt"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "Lưu dấu tất cả thẻ & dọn dẹp"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "Xóa thẻ trùng, lưu dấu tất cả vào thư mục và đóng các thẻ khác sau khi xác nhận"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "In trang / Xuất PDF gọn gàng"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "Đặt lại thu phóng, cuộn lên đầu và mở hộp thoại in / lưu PDF"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "Sao chép tất cả thẻ dạng Markdown"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "Đóng thẻ trùng rồi xuất toàn bộ thẻ trong cửa sổ thành danh sách Markdown"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "Nhập từ khóa & tìm đa trang"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "Nhập từ khóa tìm kiếm:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "Hiện ô nhập từ khóa và mở đồng thời kết quả tìm kiếm Google và GitHub"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "Tải lại & theo dõi từ khóa trên trang"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "Tải lại, trích xuất vùng chọn và đọc thông báo nếu khớp từ khóa"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "Giao diện đọc tối giản (CSS)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "Chèn CSS ẩn thanh bên và mở rộng nội dung chính; chạy lại để khôi phục"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "Thay thế hành động"
+  },
+  "actions_moveUp": {
+    "message": "Chuyển lên"
+  },
+  "actions_moveDown": {
+    "message": "Chuyển xuống"
+  },
+  "actions_duplicateStep": {
+    "message": "Nhân bản bước"
+  },
+  "btn_pickElement": {
+    "message": "Chọn"
+  },
+  "content_cssApplied": {
+    "message": "Đã áp dụng CSS tùy chỉnh"
+  },
+  "content_cssRemoved": {
+    "message": "Đã gỡ CSS tùy chỉnh"
+  },
+  "content_elementNotFound": {
+    "message": "Không tìm thấy phần tử"
+  },
+  "content_invalidSelector": {
+    "message": "Bộ chọn CSS không hợp lệ"
+  },
+  "hint_promptInput": {
+    "message": "Hiện ô nhập khi chạy; giá trị được lưu vào {{output}} cho các bước sau."
+  },
+  "history_title": {
+    "message": "Lịch sử chạy"
+  },
+  "history_subtitle": {
+    "message": "20 lần chạy gần nhất kèm số bước, thời lượng và lỗi"
+  },
+  "history_empty": {
+    "message": "Chưa có lịch sử chạy"
+  },
+  "history_clear": {
+    "message": "Xóa lịch sử"
+  },
+  "history_status_success": {
+    "message": "Xong"
+  },
+  "history_status_error": {
+    "message": "Lỗi"
+  },
+  "history_status_cancelled": {
+    "message": "Đã dừng"
+  },
+  "history_status_stopped": {
+    "message": "Dừng sớm"
+  },
+  "label_buttonTextFallback": {
+    "message": "Chữ trên nút dự phòng (tùy chọn)"
+  },
+  "label_copyTabsFormat": {
+    "message": "Định dạng đầu ra"
+  },
+  "label_cssSelector": {
+    "message": "Bộ chọn CSS"
+  },
+  "label_customCss": {
+    "message": "CSS tùy chỉnh (chạy lại để gỡ)"
+  },
+  "label_fillValue": {
+    "message": "Nội dung cần điền"
+  },
+  "label_negateMatch": {
+    "message": "Đảo ngược điều kiện (chỉ tiếp tục khi KHÔNG khớp)"
+  },
+  "label_promptDefault": {
+    "message": "Giá trị mặc định (tùy chọn)"
+  },
+  "label_promptText": {
+    "message": "Lời nhắc nhập"
+  },
+  "picker_bannerHint": {
+    "message": "Nhấp phần tử để chọn · Esc để hủy"
+  },
+  "placeholder_buttonText": {
+    "message": "vd. Xem thêm / Tiếp"
+  },
+  "placeholder_fillValue": {
+    "message": "Hỗ trợ biến mẫu như {clipboard} hoặc {output}"
+  },
+  "placeholder_outputPattern": {
+    "message": "Từ khóa (cách nhau dấu phẩy), * hoặc /regex/"
+  },
+  "placeholder_promptText": {
+    "message": "vd. Nhập từ khóa tìm kiếm"
+  },
+  "prompt_defaultText": {
+    "message": "Nhập giá trị"
+  },
+  "toast_selectorPicked": {
+    "message": "Đã điền bộ chọn: $1"
   }
 }

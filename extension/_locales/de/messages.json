@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Tastenkürzel für deinen Browser: 104+ Aktionen verketten und per Hotkey, Adressleiste, Rechtsklick oder Zeitplan ausführen."
+    "message": "Tastenkürzel für deinen Browser: 111+ Aktionen verketten und per Hotkey, Adressleiste, Rechtsklick oder Zeitplan ausführen."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "Einstellungen öffnen"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "Liste aller Tabs kopieren"
+  },
+  "actionName_prompt_input": {
+    "message": "Eingabe abfragen"
+  },
+  "actionName_if_output_matches": {
+    "message": "Bedingung: Ausgabe stimmt überein"
+  },
+  "actionName_click_element": {
+    "message": "Seitenelement anklicken"
+  },
+  "actionName_fill_input": {
+    "message": "Eingabefeld ausfüllen"
+  },
+  "actionName_extract_selector": {
+    "message": "Selektor-Text extrahieren"
+  },
+  "actionName_inject_css": {
+    "message": "Benutzerdefiniertes CSS umschalten"
+  },
+  "tmpl_bossKey": {
+    "message": "Meeting-Stumm & Minimieren"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "Schaltet alle Tabs im Fenster stumm und minimiert es sofort"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "Zweisprachiges Lesen im neuen Fenster"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "Dupliziert den Tab in einem neuen Fenster und öffnet die Übersetzung"
+  },
+  "tmpl_noteClipper": {
+    "message": "Markdown-Notiz-Clipper"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "Formatiert die Auswahl mit Quelle und Datum als Markdown-Zitat für die Leseliste"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "Video-Lernmodus 1,5x"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "Startet das Video, beschleunigt auf 1,5x und aktiviert den Dunkelmodus"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "Alle Tabs speichern & Rest schließen"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "Entfernt Duplikate, speichert alle Tabs als Lesezeichen und schließt nach Bestätigung die übrigen"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "Sauber drucken / Als PDF speichern"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "Setzt den Zoom zurück, scrollt nach oben und öffnet den Druck-/PDF-Dialog"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "Alle Tabs als Markdown kopieren"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "Schließt Duplikate und kopiert alle Tabs als Markdown-Liste"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "Abfrage & Multi-Site-Suche"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "Suchbegriff eingeben:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "Fragt ein Suchwort ab und öffnet Google- und GitHub-Suche in neuen Tabs"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "Neu laden & Seiteninhalt überwachen"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "Lädt neu, extrahiert einen Bereich und meldet Treffer per Sprachausgabe"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "Minimalistischer Lesemodus (CSS)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "Blendet Seitenleisten per CSS aus und verbreitert den Haupttext; erneut ausführen zum Zurücksetzen"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "Aktion ersetzen"
+  },
+  "actions_moveUp": {
+    "message": "Nach oben"
+  },
+  "actions_moveDown": {
+    "message": "Nach unten"
+  },
+  "actions_duplicateStep": {
+    "message": "Schritt duplizieren"
+  },
+  "btn_pickElement": {
+    "message": "Wählen"
+  },
+  "content_cssApplied": {
+    "message": "Benutzerdefiniertes CSS angewendet"
+  },
+  "content_cssRemoved": {
+    "message": "Benutzerdefiniertes CSS entfernt"
+  },
+  "content_elementNotFound": {
+    "message": "Element nicht gefunden"
+  },
+  "content_invalidSelector": {
+    "message": "Ungültiger CSS-Selektor"
+  },
+  "hint_promptInput": {
+    "message": "Zeigt bei Ausführung ein Eingabefeld; der Text wird als {{output}} übergeben."
+  },
+  "history_title": {
+    "message": "Ausführungsverlauf"
+  },
+  "history_subtitle": {
+    "message": "Die letzten 20 Ausführungen mit Schritten, Dauer und Fehlern"
+  },
+  "history_empty": {
+    "message": "Noch kein Verlauf vorhanden"
+  },
+  "history_clear": {
+    "message": "Verlauf leeren"
+  },
+  "history_status_success": {
+    "message": "Fertig"
+  },
+  "history_status_error": {
+    "message": "Fehler"
+  },
+  "history_status_cancelled": {
+    "message": "Gestoppt"
+  },
+  "history_status_stopped": {
+    "message": "Vorzeitig beendet"
+  },
+  "label_buttonTextFallback": {
+    "message": "Button-Text als Fallback (optional)"
+  },
+  "label_copyTabsFormat": {
+    "message": "Ausgabeformat"
+  },
+  "label_cssSelector": {
+    "message": "CSS-Selektor"
+  },
+  "label_customCss": {
+    "message": "Benutzerdefiniertes CSS (erneut ausführen zum Entfernen)"
+  },
+  "label_fillValue": {
+    "message": "Auszufüllender Wert"
+  },
+  "label_negateMatch": {
+    "message": "Bedingung umkehren (nur fortfahren, wenn NICHT gefunden)"
+  },
+  "label_promptDefault": {
+    "message": "Standardwert (optional)"
+  },
+  "label_promptText": {
+    "message": "Eingabeaufforderung"
+  },
+  "picker_bannerHint": {
+    "message": "Element anklicken · Esc zum Abbrechen"
+  },
+  "placeholder_buttonText": {
+    "message": "z. B. Mehr laden / Weiter"
+  },
+  "placeholder_fillValue": {
+    "message": "Unterstützt Variablen wie {clipboard} oder {output}"
+  },
+  "placeholder_outputPattern": {
+    "message": "Schlüsselwörter (kommagetrennt), * oder /Regex/"
+  },
+  "placeholder_promptText": {
+    "message": "z. B. Suchbegriff eingeben"
+  },
+  "prompt_defaultText": {
+    "message": "Wert eingeben"
+  },
+  "toast_selectorPicked": {
+    "message": "Selektor übernommen: $1"
   }
 }

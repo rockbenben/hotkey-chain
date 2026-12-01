@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "आपके ब्राउज़र के लिए शॉर्टकट: 104+ क्रियाओं को चेन करें और उन्हें हॉटकी, एड्रेस बार, राइट-क्लिक, शेड्यूल या URL मैच से चलाएँ।"
+    "message": "आपके ब्राउज़र के लिए शॉर्टकट: 111+ क्रियाओं को चेन करें और उन्हें हॉटकी, एड्रेस बार, राइट-क्लिक, शेड्यूल या URL मैच से चलाएँ।"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "सेटिंग्स खोलें"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "सभी टैब सूची कॉपी करें"
+  },
+  "actionName_prompt_input": {
+    "message": "इनपुट के लिए पूछें"
+  },
+  "actionName_if_output_matches": {
+    "message": "शर्त: आउटपुट मेल खाने पर जारी रखें"
+  },
+  "actionName_click_element": {
+    "message": "पेज एलिमेंट पर क्लिक करें"
+  },
+  "actionName_fill_input": {
+    "message": "इनपुट फ़ील्ड भरें"
+  },
+  "actionName_extract_selector": {
+    "message": "चयनित तत्व का टेक्स्ट निकालें"
+  },
+  "actionName_inject_css": {
+    "message": "कस्टम CSS टॉगल करें"
+  },
+  "tmpl_bossKey": {
+    "message": "मीटिंग म्यूट और मिनिमाइज़"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "वर्तमान विंडो के सभी टैब म्यूट करें और विंडो को छोटा करें"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "साइड-बाई-साइड अनुवाद पठन"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "वर्तमान टैब को नई विंडो में डुप्लिकेट करें और अनुवाद खोलें"
+  },
+  "tmpl_noteClipper": {
+    "message": "मार्कडाउन नोट क्लिपर"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "चयनित टेक्स्ट और स्रोत लिंक को मार्कडाउन उद्धरण के रूप में कॉपी कर रीडिंग लिस्ट में जोड़ें"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "वीडियो 1.5x स्टडी मोड"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "वीडियो चलाएं, गति 1.5x करें और डार्क मोड चालू करें"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "सभी टैब बुकमार्क करें और अन्य बंद करें"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "डुप्लिकेट हटाएं, सभी टैब बुकमार्क करें और पुष्टि के बाद अन्य टैब बंद करें"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "साफ़ पेज प्रिंट / PDF निर्यात"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "ज़ूम रीसेट करें, शीर्ष पर स्क्रॉल करें और प्रिंट / PDF संवाद खोलें"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "सभी टैब को मार्कडाउन में कॉपी करें"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "डुप्लिकेट टैब बंद करें और विंडो के सभी टैब मार्कडाउन सूची में कॉपी करें"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "प्रॉम्प्ट और मल्टी-साइट खोज"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "खोज शब्द दर्ज करें:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "कीवर्ड पूछें और नए टैब में Google और GitHub खोज खोलें"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "रीलोड करें और कीवर्ड मॉनिटर करें"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "रीलोड करें, चयनित टेक्स्ट निकालें और कीवर्ड मिलने पर बोलकर सूचना दें"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "ज़ेन रीडर स्टाइल (CSS)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "साइडबार छिपाने और मुख्य लेख चौड़ा करने के लिए CSS लागू करें; हटाने के लिए फिर चलाएं"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "एक्शन बदलें"
+  },
+  "actions_moveUp": {
+    "message": "ऊपर ले जाएं"
+  },
+  "actions_moveDown": {
+    "message": "नीचे ले जाएं"
+  },
+  "actions_duplicateStep": {
+    "message": "चरण डुप्लिकेट करें"
+  },
+  "btn_pickElement": {
+    "message": "चुनें"
+  },
+  "content_cssApplied": {
+    "message": "कस्टम CSS लागू हो गया"
+  },
+  "content_cssRemoved": {
+    "message": "कस्टम CSS हटा दिया गया"
+  },
+  "content_elementNotFound": {
+    "message": "एलिमेंट नहीं मिला"
+  },
+  "content_invalidSelector": {
+    "message": "अमान्य CSS सेलेक्टर"
+  },
+  "hint_promptInput": {
+    "message": "रन होने पर इनपुट बॉक्स दिखाता है; दर्ज टेक्स्ट {{output}} में सहेजा जाता है।"
+  },
+  "history_title": {
+    "message": "रन इतिहास"
+  },
+  "history_subtitle": {
+    "message": "पिछले 20 रन के परिणाम, अवधि और त्रुटियाँ"
+  },
+  "history_empty": {
+    "message": "अभी तक कोई रन इतिहास नहीं है"
+  },
+  "history_clear": {
+    "message": "इतिहास साफ़ करें"
+  },
+  "history_status_success": {
+    "message": "पूर्ण"
+  },
+  "history_status_error": {
+    "message": "विफल"
+  },
+  "history_status_cancelled": {
+    "message": "रुका"
+  },
+  "history_status_stopped": {
+    "message": "पहले रुका"
+  },
+  "label_buttonTextFallback": {
+    "message": "बटन टेक्स्ट फ़ॉलबैक (वैकल्पिक)"
+  },
+  "label_copyTabsFormat": {
+    "message": "आउटपुट प्रारूप"
+  },
+  "label_cssSelector": {
+    "message": "CSS सेलेक्टर"
+  },
+  "label_customCss": {
+    "message": "कस्टम CSS (हटाने के लिए फिर चलाएं)"
+  },
+  "label_fillValue": {
+    "message": "भरने का मान"
+  },
+  "label_negateMatch": {
+    "message": "विपरीत मिलान (मेल न खाने पर ही जारी रखें)"
+  },
+  "label_promptDefault": {
+    "message": "डिफ़ॉल्ट मान (वैकल्पिक)"
+  },
+  "label_promptText": {
+    "message": "प्रॉम्प्ट संदेश"
+  },
+  "picker_bannerHint": {
+    "message": "चुनने के लिए एलिमेंट पर क्लिक करें · रद्द करने के लिए Esc"
+  },
+  "placeholder_buttonText": {
+    "message": "जैसे: और देखें / Next"
+  },
+  "placeholder_fillValue": {
+    "message": "{clipboard} या {output} जैसे वेरिएबल का समर्थन करता है"
+  },
+  "placeholder_outputPattern": {
+    "message": "कीवर्ड (कॉमा से अलग), * वाइल्डकार्ड या /regex/"
+  },
+  "placeholder_promptText": {
+    "message": "जैसे: खोज शब्द दर्ज करें"
+  },
+  "prompt_defaultText": {
+    "message": "मान दर्ज करें"
+  },
+  "toast_selectorPicked": {
+    "message": "सेलेक्टर भरा गया: $1"
   }
 }

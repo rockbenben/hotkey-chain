@@ -22,6 +22,7 @@ function displayNameOf(chainKey, orderedKeys) {
 }
 
 let actionPickerTargetChainKey = null;
+let actionPickerReplaceIndex = null;
 
 // Action types mapping (same as background.js)
 const ACTION_TYPES = {
@@ -130,6 +131,13 @@ const ACTION_TYPES = {
   TOGGLE_SITE_POPUPS: "toggle_site_popups",
   OPEN_TOP_SITES: "open_top_sites",
   WAIT_FOR_NAVIGATION: "wait_for_navigation",
+  COPY_ALL_TABS: "copy_all_tabs",
+  PROMPT_INPUT: "prompt_input",
+  IF_OUTPUT_MATCHES: "if_output_matches",
+  CLICK_ELEMENT: "click_element",
+  FILL_INPUT: "fill_input",
+  EXTRACT_SELECTOR: "extract_selector",
+  INJECT_CSS: "inject_css",
 };
 
 // Built-in browser pages selectable for the open_browser_page action
@@ -272,6 +280,13 @@ const ACTION_NAMES = {
   [ACTION_TYPES.TOGGLE_SITE_POPUPS]: () => t("actionName_toggle_site_popups", "当前站点弹窗拦截开/关"),
   [ACTION_TYPES.OPEN_TOP_SITES]: () => t("actionName_open_top_sites", "打开常用工作台站点"),
   [ACTION_TYPES.WAIT_FOR_NAVIGATION]: () => t("actionName_wait_for_navigation", "等待页面加载/导航完成"),
+  [ACTION_TYPES.COPY_ALL_TABS]: () => t("actionName_copy_all_tabs", "复制全部标签页清单"),
+  [ACTION_TYPES.PROMPT_INPUT]: () => t("actionName_prompt_input", "弹窗输入文本"),
+  [ACTION_TYPES.IF_OUTPUT_MATCHES]: () => t("actionName_if_output_matches", "条件：输出匹配则继续"),
+  [ACTION_TYPES.CLICK_ELEMENT]: () => t("actionName_click_element", "点击页面元素"),
+  [ACTION_TYPES.FILL_INPUT]: () => t("actionName_fill_input", "填充页面输入框"),
+  [ACTION_TYPES.EXTRACT_SELECTOR]: () => t("actionName_extract_selector", "提取指定元素文本"),
+  [ACTION_TYPES.INJECT_CSS]: () => t("actionName_inject_css", "注入/切换自定义 CSS"),
 };
 
 // Common extension action templates.
@@ -381,7 +396,16 @@ const ACTION_CATEGORY_LABELS = {
 // Action categories for grouped display (do not localize keys here)
 const ACTION_CATEGORIES = {
   execute_command: [ACTION_TYPES.EXECUTE_COMMAND],
-  flow: [ACTION_TYPES.IF_URL_MATCHES, ACTION_TYPES.IF_HAS_SELECTION, ACTION_TYPES.CONFIRM, ACTION_TYPES.RUN_CHAIN, ACTION_TYPES.WAIT, ACTION_TYPES.WAIT_FOR_NAVIGATION],
+  flow: [
+    ACTION_TYPES.IF_URL_MATCHES,
+    ACTION_TYPES.IF_HAS_SELECTION,
+    ACTION_TYPES.IF_OUTPUT_MATCHES,
+    ACTION_TYPES.PROMPT_INPUT,
+    ACTION_TYPES.CONFIRM,
+    ACTION_TYPES.RUN_CHAIN,
+    ACTION_TYPES.WAIT,
+    ACTION_TYPES.WAIT_FOR_NAVIGATION,
+  ],
   page_ops: [
     ACTION_TYPES.SCROLL_TO_TOP,
     ACTION_TYPES.SCROLL_TO_BOTTOM,
@@ -399,6 +423,9 @@ const ACTION_CATEGORIES = {
     ACTION_TYPES.FORWARD,
     ACTION_TYPES.PRINT_PAGE,
     ACTION_TYPES.OPEN_URL,
+    ACTION_TYPES.CLICK_ELEMENT,
+    ACTION_TYPES.FILL_INPUT,
+    ACTION_TYPES.INJECT_CSS,
   ],
   tab_mgmt: [
     ACTION_TYPES.NEW_TAB,
@@ -460,6 +487,8 @@ const ACTION_CATEGORIES = {
     ACTION_TYPES.AI_TRANSLATE,
     ACTION_TYPES.EXTRACT_ALL_LINKS,
     ACTION_TYPES.EXTRACT_ALL_IMAGES,
+    ACTION_TYPES.COPY_ALL_TABS,
+    ACTION_TYPES.EXTRACT_SELECTOR,
   ],
   advanced: [
     ACTION_TYPES.CLEAR_CACHE,
@@ -568,6 +597,7 @@ const ICONS = {
   codeDoc: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l-2 2 2 2"/><path d="M14 13l2 2-2 2"/>',
   image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
   cookie: '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="8.5" r="1.5"/><circle cx="15.5" cy="10" r="1"/><circle cx="11" cy="15" r="1.5"/>',
+  cursor: '<path d="M5 3l14 7-6 2-2 6-6-15z"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>',
 };
 
@@ -677,6 +707,13 @@ const ACTION_ICON_KEYS = {
   [ACTION_TYPES.TOGGLE_SITE_POPUPS]: "external",
   [ACTION_TYPES.OPEN_TOP_SITES]: "globe",
   [ACTION_TYPES.WAIT_FOR_NAVIGATION]: "clock",
+  [ACTION_TYPES.COPY_ALL_TABS]: "copy",
+  [ACTION_TYPES.PROMPT_INPUT]: "edit",
+  [ACTION_TYPES.IF_OUTPUT_MATCHES]: "branch",
+  [ACTION_TYPES.CLICK_ELEMENT]: "cursor",
+  [ACTION_TYPES.FILL_INPUT]: "edit",
+  [ACTION_TYPES.EXTRACT_SELECTOR]: "search",
+  [ACTION_TYPES.INJECT_CSS]: "code",
 };
 
 const CATEGORY_DEFAULT_ICON = {
@@ -1212,6 +1249,149 @@ const CHAIN_TEMPLATES = [
       { type: ACTION_TYPES.TOGGLE_KEEP_AWAKE, delay: 300 },
     ],
   },
+  {
+    key: "bossKey",
+    category: "workflow",
+    nameKey: "tmpl_bossKey",
+    fallback: "开会静音救急（老板键）",
+    descKey: "tmpl_bossKey_desc",
+    descFallback: "一键静音当前窗口所有标签页并最小化窗口，适合开会或临时离席",
+    icon: "bi-eye-slash",
+    build: () => [
+      { type: ACTION_TYPES.MUTE_ALL_TABS, delay: 0 },
+      { type: ACTION_TYPES.MINIMIZE_WINDOW, delay: 100 },
+    ],
+  },
+  {
+    key: "bilingualSplit",
+    category: "reading",
+    nameKey: "tmpl_bilingualSplit",
+    fallback: "外文页面对照阅读",
+    descKey: "tmpl_bilingualSplit_desc",
+    descFallback: "在新窗口复制当前标签页并自动打开页面翻译，方便中英文对照阅读",
+    icon: "bi-layout-split",
+    build: () => [
+      { type: ACTION_TYPES.DUPLICATE_TAB_TO_NEW_WINDOW, delay: 0 },
+      { type: ACTION_TYPES.WAIT_FOR_NAVIGATION, delay: 200, timeoutMs: 10000 },
+      { type: ACTION_TYPES.TRANSLATE_PAGE, delay: 100, targetLang: "auto" },
+    ],
+  },
+  {
+    key: "noteClipper",
+    category: "workflow",
+    nameKey: "tmpl_noteClipper",
+    fallback: "双链笔记摘录卡片",
+    descKey: "tmpl_noteClipper_desc",
+    descFallback: "将划选段落与来源标题、网址、日期排版为 Markdown 引用卡片写入剪贴板，并加入阅读清单",
+    icon: "bi-journal-bookmark",
+    build: () => [
+      { type: ACTION_TYPES.COPY_TEXT, delay: 0, text: "> {selection}\n\n— [{title}]({url}) ({date})" },
+      { type: ACTION_TYPES.READ_LATER, delay: 100 },
+    ],
+  },
+  {
+    key: "courseSpeedRead",
+    category: "reading",
+    nameKey: "tmpl_courseSpeedRead",
+    fallback: "网课 / 视频 1.5x 速看",
+    descKey: "tmpl_courseSpeedRead_desc",
+    descFallback: "确保视频开始播放、连续加速两次至 1.5x，并切换深色护眼模式",
+    icon: "bi-fast-forward-circle",
+    build: () => [
+      { type: ACTION_TYPES.MEDIA_PLAY, delay: 0 },
+      { type: ACTION_TYPES.MEDIA_SPEED_UP, delay: 150 },
+      { type: ACTION_TYPES.MEDIA_SPEED_UP, delay: 150 },
+      { type: ACTION_TYPES.TOGGLE_DARK_MODE, delay: 100 },
+    ],
+  },
+  {
+    key: "researchArchiveClean",
+    category: "tabs",
+    nameKey: "tmpl_researchArchiveClean",
+    fallback: "调研清场与批量书签归档",
+    descKey: "tmpl_researchArchiveClean_desc",
+    descFallback: "去重并将所有标签存入新建书签夹，二次确认后关闭其他标签页清爽收尾",
+    icon: "bi-archive",
+    build: () => [
+      { type: ACTION_TYPES.CLOSE_DUPLICATE_TABS, delay: 0 },
+      { type: ACTION_TYPES.BOOKMARK_ALL_TABS, delay: 200 },
+      { type: ACTION_TYPES.CONFIRM, delay: 200, text: t("tmpl_safeCloseOthers_ask", "确定要关闭其他所有标签页吗？") },
+      { type: ACTION_TYPES.CLOSE_OTHER_TABS, delay: 100 },
+    ],
+  },
+  {
+    key: "cleanPdfPrint",
+    category: "reading",
+    nameKey: "tmpl_cleanPdfPrint",
+    fallback: "网页纯净导出 PDF",
+    descKey: "tmpl_cleanPdfPrint_desc",
+    descFallback: "重置页面缩放并滚动回顶部，立刻调起浏览器打印 / 另存为 PDF 对话框",
+    icon: "bi-printer",
+    build: () => [
+      { type: ACTION_TYPES.ZOOM_RESET, delay: 0 },
+      { type: ACTION_TYPES.SCROLL_TO_TOP, delay: 150 },
+      { type: ACTION_TYPES.PRINT_PAGE, delay: 200 },
+    ],
+  },
+  {
+    key: "exportAllTabsMarkdown",
+    category: "tabs",
+    nameKey: "tmpl_exportAllTabsMarkdown",
+    fallback: "复制全部标签页为 Markdown",
+    descKey: "tmpl_exportAllTabsMarkdown_desc",
+    descFallback: "先关闭重复标签，再将当前窗口全部标签页按 Markdown 列表导出到剪贴板",
+    icon: "bi-list-check",
+    build: () => [
+      { type: ACTION_TYPES.CLOSE_DUPLICATE_TABS, delay: 0 },
+      { type: ACTION_TYPES.COPY_ALL_TABS, delay: 200, format: "markdown" },
+    ],
+  },
+  {
+    key: "promptMultiSearch",
+    category: "workflow",
+    nameKey: "tmpl_promptMultiSearch",
+    fallback: "弹窗输入多站并行搜索",
+    descKey: "tmpl_promptMultiSearch_desc",
+    descFallback: "弹出输入框接收关键词，自动在新标签同时打开 Google 与 GitHub 搜索结果",
+    icon: "bi-search-heart",
+    build: () => [
+      { type: ACTION_TYPES.PROMPT_INPUT, delay: 0, text: t("tmpl_promptMultiSearch_ask", "输入搜索关键词："), defaultValue: "" },
+      { type: ACTION_TYPES.OPEN_URL, delay: 150, url: "https://www.google.com/search?q={output}", openIn: "new" },
+      { type: ACTION_TYPES.OPEN_URL, delay: 150, url: "https://github.com/search?q={output}", openIn: "new" },
+    ],
+  },
+  {
+    key: "pageWatchMonitor",
+    category: "developer",
+    nameKey: "tmpl_pageWatchMonitor",
+    fallback: "页面状态刷新盯盘播报",
+    descKey: "tmpl_pageWatchMonitor_desc",
+    descFallback: "刷新等待页面加载并提取指定区域文本，命中关键词后自动语音播报提醒",
+    icon: "bi-broadcast",
+    build: () => [
+      { type: ACTION_TYPES.RELOAD_PAGE, delay: 0 },
+      { type: ACTION_TYPES.WAIT_FOR_NAVIGATION, delay: 200, timeoutMs: 12000 },
+      { type: ACTION_TYPES.EXTRACT_SELECTOR, delay: 200, selector: "main, article, body", noCopy: true },
+      { type: ACTION_TYPES.IF_OUTPUT_MATCHES, delay: 100, pattern: "available, in stock, 有货" },
+      { type: ACTION_TYPES.SPEAK_TEXT, delay: 100, text: "{title}: {output}", lang: "auto", rate: 1.0 },
+    ],
+  },
+  {
+    key: "zenReaderCss",
+    category: "reading",
+    nameKey: "tmpl_zenReaderCss",
+    fallback: "极简正文阅读样式（CSS 注入）",
+    descKey: "tmpl_zenReaderCss_desc",
+    descFallback: "注入自定义阅读样式隐藏侧边栏与页脚并加宽排版，再次运行可一键还原",
+    icon: "bi-magic",
+    build: () => [
+      {
+        type: ACTION_TYPES.INJECT_CSS,
+        delay: 0,
+        css: "aside, nav, footer, [class*='sidebar'], [id*='sidebar'] { display: none !important; }\nmain, article { max-width: 780px !important; margin-inline: auto !important; font-size: 18px !important; line-height: 1.75 !important; }",
+      },
+    ],
+  },
 ];
 
 // Generate grouped action options
@@ -1560,26 +1740,61 @@ function setupEventListeners() {
     });
   }
 
-  // Action picker list container click & keyboard delegation
+  // Action picker list container click & keyboard delegation (supports Add and Replace modes)
   const actionListContainer = document.getElementById("actionPickerListContainer");
+  const selectPickerAction = async (actionType) => {
+    if (!actionPickerTargetChainKey) return;
+    if (actionPickerReplaceIndex !== null) {
+      const idx = actionPickerReplaceIndex;
+      const key = actionPickerTargetChainKey;
+      actionPickerReplaceIndex = null;
+      const modalEl = document.getElementById("actionPickerModal");
+      if (modalEl && window.bootstrap) bootstrap.Modal.getInstance(modalEl)?.hide();
+      await updateActionType(key, idx, actionType);
+    } else {
+      await addActionToChain(actionPickerTargetChainKey, actionType);
+    }
+  };
   if (actionListContainer) {
     actionListContainer.addEventListener("click", (e) => {
       const item = e.target.closest(".action-picker-item");
-      if (item && item.dataset.actionType && actionPickerTargetChainKey) {
-        addActionToChain(actionPickerTargetChainKey, item.dataset.actionType);
+      if (item && item.dataset.actionType) {
+        selectPickerAction(item.dataset.actionType);
       }
     });
 
     actionListContainer.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         const item = e.target.closest(".action-picker-item");
-        if (item && item.dataset.actionType && actionPickerTargetChainKey) {
+        if (item && item.dataset.actionType) {
           e.preventDefault();
-          addActionToChain(actionPickerTargetChainKey, item.dataset.actionType);
+          selectPickerAction(item.dataset.actionType);
         }
       }
     });
   }
+  document.getElementById("actionPickerModal")?.addEventListener("hidden.bs.modal", () => {
+    actionPickerReplaceIndex = null;
+  });
+
+  // Run history modal triggers
+  document.getElementById("runHistoryBtn")?.addEventListener("click", () => {
+    openRunHistoryModal();
+  });
+  document.getElementById("clearRunHistoryBtn")?.addEventListener("click", async () => {
+    try {
+      await chrome.runtime.sendMessage({ action: "clearRunHistory" });
+      renderRunHistory([]);
+    } catch (e) {}
+  });
+  document.getElementById("runHistoryList")?.addEventListener("click", (e) => {
+    const rerunBtn = e.target.closest(".history-rerun-btn");
+    if (rerunBtn?.dataset.chainKey && currentConfig.chains?.[rerunBtn.dataset.chainKey]) {
+      const modalEl = document.getElementById("runHistoryModal");
+      if (modalEl && window.bootstrap) bootstrap.Modal.getInstance(modalEl)?.hide();
+      executeChain(rerunBtn.dataset.chainKey);
+    }
+  });
 
   // Export configuration as a JSON file
   const exportBtn = document.getElementById("exportBtn");
@@ -1889,6 +2104,53 @@ function setupEventListeners() {
       return;
     }
 
+    const editTileBtn = e.target.closest(".edit-tile-btn");
+    if (editTileBtn) {
+      const chainKey = editTileBtn.dataset.chainKey;
+      const actionIndex = parseInt(editTileBtn.dataset.actionIndex, 10);
+      openActionPicker(chainKey, actionIndex);
+      return;
+    }
+
+    const moveUpBtn = e.target.closest(".move-action-up-btn");
+    if (moveUpBtn) {
+      moveAction(moveUpBtn.dataset.chainKey, parseInt(moveUpBtn.dataset.actionIndex, 10), -1);
+      return;
+    }
+
+    const moveDownBtn = e.target.closest(".move-action-down-btn");
+    if (moveDownBtn) {
+      moveAction(moveDownBtn.dataset.chainKey, parseInt(moveDownBtn.dataset.actionIndex, 10), 1);
+      return;
+    }
+
+    const dupBtn = e.target.closest(".duplicate-action-btn");
+    if (dupBtn) {
+      duplicateAction(dupBtn.dataset.chainKey, parseInt(dupBtn.dataset.actionIndex, 10));
+      return;
+    }
+
+    const varChip = e.target.closest(".var-chip");
+    if (varChip) {
+      const targetField = varChip.closest(".var-field-group")?.querySelector("input[type='text'], textarea");
+      const token = varChip.dataset.var || "";
+      if (targetField && token) {
+        const start = targetField.selectionStart ?? targetField.value.length;
+        const end = targetField.selectionEnd ?? targetField.value.length;
+        targetField.value = targetField.value.slice(0, start) + token + targetField.value.slice(end);
+        targetField.focus();
+        targetField.setSelectionRange(start + token.length, start + token.length);
+        targetField.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      return;
+    }
+
+    const pickBtn = e.target.closest(".pick-element-btn");
+    if (pickBtn) {
+      pickElementForAction(pickBtn.dataset.chainKey, parseInt(pickBtn.dataset.actionIndex, 10), pickBtn);
+      return;
+    }
+
     const removeBtn = e.target.closest(".remove-action-btn");
     if (removeBtn) {
       const chainKey = removeBtn.dataset.chainKey;
@@ -2110,6 +2372,22 @@ function setupEventListeners() {
       saveConfig();
       return;
     }
+
+    if (target.matches(".copy-tabs-format-select")) {
+      const chainKey = target.dataset.chainKey;
+      const index = parseInt(target.dataset.actionIndex, 10);
+      currentConfig.chains[chainKey].actions[index].format = target.value;
+      saveConfig();
+      return;
+    }
+
+    if (target.matches(".condition-negate-check")) {
+      const chainKey = target.dataset.chainKey;
+      const index = parseInt(target.dataset.actionIndex, 10);
+      currentConfig.chains[chainKey].actions[index].negate = target.checked;
+      saveConfig();
+      return;
+    }
   });
 
   chainEditConfigEl.addEventListener("input", (e) => {
@@ -2195,6 +2473,54 @@ function setupEventListeners() {
       const index = parseInt(target.dataset.actionIndex, 10);
       const val = parseFloat(target.value);
       currentConfig.chains[chainKey].actions[index].rate = isNaN(val) ? 1.0 : Math.max(0.5, Math.min(2.0, val));
+      saveConfig();
+      return;
+    }
+
+    if (target.matches(".prompt-text-input")) {
+      const chainKey = target.dataset.chainKey;
+      const index = parseInt(target.dataset.actionIndex, 10);
+      currentConfig.chains[chainKey].actions[index].text = target.value;
+      saveConfig();
+      return;
+    }
+
+    if (target.matches(".prompt-default-input")) {
+      const chainKey = target.dataset.chainKey;
+      const index = parseInt(target.dataset.actionIndex, 10);
+      currentConfig.chains[chainKey].actions[index].defaultValue = target.value;
+      saveConfig();
+      return;
+    }
+
+    if (target.matches(".dom-selector-input")) {
+      const chainKey = target.dataset.chainKey;
+      const index = parseInt(target.dataset.actionIndex, 10);
+      currentConfig.chains[chainKey].actions[index].selector = target.value;
+      saveConfig();
+      return;
+    }
+
+    if (target.matches(".dom-textmatch-input")) {
+      const chainKey = target.dataset.chainKey;
+      const index = parseInt(target.dataset.actionIndex, 10);
+      currentConfig.chains[chainKey].actions[index].textMatch = target.value;
+      saveConfig();
+      return;
+    }
+
+    if (target.matches(".dom-fill-text-input")) {
+      const chainKey = target.dataset.chainKey;
+      const index = parseInt(target.dataset.actionIndex, 10);
+      currentConfig.chains[chainKey].actions[index].text = target.value;
+      saveConfig();
+      return;
+    }
+
+    if (target.matches(".dom-css-input")) {
+      const chainKey = target.dataset.chainKey;
+      const index = parseInt(target.dataset.actionIndex, 10);
+      currentConfig.chains[chainKey].actions[index].css = target.value;
       saveConfig();
       return;
     }
@@ -3020,7 +3346,9 @@ function renderChainEdit(chainKey) {
         <div class="d-flex align-items-center">
           <span class="drag-handle me-1" style="cursor: move;">⋮⋮</span>
           <span class="step-index" aria-hidden="true">${index + 1}</span>
-          ${actionTile(action.type, "edit-tile")}
+          <button type="button" class="edit-tile-btn" data-chain-key="${chainKey}" data-action-index="${index}" title="${t("actionPicker_replaceTitle", "点击更换动作")}" aria-label="${t("actionPicker_replaceTitle", "点击更换动作")}">
+            ${actionTile(action.type, "edit-tile")}
+          </button>
           <div class="flex-grow-1">
             <div class="action-row">
               <select class="form-select form-select-sm action-type-select" data-chain-key="${chainKey}" data-action-index="${index}" aria-label="${t("actions_title", "动作")}">
@@ -3032,9 +3360,20 @@ function renderChainEdit(chainKey) {
                   value="${delayVal}" data-chain-key="${chainKey}" data-action-index="${index}" aria-label="${t("label_delay", "延迟")}">
                 <span class="input-group-text">${t("label_ms", "ms")}</span>
               </div>
-              <button class="btn btn-outline-danger btn-sm remove-action-btn" data-chain-key="${chainKey}" data-action-index="${index}" title="${t("actions_remove", "删除动作")}" aria-label="${t("actions_remove", "删除动作")}">
-                <i class="bi bi-trash" aria-hidden="true"></i>
-              </button>
+              <div class="action-row-tools">
+                <button type="button" class="btn btn-outline-secondary btn-sm step-util-btn move-action-up-btn" data-chain-key="${chainKey}" data-action-index="${index}" ${index === 0 ? "disabled" : ""} title="${t("actions_moveUp", "上移")}" aria-label="${t("actions_moveUp", "上移")}">
+                  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm step-util-btn move-action-down-btn" data-chain-key="${chainKey}" data-action-index="${index}" ${index === chain.actions.length - 1 ? "disabled" : ""} title="${t("actions_moveDown", "下移")}" aria-label="${t("actions_moveDown", "下移")}">
+                  <i class="bi bi-arrow-down" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm step-util-btn duplicate-action-btn" data-chain-key="${chainKey}" data-action-index="${index}" title="${t("actions_duplicateStep", "复制此步")}" aria-label="${t("actions_duplicateStep", "复制此步")}">
+                  <i class="bi bi-copy" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn btn-outline-danger btn-sm step-util-btn remove-action-btn" data-chain-key="${chainKey}" data-action-index="${index}" title="${t("actions_remove", "删除动作")}" aria-label="${t("actions_remove", "删除动作")}">
+                  <i class="bi bi-trash" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
             ${generateActionSpecificControls(chainKey, index, action)}
           </div>
@@ -3066,6 +3405,13 @@ function renderChainEdit(chainKey) {
   setTimeout(() => {
     initializeSortableDragDrop();
   }, 100);
+}
+
+// Render clickable template variable chips for text/URL fields
+function renderVarChips() {
+  const vars = ["{output}", "{selection}", "{title}", "{url}", "{clipboard}", "{date}", "{time}"];
+  const tip = escapeHtmlAttr(t("hint_templateVars", "支持变量: {url} {title} {selection} {clipboard} {output} {date} {time}"));
+  return `<div class="var-chips" title="${tip}">${vars.map((v) => `<button type="button" class="var-chip" data-var="${v}">${v}</button>`).join("")}</div>`;
 }
 
 // Generate action-specific controls based on action type
@@ -3144,12 +3490,12 @@ function generateActionSpecificControls(chainKey, index, action) {
     return `
       <div class="mt-2">
         <div class="row g-2">
-          <div class="col-md-8">
+          <div class="col-md-8 var-field-group">
             <label class="form-label small">${t("label_url", "网址")}:</label>
             <input type="text" class="form-control form-control-sm open-url-input" placeholder="${t("placeholder_urlExample", "网址 (如: https://example.com)")}"
                    value="${action.url ? escapeHtmlAttr(action.url) : ""}"
                    data-chain-key="${chainKey}" data-action-index="${index}">
-            <div class="form-text small">${t("hint_templateVars", "支持变量: {url} {title} {selection} {clipboard} {output} {date} {time}")}</div>
+            ${renderVarChips()}
           </div>
           <div class="col-md-4">
             <label class="form-label small">${t("label_openIn", "打开方式")}:</label>
@@ -3163,31 +3509,31 @@ function generateActionSpecificControls(chainKey, index, action) {
     `;
   } else if (action.type === ACTION_TYPES.SHOW_NOTIFICATION) {
     return `
-      <div class="mt-2">
+      <div class="mt-2 var-field-group">
         <label class="form-label small">${t("label_notifyText", "通知内容")}:</label>
         <input type="text" class="form-control form-control-sm notify-text-input" placeholder="${t("placeholder_notifyText", "要显示的通知文字")}"
                value="${action.text ? escapeHtmlAttr(action.text) : ""}"
                data-chain-key="${chainKey}" data-action-index="${index}">
-        <div class="form-text small">${t("hint_templateVars", "支持变量: {url} {title} {selection} {clipboard} {output} {date} {time}")}</div>
+        ${renderVarChips()}
       </div>
     `;
   } else if (action.type === ACTION_TYPES.COPY_TEXT) {
     return `
-      <div class="mt-2">
+      <div class="mt-2 var-field-group">
         <label class="form-label small">${t("label_copyText", "复制内容")}:</label>
         <textarea class="form-control form-control-sm copy-text-input" rows="2" placeholder="${t("placeholder_copyText", "如 {title} — {url}")}"
                   data-chain-key="${chainKey}" data-action-index="${index}">${action.text ? escapeHtmlAttr(action.text) : ""}</textarea>
-        <div class="form-text small">${t("hint_templateVars", "支持变量: {url} {title} {selection} {clipboard} {output} {date} {time}")}</div>
+        ${renderVarChips()}
       </div>
     `;
   } else if (action.type === ACTION_TYPES.SPEAK_TEXT) {
     return `
       <div class="mt-2">
-        <div class="mb-2">
+        <div class="mb-2 var-field-group">
           <label class="form-label small">${t("label_speakText", "朗读内容")}:</label>
           <textarea class="form-control form-control-sm speak-text-input" rows="2" placeholder="${t("placeholder_speakText", "要朗读的文字，支持变量如: {title} 或 {output}")}"
                     data-chain-key="${chainKey}" data-action-index="${index}">${action.text ? escapeHtmlAttr(action.text) : ""}</textarea>
-          <div class="form-text small">${t("hint_templateVars", "支持变量: {url} {title} {selection} {clipboard} {output} {date} {time}")}</div>
+          ${renderVarChips()}
         </div>
         <div class="row g-2">
           <div class="col-md-6">
@@ -3341,6 +3687,156 @@ function generateActionSpecificControls(chainKey, index, action) {
           <label class="form-check-label small">${t("label_noCopy", "不自动复制到剪贴板（结果交给后续动作处理）")}</label>
         </div>
         <div class="form-text small">${t("hint_extractNoCopy", "模板里把多个提取结果合并后再复制时勾选，避免中间结果先占一次剪贴板并弹出误导的「已复制」。")}</div>
+      </div>
+    `;
+  } else if (action.type === ACTION_TYPES.COPY_ALL_TABS) {
+    return `
+      <div class="mt-2">
+        <div class="row g-2 align-items-center mb-2">
+          <div class="col-md-6">
+            <label class="form-label small">${t("label_copyTabsFormat", "输出格式")}:</label>
+            <select class="form-select form-select-sm copy-tabs-format-select" data-chain-key="${chainKey}" data-action-index="${index}">
+              <option value="markdown" ${(action.format || "markdown") === "markdown" ? "selected" : ""}>Markdown (- [title](url))</option>
+              <option value="urls" ${action.format === "urls" ? "selected" : ""}>URLs</option>
+              <option value="titles" ${action.format === "titles" ? "selected" : ""}>Title - URL</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input extract-nocopy-check" type="checkbox" data-chain-key="${chainKey}" data-action-index="${index}" ${action.noCopy ? "checked" : ""}>
+          <label class="form-check-label small">${t("label_noCopy", "不自动复制到剪贴板（结果交给后续动作处理）")}</label>
+        </div>
+      </div>
+    `;
+  } else if (action.type === ACTION_TYPES.PROMPT_INPUT) {
+    const otherChains = (currentConfig.chainOrder || Object.keys(currentConfig.chains)).filter((key) => currentConfig.chains[key] && key !== chainKey);
+    return `
+      <div class="mt-2">
+        <div class="row g-2 mb-2">
+          <div class="col-md-7 var-field-group">
+            <label class="form-label small">${t("label_promptText", "弹窗提示语")}:</label>
+            <input type="text" class="form-control form-control-sm prompt-text-input" placeholder="${t("placeholder_promptText", "如：请输入搜索关键词")}"
+                   value="${action.text ? escapeHtmlAttr(action.text) : ""}"
+                   data-chain-key="${chainKey}" data-action-index="${index}">
+          </div>
+          <div class="col-md-5">
+            <label class="form-label small">${t("label_promptDefault", "默认填入值 (可选)")}:</label>
+            <input type="text" class="form-control form-control-sm prompt-default-input" placeholder="{selection}"
+                   value="${action.defaultValue ? escapeHtmlAttr(action.defaultValue) : ""}"
+                   data-chain-key="${chainKey}" data-action-index="${index}">
+          </div>
+        </div>
+        <div class="row g-2">
+          <div class="col-md-7">
+            <div class="form-text small">${t("hint_promptInput", "运行时弹窗输入文本，结果存入 {{output}} 供后续步骤使用。")}</div>
+          </div>
+          <div class="col-md-5">
+            <label class="form-label small">${t("workflow_elseChain", "取消时分支 (可选)")}:</label>
+            <select class="form-select form-select-sm condition-else-select" data-chain-key="${chainKey}" data-action-index="${index}">
+              <option value="">${t("workflow_noElseChain", "（无 - 终止后续动作）")}</option>
+              ${otherChains.map((key) => `<option value="${key}" ${action.elseChainKey === key ? "selected" : ""}>${escapeHtmlAttr(displayNameOf(key))}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (action.type === ACTION_TYPES.IF_OUTPUT_MATCHES) {
+    const otherChains = (currentConfig.chainOrder || Object.keys(currentConfig.chains)).filter((key) => currentConfig.chains[key] && key !== chainKey);
+    return `
+      <div class="mt-2">
+        <div class="row g-2 mb-2">
+          <div class="col-md-7">
+            <label class="form-label small">${t("label_pattern", "匹配规则")}:</label>
+            <input type="text" class="form-control form-control-sm condition-pattern-input" placeholder="${t("placeholder_outputPattern", "关键词（逗号分隔）、* 通配或 /正则/")}"
+                   value="${action.pattern ? escapeHtmlAttr(action.pattern) : ""}"
+                   data-chain-key="${chainKey}" data-action-index="${index}">
+          </div>
+          <div class="col-md-5">
+            <label class="form-label small">${t("workflow_elseChain", "不满足时分支 (可选)")}:</label>
+            <select class="form-select form-select-sm condition-else-select" data-chain-key="${chainKey}" data-action-index="${index}">
+              <option value="">${t("workflow_noElseChain", "（无 - 终止后续动作）")}</option>
+              ${otherChains.map((key) => `<option value="${key}" ${action.elseChainKey === key ? "selected" : ""}>${escapeHtmlAttr(displayNameOf(key))}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input condition-negate-check" type="checkbox" data-chain-key="${chainKey}" data-action-index="${index}" ${action.negate ? "checked" : ""}>
+          <label class="form-check-label small">${t("label_negateMatch", "反向匹配（不包含时才继续）")}</label>
+        </div>
+      </div>
+    `;
+  } else if (action.type === ACTION_TYPES.CLICK_ELEMENT) {
+    return `
+      <div class="mt-2">
+        <div class="row g-2">
+          <div class="col-md-7">
+            <label class="form-label small">${t("label_cssSelector", "CSS 选择器")}:</label>
+            <div class="input-group input-group-sm">
+              <input type="text" class="form-control dom-selector-input" placeholder="#submit, .load-more"
+                     value="${action.selector ? escapeHtmlAttr(action.selector) : ""}"
+                     data-chain-key="${chainKey}" data-action-index="${index}">
+              <button type="button" class="btn btn-outline-secondary pick-element-btn" data-chain-key="${chainKey}" data-action-index="${index}" title="${t("btn_pickElement", "从网页点选")}">
+                <i class="bi bi-crosshair" aria-hidden="true"></i><span>${t("btn_pickElement", "点选")}</span>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <label class="form-label small">${t("label_buttonTextFallback", "按钮文字备选 (可选)")}:</label>
+            <input type="text" class="form-control form-control-sm dom-textmatch-input" placeholder="${t("placeholder_buttonText", "如：展开全文 / Next")}"
+                   value="${action.textMatch ? escapeHtmlAttr(action.textMatch) : ""}"
+                   data-chain-key="${chainKey}" data-action-index="${index}">
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (action.type === ACTION_TYPES.FILL_INPUT) {
+    return `
+      <div class="mt-2">
+        <div class="mb-2">
+          <label class="form-label small">${t("label_cssSelector", "CSS 选择器")}:</label>
+          <div class="input-group input-group-sm">
+            <input type="text" class="form-control dom-selector-input" placeholder="input[name='q'], textarea"
+                   value="${action.selector ? escapeHtmlAttr(action.selector) : ""}"
+                   data-chain-key="${chainKey}" data-action-index="${index}">
+            <button type="button" class="btn btn-outline-secondary pick-element-btn" data-chain-key="${chainKey}" data-action-index="${index}" title="${t("btn_pickElement", "从网页点选")}">
+              <i class="bi bi-crosshair" aria-hidden="true"></i><span>${t("btn_pickElement", "点选")}</span>
+            </button>
+          </div>
+        </div>
+        <div class="var-field-group">
+          <label class="form-label small">${t("label_fillValue", "填入内容")}:</label>
+          <textarea class="form-control form-control-sm dom-fill-text-input" rows="2" placeholder="${t("placeholder_fillValue", "支持模板变量，如 {clipboard} 或 {output}")}"
+                    data-chain-key="${chainKey}" data-action-index="${index}">${action.text ? escapeHtmlAttr(action.text) : ""}</textarea>
+          ${renderVarChips()}
+        </div>
+      </div>
+    `;
+  } else if (action.type === ACTION_TYPES.EXTRACT_SELECTOR) {
+    return `
+      <div class="mt-2">
+        <div class="mb-2">
+          <label class="form-label small">${t("label_cssSelector", "CSS 选择器")}:</label>
+          <div class="input-group input-group-sm">
+            <input type="text" class="form-control dom-selector-input" placeholder="article, .price, h1"
+                   value="${action.selector ? escapeHtmlAttr(action.selector) : ""}"
+                   data-chain-key="${chainKey}" data-action-index="${index}">
+            <button type="button" class="btn btn-outline-secondary pick-element-btn" data-chain-key="${chainKey}" data-action-index="${index}" title="${t("btn_pickElement", "从网页点选")}">
+              <i class="bi bi-crosshair" aria-hidden="true"></i><span>${t("btn_pickElement", "点选")}</span>
+            </button>
+          </div>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input extract-nocopy-check" type="checkbox" data-chain-key="${chainKey}" data-action-index="${index}" ${action.noCopy ? "checked" : ""}>
+          <label class="form-check-label small">${t("label_noCopy", "不自动复制到剪贴板（结果交给后续动作处理）")}</label>
+        </div>
+      </div>
+    `;
+  } else if (action.type === ACTION_TYPES.INJECT_CSS) {
+    return `
+      <div class="mt-2">
+        <label class="form-label small">${t("label_customCss", "自定义 CSS 样式（再次运行可切换移除）")}:</label>
+        <textarea class="form-control form-control-sm dom-css-input" rows="3" placeholder="aside, .ads { display: none !important; }"
+                  data-chain-key="${chainKey}" data-action-index="${index}">${action.css ? escapeHtmlAttr(action.css) : ""}</textarea>
       </div>
     `;
   } else if (action.type === ACTION_TYPES.OPEN_INCOGNITO_WINDOW) {
@@ -4201,11 +4697,19 @@ async function updateChainDescription(chainKey, newDescription) {
   await saveConfig();
 }
 
-// Open Action Picker Modal
-function openActionPicker(chainKey) {
+// Open Action Picker Modal (replaceIndex !== null switches to Replace Step mode)
+function openActionPicker(chainKey, replaceIndex = null) {
   actionPickerTargetChainKey = chainKey;
+  actionPickerReplaceIndex = Number.isInteger(replaceIndex) ? replaceIndex : null;
   currentActionPickerCategory = "all";
   actionPickerSearchQuery = "";
+
+  const titleEl = document.getElementById("actionPickerModalLabel");
+  if (titleEl) {
+    titleEl.textContent = actionPickerReplaceIndex !== null
+      ? t("actionPicker_replaceTitle", "更换动作")
+      : t("actionPicker_title", "添加动作");
+  }
 
   const searchInput = document.getElementById("actionPickerSearchInput");
   if (searchInput) {
@@ -4363,6 +4867,23 @@ async function addActionToChain(chainKey, actionType) {
     newAction.targetLang = "auto";
   } else if (actionType === ACTION_TYPES.SEARCH_SELECTION) {
     newAction.preferOutput = false;
+  } else if (actionType === ACTION_TYPES.COPY_ALL_TABS) {
+    newAction.format = "markdown";
+  } else if (actionType === ACTION_TYPES.PROMPT_INPUT) {
+    newAction.text = t("prompt_defaultText", "Enter value");
+    newAction.defaultValue = "";
+  } else if (actionType === ACTION_TYPES.IF_OUTPUT_MATCHES) {
+    newAction.pattern = "";
+  } else if (actionType === ACTION_TYPES.CLICK_ELEMENT) {
+    newAction.selector = "";
+    newAction.textMatch = "";
+  } else if (actionType === ACTION_TYPES.FILL_INPUT) {
+    newAction.selector = "";
+    newAction.text = "";
+  } else if (actionType === ACTION_TYPES.EXTRACT_SELECTOR) {
+    newAction.selector = "";
+  } else if (actionType === ACTION_TYPES.INJECT_CSS) {
+    newAction.css = "";
   }
 
   currentConfig.chains[chainKey].actions.push(newAction);
@@ -4499,6 +5020,21 @@ async function updateActionType(chainKey, actionIndex, newType) {
   if (newType === ACTION_TYPES.SEARCH_SELECTION) {
     if (action.preferOutput === undefined) action.preferOutput = false;
   }
+  if (newType === ACTION_TYPES.COPY_ALL_TABS) {
+    if (!action.format) action.format = "markdown";
+  }
+  if (newType === ACTION_TYPES.PROMPT_INPUT) {
+    if (!action.text) action.text = t("prompt_defaultText", "Enter value");
+  }
+  if (newType === ACTION_TYPES.IF_OUTPUT_MATCHES) {
+    if (!action.pattern) action.pattern = "";
+  }
+  if (newType === ACTION_TYPES.CLICK_ELEMENT || newType === ACTION_TYPES.FILL_INPUT || newType === ACTION_TYPES.EXTRACT_SELECTOR) {
+    if (!action.selector) action.selector = "";
+  }
+  if (newType === ACTION_TYPES.INJECT_CSS) {
+    if (!action.css) action.css = "";
+  }
 
   await saveConfig();
 
@@ -4506,6 +5042,125 @@ async function updateActionType(chainKey, actionIndex, newType) {
   if (editingChainId === chainKey) {
     renderChainEdit(chainKey);
   }
+}
+
+async function moveAction(chainKey, index, delta) {
+  const actions = currentConfig.chains?.[chainKey]?.actions;
+  if (!Array.isArray(actions)) return;
+  const targetIdx = index + delta;
+  if (targetIdx < 0 || targetIdx >= actions.length) return;
+  const [item] = actions.splice(index, 1);
+  actions.splice(targetIdx, 0, item);
+  await saveConfig();
+  if (editingChainId === chainKey) {
+    renderChainEdit(chainKey);
+  }
+}
+
+async function duplicateAction(chainKey, index) {
+  const actions = currentConfig.chains?.[chainKey]?.actions;
+  if (!Array.isArray(actions) || !actions[index]) return;
+  const clone = JSON.parse(JSON.stringify(actions[index]));
+  actions.splice(index + 1, 0, clone);
+  await saveConfig();
+  if (editingChainId === chainKey) {
+    renderChainEdit(chainKey);
+  }
+}
+
+async function pickElementForAction(chainKey, index, triggerBtn) {
+  const action = currentConfig.chains?.[chainKey]?.actions?.[index];
+  if (!action) return;
+  if (triggerBtn) triggerBtn.disabled = true;
+  try {
+    const win = await chrome.windows.getCurrent();
+    const res = await chrome.runtime.sendMessage({
+      action: "startElementPicker",
+      windowId: win && win.id,
+    });
+    if (res && res.reason === "noWebTab") {
+      showMessage(t("toast_noWebTarget", "没有可作用的网页：请先打开一个网页标签页再运行"), true);
+      return;
+    }
+    if (res && !res.cancelled && res.selector) {
+      action.selector = res.selector;
+      await saveConfig();
+      if (editingChainId === chainKey) {
+        renderChainEdit(chainKey);
+      }
+      showMessage(t("toast_selectorPicked", "已填入选择器：$1", res.selector));
+    }
+  } catch (e) {
+    showMessage(t("label_error", "错误"), true);
+  } finally {
+    if (triggerBtn) triggerBtn.disabled = false;
+  }
+}
+
+async function openRunHistoryModal() {
+  try {
+    const resp = await chrome.runtime.sendMessage({ action: "getRunHistory" });
+    renderRunHistory(resp?.history || []);
+  } catch (e) {
+    renderRunHistory([]);
+  }
+  const modalEl = document.getElementById("runHistoryModal");
+  if (modalEl && window.bootstrap) {
+    bootstrap.Modal.getOrCreateInstance(modalEl).show();
+  }
+}
+
+function renderRunHistory(history) {
+  const listEl = document.getElementById("runHistoryList");
+  const emptyEl = document.getElementById("runHistoryEmpty");
+  const clearBtn = document.getElementById("clearRunHistoryBtn");
+  if (!listEl || !emptyEl) return;
+
+  if (!Array.isArray(history) || history.length === 0) {
+    listEl.innerHTML = "";
+    emptyEl.classList.remove("d-none");
+    clearBtn?.classList.add("d-none");
+    return;
+  }
+
+  emptyEl.classList.add("d-none");
+  clearBtn?.classList.remove("d-none");
+
+  const statusLabel = (st) => {
+    if (st === "error") return t("history_status_error", "失败");
+    if (st === "cancelled") return t("history_status_cancelled", "已停止");
+    if (st === "stopped") return t("history_status_stopped", "提前中止");
+    return t("history_status_success", "完成");
+  };
+
+  listEl.innerHTML = history
+    .map((entry) => {
+      const timeStr = entry.ts ? new Date(entry.ts).toLocaleString() : "";
+      const durStr = t("label_msValue", "$1ms", String(entry.durationMs || 0));
+      const stepsStr = `${entry.stepsDone ?? 0}/${entry.totalSteps ?? 0}`;
+      const canRerun = !!(entry.chainKey && currentConfig.chains?.[entry.chainKey]);
+      const statusClass = ["success", "error", "cancelled", "stopped"].includes(entry.status) ? `is-${entry.status}` : "is-success";
+      return `
+        <div class="run-history-item">
+          <div class="run-history-info">
+            <div class="run-history-title-row">
+              <span class="run-history-name">${escapeHtmlAttr(entry.chainName || t("label_unknownChain", "未知动作链"))}</span>
+              <span class="run-status-pill ${statusClass}">${escapeHtmlAttr(statusLabel(entry.status))}</span>
+            </div>
+            <div class="run-history-meta">${escapeHtmlAttr(stepsStr)} · ${escapeHtmlAttr(durStr)} · ${escapeHtmlAttr(timeStr)}</div>
+            ${entry.lastError ? `<div class="run-history-err">${escapeHtmlAttr(entry.lastError)}</div>` : ""}
+          </div>
+          ${
+            canRerun
+              ? `<button type="button" class="btn btn-outline-primary btn-sm history-rerun-btn" data-chain-key="${escapeHtmlAttr(entry.chainKey)}">
+                   <i class="bi bi-play-fill me-1" aria-hidden="true"></i>${escapeHtmlAttr(t("card_exec", "运行"))}
+                 </button>`
+              : ""
+          }
+        </div>
+      `;
+    })
+    .join("");
 }
 
 // Update action delay

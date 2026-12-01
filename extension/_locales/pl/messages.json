@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Skróty dla przeglądarki: połącz 104+ akcji i uruchamiaj je skrótem, paskiem adresu, menu kontekstowym lub harmonogramem."
+    "message": "Skróty dla przeglądarki: połącz 111+ akcji i uruchamiaj je skrótem, paskiem adresu, menu kontekstowym lub harmonogramem."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "Otwórz ustawienia"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "Kopiuj listę wszystkich kart"
+  },
+  "actionName_prompt_input": {
+    "message": "Poproś o wpisanie tekstu"
+  },
+  "actionName_if_output_matches": {
+    "message": "Warunek: dane wyjściowe pasują"
+  },
+  "actionName_click_element": {
+    "message": "Kliknij element strony"
+  },
+  "actionName_fill_input": {
+    "message": "Wypełnij pole tekstowe"
+  },
+  "actionName_extract_selector": {
+    "message": "Wyodrębnij tekst selektora"
+  },
+  "actionName_inject_css": {
+    "message": "Przełącz własny CSS"
+  },
+  "tmpl_bossKey": {
+    "message": "Wycisz i zminimalizuj"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "Wycisza wszystkie karty w oknie i natychmiast je minimalizuje"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "Czytanie dwujęzyczne w nowym oknie"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "Duplikuje kartę w nowym oknie i tłumaczy ją do porównania"
+  },
+  "tmpl_noteClipper": {
+    "message": "Wycinek notatki Markdown"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "Kopiuje zaznaczenie ze źródłem jako cytat Markdown i zapisuje na liście do przeczytania"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "Tryb nauki wideo 1.5x"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "Odtwarza wideo, przyspiesza do 1.5x i włącza tryb ciemny"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "Dodaj karty do zakładek i zamknij resztę"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "Usuwa duplikaty, zapisuje karty w zakładkach i po potwierdzeniu zamyka pozostałe"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "Czysty wydruk / eksport do PDF"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "Resetuje powiększenie, przewija na górę i otwiera okno druku / PDF"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "Kopiuj wszystkie karty jako Markdown"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "Zamyka duplikaty i eksportuje wszystkie karty okna jako listę Markdown"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "Zapytanie i wyszukiwanie w wielu serwisach"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "Wpisz słowo kluczowe:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "Pyta o słowo kluczowe i otwiera wyszukiwanie w Google oraz GitHub w nowych kartach"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "Odśwież i monitoruj frazę na stronie"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "Odświeża, wyodrębnia tekst selektora i czyta powiadomienie po dopasowaniu"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "Minimalistyczny styl czytania (CSS)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "Wstrzykuje czysty CSS ukrywający paski boczne; uruchom ponownie, aby przywrócić"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "Zastąp akcję"
+  },
+  "actions_moveUp": {
+    "message": "Przesuń w górę"
+  },
+  "actions_moveDown": {
+    "message": "Przesuń w dół"
+  },
+  "actions_duplicateStep": {
+    "message": "Duplikuj krok"
+  },
+  "btn_pickElement": {
+    "message": "Wybierz"
+  },
+  "content_cssApplied": {
+    "message": "Zastosowano własny CSS"
+  },
+  "content_cssRemoved": {
+    "message": "Usunięto własny CSS"
+  },
+  "content_elementNotFound": {
+    "message": "Nie znaleziono elementu"
+  },
+  "content_invalidSelector": {
+    "message": "Nieprawidłowy selektor CSS"
+  },
+  "hint_promptInput": {
+    "message": "Pokazuje okno wpisu; wprowadzony tekst trafia do {{output}}."
+  },
+  "history_title": {
+    "message": "Historia uruchomień"
+  },
+  "history_subtitle": {
+    "message": "Ostatnie 20 uruchomień z krokami, czasem i błędami"
+  },
+  "history_empty": {
+    "message": "Brak historii uruchomień"
+  },
+  "history_clear": {
+    "message": "Wyczyść historię"
+  },
+  "history_status_success": {
+    "message": "Gotowe"
+  },
+  "history_status_error": {
+    "message": "Błąd"
+  },
+  "history_status_cancelled": {
+    "message": "Zatrzymano"
+  },
+  "history_status_stopped": {
+    "message": "Przerwano wcześniej"
+  },
+  "label_buttonTextFallback": {
+    "message": "Zapasowy tekst przycisku (opcjonalnie)"
+  },
+  "label_copyTabsFormat": {
+    "message": "Format wyjściowy"
+  },
+  "label_cssSelector": {
+    "message": "Selektor CSS"
+  },
+  "label_customCss": {
+    "message": "Własny CSS (uruchom ponownie, aby usunąć)"
+  },
+  "label_fillValue": {
+    "message": "Wartość do wpisania"
+  },
+  "label_negateMatch": {
+    "message": "Odwróć dopasowanie (kontynuuj, gdy NIE pasuje)"
+  },
+  "label_promptDefault": {
+    "message": "Wartość domyślna (opcjonalnie)"
+  },
+  "label_promptText": {
+    "message": "Treść pytania"
+  },
+  "picker_bannerHint": {
+    "message": "Kliknij element, aby wybrać · Esc anuluje"
+  },
+  "placeholder_buttonText": {
+    "message": "np. Pokaż więcej / Dalej"
+  },
+  "placeholder_fillValue": {
+    "message": "Obsługuje zmienne takie jak {clipboard} lub {output}"
+  },
+  "placeholder_outputPattern": {
+    "message": "Słowa kluczowe (po przecinku), * lub /regex/"
+  },
+  "placeholder_promptText": {
+    "message": "np. Wpisz słowo kluczowe"
+  },
+  "prompt_defaultText": {
+    "message": "Wpisz wartość"
+  },
+  "toast_selectorPicked": {
+    "message": "Wstawiono selektor: $1"
   }
 }

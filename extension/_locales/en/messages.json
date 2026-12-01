@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Shortcuts for your browser: chain 104+ actions and run them by hotkey, address bar, right-click, schedule, or URL match."
+    "message": "Shortcuts for your browser: chain 111+ actions and run them by hotkey, address bar, right-click, schedule, or URL match."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "Open settings"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "Copy all tabs list"
+  },
+  "actionName_prompt_input": {
+    "message": "Prompt for input"
+  },
+  "actionName_if_output_matches": {
+    "message": "Condition: Output matches"
+  },
+  "actionName_click_element": {
+    "message": "Click page element"
+  },
+  "actionName_fill_input": {
+    "message": "Fill input field"
+  },
+  "actionName_extract_selector": {
+    "message": "Extract selector text"
+  },
+  "actionName_inject_css": {
+    "message": "Toggle custom CSS"
+  },
+  "tmpl_bossKey": {
+    "message": "Meeting Mute & Hide (Boss Key)"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "Mute all tabs in the current window and minimize it immediately"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "Side-by-Side Translation"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "Duplicate the current tab in a new window and translate it for side-by-side reading"
+  },
+  "tmpl_noteClipper": {
+    "message": "Markdown Note Clipper"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "Format selected text, source title, URL, and date as a Markdown quote and save to Reading List"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "Video 1.5x Study Mode"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "Start playing video, speed up twice to 1.5x, and toggle dark mode for eye comfort"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "Bookmark All & Clean Other Tabs"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "Deduplicate tabs, bookmark all tabs into a folder, confirm, and close other tabs"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "Clean Page Print / PDF"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "Reset page zoom, scroll back to the top, and open the browser print / Save as PDF dialog"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "Copy All Tabs as Markdown"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "Close duplicate tabs and export all open tabs in the window as a Markdown list"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "Prompt & Multi-Site Search"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "Enter search keyword:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "Prompt for a keyword at runtime and open Google and GitHub searches in new tabs"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "Reload & Watch Page Keyword"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "Reload, wait for load, extract a selector, check if a keyword matches, and speak an alert"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "Zen Reader Style (CSS Toggle)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "Inject clean reading CSS to hide sidebars and widen main content; run again to restore"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "Replace Action"
+  },
+  "actions_moveUp": {
+    "message": "Move up"
+  },
+  "actions_moveDown": {
+    "message": "Move down"
+  },
+  "actions_duplicateStep": {
+    "message": "Duplicate step"
+  },
+  "btn_pickElement": {
+    "message": "Pick"
+  },
+  "content_cssApplied": {
+    "message": "Custom CSS applied"
+  },
+  "content_cssRemoved": {
+    "message": "Custom CSS removed"
+  },
+  "content_elementNotFound": {
+    "message": "Element not found"
+  },
+  "content_invalidSelector": {
+    "message": "Invalid CSS selector"
+  },
+  "hint_promptInput": {
+    "message": "Shows an input box when run; the entered text becomes {{output}} for following steps."
+  },
+  "history_title": {
+    "message": "Run History"
+  },
+  "history_subtitle": {
+    "message": "Recent 20 chain runs with step counts, duration, and errors"
+  },
+  "history_empty": {
+    "message": "No run history yet"
+  },
+  "history_clear": {
+    "message": "Clear History"
+  },
+  "history_status_success": {
+    "message": "Done"
+  },
+  "history_status_error": {
+    "message": "Failed"
+  },
+  "history_status_cancelled": {
+    "message": "Stopped"
+  },
+  "history_status_stopped": {
+    "message": "Stopped early"
+  },
+  "label_buttonTextFallback": {
+    "message": "Button text fallback (optional)"
+  },
+  "label_copyTabsFormat": {
+    "message": "Output format"
+  },
+  "label_cssSelector": {
+    "message": "CSS selector"
+  },
+  "label_customCss": {
+    "message": "Custom CSS (run again to remove)"
+  },
+  "label_fillValue": {
+    "message": "Value to fill"
+  },
+  "label_negateMatch": {
+    "message": "Invert match (continue only when NOT matched)"
+  },
+  "label_promptDefault": {
+    "message": "Default value (optional)"
+  },
+  "label_promptText": {
+    "message": "Prompt message"
+  },
+  "picker_bannerHint": {
+    "message": "Click an element to select · Esc to cancel"
+  },
+  "placeholder_buttonText": {
+    "message": "e.g. Load more / Next"
+  },
+  "placeholder_fillValue": {
+    "message": "Supports template vars like {clipboard} or {output}"
+  },
+  "placeholder_outputPattern": {
+    "message": "Keywords (comma-separated), * wildcard, or /regex/"
+  },
+  "placeholder_promptText": {
+    "message": "e.g. Enter search keyword"
+  },
+  "prompt_defaultText": {
+    "message": "Enter value"
+  },
+  "toast_selectorPicked": {
+    "message": "Selector filled: $1"
   }
 }

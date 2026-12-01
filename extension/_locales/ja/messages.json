@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "ブラウザ用のショートカット。104+種類のアクションを連鎖させ、ホットキー、アドレスバー、右クリック、スケジュール、URLマッチで実行できます。"
+    "message": "ブラウザ用のショートカット。111+種類のアクションを連鎖させ、ホットキー、アドレスバー、右クリック、スケジュール、URLマッチで実行できます。"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "設定を開く"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "全タブの一覧をコピー"
+  },
+  "actionName_prompt_input": {
+    "message": "ダイアログでテキスト入力"
+  },
+  "actionName_if_output_matches": {
+    "message": "条件：出力が一致したら続行"
+  },
+  "actionName_click_element": {
+    "message": "ページ要素をクリック"
+  },
+  "actionName_fill_input": {
+    "message": "入力欄に値を入力"
+  },
+  "actionName_extract_selector": {
+    "message": "指定要素のテキストを抽出"
+  },
+  "actionName_inject_css": {
+    "message": "カスタム CSS を切り替え"
+  },
+  "tmpl_bossKey": {
+    "message": "会議ミュート＆最小化（ボスキー）"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "現在のウィンドウの全タブをミュートして即座に最小化します"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "原文＆翻訳の並べて表示"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "現在のタブを新しいウィンドウに複製し、翻訳を開いて並べて読めます"
+  },
+  "tmpl_noteClipper": {
+    "message": "Markdown 引用ノートクリップ"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "選択テキスト・タイトル・URL・日付を Markdown 引用としてコピーし、リーディングリストへ追加"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "動画 1.5倍速＋ダーク学習モード"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "動画を再生して 1.5 倍速に上げ、目に優しいダークモードに切り替えます"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "全タブをブックマークして他を閉じる"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "重複を閉じて全タブをブックマーク保存し、確認後に他のタブをすべて閉じます"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "ページをリセットして PDF 印刷"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "ズームをリセットして先頭へ戻り、印刷／PDF保存ダイアログを開きます"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "全タブを Markdown でコピー"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "重複タブを閉じてから、ウィンドウ内の全タブを Markdown リストとしてコピーします"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "キーワード入力で複数サイト同時検索"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "検索キーワードを入力："
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "実行時にキーワードを入力し、Google と GitHub の検索結果を新しいタブで同時に開きます"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "リロード＆要素監視の音声通知"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "再読み込み後に要素を抽出し、キーワード一致時に音声で通知します"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "禅リーダー表示（CSS トグル）"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "サイドバーやフッターを隠して本文を読みやすく整形（再実行で元に戻せます）"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "アクションを変更"
+  },
+  "actions_moveUp": {
+    "message": "上へ移動"
+  },
+  "actions_moveDown": {
+    "message": "下へ移動"
+  },
+  "actions_duplicateStep": {
+    "message": "ステップを複製"
+  },
+  "btn_pickElement": {
+    "message": "選択"
+  },
+  "content_cssApplied": {
+    "message": "カスタム CSS を適用しました"
+  },
+  "content_cssRemoved": {
+    "message": "カスタム CSS を解除しました"
+  },
+  "content_elementNotFound": {
+    "message": "一致する要素が見つかりません"
+  },
+  "content_invalidSelector": {
+    "message": "無効な CSS セレクタです"
+  },
+  "hint_promptInput": {
+    "message": "実行時に入力ボックスを表示し、入力値を後続ステップ用の {{output}} に格納します。"
+  },
+  "history_title": {
+    "message": "実行履歴"
+  },
+  "history_subtitle": {
+    "message": "直近 20 件の実行結果・所要時間・エラー詳細を表示"
+  },
+  "history_empty": {
+    "message": "実行履歴はまだありません"
+  },
+  "history_clear": {
+    "message": "履歴を消去"
+  },
+  "history_status_success": {
+    "message": "完了"
+  },
+  "history_status_error": {
+    "message": "失敗"
+  },
+  "history_status_cancelled": {
+    "message": "停止"
+  },
+  "history_status_stopped": {
+    "message": "条件停止"
+  },
+  "label_buttonTextFallback": {
+    "message": "ボタン文言フォールバック (任意)"
+  },
+  "label_copyTabsFormat": {
+    "message": "出力形式"
+  },
+  "label_cssSelector": {
+    "message": "CSS セレクタ"
+  },
+  "label_customCss": {
+    "message": "カスタム CSS（再実行で解除）"
+  },
+  "label_fillValue": {
+    "message": "入力する値"
+  },
+  "label_negateMatch": {
+    "message": "一致反転（一致しない場合のみ続行）"
+  },
+  "label_promptDefault": {
+    "message": "初期値 (任意)"
+  },
+  "label_promptText": {
+    "message": "入力プロンプト"
+  },
+  "picker_bannerHint": {
+    "message": "要素をクリックして選択 · Esc でキャンセル"
+  },
+  "placeholder_buttonText": {
+    "message": "例：もっと見る / Next"
+  },
+  "placeholder_fillValue": {
+    "message": "{clipboard} や {output} などの変数に対応"
+  },
+  "placeholder_outputPattern": {
+    "message": "キーワード (カンマ区切り)、*、または /正規表現/"
+  },
+  "placeholder_promptText": {
+    "message": "例：検索キーワードを入力"
+  },
+  "prompt_defaultText": {
+    "message": "値を入力"
+  },
+  "toast_selectorPicked": {
+    "message": "セレクタを設定しました：$1"
   }
 }

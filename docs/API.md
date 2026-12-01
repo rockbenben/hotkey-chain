@@ -129,6 +129,8 @@
 
 - `if_url_matches` - 网址匹配 `pattern`（支持 `*` 通配/子串，逗号分隔多规则）则继续，否则停止或跳转至 `elseChainKey` 备用链
 - `if_has_selection` - 页面有选中文字则继续，并将选中文本作为 `{{output}}` 传递给下游；否则停止或跳转至 `elseChainKey` 备用链
+- `if_output_matches` - 校验上一步 `{{output}}` 是否命中关键词、通配符或 `/regex/`（支持 `negate` 取反），否则停止或跳转至 `elseChainKey`
+- `prompt_input` - 在页面弹窗输入临时文本并写入 `{{output}}`（取消则停止或跳转 `elseChainKey`）
 - `confirm` - 在页面上弹出询问框，用户点「继续」才执行后续动作，点「取消」停止本链或跳转至 `elseChainKey`（`text` 字段支持模板变量）。无法注入内容脚本的页面（`chrome://`、应用商店）视为取消
 - `run_chain` - 运行另一条链（`chainKey` 字段；支持 `passOutput` 决定是否传递上下文输出数据；防循环、嵌套深度上限 20）
 - `wait` - 等待指定毫秒延迟
@@ -162,6 +164,9 @@
 - `go_forward` - 前进
 - `print_page` - 打印页面
 - `open_url` - 打开指定网址（`url` 字段；`openIn` 字段可选 `new`/`current`，默认新标签页）
+- `click_element` - 按 CSS 选择器（或按钮可见文字备选）滚动并点击页面元素
+- `fill_input` - 向指定 CSS 选择器对应的输入框 / `contentEditable` 填充文本（支持模板变量，兼容 React/Vue 受控组件事件）
+- `inject_css` - 向当前网页注入或再次运行移除自定义 CSS 样式（按链 ID 切换开关）
 
 ### 标签管理
 
@@ -229,8 +234,10 @@
 - `copy_page_html` - 复制当前页面的完整 HTML 源码
 - `copy_text` - 按自定义格式复制文字（`text` 字段支持模板变量，留空则复制 `{title}` 换行 `{url}`）
 - `copy_selected_text` - 复制选中文字
+- `copy_all_tabs` - 将当前窗口所有标签页按 Markdown 列表、纯网址或「标题 - 网址」格式复制并输出
 - `extract_all_links` - 解析并提取当前网页内的全部超链接清单
 - `extract_all_images` - 解析并提取当前网页内的全部图片 URL 清单
+- `extract_selector` - 按 CSS 选择器精准提取页面指定元素文本内容（支持 `noCopy` 仅传给下游）
 - `search_selection` - 用浏览器**默认搜索引擎**搜索选中文字（支持配置 `preferOutput` 优先搜索上一步输出）
 - `bookmark_page` - 添加书签（自动跳过已收藏的页面，避免重复）
 - `read_later` - 加入 Chrome 阅读清单（需 Chrome 120+，自动检测降级提示）
@@ -375,7 +382,7 @@
 
 ## 🧰 动作链模板库
 
-选项页「从模板新建」与侧边栏「精选模板」提供 31 个开箱即用的现代化自动化动作链，支持按分类筛选（AI 智能、标签与内存、阅读与视听、网页与开发、隐私与清理、日常工作流）与关键词即时检索。所有模板均支持免添加一键「试跑」，并可通过地址栏（omnibox `hc`）直接搜寻执行。其中两款以双链成对下发，用来演示流水线编排（`nextChainKey`）与条件分支（`elseChainKey`）：
+选项页「从模板新建」与侧边栏「精选模板」提供 41 个开箱即用的现代化自动化动作链，支持按分类筛选（AI 智能、标签与内存、阅读与视听、网页与开发、隐私与清理、日常工作流）与关键词即时检索。所有模板均支持免添加一键「试跑」，并可通过地址栏（omnibox `hc`）直接搜寻执行。其中两款以双链成对下发，用来演示流水线编排（`nextChainKey`）与条件分支（`elseChainKey`）：
 
 | 模板 | 分类 | 动作序列 | 说明 |
 | --- | --- | --- | --- |
@@ -410,6 +417,16 @@
 | **划词即搜（条件分支）** | 日常工作流 | `if_has_selection`（`elseChainKey`） → `search_selection`（`preferOutput`） ⇢ 伴侣链 `show_notification` | 有选中就搜索；没有则由第二条链提示先划词（条件分支示例） |
 | **整页存档并打开下载目录** | 日常工作流 | `save_page_mhtml` → `show_downloads_folder` | 整页打包成单个 .mhtml 存档 ➔ 立刻打开下载目录 |
 | **专注 30 秒防休眠** | 日常工作流 | `toggle_keep_awake` → `wait`（30s） → `toggle_keep_awake` | 计时期间防休眠，到点自动关闭（开关动作自带通知） |
+| **开会静音救急（老板键）** | 日常工作流 | `mute_all_tabs` → `minimize_window` | 静音当前窗口全部标签并最小化窗口 |
+| **外文页面对照阅读** | 阅读与视听 | `duplicate_tab_to_new_window` → `wait_for_navigation` → `translate_page` | 新窗口复制标签并打开翻译对照阅读 |
+| **双链笔记摘录卡片** | 日常工作流 | `copy_text` → `read_later` | 划选段落与来源排版写入剪贴板并加入阅读清单 |
+| **网课 / 视频 1.5x 速看** | 阅读与视听 | `media_play` → `media_speed_up` → `media_speed_up` → `toggle_dark_mode` | 播放并加速至 1.5x，切换深色护眼 |
+| **调研清场与批量书签归档** | 标签与内存 | `close_duplicate_tabs` → `bookmark_all_tabs` → `confirm` → `close_other_tabs` | 去重并将所有标签存书签夹，确认后关闭其他标签 |
+| **网页纯净导出 PDF** | 阅读与视听 | `zoom_reset` → `scroll_to_top` → `print_page` | 重置缩放回顶部并调起打印 / PDF |
+| **复制全部标签页为 Markdown** | 标签与内存 | `close_duplicate_tabs` → `copy_all_tabs` | 去重后将当前窗口全部标签导出为 Markdown 列表 |
+| **弹窗输入多站并行搜索** | 日常工作流 | `prompt_input` → `open_url` → `open_url` | 弹窗输入关键词，同时打开 Google 与 GitHub 搜索 |
+| **页面状态刷新盯盘播报** | 网页与开发 | `reload_page` → `wait_for_navigation` → `extract_selector` → `if_output_matches` → `speak_text` | 刷新提取指定区域，命中关键词后语音播报 |
+| **极简正文阅读样式（CSS 注入）** | 阅读与视听 | `inject_css` | 注入极简阅读样式（隐藏侧栏页脚），再次运行还原 |
 
 ## 🌍 国际化
 

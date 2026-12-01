@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "اختصارات لمتصفحك: اربط 104+ إجراءً ونفّذها عبر مفتاح اختصار أو شريط العنوان أو النقر بالزر الأيمن أو الجدولة أو مطابقة عنوان URL."
+    "message": "اختصارات لمتصفحك: اربط 111+ إجراءً ونفّذها عبر مفتاح اختصار أو شريط العنوان أو النقر بالزر الأيمن أو الجدولة أو مطابقة عنوان URL."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "فتح الإعدادات"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "نسخ قائمة كل علامات التبويب"
+  },
+  "actionName_prompt_input": {
+    "message": "طلب إدخال نص"
+  },
+  "actionName_if_output_matches": {
+    "message": "شرط: تطابق المخرجات"
+  },
+  "actionName_click_element": {
+    "message": "النقر على عنصر الصفحة"
+  },
+  "actionName_fill_input": {
+    "message": "ملء حقل الإدخال"
+  },
+  "actionName_extract_selector": {
+    "message": "استخراج نص المحدد"
+  },
+  "actionName_inject_css": {
+    "message": "تبديل CSS المخصص"
+  },
+  "tmpl_bossKey": {
+    "message": "كتم الصوت وإخفاء النافذة للاجتماعات"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "كتم صوت جميع علامات التبويب في النافذة الحالية وتصغيرها فوراً"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "قراءة متوازية مع الترجمة"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "تكرار علامة التبويب في نافذة جديدة وترجمتها للقراءة المتوازية"
+  },
+  "tmpl_noteClipper": {
+    "message": "قصاصة ملاحظات ماركداون"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "نسخ النص المحدد مع العنوان والرابط والتاريخ بصيغة ماركداون وإضافته لقائمة القراءة"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "وضع دراسة الفيديو بسرعة 1.5x"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "تشغيل الفيديو وتسريعه إلى 1.5x وتفعيل الوضع الداكن"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "حفظ جميع علامات التبويب وإغلاق البقية"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "إزالة التكرار وحفظ كل التبويبات في مجلد إشارات مرجعية ثم إغلاق البقية بعد التأكيد"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "طباعة / تصدير PDF نظيف"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "إعادة ضبط التكبير والتمرير للأعلى وفتح نافذة الطباعة / PDF"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "نسخ جميع التبويبات بصيغة ماركداون"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "إغلاق المكرر وتصدير جميع التبويبات في النافذة كقائمة ماركداون"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "إدخال كلمة والبحث في عدة مواقع"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "أدخل كلمة البحث:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "يطلب كلمة بحث ويفتح نتائج Google و GitHub في علامات تبويب جديدة"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "إعادة التحميل ومراقبة الكلمات المفتاحية"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "إعادة التحميل واستخراج النص من المحدد والتنبيه الصوتي عند تطابق الكلمة"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "نمط القراءة البسيط (CSS)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "حقن CSS لإخفاء الأشرطة الجانبية وتوسيع المحتوى؛ شغله مجدداً للإلغاء"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "استبدال الإجراء"
+  },
+  "actions_moveUp": {
+    "message": "تحريك لأعلى"
+  },
+  "actions_moveDown": {
+    "message": "تحريك لأسفل"
+  },
+  "actions_duplicateStep": {
+    "message": "تكرار الخطوة"
+  },
+  "btn_pickElement": {
+    "message": "اختر"
+  },
+  "content_cssApplied": {
+    "message": "تم تطبيق CSS المخصص"
+  },
+  "content_cssRemoved": {
+    "message": "تمت إزالة CSS المخصص"
+  },
+  "content_elementNotFound": {
+    "message": "لم يتم العثور على العنصر"
+  },
+  "content_invalidSelector": {
+    "message": "محدد CSS غير صالح"
+  },
+  "hint_promptInput": {
+    "message": "يعرض مربع إدخال عند التشغيل؛ ويُحفظ النص في {{output}} للخطوات التالية."
+  },
+  "history_title": {
+    "message": "سجل التشغيل"
+  },
+  "history_subtitle": {
+    "message": "آخر 20 عملية تشغيل مع عدد الخطوات والمدة والأخطاء"
+  },
+  "history_empty": {
+    "message": "لا يوجد سجل تشغيل بعد"
+  },
+  "history_clear": {
+    "message": "مسح السجل"
+  },
+  "history_status_success": {
+    "message": "تم"
+  },
+  "history_status_error": {
+    "message": "فشل"
+  },
+  "history_status_cancelled": {
+    "message": "متوقف"
+  },
+  "history_status_stopped": {
+    "message": "توقف مبكراً"
+  },
+  "label_buttonTextFallback": {
+    "message": "نص الزر البديل (اختياري)"
+  },
+  "label_copyTabsFormat": {
+    "message": "تنسيق الإخراج"
+  },
+  "label_cssSelector": {
+    "message": "محدد CSS"
+  },
+  "label_customCss": {
+    "message": "CSS مخصص (أعد التشغيل للإزالة)"
+  },
+  "label_fillValue": {
+    "message": "القيمة المراد إدخالها"
+  },
+  "label_negateMatch": {
+    "message": "عكس التطابق (المتابعة عند عدم التطابق فقط)"
+  },
+  "label_promptDefault": {
+    "message": "القيمة الافتراضية (اختياري)"
+  },
+  "label_promptText": {
+    "message": "نص رسالة الإدخال"
+  },
+  "picker_bannerHint": {
+    "message": "انقر على عنصر للتحديد · Esc للإلغاء"
+  },
+  "placeholder_buttonText": {
+    "message": "مثال: عرض المزيد / التالي"
+  },
+  "placeholder_fillValue": {
+    "message": "يدعم متغيرات القالب مثل {clipboard} أو {output}"
+  },
+  "placeholder_outputPattern": {
+    "message": "كلمات مفتاحية (بفاصلة)، * أو /تعبير نمطي/"
+  },
+  "placeholder_promptText": {
+    "message": "مثال: أدخل كلمة البحث"
+  },
+  "prompt_defaultText": {
+    "message": "أدخل القيمة"
+  },
+  "toast_selectorPicked": {
+    "message": "تم تعبئة المحدد: $1"
   }
 }

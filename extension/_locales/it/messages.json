@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Scorciatoie per il browser: concatena 104+ azioni ed eseguile con scorciatoia, barra indirizzi, clic destro o pianificazione."
+    "message": "Scorciatoie per il browser: concatena 111+ azioni ed eseguile con scorciatoia, barra indirizzi, clic destro o pianificazione."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "Apri impostazioni"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "Copia elenco di tutte le schede"
+  },
+  "actionName_prompt_input": {
+    "message": "Richiedi input di testo"
+  },
+  "actionName_if_output_matches": {
+    "message": "Condizione: output corrispondente"
+  },
+  "actionName_click_element": {
+    "message": "Fai clic sull'elemento"
+  },
+  "actionName_fill_input": {
+    "message": "Compila campo di input"
+  },
+  "actionName_extract_selector": {
+    "message": "Estrai testo dal selettore"
+  },
+  "actionName_inject_css": {
+    "message": "Attiva/disattiva CSS personalizzato"
+  },
+  "tmpl_bossKey": {
+    "message": "Silenzia e riduci a icona"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "Silenzia tutte le schede nella finestra corrente e la riduce a icona"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "Lettura bilingue affiancata"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "Duplica la scheda in una nuova finestra e la traduce per la lettura affiancata"
+  },
+  "tmpl_noteClipper": {
+    "message": "Ritaglio nota Markdown"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "Copia la selezione con titolo, URL e data in Markdown e la salva nell'elenco lettura"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "Modalità studio video 1.5x"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "Avvia il video, accelera a 1.5x e attiva la modalità scura"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "Salva tutte nei segnalibri e pulisci"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "Rimuove i duplicati, salva le schede nei segnalibri e chiude le altre dopo conferma"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "Stampa / Esporta PDF pulito"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "Ripristina lo zoom, scorre in alto e apre la finestra di stampa / PDF"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "Copia tutte le schede in Markdown"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "Chiude i duplicati ed esporta tutte le schede della finestra come elenco Markdown"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "Input e ricerca multi-sito"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "Inserisci parola chiave:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "Chiede una parola chiave e apre le ricerche su Google e GitHub in nuove schede"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "Ricarica e monitora parola chiave"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "Ricarica, estrae un selettore e legge un avviso se la parola chiave corrisponde"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "Stile lettura essenziale (CSS)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "Inietta CSS per nascondere le barre laterali e allargare il testo; riesegui per ripristinare"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "Sostituisci azione"
+  },
+  "actions_moveUp": {
+    "message": "Sposta su"
+  },
+  "actions_moveDown": {
+    "message": "Sposta giù"
+  },
+  "actions_duplicateStep": {
+    "message": "Duplica passaggio"
+  },
+  "btn_pickElement": {
+    "message": "Seleziona"
+  },
+  "content_cssApplied": {
+    "message": "CSS personalizzato applicato"
+  },
+  "content_cssRemoved": {
+    "message": "CSS personalizzato rimosso"
+  },
+  "content_elementNotFound": {
+    "message": "Elemento non trovato"
+  },
+  "content_invalidSelector": {
+    "message": "Selettore CSS non valido"
+  },
+  "hint_promptInput": {
+    "message": "Mostra una casella di input; il testo diventa {{output}} per i passaggi successivi."
+  },
+  "history_title": {
+    "message": "Cronologia esecuzioni"
+  },
+  "history_subtitle": {
+    "message": "Ultime 20 esecuzioni con passaggi, durata ed errori"
+  },
+  "history_empty": {
+    "message": "Nessuna esecuzione registrata"
+  },
+  "history_clear": {
+    "message": "Cancella cronologia"
+  },
+  "history_status_success": {
+    "message": "Completato"
+  },
+  "history_status_error": {
+    "message": "Errore"
+  },
+  "history_status_cancelled": {
+    "message": "Interrotto"
+  },
+  "history_status_stopped": {
+    "message": "Interrotto prima"
+  },
+  "label_buttonTextFallback": {
+    "message": "Testo pulsante alternativo (opzionale)"
+  },
+  "label_copyTabsFormat": {
+    "message": "Formato di output"
+  },
+  "label_cssSelector": {
+    "message": "Selettore CSS"
+  },
+  "label_customCss": {
+    "message": "CSS personalizzato (riesegui per rimuovere)"
+  },
+  "label_fillValue": {
+    "message": "Valore da inserire"
+  },
+  "label_negateMatch": {
+    "message": "Inverti corrispondenza (continua se NON corrisponde)"
+  },
+  "label_promptDefault": {
+    "message": "Valore predefinito (opzionale)"
+  },
+  "label_promptText": {
+    "message": "Messaggio di richiesta"
+  },
+  "picker_bannerHint": {
+    "message": "Fai clic su un elemento · Esc per annullare"
+  },
+  "placeholder_buttonText": {
+    "message": "es. Mostra altro / Avanti"
+  },
+  "placeholder_fillValue": {
+    "message": "Supporta variabili come {clipboard} o {output}"
+  },
+  "placeholder_outputPattern": {
+    "message": "Parole chiave (virgola), * o /regex/"
+  },
+  "placeholder_promptText": {
+    "message": "es. Inserisci parola chiave"
+  },
+  "prompt_defaultText": {
+    "message": "Inserisci un valore"
+  },
+  "toast_selectorPicked": {
+    "message": "Selettore inserito: $1"
   }
 }

@@ -54,6 +54,18 @@
                 <i class="bi bi-layout-sidebar-reverse" aria-hidden="true"></i>
               </button>
 
+              <button
+                id="runHistoryBtn"
+                type="button"
+                class="btn btn-outline-secondary btn-sm header-icon-btn"
+                data-i18n-title="history_title"
+                data-i18n-aria="history_title"
+                title="最近运行记录"
+                aria-label="最近运行记录"
+              >
+                <i class="bi bi-clock-history" aria-hidden="true"></i>
+              </button>
+
               <div class="dropdown">
                 <button
                   id="preferencesDropdownBtn"
@@ -486,6 +498,39 @@
               </div>
               <p class="text-muted small mb-0" data-i18n="actionPicker_noResults">未找到相关动作，请尝试更换关键词</p>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 运行记录模态框 (Run History Modal) -->
+    <div class="modal fade" id="runHistoryModal" tabindex="-1" aria-labelledby="runHistoryModalLabel">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header border-0 pb-2">
+            <div class="d-flex align-items-center gap-3">
+              <div class="template-header-icon" aria-hidden="true">
+                <i class="bi bi-clock-history"></i>
+              </div>
+              <div>
+                <h4 class="modal-title fw-bold" id="runHistoryModalLabel" data-i18n="history_title">最近运行记录</h4>
+                <p class="text-muted small mb-0" data-i18n="history_subtitle">展示最近 20 次动作链执行结果、耗时与出错详情</p>
+              </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body pt-2">
+            <div id="runHistoryList" class="run-history-list"></div>
+            <div id="runHistoryEmpty" class="text-center py-5 d-none">
+              <i class="bi bi-clock-history text-muted fs-1 d-block mb-2" aria-hidden="true"></i>
+              <p class="text-muted small mb-0" data-i18n="history_empty">还没有运行记录</p>
+            </div>
+          </div>
+          <div class="modal-footer border-0 pt-0 d-flex justify-content-between">
+            <button type="button" id="clearRunHistoryBtn" class="btn btn-outline-danger btn-sm">
+              <i class="bi bi-trash me-1" aria-hidden="true"></i><span data-i18n="history_clear">清空记录</span>
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal" data-i18n="content_close">关闭</button>
           </div>
         </div>
       </div>

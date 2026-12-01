@@ -178,6 +178,13 @@ const ACTION_TYPES = {
   TOGGLE_SITE_POPUPS: "toggle_site_popups",
   OPEN_TOP_SITES: "open_top_sites",
   WAIT_FOR_NAVIGATION: "wait_for_navigation",
+  COPY_ALL_TABS: "copy_all_tabs",
+  PROMPT_INPUT: "prompt_input",
+  IF_OUTPUT_MATCHES: "if_output_matches",
+  CLICK_ELEMENT: "click_element",
+  FILL_INPUT: "fill_input",
+  EXTRACT_SELECTOR: "extract_selector",
+  INJECT_CSS: "inject_css",
 };
 
 // Call depth limit for run_chain / workflow pipeline execution to prevent infinite recursion
@@ -1029,6 +1036,8 @@ async function executeChain(chainKey, context = {}) {
   let stepsDone = 0;
   let totalSteps = 0;
   let stepIndex = 0;
+  const runStartedAt = Date.now();
+  let lastErrorMsg = "";
   try {
     const config = await getConfig();
     chain = context.chain || (chainKey ? config.chains[chainKey] : null);
@@ -1134,6 +1143,9 @@ async function executeChain(chainKey, context = {}) {
       // 链结束时既不报错、也不触发 fallbackChainKey，看起来像正常完成。
       if (result && result.nestedErrors) errorCount += result.nestedErrors;
       if (result && result.error) errorCount++;
+      if (result && result.error) {
+        lastErrorMsg = typeof result.error === "string" ? result.error : String(result.error?.message || result.error);
+      }
       if (result && result.stop) {
         stoppedEarly = true;
         break;
@@ -1187,6 +1199,20 @@ async function executeChain(chainKey, context = {}) {
     if (errorCount > 0 && chain && isOutermost) {
       await showSystemNotification(t("msg_chainErrors", `Chain ${chain.name}: ${errorCount} action(s) failed`, [chain.name, String(errorCount)]));
     }
+    if (isOutermost && chain) {
+      const doneSteps = cancelledRun || stoppedEarly ? stepsDone : totalSteps;
+      await appendRunHistory({
+        ts: Date.now(),
+        chainKey: chainKey || "",
+        chainName: chainDisplayNameWith(chain, chainKey || "", 0, t),
+        status: cancelledRun ? "cancelled" : errorCount > 0 ? "error" : stoppedEarly ? "stopped" : "success",
+        stepsDone: doneSteps,
+        totalSteps,
+        durationMs: Math.max(0, Date.now() - runStartedAt),
+        errorCount,
+        lastError: lastErrorMsg,
+      });
+    }
   }
   return { errorCount, cancelled: cancelledRun, stoppedEarly };
 }
@@ -1232,6 +1258,89 @@ async function askUserToConfirm(tabId, text) {
   } finally {
     answered = true;
   }
+}
+
+async function askUserForInput(tabId, text, defaultValue = "") {
+  let answered = false;
+  (async () => {
+    while (!answered) {
+      await sleep(20000);
+      if (answered) break;
+      try {
+        await chrome.runtime.getPlatformInfo();
+      } catch (e) {}
+    }
+  })();
+  try {
+    const response = await sendToContent(tabId, { action: "prompt_input", text, defaultValue });
+    if (!response || !response.confirmed) return { confirmed: false, value: "" };
+    return { confirmed: true, value: String(response.value ?? "") };
+  } finally {
+    answered = true;
+  }
+}
+
+async function pickElementInTab(tabId) {
+  let answered = false;
+  (async () => {
+    while (!answered) {
+      await sleep(20000);
+      if (answered) break;
+      try {
+        await chrome.runtime.getPlatformInfo();
+      } catch (e) {}
+    }
+  })();
+  try {
+    const response = await sendToContent(tabId, { action: "pick_element" });
+    if (!response) return { cancelled: true, selector: "" };
+    return { cancelled: !!response.cancelled, selector: String(response.selector || "") };
+  } finally {
+    answered = true;
+  }
+}
+
+let runHistoryWriteQueue = Promise.resolve();
+async function appendRunHistory(entry) {
+  const prev = runHistoryWriteQueue;
+  let release;
+  runHistoryWriteQueue = new Promise((resolve) => {
+    release = resolve;
+  });
+  await prev;
+  try {
+    const { hotkeyChainRunHistory } = await chrome.storage.local.get(["hotkeyChainRunHistory"]);
+    const list = Array.isArray(hotkeyChainRunHistory) ? hotkeyChainRunHistory : [];
+    const next = [entry, ...list].slice(0, 20);
+    await chrome.storage.local.set({ hotkeyChainRunHistory: next });
+  } catch (e) {
+    console.warn("Failed to record run history:", e);
+  } finally {
+    release();
+  }
+}
+
+function outputMatchesPattern(text, patternString) {
+  const raw = String(text ?? "");
+  const trimmed = String(patternString || "").trim();
+  if (!trimmed) return raw.trim().length > 0;
+  if (trimmed.startsWith("/") && trimmed.lastIndexOf("/") > 0) {
+    const lastSlash = trimmed.lastIndexOf("/");
+    const body = trimmed.slice(1, lastSlash);
+    const flags = trimmed.slice(lastSlash + 1);
+    try {
+      return new RegExp(body, flags).test(raw);
+    } catch {
+      return false;
+    }
+  }
+  return trimmed.split(/[\n,]/).some((part) => {
+    const p = part.trim();
+    if (!p) return false;
+    if (!p.includes("*")) return raw.toLowerCase().includes(p.toLowerCase());
+    const re = new RegExp(p.replace(/\*+/g, "*").split("*").map(escapeRegex).join(".*"), "i");
+    return re.test(raw);
+  });
 }
 
 // --- URL pattern matching (supports * wildcards or plain substrings) ---
@@ -2804,6 +2913,112 @@ async function executeAction(tab, action, ctx = {}) {
         return {};
       }
 
+      case ACTION_TYPES.COPY_ALL_TABS: {
+        const tabs = await chrome.tabs.query({ windowId: tab.windowId });
+        const fmt = action.format || "markdown";
+        const lines = tabs
+          .filter((tb) => tb.url && !/^chrome-extension:\/\//i.test(tb.url))
+          .map((tb) => {
+            const title = (tb.title || tb.url).replace(/[\r\n\t]+/g, " ").trim();
+            if (fmt === "urls") return tb.url;
+            if (fmt === "titles") return `${title} - ${tb.url}`;
+            return `- [${title}](${tb.url})`;
+          });
+        const text = lines.join("\n");
+        if (!text) {
+          return { output: "" };
+        }
+        if (!action.noCopy) {
+          await sendToContent(tab.id, { action: "copy_text", text });
+        }
+        return { output: text };
+      }
+
+      case ACTION_TYPES.PROMPT_INPUT: {
+        const promptText = await expandTemplate(action.text || t("prompt_defaultText", "Enter value"), tab, { ctx });
+        const defaultVal = await expandTemplate(action.defaultValue || "", tab, { ctx });
+        const res = await askUserForInput(tab.id, promptText, defaultVal);
+        if (!res.confirmed) {
+          if (action.elseChainKey) {
+            await executeChain(action.elseChainKey, {
+              tabId: ctx.tabId,
+              callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
+              variables: { ...(ctx.variables || {}) },
+              lastOutput: ctx.lastOutput,
+            });
+          }
+          return { stop: true };
+        }
+        return { output: res.value };
+      }
+
+      case ACTION_TYPES.IF_OUTPUT_MATCHES: {
+        const currentOutput = String(ctx.lastOutput ?? "");
+        const matched = outputMatchesPattern(currentOutput, action.pattern || "");
+        const passed = action.negate ? !matched : matched;
+        if (!passed) {
+          if (action.elseChainKey) {
+            await executeChain(action.elseChainKey, {
+              tabId: ctx.tabId,
+              callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
+              variables: { ...(ctx.variables || {}) },
+              lastOutput: ctx.lastOutput,
+            });
+          }
+          return { stop: true };
+        }
+        return {};
+      }
+
+      case ACTION_TYPES.CLICK_ELEMENT: {
+        const res = await sendToContent(tab.id, {
+          action: "click_element",
+          selector: action.selector || "",
+          textMatch: action.textMatch || "",
+        });
+        if (!res || res.success === false) {
+          return { error: res?.error || "Click element failed" };
+        }
+        return { output: res.output || "" };
+      }
+
+      case ACTION_TYPES.FILL_INPUT: {
+        const text = await expandTemplate(action.text || "", tab, { ctx });
+        const res = await sendToContent(tab.id, {
+          action: "fill_input",
+          selector: action.selector || "",
+          text,
+        });
+        if (!res || res.success === false) {
+          return { error: res?.error || "Fill input failed" };
+        }
+        return { output: text };
+      }
+
+      case ACTION_TYPES.EXTRACT_SELECTOR: {
+        const res = await sendToContent(tab.id, {
+          action: "extract_selector",
+          selector: action.selector || "",
+          noCopy: !!action.noCopy,
+        });
+        if (!res || res.success === false) {
+          return { error: res?.error || "Extract selector failed" };
+        }
+        return { output: res.output || "" };
+      }
+
+      case ACTION_TYPES.INJECT_CSS: {
+        const res = await sendToContent(tab.id, {
+          action: "inject_css",
+          css: action.css || "",
+          styleId: action.styleId || String(ctx.chainKey || "default"),
+        });
+        if (!res || res.success === false) {
+          return { error: res?.error || "Inject CSS failed" };
+        }
+        return {};
+      }
+
       default:
         console.warn(`Unknown action type: ${action.type}`);
     }
@@ -3334,6 +3549,54 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     (async () => {
       await loadLocaleOverrideCache();
       sendResponse({ override: i18nOverrideMap });
+    })();
+    return true;
+  } else if (request.action === "getRunHistory") {
+    (async () => {
+      try {
+        const { hotkeyChainRunHistory } = await chrome.storage.local.get(["hotkeyChainRunHistory"]);
+        sendResponse({ history: Array.isArray(hotkeyChainRunHistory) ? hotkeyChainRunHistory : [] });
+      } catch (e) {
+        sendResponse({ history: [] });
+      }
+    })();
+    return true;
+  } else if (request.action === "clearRunHistory") {
+    (async () => {
+      try {
+        await chrome.storage.local.set({ hotkeyChainRunHistory: [] });
+        sendResponse({ success: true });
+      } catch (e) {
+        sendResponse({ success: false });
+      }
+    })();
+    return true;
+  } else if (request.action === "startElementPicker") {
+    (async () => {
+      try {
+        const windowId = request.windowId != null ? request.windowId : (sender && sender.tab ? sender.tab.windowId : undefined);
+        const ctx = await resolveUserRunContext(windowId);
+        if (ctx.tabId == null) {
+          sendResponse({ success: false, reason: "noWebTab" });
+          return;
+        }
+        try {
+          const targetTab = await chrome.tabs.get(ctx.tabId);
+          if (targetTab?.windowId) await chrome.windows.update(targetTab.windowId, { focused: true });
+          await chrome.tabs.update(ctx.tabId, { active: true });
+        } catch (e) {}
+        const picked = await pickElementInTab(ctx.tabId);
+        // Bring the caller tab (options editor) back into focus once picked/cancelled
+        if (sender?.tab?.id) {
+          try {
+            if (sender.tab.windowId) await chrome.windows.update(sender.tab.windowId, { focused: true });
+            await chrome.tabs.update(sender.tab.id, { active: true });
+          } catch (e) {}
+        }
+        sendResponse({ success: !picked.cancelled, cancelled: !!picked.cancelled, selector: picked.selector || "" });
+      } catch (e) {
+        sendResponse({ success: false, cancelled: true, selector: "", error: String(e?.message || e) });
+      }
     })();
     return true;
   }

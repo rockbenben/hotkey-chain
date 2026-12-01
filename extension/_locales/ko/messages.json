@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "브라우저용 단축키: 104+개의 동작을 연결하여 단축키, 주소창, 우클릭, 예약 실행, URL 일치로 실행하세요."
+    "message": "브라우저용 단축키: 111+개의 동작을 연결하여 단축키, 주소창, 우클릭, 예약 실행, URL 일치로 실행하세요."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "설정 열기"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "모든 탭 목록 복사"
+  },
+  "actionName_prompt_input": {
+    "message": "입력 팝업 창 표시"
+  },
+  "actionName_if_output_matches": {
+    "message": "조건: 출력 일치 시 계속"
+  },
+  "actionName_click_element": {
+    "message": "페이지 요소 클릭"
+  },
+  "actionName_fill_input": {
+    "message": "입력란 채우기"
+  },
+  "actionName_extract_selector": {
+    "message": "선택자 텍스트 추출"
+  },
+  "actionName_inject_css": {
+    "message": "사용자 지정 CSS 토글"
+  },
+  "tmpl_bossKey": {
+    "message": "회의 음소거 및 숨기기 (보스 키)"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "현재 창의 모든 탭을 음소거하고 즉시 창을 최소화합니다"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "원문/번역 나란히 보기"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "현재 탭을 새 창에 복제하고 번역을 열어 원문과 함께 읽습니다"
+  },
+  "tmpl_noteClipper": {
+    "message": "마크다운 노트 클리퍼"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "선택 텍스트, 제목, URL, 날짜를 마크다운 인용구로 복사하고 읽기 목록에 추가합니다"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "강의 / 영상 1.5배속 학습 모드"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "영상을 재생하고 1.5배속으로 높인 뒤 다크 모드로 전환합니다"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "모든 탭 북마크 후 나머지 닫기"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "중복 탭을 닫고 모든 탭을 북마크 폴더에 저장한 뒤 확인 후 다른 탭을 닫습니다"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "깔끔한 웹페이지 PDF 인쇄"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "화면 배율을 초기화하고 맨 위로 스크롤한 뒤 인쇄/PDF 저장 창을 엽니다"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "모든 탭 마크다운 목록으로 복사"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "중복 탭을 닫은 후 현재 창의 모든 탭을 마크다운 목록으로 복사합니다"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "키워드 입력 멀티 사이트 검색"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "검색어 입력:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "실행 시 키워드를 입력받아 Google과 GitHub 검색 결과를 새 탭으로 동시에 엽니다"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "새로고침 후 키워드 감지 음성 알림"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "새로고침 후 지정 영역의 텍스트를 추출해 키워드가 일치하면 음성으로 알려줍니다"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "미니멀 읽기 스타일 (CSS 토글)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "사이드바와 바닥글을 숨기고 본문 가독성을 높이는 CSS를 적용/해제합니다"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "동작 교체"
+  },
+  "actions_moveUp": {
+    "message": "위로 이동"
+  },
+  "actions_moveDown": {
+    "message": "아래로 이동"
+  },
+  "actions_duplicateStep": {
+    "message": "단계 복제"
+  },
+  "btn_pickElement": {
+    "message": "선택"
+  },
+  "content_cssApplied": {
+    "message": "사용자 지정 CSS가 적용되었습니다"
+  },
+  "content_cssRemoved": {
+    "message": "사용자 지정 CSS가 제거되었습니다"
+  },
+  "content_elementNotFound": {
+    "message": "일치하는 요소를 찾을 수 없습니다"
+  },
+  "content_invalidSelector": {
+    "message": "유효하지 않은 CSS 선택자입니다"
+  },
+  "hint_promptInput": {
+    "message": "실행 시 입력 창을 띄워 입력된 값을 다음 단계의 {{output}}으로 전달합니다."
+  },
+  "history_title": {
+    "message": "실행 기록"
+  },
+  "history_subtitle": {
+    "message": "최근 20회 실행 결과, 소요 시간 및 오류 내역을 표시합니다"
+  },
+  "history_empty": {
+    "message": "실행 기록이 아직 없습니다"
+  },
+  "history_clear": {
+    "message": "기록 비우기"
+  },
+  "history_status_success": {
+    "message": "완료"
+  },
+  "history_status_error": {
+    "message": "실패"
+  },
+  "history_status_cancelled": {
+    "message": "중지됨"
+  },
+  "history_status_stopped": {
+    "message": "조기 중단"
+  },
+  "label_buttonTextFallback": {
+    "message": "버튼 텍스트 대체 (선택)"
+  },
+  "label_copyTabsFormat": {
+    "message": "출력 형식"
+  },
+  "label_cssSelector": {
+    "message": "CSS 선택자"
+  },
+  "label_customCss": {
+    "message": "사용자 지정 CSS (다시 실행하면 제거됨)"
+  },
+  "label_fillValue": {
+    "message": "입력할 내용"
+  },
+  "label_negateMatch": {
+    "message": "반전 일치 (포함되지 않을 때만 계속)"
+  },
+  "label_promptDefault": {
+    "message": "기본값 (선택)"
+  },
+  "label_promptText": {
+    "message": "입력 안내 문구"
+  },
+  "picker_bannerHint": {
+    "message": "요소를 클릭하여 선택 · Esc로 취소"
+  },
+  "placeholder_buttonText": {
+    "message": "예: 더 보기 / Next"
+  },
+  "placeholder_fillValue": {
+    "message": "{clipboard} 또는 {output} 등의 템플릿 변수 지원"
+  },
+  "placeholder_outputPattern": {
+    "message": "키워드(쉼표 구분), * 와일드카드 또는 /정규식/"
+  },
+  "placeholder_promptText": {
+    "message": "예: 검색어를 입력하세요"
+  },
+  "prompt_defaultText": {
+    "message": "내용을 입력하세요"
+  },
+  "toast_selectorPicked": {
+    "message": "선택자가 입력됨: $1"
   }
 }

@@ -71,6 +71,30 @@ function handleBackgroundMessage(request, sender, sendResponse) {
     return true;
   }
 
+  if (action === "prompt_input") {
+    (async () => {
+      try {
+        const result = await showPromptDialog(request.text, request.defaultValue);
+        sendResponse({ success: true, confirmed: result.confirmed, value: result.value });
+      } catch (e) {
+        sendResponse({ success: false, confirmed: false, value: "" });
+      }
+    })();
+    return true;
+  }
+
+  if (action === "pick_element") {
+    (async () => {
+      try {
+        const result = await startElementPickerOverlay();
+        sendResponse({ success: true, cancelled: result.cancelled, selector: result.selector });
+      } catch (e) {
+        sendResponse({ success: false, cancelled: true, selector: "" });
+      }
+    })();
+    return true;
+  }
+
   let actionOutput = "";
   try {
     switch (action) {
@@ -232,6 +256,117 @@ function handleBackgroundMessage(request, sender, sendResponse) {
           }
         } else {
           showNotification(t("content_noImagesFound", "No images found on page"), true);
+        }
+        break;
+      }
+
+      case "click_element": {
+        const sel = String(request.selector || "").trim();
+        const textMatch = String(request.textMatch || "").trim().toLowerCase();
+        let target = null;
+        if (sel) {
+          try {
+            target = document.querySelector(sel);
+          } catch (e) {
+            showNotification(t("content_invalidSelector", "Invalid CSS selector"), true);
+            sendResponse({ success: false, error: "Invalid CSS selector" });
+            return;
+          }
+        }
+        if (!target && textMatch) {
+          const candidates = document.querySelectorAll('button, a, [role="button"], input[type="submit"], input[type="button"], summary, label');
+          target = [...candidates].find((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 && rect.height === 0) return false;
+            const txt = (el.innerText || el.value || el.getAttribute("aria-label") || "").trim().toLowerCase();
+            return txt.includes(textMatch);
+          }) || null;
+        }
+        if (!target) {
+          showNotification(t("content_elementNotFound", "Element not found"), true);
+          sendResponse({ success: false, error: "Element not found" });
+          return;
+        }
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.click();
+        actionOutput = (target.innerText || target.value || target.getAttribute("aria-label") || "").trim();
+        break;
+      }
+
+      case "fill_input": {
+        const sel = String(request.selector || "").trim();
+        let target = null;
+        if (sel) {
+          try {
+            target = document.querySelector(sel);
+          } catch (e) {
+            showNotification(t("content_invalidSelector", "Invalid CSS selector"), true);
+            sendResponse({ success: false, error: "Invalid CSS selector" });
+            return;
+          }
+        }
+        if (!target) {
+          showNotification(t("content_elementNotFound", "Element not found"), true);
+          sendResponse({ success: false, error: "Element not found" });
+          return;
+        }
+        const val = String(request.text ?? "");
+        target.focus();
+        if (target.isContentEditable) {
+          target.textContent = val;
+        } else {
+          const proto = target.tagName === "TEXTAREA" ? window.HTMLTextAreaElement?.prototype : window.HTMLInputElement?.prototype;
+          const nativeSet = proto && Object.getOwnPropertyDescriptor(proto, "value")?.set;
+          if (nativeSet) nativeSet.call(target, val);
+          else target.value = val;
+        }
+        target.dispatchEvent(new Event("input", { bubbles: true }));
+        target.dispatchEvent(new Event("change", { bubbles: true }));
+        actionOutput = val;
+        break;
+      }
+
+      case "extract_selector": {
+        const sel = String(request.selector || "").trim();
+        let nodes = [];
+        if (sel) {
+          try {
+            nodes = Array.from(document.querySelectorAll(sel));
+          } catch (e) {
+            showNotification(t("content_invalidSelector", "Invalid CSS selector"), true);
+            sendResponse({ success: false, error: "Invalid CSS selector" });
+            return;
+          }
+        }
+        const items = nodes
+          .map((el) => (el.innerText || el.textContent || el.value || "").trim())
+          .filter(Boolean);
+        actionOutput = items.join("\n");
+        if (!actionOutput) {
+          showNotification(t("content_elementNotFound", "Element not found"), true);
+          sendResponse({ success: false, error: "Element not found" });
+          return;
+        }
+        if (!request.noCopy) {
+          copyToClipboard(actionOutput);
+          showNotification(t("content_textCopied", "Copied to clipboard"));
+        }
+        break;
+      }
+
+      case "inject_css": {
+        const rawId = String(request.styleId || "default").replace(/[^a-zA-Z0-9_-]/g, "_");
+        const styleElId = `hotkey-chain-user-css-${rawId}`;
+        const existing = document.getElementById(styleElId);
+        if (existing) {
+          existing.remove();
+          showNotification(t("content_cssRemoved", "Custom CSS removed"));
+        } else {
+          const style = document.createElement("style");
+          style.id = styleElId;
+          style.textContent = String(request.css || "");
+          (document.head || document.documentElement).appendChild(style);
+          showNotification(t("content_cssApplied", "Custom CSS applied"));
         }
         break;
       }
@@ -816,4 +951,232 @@ function showExtensionInfoModal(extensionName, extensionInfo) {
     // 备用方案：显示简单通知
     showNotification(`${extensionName}\n${extensionInfo}`, false, 5000);
   }
+}
+
+// Runtime input dialog for the prompt_input action (DOM API + textContent only)
+function showPromptDialog(message, defaultValue = "") {
+  return new Promise((resolve) => {
+    const prior = document.getElementById("hotkey-chain-prompt-modal");
+    if (prior && typeof prior.__hotkeyChainClose === "function") prior.__hotkeyChainClose(false);
+
+    const overlay = document.createElement("div");
+    overlay.id = "hotkey-chain-prompt-modal";
+    overlay.style.cssText = `
+      position: fixed !important; top: 0 !important; left: 0 !important;
+      width: 100% !important; height: 100% !important;
+      background: rgba(14, 15, 18, 0.52) !important; z-index: 2147483647 !important;
+      display: flex !important; align-items: center !important; justify-content: center !important;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif !important;
+    `;
+
+    const modal = document.createElement("div");
+    modal.style.cssText = `
+      background: #ffffff !important; border-radius: 14px !important; padding: 20px !important;
+      width: min(420px, 90vw) !important; box-shadow: 0 24px 60px -16px rgba(14, 15, 18, 0.45) !important;
+      border: 1px solid #e5e5df !important; color: #18181b !important;
+    `;
+
+    const label = document.createElement("div");
+    label.textContent = message || t("prompt_defaultText", "Enter value");
+    label.style.cssText =
+      "margin: 0 0 12px 0 !important; font-size: 14px !important; font-weight: 600 !important; color: #18181b !important;";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = defaultValue || "";
+    input.style.cssText = `
+      width: 100% !important; box-sizing: border-box !important; padding: 9px 11px !important;
+      border: 1px solid #d4d4cc !important; border-radius: 8px !important; font-size: 14px !important;
+      margin: 0 0 16px 0 !important; color: #18181b !important; background: #ffffff !important;
+      outline: none !important; font-family: inherit !important;
+    `;
+
+    const buttons = document.createElement("div");
+    buttons.style.cssText = "display: flex !important; gap: 8px !important; justify-content: flex-end !important;";
+
+    const buttonBase = `
+      border: none !important; padding: 8px 16px !important; border-radius: 8px !important;
+      cursor: pointer !important; font-size: 13px !important; font-weight: 600 !important;
+      font-family: inherit !important;
+    `;
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.textContent = t("content_cancel", "Cancel");
+    cancelBtn.style.cssText = `${buttonBase} background: #efefea !important; color: #52525b !important;`;
+
+    const okBtn = document.createElement("button");
+    okBtn.type = "button";
+    okBtn.textContent = t("content_continue", "Continue");
+    okBtn.style.cssText = `${buttonBase} background: #4338ca !important; color: #ffffff !important;`;
+
+    let settled = false;
+    const close = (confirmed) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      document.removeEventListener("keydown", onKeyDown, true);
+      const val = input.value;
+      overlay.remove();
+      resolve({ confirmed, value: confirmed ? val : "" });
+    };
+    const timeout = setTimeout(() => close(false), 5 * 60 * 1000);
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close(false);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        close(true);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown, true);
+    cancelBtn.onclick = () => close(false);
+    okBtn.onclick = () => close(true);
+    overlay.onclick = (e) => {
+      if (e.target === overlay) close(false);
+    };
+    overlay.__hotkeyChainClose = close;
+
+    buttons.append(cancelBtn, okBtn);
+    modal.append(label, input, buttons);
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+    input.focus();
+    input.select();
+  });
+}
+
+// Compute a concise, unique CSS selector for a picked page element
+function computeUniqueSelector(el) {
+  if (!el || el.nodeType !== 1) return "";
+  const esc = (s) => (window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/([^\w-])/g, "\\$1"));
+  const isUnique = (sel) => {
+    try {
+      return document.querySelectorAll(sel).length === 1;
+    } catch {
+      return false;
+    }
+  };
+  if (el.id) {
+    const idSel = `#${esc(el.id)}`;
+    if (isUnique(idSel)) return idSel;
+  }
+  for (const attr of ["data-testid", "name", "aria-label"]) {
+    const val = el.getAttribute(attr);
+    if (val) {
+      const attrSel = `${el.tagName.toLowerCase()}[${attr}="${val.replace(/"/g, '\\"')}"]`;
+      if (isUnique(attrSel)) return attrSel;
+    }
+  }
+  const parts = [];
+  let cur = el;
+  while (cur && cur.nodeType === 1 && cur !== document.documentElement && parts.length < 5) {
+    let part = cur.tagName.toLowerCase();
+    if (cur.id) {
+      part = `#${esc(cur.id)}`;
+      parts.unshift(part);
+      const joined = parts.join(" > ");
+      if (isUnique(joined)) return joined;
+      break;
+    }
+    const classes = [...cur.classList].filter((c) => c && !/^(active|hover|focus|open|show|selected)$/i.test(c)).slice(0, 2);
+    if (classes.length) {
+      part += "." + classes.map(esc).join(".");
+    }
+    const parent = cur.parentElement;
+    if (parent) {
+      const siblings = [...parent.children].filter((c) => c.tagName === cur.tagName);
+      if (siblings.length > 1) {
+        part += `:nth-of-type(${siblings.indexOf(cur) + 1})`;
+      }
+    }
+    parts.unshift(part);
+    const candidate = parts.join(" > ");
+    if (isUnique(candidate)) return candidate;
+    cur = parent;
+  }
+  return parts.join(" > ");
+}
+
+// Interactive visual element picker overlay (DOM API + textContent only)
+function startElementPickerOverlay() {
+  return new Promise((resolve) => {
+    const prior = document.getElementById("hotkey-chain-picker-root");
+    if (prior && typeof prior.__hotkeyChainCancel === "function") prior.__hotkeyChainCancel();
+
+    const root = document.createElement("div");
+    root.id = "hotkey-chain-picker-root";
+    root.style.cssText = "position: fixed !important; inset: 0 !important; pointer-events: none !important; z-index: 2147483647 !important;";
+
+    const box = document.createElement("div");
+    box.style.cssText = `
+      position: fixed !important; display: none !important; pointer-events: none !important;
+      border: 2px solid #4338ca !important; background: rgba(67, 56, 202, 0.14) !important;
+      border-radius: 4px !important; box-sizing: border-box !important;
+    `;
+
+    const banner = document.createElement("div");
+    banner.style.cssText = `
+      position: fixed !important; bottom: 16px !important; left: 50% !important; transform: translateX(-50%) !important;
+      background: #18181b !important; color: #f4f4f6 !important; padding: 8px 14px !important;
+      border-radius: 10px !important; font: 600 12px/1.4 ui-monospace, Menlo, Consolas, monospace !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35) !important; border: 1px solid #323645 !important;
+      max-width: 85vw !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+    `;
+    const defaultHint = t("picker_bannerHint", "Click an element to select · Esc to cancel");
+    banner.textContent = defaultHint;
+
+    root.append(box, banner);
+    document.documentElement.appendChild(root);
+
+    let lastTarget = null;
+    let settled = false;
+    const cleanup = () => {
+      document.removeEventListener("mousemove", onMove, true);
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("keydown", onKeyDown, true);
+      clearTimeout(timeout);
+      root.remove();
+    };
+    const finish = (cancelled, selector = "") => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve({ cancelled, selector });
+    };
+    const onMove = (e) => {
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      if (!el || root.contains(el)) return;
+      lastTarget = el;
+      const r = el.getBoundingClientRect();
+      box.style.display = "block";
+      box.style.left = `${r.left}px`;
+      box.style.top = `${r.top}px`;
+      box.style.width = `${r.width}px`;
+      box.style.height = `${r.height}px`;
+      const sel = computeUniqueSelector(el);
+      banner.textContent = sel ? `${sel}  (${defaultHint})` : defaultHint;
+    };
+    const onClick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      const el = lastTarget || e.target;
+      const sel = computeUniqueSelector(el);
+      finish(!sel, sel);
+    };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        finish(true, "");
+      }
+    };
+    const timeout = setTimeout(() => finish(true, ""), 2 * 60 * 1000);
+    root.__hotkeyChainCancel = () => finish(true, "");
+
+    document.addEventListener("mousemove", onMove, true);
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("keydown", onKeyDown, true);
+  });
 }

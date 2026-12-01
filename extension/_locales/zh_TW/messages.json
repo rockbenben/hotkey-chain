@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "瀏覽器快捷工具：串接 104+ 種動作，透過快速鍵、網址列、右鍵選單、排程或網址比對來執行。"
+    "message": "瀏覽器快捷工具：串接 111+ 種動作，透過快速鍵、網址列、右鍵選單、排程或網址比對來執行。"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "開啟設定頁面"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "複製全部標籤頁清單"
+  },
+  "actionName_prompt_input": {
+    "message": "彈窗輸入文字"
+  },
+  "actionName_if_output_matches": {
+    "message": "條件：輸出符合則繼續"
+  },
+  "actionName_click_element": {
+    "message": "點擊頁面元素"
+  },
+  "actionName_fill_input": {
+    "message": "填入頁面輸入框"
+  },
+  "actionName_extract_selector": {
+    "message": "擷取指定元素文字"
+  },
+  "actionName_inject_css": {
+    "message": "注入/切換自訂 CSS"
+  },
+  "tmpl_bossKey": {
+    "message": "開會靜音救急（老闆鍵）"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "一鍵靜音目前視窗所有標籤頁並最小化視窗，適合開會或臨時離席"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "外文頁面雙語對照閱讀"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "在新視窗複製目前標籤頁並自動開啟頁面翻譯，方便雙語對照閱讀"
+  },
+  "tmpl_noteClipper": {
+    "message": "雙向筆記摘錄卡片"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "將選取段落與來源標題、網址、日期排版為 Markdown 引用卡片寫入剪貼簿，並加入閱讀清單"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "網課 / 影片 1.5x 速看"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "確保影片開始播放、連續加速兩次至 1.5x，並切換深色護眼模式"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "調研清場與批次書籤歸檔"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "去重並將所有標籤存入新建書籤夾，二次確認後關閉其他標籤頁清爽收尾"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "網頁純淨匯出 PDF"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "重設頁面縮放並捲動回頂部，立刻喚起瀏覽器列印 / 另存為 PDF 對話框"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "複製全部標籤頁為 Markdown"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "先關閉重複標籤，再將目前視窗全部標籤頁按 Markdown 清單匯出到剪貼簿"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "彈窗輸入多站並行搜尋"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "輸入搜尋關鍵字："
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "彈出輸入框接收關鍵字，自動在新分頁同時開啟 Google 與 GitHub 搜尋結果"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "頁面狀態重新整理監控播報"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "重新整理等待頁面載入並擷取指定區域文字，命中關鍵字後自動語音播報提醒"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "極簡正文閱讀樣式（CSS 注入）"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "注入自訂閱讀樣式隱藏側邊欄與頁尾並加寬排版，再次執行可一鍵還原"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "更換動作"
+  },
+  "actions_moveUp": {
+    "message": "上移"
+  },
+  "actions_moveDown": {
+    "message": "下移"
+  },
+  "actions_duplicateStep": {
+    "message": "複製此步"
+  },
+  "btn_pickElement": {
+    "message": "點選"
+  },
+  "content_cssApplied": {
+    "message": "已注入自訂 CSS"
+  },
+  "content_cssRemoved": {
+    "message": "已移除自訂 CSS"
+  },
+  "content_elementNotFound": {
+    "message": "找不到符合的頁面元素"
+  },
+  "content_invalidSelector": {
+    "message": "CSS 選擇器格式無效"
+  },
+  "hint_promptInput": {
+    "message": "執行時彈窗輸入文字，結果存入 {{output}} 供後續步驟使用。"
+  },
+  "history_title": {
+    "message": "最近執行記錄"
+  },
+  "history_subtitle": {
+    "message": "顯示最近 20 次動作鏈執行結果、耗時與錯誤詳情"
+  },
+  "history_empty": {
+    "message": "還沒有執行記錄"
+  },
+  "history_clear": {
+    "message": "清空記錄"
+  },
+  "history_status_success": {
+    "message": "完成"
+  },
+  "history_status_error": {
+    "message": "失敗"
+  },
+  "history_status_cancelled": {
+    "message": "已停止"
+  },
+  "history_status_stopped": {
+    "message": "提前中止"
+  },
+  "label_buttonTextFallback": {
+    "message": "按鈕文字備選 (可選)"
+  },
+  "label_copyTabsFormat": {
+    "message": "輸出格式"
+  },
+  "label_cssSelector": {
+    "message": "CSS 選擇器"
+  },
+  "label_customCss": {
+    "message": "自訂 CSS 樣式（再次執行可切換移除）"
+  },
+  "label_fillValue": {
+    "message": "填入內容"
+  },
+  "label_negateMatch": {
+    "message": "反向比對（不包含時才繼續）"
+  },
+  "label_promptDefault": {
+    "message": "預設填入值 (可選)"
+  },
+  "label_promptText": {
+    "message": "彈窗提示語"
+  },
+  "picker_bannerHint": {
+    "message": "點擊網頁元素以選取 · Esc 取消"
+  },
+  "placeholder_buttonText": {
+    "message": "如：展開全文 / Next"
+  },
+  "placeholder_fillValue": {
+    "message": "支援範本變數，如 {clipboard} 或 {output}"
+  },
+  "placeholder_outputPattern": {
+    "message": "關鍵字（逗號分隔）、* 萬用字元或 /正則/"
+  },
+  "placeholder_promptText": {
+    "message": "如：請輸入搜尋關鍵字"
+  },
+  "prompt_defaultText": {
+    "message": "請輸入內容"
+  },
+  "toast_selectorPicked": {
+    "message": "已填入選擇器：$1"
   }
 }

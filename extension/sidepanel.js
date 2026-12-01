@@ -95,13 +95,13 @@ function sidepanelCategoryOf(actionType) {
   if (actionType.startsWith("ai_")) return "ai";
   if (actionType === "execute_command") return "execute_command";
   if (actionType === "call_extension") return "extension";
-  if (["if_url_matches", "if_has_selection", "confirm", "run_chain", "wait", "wait_for_navigation"].includes(actionType)) return "flow";
+  if (["if_url_matches", "if_has_selection", "if_output_matches", "prompt_input", "confirm", "run_chain", "wait", "wait_for_navigation"].includes(actionType)) return "flow";
   if (actionType.includes("zoom")) return "zoom";
   if (actionType.startsWith("media_") || actionType === "speak_selection" || actionType === "stop_speaking" || actionType === "speak_text") return "media";
   if (actionType.includes("window") || actionType === "open_side_panel" || actionType === "move_tab_to_new_window" || actionType === "duplicate_tab_to_new_window") return "window_mgmt";
   if (actionType.includes("tab") || actionType.includes("group") || actionType === "open_top_sites") return "tab_mgmt";
-  if (["copy_url", "copy_title", "copy_as_markdown", "copy_selected_text", "copy_text", "copy_page_html", "extract_all_links", "extract_all_images", "search_selection", "bookmark_page", "read_later"].includes(actionType)) return "content";
-  if (["scroll_to_top", "scroll_to_bottom", "scroll_page_up", "scroll_page_down", "reload_page", "toggle_fullscreen", "toggle_dark_mode", "toggle_design_mode", "toggle_site_javascript", "toggle_site_images", "toggle_site_popups", "translate_page", "go_back", "go_forward", "print_page", "open_url"].includes(actionType)) return "page_ops";
+  if (["copy_url", "copy_title", "copy_as_markdown", "copy_selected_text", "copy_text", "copy_page_html", "copy_all_tabs", "extract_all_links", "extract_all_images", "extract_selector", "search_selection", "bookmark_page", "read_later"].includes(actionType)) return "content";
+  if (["scroll_to_top", "scroll_to_bottom", "scroll_page_up", "scroll_page_down", "reload_page", "toggle_fullscreen", "toggle_dark_mode", "toggle_design_mode", "toggle_site_javascript", "toggle_site_images", "toggle_site_popups", "translate_page", "go_back", "go_forward", "print_page", "open_url", "click_element", "fill_input", "inject_css"].includes(actionType)) return "page_ops";
   return "advanced";
 }
 

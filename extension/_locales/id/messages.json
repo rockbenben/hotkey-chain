@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Pintasan untuk browser Anda: rangkai 104+ tindakan dan jalankan via hotkey, bilah alamat, klik kanan, jadwal, atau pencocokan URL."
+    "message": "Pintasan untuk browser Anda: rangkai 111+ tindakan dan jalankan via hotkey, bilah alamat, klik kanan, jadwal, atau pencocokan URL."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "Buka pengaturan"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "Salin daftar semua tab"
+  },
+  "actionName_prompt_input": {
+    "message": "Minta input teks"
+  },
+  "actionName_if_output_matches": {
+    "message": "Kondisi: output cocok"
+  },
+  "actionName_click_element": {
+    "message": "Klik elemen halaman"
+  },
+  "actionName_fill_input": {
+    "message": "Isi kolom input"
+  },
+  "actionName_extract_selector": {
+    "message": "Ekstrak teks selektor"
+  },
+  "actionName_inject_css": {
+    "message": "Alihkan CSS kustom"
+  },
+  "tmpl_bossKey": {
+    "message": "Bisukan & Sembunyikan (Rapat)"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "Bisukan semua tab di jendela saat ini lalu minimalkan"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "Baca Terjemahan Berdampingan"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "Gandakan tab di jendela baru dan terjemahkan untuk dibaca berdampingan"
+  },
+  "tmpl_noteClipper": {
+    "message": "Kliping Catatan Markdown"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "Format teks pilihan dengan sumber dan tanggal sebagai Markdown lalu simpan ke Daftar Bacaan"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "Mode Belajar Video 1.5x"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "Putar video, percepat ke 1.5x, dan aktifkan mode gelap"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "Simpan Semua Tab ke Markah & Bersihkan"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "Hapus duplikat, simpan semua tab ke markah, lalu tutup tab lain setelah konfirmasi"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "Cetak / Ekspor PDF Bersih"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "Atur ulang zoom, gulir ke atas, dan buka dialog cetak / simpan PDF"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "Salin Semua Tab sebagai Markdown"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "Tutup tab duplikat dan ekspor semua tab di jendela sebagai daftar Markdown"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "Input & Pencarian Multi-Situs"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "Masukkan kata kunci:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "Minta kata kunci dan buka pencarian Google serta GitHub di tab baru"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "Muat Ulang & Pantau Kata Kunci"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "Muat ulang, ekstrak selektor, dan ucapkan peringatan jika kata kunci cocok"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "Gaya Baca Minimalis (CSS)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "Sisipkan CSS bersih untuk menyembunyikan bilah samping; jalankan lagi untuk memulihkan"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "Ganti Tindakan"
+  },
+  "actions_moveUp": {
+    "message": "Naikkan"
+  },
+  "actions_moveDown": {
+    "message": "Turunkan"
+  },
+  "actions_duplicateStep": {
+    "message": "Duplikat langkah"
+  },
+  "btn_pickElement": {
+    "message": "Pilih"
+  },
+  "content_cssApplied": {
+    "message": "CSS kustom diterapkan"
+  },
+  "content_cssRemoved": {
+    "message": "CSS kustom dihapus"
+  },
+  "content_elementNotFound": {
+    "message": "Elemen tidak ditemukan"
+  },
+  "content_invalidSelector": {
+    "message": "Selektor CSS tidak valid"
+  },
+  "hint_promptInput": {
+    "message": "Menampilkan kotak input saat dijalankan; teks disimpan ke {{output}}."
+  },
+  "history_title": {
+    "message": "Riwayat Eksekusi"
+  },
+  "history_subtitle": {
+    "message": "20 eksekusi terbaru beserta langkah, durasi, dan galat"
+  },
+  "history_empty": {
+    "message": "Belum ada riwayat eksekusi"
+  },
+  "history_clear": {
+    "message": "Hapus Riwayat"
+  },
+  "history_status_success": {
+    "message": "Selesai"
+  },
+  "history_status_error": {
+    "message": "Gagal"
+  },
+  "history_status_cancelled": {
+    "message": "Dihentikan"
+  },
+  "history_status_stopped": {
+    "message": "Berhenti lebih awal"
+  },
+  "label_buttonTextFallback": {
+    "message": "Teks tombol cadangan (opsional)"
+  },
+  "label_copyTabsFormat": {
+    "message": "Format output"
+  },
+  "label_cssSelector": {
+    "message": "Selektor CSS"
+  },
+  "label_customCss": {
+    "message": "CSS kustom (jalankan lagi untuk menghapus)"
+  },
+  "label_fillValue": {
+    "message": "Nilai untuk diisi"
+  },
+  "label_negateMatch": {
+    "message": "Balikkan kecocokan (lanjutkan jika TIDAK cocok)"
+  },
+  "label_promptDefault": {
+    "message": "Nilai default (opsional)"
+  },
+  "label_promptText": {
+    "message": "Pesan prompt"
+  },
+  "picker_bannerHint": {
+    "message": "Klik elemen untuk memilih · Esc untuk batal"
+  },
+  "placeholder_buttonText": {
+    "message": "mis. Muat lainnya / Berikutnya"
+  },
+  "placeholder_fillValue": {
+    "message": "Mendukung variabel seperti {clipboard} atau {output}"
+  },
+  "placeholder_outputPattern": {
+    "message": "Kata kunci (dipisah koma), * atau /regex/"
+  },
+  "placeholder_promptText": {
+    "message": "mis. Masukkan kata kunci"
+  },
+  "prompt_defaultText": {
+    "message": "Masukkan nilai"
+  },
+  "toast_selectorPicked": {
+    "message": "Selektor diisi: $1"
   }
 }

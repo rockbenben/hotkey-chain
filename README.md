@@ -1,6 +1,6 @@
 # 🔗 Hotkey Chain (Chrome Extension)
 
-> Chain 104+ browser actions and run them by hotkey, side panel, address bar, right-click, schedule, or URL match
+> Chain 111+ browser actions and run them by hotkey, side panel, address bar, right-click, schedule, or URL match
 
 **English** · [简体中文](README.zh.md)
 
@@ -39,7 +39,7 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 
 ## ✨ Highlights
 
-- **104+ actions**: across pages, tabs, windows, media, content, on-device AI, site content permissions, and browser automation
+- **111+ actions**: across pages, tabs, windows, media, content, on-device AI, site content permissions, and browser automation
 - **Built-in On-Device AI (Prompt API)**: summarize, explain, and translate selection or page content locally via Gemini Nano with zero data leakage; fully configurable target language (English, Chinese, Japanese, French, German, etc.) and format styles (concise, detailed, bullet points, casual, formal); chain cards feature distinct **Needs Chrome's built-in AI** badge indicators
 - **System Speech Synthesis (TTS) & Pipeline**: native voice engine with adjustable speech rate (0.5x~2.0x), custom voice language, and direct consumption of upstream pipeline outputs
 - **Workflow Automation Pipeline**: orchestrate multi-chain execution (`Chain A ➔ Chain B`) with automatic success transitions, failure fallback routes, and seamless context data piping (`{output}` / `{{output}}`)
@@ -66,7 +66,7 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 
 ## 🎬 Actions
 
-104+ actions across ten groups. The extension lists every one of them, in your language, under **Available actions** on the options page — this table outlines the core capabilities:
+111+ actions across ten groups. The extension lists every one of them, in your language, under **Available actions** on the options page — this table outlines the core capabilities:
 
 | Group | Features & Key Configurations |
 | --- | --- |
@@ -219,7 +219,7 @@ Working on the extension — tests, packaging, releasing, brand assets — is in
 
 - **18 languages**: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, Italiano, العربية, हिन्दी, Bahasa Indonesia, Türkçe, Tiếng Việt, ไทย, Polski — default follows the browser
 - The options page has a language selector that overrides the entire extension — background, menus, notifications, and commands; right-to-left layout is applied automatically for Arabic
-- Locale files live in `extension/_locales/<code>/messages.json` (e.g. `en`, `zh_CN`, `ja`, `ar`), 586+ keys each — `npm test` fails if any locale drifts out of sync
+- Locale files live in `extension/_locales/<code>/messages.json` (e.g. `en`, `zh_CN`, `ja`, `ar`), 647+ keys each — `npm test` fails if any locale drifts out of sync
 - Chrome's i18n has no plural rules, so counts that vary use a pair of keys (`actions_count_one` / `actions_count`); languages without a plural distinction simply repeat the same string
 
 ## About the 365 Open Source Plan

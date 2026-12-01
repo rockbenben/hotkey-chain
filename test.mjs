@@ -1601,3 +1601,48 @@ test("侧边栏保留行间键盘导航", () => {
   assert.match(block, /ArrowUp/, "缺少向上导航");
   assert.match(block, /\.btn-run/, "导航没有落到显式运行按钮");
 });
+
+test("新增 DOM 自动化、交互输入与多标签导出动作三端一致且无 innerHTML 注入", () => {
+  const content = read("extension/content.js");
+  const shortcuts = read("extension/shortcuts.js");
+  const newActions = [
+    "copy_all_tabs",
+    "prompt_input",
+    "if_output_matches",
+    "click_element",
+    "fill_input",
+    "extract_selector",
+    "inject_css",
+  ];
+  for (const act of newActions) {
+    assert.ok(background.includes(`"${act}"`), `background.js 缺少 ${act}`);
+    assert.ok(options.includes(`"${act}"`), `options.js 缺少 ${act}`);
+  }
+  for (const domAct of ["click_element", "fill_input", "extract_selector", "inject_css", "prompt_input", "pick_element"]) {
+    assert.ok(content.includes(`"${domAct}"`), `content.js 缺少 ${domAct} 处理`);
+  }
+  const promptFn = content.slice(content.indexOf("function showPromptDialog("), content.indexOf("function computeUniqueSelector("));
+  const pickerFn = content.slice(content.indexOf("function startElementPickerOverlay("));
+  assert.ok(!promptFn.includes("innerHTML"), "showPromptDialog 不得使用 innerHTML");
+  assert.ok(!pickerFn.includes("innerHTML"), "startElementPickerOverlay 不得使用 innerHTML");
+  assert.ok(promptFn.includes("textContent"), "showPromptDialog 应使用 textContent");
+  assert.ok(pickerFn.includes("textContent"), "startElementPickerOverlay 应使用 textContent");
+  assert.ok(shortcuts.includes("bossKey") && shortcuts.includes("zenReaderCss"), "shortcuts.js 缺少新模板元数据");
+});
+
+test("编辑器高效增强与运行记录链路完整", () => {
+  assert.ok(background.includes("async function appendRunHistory("), "background.js 缺少 appendRunHistory");
+  assert.ok(background.includes('request.action === "getRunHistory"'), "background.js 缺少 getRunHistory 路由");
+  assert.ok(background.includes('request.action === "clearRunHistory"'), "background.js 缺少 clearRunHistory 路由");
+  assert.ok(background.includes('request.action === "startElementPicker"'), "background.js 缺少 startElementPicker 路由");
+
+  const optionsHtml = read("extension/options.html");
+  assert.ok(optionsHtml.includes('id="runHistoryBtn"'), "options.html 缺少 runHistoryBtn");
+  assert.ok(optionsHtml.includes('id="runHistoryModal"'), "options.html 缺少 runHistoryModal");
+
+  assert.ok(options.includes("actionPickerReplaceIndex"), "options.js 缺少动作替换模式");
+  assert.ok(options.includes("function renderVarChips("), "options.js 缺少变量一键插入芯片");
+  assert.ok(options.includes("async function moveAction("), "options.js 缺少上移/下移步骤函数");
+  assert.ok(options.includes("async function duplicateAction("), "options.js 缺少复制步骤函数");
+  assert.ok(options.includes("async function pickElementForAction("), "options.js 缺少点选元素函数");
+});

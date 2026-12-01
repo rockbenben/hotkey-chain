@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Tarayıcınız için kısayollar: 104+ eylemi zincirleyin; kısayol tuşu, adres çubuğu, sağ tık veya zamanlama ile çalıştırın."
+    "message": "Tarayıcınız için kısayollar: 111+ eylemi zincirleyin; kısayol tuşu, adres çubuğu, sağ tık veya zamanlama ile çalıştırın."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "Ayarları aç"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "Tüm sekmelerin listesini kopyala"
+  },
+  "actionName_prompt_input": {
+    "message": "Girdi penceresi aç"
+  },
+  "actionName_if_output_matches": {
+    "message": "Koşul: çıktı eşleşirse devam et"
+  },
+  "actionName_click_element": {
+    "message": "Sayfa öğesine tıkla"
+  },
+  "actionName_fill_input": {
+    "message": "Giriş alanını doldur"
+  },
+  "actionName_extract_selector": {
+    "message": "Seçici metnini çıkar"
+  },
+  "actionName_inject_css": {
+    "message": "Özel CSS'yi aç/kapat"
+  },
+  "tmpl_bossKey": {
+    "message": "Toplantı Sessiz ve Gizle"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "Mevcut penceredeki tüm sekmeleri sessize alır ve pencereyi küçültür"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "Çift Dilli Yan Yana Okuma"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "Geçerli sekmeyi yeni pencerede çoğaltır ve çevirisini açar"
+  },
+  "tmpl_noteClipper": {
+    "message": "Markdown Not Kırpıcı"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "Seçili metni kaynak ve tarihle Markdown alıntısı olarak kopyalar ve Okuma Listesine ekler"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "Video 1.5x Hızlı İzleme Modu"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "Videoyu oynatır, 1.5x hıza çıkarır ve karanlık modu açar"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "Tümünü Yer İmlerine Ekle ve Temizle"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "Yinelenenleri kapatır, tümünü yer imlerine kaydeder ve onay sonrası diğer sekmeleri kapatır"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "Temiz Sayfa Yazdır / PDF"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "Yakınlaştırmayı sıfırlar, başa döner ve yazdır / PDF kaydet penceresini açar"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "Tüm Sekmeleri Markdown Olarak Kopyala"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "Yinelenen sekmeleri kapatır ve penceredeki tüm sekmeleri Markdown listesi olarak kopyalar"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "Girdi İste ve Çoklu Site Ara"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "Arama kelimesini girin:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "Anahtar kelime ister ve yeni sekmelerde Google ile GitHub aramalarını açar"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "Yenile ve Anahtar Kelime İzle"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "Sayfayı yeniler, seçici metnini alır ve eşleşme olursa sesli uyarır"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "Sade Okuma Stili (CSS)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "Kenar çubuklarını gizleyip makaleyi genişleten CSS ekler; geri almak için tekrar çalıştırın"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "Eylemi Değiştir"
+  },
+  "actions_moveUp": {
+    "message": "Yukarı taşı"
+  },
+  "actions_moveDown": {
+    "message": "Aşağı taşı"
+  },
+  "actions_duplicateStep": {
+    "message": "Adımı çoğalt"
+  },
+  "btn_pickElement": {
+    "message": "Seç"
+  },
+  "content_cssApplied": {
+    "message": "Özel CSS uygulandı"
+  },
+  "content_cssRemoved": {
+    "message": "Özel CSS kaldırıldı"
+  },
+  "content_elementNotFound": {
+    "message": "Öğe bulunamadı"
+  },
+  "content_invalidSelector": {
+    "message": "Geçersiz CSS seçicisi"
+  },
+  "hint_promptInput": {
+    "message": "Çalıştırıldığında girdi kutusu açar; girilen metin {{output}} olarak aktarılır."
+  },
+  "history_title": {
+    "message": "Çalıştırma Geçmişi"
+  },
+  "history_subtitle": {
+    "message": "Adım sayısı, süre ve hatalarla son 20 çalıştırma"
+  },
+  "history_empty": {
+    "message": "Henüz çalıştırma geçmişi yok"
+  },
+  "history_clear": {
+    "message": "Geçmişi Temizle"
+  },
+  "history_status_success": {
+    "message": "Tamamlandı"
+  },
+  "history_status_error": {
+    "message": "Başarısız"
+  },
+  "history_status_cancelled": {
+    "message": "Durduruldu"
+  },
+  "history_status_stopped": {
+    "message": "Erken durdu"
+  },
+  "label_buttonTextFallback": {
+    "message": "Düğme metni yedeği (isteğe bağlı)"
+  },
+  "label_copyTabsFormat": {
+    "message": "Çıktı biçimi"
+  },
+  "label_cssSelector": {
+    "message": "CSS seçicisi"
+  },
+  "label_customCss": {
+    "message": "Özel CSS (kaldırmak için tekrar çalıştırın)"
+  },
+  "label_fillValue": {
+    "message": "Doldurulacak değer"
+  },
+  "label_negateMatch": {
+    "message": "Eşleşmeyi tersine çevir (eşleşmediğinde devam et)"
+  },
+  "label_promptDefault": {
+    "message": "Varsayılan değer (isteğe bağlı)"
+  },
+  "label_promptText": {
+    "message": "İstem mesajı"
+  },
+  "picker_bannerHint": {
+    "message": "Seçmek için öğeye tıklayın · İptal için Esc"
+  },
+  "placeholder_buttonText": {
+    "message": "örn. Daha fazla / İleri"
+  },
+  "placeholder_fillValue": {
+    "message": "{clipboard} veya {output} gibi değişkenleri destekler"
+  },
+  "placeholder_outputPattern": {
+    "message": "Anahtar kelimeler (virgüllü), * veya /regex/"
+  },
+  "placeholder_promptText": {
+    "message": "örn. Arama kelimesini girin"
+  },
+  "prompt_defaultText": {
+    "message": "Değer girin"
+  },
+  "toast_selectorPicked": {
+    "message": "Seçici dolduruldu: $1"
   }
 }

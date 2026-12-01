@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "浏览器里的快捷指令：把 104+ 个动作编排成链，用快捷键、地址栏、右键、定时或网址匹配触发。"
+    "message": "浏览器里的快捷指令：把 111+ 个动作编排成链，用快捷键、地址栏、右键、定时或网址匹配触发。"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "打开设置页面"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "复制全部标签页清单"
+  },
+  "actionName_prompt_input": {
+    "message": "弹窗输入文本"
+  },
+  "actionName_if_output_matches": {
+    "message": "条件：输出匹配则继续"
+  },
+  "actionName_click_element": {
+    "message": "点击页面元素"
+  },
+  "actionName_fill_input": {
+    "message": "填充页面输入框"
+  },
+  "actionName_extract_selector": {
+    "message": "提取指定元素文本"
+  },
+  "actionName_inject_css": {
+    "message": "注入/切换自定义 CSS"
+  },
+  "tmpl_bossKey": {
+    "message": "开会静音救急（老板键）"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "一键静音当前窗口所有标签页并最小化窗口，适合开会或临时离席"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "外文页面对照阅读"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "在新窗口复制当前标签页并自动打开页面翻译，方便中英文对照阅读"
+  },
+  "tmpl_noteClipper": {
+    "message": "双链笔记摘录卡片"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "将划选段落与来源标题、网址、日期排版为 Markdown 引用卡片写入剪贴板，并加入阅读清单"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "网课 / 视频 1.5x 速看"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "确保视频开始播放、连续加速两次至 1.5x，并切换深色护眼模式"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "调研清场与批量书签归档"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "去重并将所有标签存入新建书签夹，二次确认后关闭其他标签页清爽收尾"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "网页纯净导出 PDF"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "重置页面缩放并滚动回顶部，立刻调起浏览器打印 / 另存为 PDF 对话框"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "复制全部标签页为 Markdown"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "先关闭重复标签，再将当前窗口全部标签页按 Markdown 列表导出到剪贴板"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "弹窗输入多站并行搜索"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "输入搜索关键词："
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "弹出输入框接收关键词，自动在新标签同时打开 Google 与 GitHub 搜索结果"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "页面状态刷新盯盘播报"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "刷新等待页面加载并提取指定区域文本，命中关键词后自动语音播报提醒"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "极简正文阅读样式（CSS 注入）"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "注入自定义阅读样式隐藏侧边栏与页脚并加宽排版，再次运行可一键还原"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "更换动作"
+  },
+  "actions_moveUp": {
+    "message": "上移"
+  },
+  "actions_moveDown": {
+    "message": "下移"
+  },
+  "actions_duplicateStep": {
+    "message": "复制此步"
+  },
+  "btn_pickElement": {
+    "message": "点选"
+  },
+  "content_cssApplied": {
+    "message": "已注入自定义 CSS"
+  },
+  "content_cssRemoved": {
+    "message": "已移除自定义 CSS"
+  },
+  "content_elementNotFound": {
+    "message": "未找到匹配的页面元素"
+  },
+  "content_invalidSelector": {
+    "message": "CSS 选择器格式无效"
+  },
+  "hint_promptInput": {
+    "message": "运行时弹窗输入文本，结果存入 {{output}} 供后续步骤使用。"
+  },
+  "history_title": {
+    "message": "最近运行记录"
+  },
+  "history_subtitle": {
+    "message": "展示最近 20 次动作链执行结果、耗时与出错详情"
+  },
+  "history_empty": {
+    "message": "还没有运行记录"
+  },
+  "history_clear": {
+    "message": "清空记录"
+  },
+  "history_status_success": {
+    "message": "完成"
+  },
+  "history_status_error": {
+    "message": "失败"
+  },
+  "history_status_cancelled": {
+    "message": "已停止"
+  },
+  "history_status_stopped": {
+    "message": "提前中止"
+  },
+  "label_buttonTextFallback": {
+    "message": "按钮文字备选 (可选)"
+  },
+  "label_copyTabsFormat": {
+    "message": "输出格式"
+  },
+  "label_cssSelector": {
+    "message": "CSS 选择器"
+  },
+  "label_customCss": {
+    "message": "自定义 CSS 样式（再次运行可切换移除）"
+  },
+  "label_fillValue": {
+    "message": "填入内容"
+  },
+  "label_negateMatch": {
+    "message": "反向匹配（不包含时才继续）"
+  },
+  "label_promptDefault": {
+    "message": "默认填入值 (可选)"
+  },
+  "label_promptText": {
+    "message": "弹窗提示语"
+  },
+  "picker_bannerHint": {
+    "message": "点击网页元素以选中 · Esc 取消"
+  },
+  "placeholder_buttonText": {
+    "message": "如：展开全文 / Next"
+  },
+  "placeholder_fillValue": {
+    "message": "支持模板变量，如 {clipboard} 或 {output}"
+  },
+  "placeholder_outputPattern": {
+    "message": "关键词（逗号分隔）、* 通配或 /正则/"
+  },
+  "placeholder_promptText": {
+    "message": "如：请输入搜索关键词"
+  },
+  "prompt_defaultText": {
+    "message": "请输入内容"
+  },
+  "toast_selectorPicked": {
+    "message": "已填入选择器：$1"
   }
 }

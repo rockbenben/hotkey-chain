@@ -6,13 +6,13 @@
 Hotkey Chain
 
 **Short Description** [REQUIRED]
-Shortcuts for your browser: chain 104+ actions and run them by hotkey, address bar, right-click, schedule, or URL match.
+Shortcuts for your browser: chain 111+ actions and run them by hotkey, address bar, right-click, schedule, or URL match.
 
 **Detailed Description** [REQUIRED]
 Hotkey Chain turns everyday browsing into one-click automations. Compose a chain of browser actions, then run the whole chain from a single keystroke.
 
 Key Features:
-- Chain 104+ built-in actions spanning tabs, windows, pages, media, on-device AI, and extension control.
+- Chain 111+ built-in actions spanning tabs, windows, pages, media, on-device AI, and extension control.
 - Trigger a chain however suits you: a keyboard shortcut (Ctrl+Shift+H runs the default chain, Ctrl+Shift+1/2/3 run chains 1–3), the toolbar icon, the side panel, an address-bar command, the right-click menu, a recurring schedule, or automatically when a matching page or single-page-app route loads.
 - Dedicated side panel: browse any webpage while triggering and inspecting chains beside it.
 - On-device AI: summarize, explain, or translate page content and text selections with the browser's built-in model. Nothing is sent to a server.

@@ -3,7 +3,7 @@
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Ярлыки для браузера: объедините 104+ действий и запускайте их горячей клавишей, адресной строкой или по расписанию."
+    "message": "Ярлыки для браузера: объедините 111+ действий и запускайте их горячей клавишей, адресной строкой или по расписанию."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -1756,5 +1756,188 @@
   },
   "settings_actionClick_options": {
     "message": "Открыть настройки"
+  },
+  "actionName_copy_all_tabs": {
+    "message": "Копировать список всех вкладок"
+  },
+  "actionName_prompt_input": {
+    "message": "Запросить ввод текста"
+  },
+  "actionName_if_output_matches": {
+    "message": "Условие: вывод совпадает"
+  },
+  "actionName_click_element": {
+    "message": "Нажать на элемент страницы"
+  },
+  "actionName_fill_input": {
+    "message": "Заполнить поле ввода"
+  },
+  "actionName_extract_selector": {
+    "message": "Извлечь текст по селектору"
+  },
+  "actionName_inject_css": {
+    "message": "Переключить свой CSS"
+  },
+  "tmpl_bossKey": {
+    "message": "Быстрое отключение звука и скрытие"
+  },
+  "tmpl_bossKey_desc": {
+    "message": "Отключает звук во всех вкладках окна и сворачивает его"
+  },
+  "tmpl_bilingualSplit": {
+    "message": "Чтение с переводом в новом окне"
+  },
+  "tmpl_bilingualSplit_desc": {
+    "message": "Дублирует вкладку в новом окне и открывает перевод для сравнения"
+  },
+  "tmpl_noteClipper": {
+    "message": "Заметка Markdown из выделения"
+  },
+  "tmpl_noteClipper_desc": {
+    "message": "Копирует цитату в Markdown с источником и датой и добавляет в список для чтения"
+  },
+  "tmpl_courseSpeedRead": {
+    "message": "Просмотр видео на 1.5x в тёмной теме"
+  },
+  "tmpl_courseSpeedRead_desc": {
+    "message": "Запускает видео, ускоряет до 1.5x и включает тёмный режим"
+  },
+  "tmpl_researchArchiveClean": {
+    "message": "Сохранить все вкладки и закрыть лишние"
+  },
+  "tmpl_researchArchiveClean_desc": {
+    "message": "Удаляет дубликаты, сохраняет все вкладки в закладки и закрывает остальные после подтверждения"
+  },
+  "tmpl_cleanPdfPrint": {
+    "message": "Чистая печать страницы в PDF"
+  },
+  "tmpl_cleanPdfPrint_desc": {
+    "message": "Сбрасывает масштаб, прокручивает вверх и открывает диалог печати / PDF"
+  },
+  "tmpl_exportAllTabsMarkdown": {
+    "message": "Скопировать все вкладки в Markdown"
+  },
+  "tmpl_exportAllTabsMarkdown_desc": {
+    "message": "Закрывает дубликаты и копирует все вкладки окна в виде списка Markdown"
+  },
+  "tmpl_promptMultiSearch": {
+    "message": "Ввод запроса и поиск на нескольких сайтах"
+  },
+  "tmpl_promptMultiSearch_ask": {
+    "message": "Введите поисковый запрос:"
+  },
+  "tmpl_promptMultiSearch_desc": {
+    "message": "Запрашивает слово и открывает поиск в Google и GitHub в новых вкладках"
+  },
+  "tmpl_pageWatchMonitor": {
+    "message": "Обновление и отслеживание текста на странице"
+  },
+  "tmpl_pageWatchMonitor_desc": {
+    "message": "Обновляет страницу, извлекает текст блока и озвучивает при совпадении"
+  },
+  "tmpl_zenReaderCss": {
+    "message": "Минималистичный режим чтения (CSS)"
+  },
+  "tmpl_zenReaderCss_desc": {
+    "message": "Скрывает боковые панели и расширяет статью с помощью CSS; повторный запуск отменяет стиль"
+  },
+  "actionPicker_replaceTitle": {
+    "message": "Заменить действие"
+  },
+  "actions_moveUp": {
+    "message": "Вверх"
+  },
+  "actions_moveDown": {
+    "message": "Вниз"
+  },
+  "actions_duplicateStep": {
+    "message": "Дублировать шаг"
+  },
+  "btn_pickElement": {
+    "message": "Выбрать"
+  },
+  "content_cssApplied": {
+    "message": "Свой CSS применён"
+  },
+  "content_cssRemoved": {
+    "message": "Свой CSS удалён"
+  },
+  "content_elementNotFound": {
+    "message": "Элемент не найден"
+  },
+  "content_invalidSelector": {
+    "message": "Некорректный CSS-селектор"
+  },
+  "hint_promptInput": {
+    "message": "Показывает окно ввода; введённый текст сохраняется в {{output}}."
+  },
+  "history_title": {
+    "message": "История запусков"
+  },
+  "history_subtitle": {
+    "message": "Последние 20 запусков: шаги, длительность и ошибки"
+  },
+  "history_empty": {
+    "message": "История запусков пока пуста"
+  },
+  "history_clear": {
+    "message": "Очистить историю"
+  },
+  "history_status_success": {
+    "message": "Готово"
+  },
+  "history_status_error": {
+    "message": "Ошибка"
+  },
+  "history_status_cancelled": {
+    "message": "Остановлено"
+  },
+  "history_status_stopped": {
+    "message": "Остановлено условием"
+  },
+  "label_buttonTextFallback": {
+    "message": "Запасной текст кнопки (опционально)"
+  },
+  "label_copyTabsFormat": {
+    "message": "Формат вывода"
+  },
+  "label_cssSelector": {
+    "message": "CSS-селектор"
+  },
+  "label_customCss": {
+    "message": "Свой CSS (повторный запуск отменяет)"
+  },
+  "label_fillValue": {
+    "message": "Значение для ввода"
+  },
+  "label_negateMatch": {
+    "message": "Инвертировать (продолжать, если НЕ найдено)"
+  },
+  "label_promptDefault": {
+    "message": "Значение по умолчанию (опционально)"
+  },
+  "label_promptText": {
+    "message": "Текст запроса"
+  },
+  "picker_bannerHint": {
+    "message": "Нажмите на элемент · Esc для отмены"
+  },
+  "placeholder_buttonText": {
+    "message": "напр. Показать ещё / Далее"
+  },
+  "placeholder_fillValue": {
+    "message": "Поддерживает переменные {clipboard} или {output}"
+  },
+  "placeholder_outputPattern": {
+    "message": "Ключевые слова (через запятую), * или /regex/"
+  },
+  "placeholder_promptText": {
+    "message": "напр. Введите поисковый запрос"
+  },
+  "prompt_defaultText": {
+    "message": "Введите значение"
+  },
+  "toast_selectorPicked": {
+    "message": "Селектор подставлен: $1"
   }
 }

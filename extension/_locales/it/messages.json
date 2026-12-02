@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "Scheda di conoscenza IA"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "Scheda di conoscenza IA generata e copiata"
-  },
   "defaultChain_pureReader": {
     "message": "Lettura pura senza distrazioni"
   },
@@ -1758,7 +1755,7 @@
     "message": "Lettura bilingue affiancata"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "Duplica la scheda in una nuova finestra e la traduce per la lettura affiancata"
+    "message": "Apre una copia tradotta della pagina corrente e sposta la scheda in una nuova finestra per la lettura affiancata"
   },
   "tmpl_noteClipper": {
     "message": "Ritaglio nota Markdown"

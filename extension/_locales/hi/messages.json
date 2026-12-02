@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "AI ज्ञान कार्ड"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "AI ज्ञान कार्ड तैयार और कॉपी किया गया"
-  },
   "defaultChain_pureReader": {
     "message": "शुद्ध व्याकुलता-मुक्त पढ़ना"
   },
@@ -1758,7 +1755,7 @@
     "message": "साइड-बाई-साइड अनुवाद पठन"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "वर्तमान टैब को नई विंडो में डुप्लिकेट करें और अनुवाद खोलें"
+    "message": "वर्तमान पेज का अनुवादित संस्करण खोलें और साथ-साथ पढ़ने के लिए एक नई विंडो में अलग करें"
   },
   "tmpl_noteClipper": {
     "message": "मार्कडाउन नोट क्लिपर"

@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "AIナレッジカード"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "AIナレッジカードを生成してコピーしました"
-  },
   "defaultChain_pureReader": {
     "message": "ピュア集中読書"
   },
@@ -1758,7 +1755,7 @@
     "message": "原文＆翻訳の並べて表示"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "現在のタブを新しいウィンドウに複製し、翻訳を開いて並べて読めます"
+    "message": "現在のページを翻訳版で開き、比較しやすいよう別ウィンドウに分離して見比べられます"
   },
   "tmpl_noteClipper": {
     "message": "Markdown 引用ノートクリップ"

@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "Fiche de connaissance IA"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "Fiche de connaissance IA générée et copiée"
-  },
   "defaultChain_pureReader": {
     "message": "Lecture pure sans distraction"
   },
@@ -1758,7 +1755,7 @@
     "message": "Lecture côte à côte traduite"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "Duplique l'onglet dans une nouvelle fenêtre et le traduit pour lire côte à côte"
+    "message": "Ouvre une version traduite de la page actuelle et la sépare dans une nouvelle fenêtre pour une lecture côte à côte"
   },
   "tmpl_noteClipper": {
     "message": "Capture de note Markdown"

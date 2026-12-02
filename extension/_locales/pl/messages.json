@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "Karta wiedzy SI"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "Karta wiedzy SI wygenerowana i skopiowana"
-  },
   "defaultChain_pureReader": {
     "message": "Czyste czytanie bez przeszkód"
   },
@@ -1758,7 +1755,7 @@
     "message": "Czytanie dwujęzyczne w nowym oknie"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "Duplikuje kartę w nowym oknie i tłumaczy ją do porównania"
+    "message": "Otwórz przetłumaczoną wersję bieżącej strony i przenieś kartę do nowego okna, aby czytać obok siebie"
   },
   "tmpl_noteClipper": {
     "message": "Wycinek notatki Markdown"

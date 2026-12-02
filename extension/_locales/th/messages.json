@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "การ์ดความรู้ AI"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "สร้างและคัดลอกการ์ดความรู้ AI แล้ว"
-  },
   "defaultChain_pureReader": {
     "message": "การอ่านบริสุทธิ์ไร้สิ่งรบกวน"
   },
@@ -1758,7 +1755,7 @@
     "message": "อ่านเทียบคู่กับหน้าแปล"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "ทำสำเนาแท็บในหน้าต่างใหม่และแปลภาษาเพื่ออ่านเทียบคู่กัน"
+    "message": "เปิดหน้าเว็บเวอร์ชันแปลภาษาและแยกไปยังหน้าต่างใหม่เพื่ออ่านเทียบเคียงกันได้สะดวก"
   },
   "tmpl_noteClipper": {
     "message": "ตัดข้อความลงโน้ต Markdown"

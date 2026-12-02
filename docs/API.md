@@ -413,7 +413,7 @@
 | **划词即搜（条件分支）** | 日常工作流 | `if_has_selection`（`elseChainKey`） → `search_selection`（`preferOutput`） ⇢ 伴侣链 `show_notification` | 有选中就搜索；没有则由第二条链提示先划词（条件分支示例） |
 | **整页存档并打开下载目录** | 日常工作流 | `save_page_mhtml` → `show_downloads_folder` | 整页打包成单个 .mhtml 存档 ➔ 立刻打开下载目录 |
 | **开会静音救急（老板键）** | 日常工作流 | `mute_all_tabs` → `minimize_window` | 静音当前窗口全部标签并最小化窗口 |
-| **外文页面对照阅读** | 阅读与视听 | `duplicate_tab_to_new_window` → `wait_for_navigation` → `translate_page` | 新窗口复制标签并打开翻译对照阅读 |
+| **外文页面对照阅读** | 阅读与视听 | `translate_page` → `move_tab_to_new_window` | 打开页面翻译并拆出独立新窗口，方便对照阅读 |
 | **双链笔记摘录卡片** | 日常工作流 | `copy_text` → `read_later` | 划选段落与来源排版写入剪贴板并加入阅读清单 |
 | **网课 / 视频 1.5x 速看** | 阅读与视听 | `media_play` → `media_speed_up` → `media_speed_up` → `toggle_dark_mode` | 播放并加速至 1.5x，切换深色护眼 |
 | **调研清场与批量书签归档** | 标签与内存 | `close_duplicate_tabs` → `bookmark_all_tabs` → `confirm` → `close_other_tabs` | 去重并将所有标签存书签夹，确认后关闭其他标签 |

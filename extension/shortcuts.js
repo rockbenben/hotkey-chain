@@ -474,13 +474,12 @@ const CHAIN_TEMPLATES_METAS = [
     nameKey: "tmpl_bilingualSplit",
     fallback: "外文页面对照阅读",
     descKey: "tmpl_bilingualSplit_desc",
-    descFallback: "在新窗口复制当前标签页并自动打开页面翻译，方便中英文对照阅读",
+    descFallback: "打开当前网页的翻译版本并将页面拆出至独立新窗口，方便中英文对照阅读",
     icon: "bi-layout-split",
-    actionCount: 3,
+    actionCount: 2,
     build: () => [
-      { type: "duplicate_tab_to_new_window", delay: 0 },
-      { type: "wait_for_navigation", delay: 200, timeoutMs: 10000 },
-      { type: "translate_page", delay: 100, targetLang: "auto" },
+      { type: "translate_page", delay: 0, targetLang: "auto" },
+      { type: "move_tab_to_new_window", delay: 200 },
     ],
   },
   {

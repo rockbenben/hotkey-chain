@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "AI 지식 카드"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "AI 지식 카드가 생성되어 복사되었습니다"
-  },
   "defaultChain_pureReader": {
     "message": "순수 집중 독서"
   },
@@ -1758,7 +1755,7 @@
     "message": "원문/번역 나란히 보기"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "현재 탭을 새 창에 복제하고 번역을 열어 원문과 함께 읽습니다"
+    "message": "현재 페이지의 번역본을 열고 나란히 비교할 수 있도록 새 창으로 분리합니다"
   },
   "tmpl_noteClipper": {
     "message": "마크다운 노트 클리퍼"

@@ -127,7 +127,7 @@ Hotkey Chain includes 36 pre-configured, production-ready workflow templates acr
 ### 📖 3. Deep Reading & Efficiency
 - **Pure Distraction-Free Reader**: blocks popups, disables images, and switches to dark mode
 - **Play Video & Fullscreen**: makes sure the page video is playing, then goes fullscreen
-- **Bilingual Side-by-Side Reader**: duplicates the tab into a new window and triggers page translation
+- **Bilingual Side-by-Side Reader**: opens a translated copy of the page and splits the tab into a separate window
 - **Course / Video 1.5x Speed**: plays video, speeds up to 1.5x, and toggles dark mode
 - **Clean Export PDF**: resets zoom, scrolls to top, and opens print / save-as-PDF
 - **Minimalist Reader (CSS Injection)**: hides sidebars/footers for distraction-free reading; run again to restore
@@ -227,7 +227,7 @@ Working on the extension — tests, packaging, releasing, brand assets — is in
 
 - **18 languages**: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, Italiano, العربية, हिन्दी, Bahasa Indonesia, Türkçe, Tiếng Việt, ไทย, Polski — default follows the browser
 - The options page has a language selector that overrides the entire extension — background, menus, notifications, and commands; right-to-left layout is applied automatically for Arabic
-- Locale files live in `extension/_locales/<code>/messages.json` (e.g. `en`, `zh_CN`, `ja`, `ar`), 637+ keys each — `npm test` fails if any locale drifts out of sync
+- Locale files live in `extension/_locales/<code>/messages.json` (e.g. `en`, `zh_CN`, `ja`, `ar`), 636+ keys each — `npm test` fails if any locale drifts out of sync
 - Chrome's i18n has no plural rules, so counts that vary use a pair of keys (`actions_count_one` / `actions_count`); languages without a plural distinction simply repeat the same string
 
 ## About the 365 Open Source Plan

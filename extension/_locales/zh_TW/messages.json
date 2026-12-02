@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "AI 智慧速讀卡片"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "AI 知識卡片已生成並複製"
-  },
   "defaultChain_pureReader": {
     "message": "純淨無擾閱讀"
   },
@@ -1758,7 +1755,7 @@
     "message": "外文頁面雙語對照閱讀"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "在新視窗複製目前標籤頁並自動開啟頁面翻譯，方便雙語對照閱讀"
+    "message": "開啟目前網頁的翻譯版本並將頁面拆出至獨立新視窗，方便中英文對照閱讀"
   },
   "tmpl_noteClipper": {
     "message": "雙向筆記摘錄卡片"

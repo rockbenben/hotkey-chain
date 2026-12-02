@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "Yapay Zeka Bilgi Kartı"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "Yapay zeka bilgi kartı oluşturuldu ve kopyalandı"
-  },
   "defaultChain_pureReader": {
     "message": "Saf dikkat dağıtmayan okuma"
   },
@@ -1758,7 +1755,7 @@
     "message": "Çift Dilli Yan Yana Okuma"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "Geçerli sekmeyi yeni pencerede çoğaltır ve çevirisini açar"
+    "message": "Geçerli sayfanın çevrilmiş kopyasını açın ve yan yana okuma için sekmeyi yeni bir pencereye taşıyın"
   },
   "tmpl_noteClipper": {
     "message": "Markdown Not Kırpıcı"

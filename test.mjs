@@ -1696,4 +1696,23 @@ test("options.js 与 shortcuts.js 模板列表、动作序列及关键顺序完�
   assert.ok(aiIdx !== -1 && linksIdx !== -1 && aiIdx < linksIdx, "workflowAiResearch 应先由 AI 总结正文再提取链接");
   assert.equal(aiResearch[aiIdx]?.noCopy, true, "workflowAiResearch 的 ai_summarize 应设 noCopy: true");
   assert.equal(aiResearch[linksIdx]?.noCopy, true, "workflowAiResearch 的 extract_all_links 应设 noCopy: true");
+
+  const bilingual = Array.from(TPL.find((x) => x.key === "bilingualSplit")?.build().map((a) => a.type) || []);
+  assert.deepEqual(bilingual, ["translate_page", "move_tab_to_new_window"], "bilingualSplit 应使用 translate_page + move_tab_to_new_window");
+});
+
+test("开箱默认链与 wait_for_navigation 不存在卡死、顺序错误或重复通知", () => {
+  const defaultCfg = background.slice(background.indexOf("function createDefaultConfig("), background.indexOf("let configWriteQueue"));
+  const c3 = defaultCfg.slice(defaultCfg.indexOf("chain_3:"), defaultCfg.indexOf("chain_4:"));
+  const c4 = defaultCfg.slice(defaultCfg.indexOf("chain_4:"), defaultCfg.indexOf("chain_5:"));
+  const c8 = defaultCfg.slice(defaultCfg.indexOf("chain_8:"));
+
+  assert.ok(!c3.includes("WAIT_FOR_NAVIGATION"), "默认链 chain_3 打开后台标签页时不该干等 wait_for_navigation");
+  assert.ok(/AI_SUMMARIZE[^}]*noCopy:\s*true/.test(c4), "默认链 chain_4 的 AI_SUMMARIZE 应设 noCopy: true");
+  assert.ok(!c4.includes("SHOW_NOTIFICATION"), "默认链 chain_4 末尾已有 copy_text 提示，不应再重复弹窗");
+  assert.ok(c8.indexOf("DISCARD_OTHER_TABS") !== -1 && c8.indexOf("MOVE_TAB_TO_NEW_WINDOW") !== -1 && c8.indexOf("DISCARD_OTHER_TABS") < c8.indexOf("MOVE_TAB_TO_NEW_WINDOW"), "默认链 chain_8 必须先休眠原窗口其他标签再移出当前页");
+
+  const waitCase = background.slice(background.indexOf("case ACTION_TYPES.WAIT_FOR_NAVIGATION:"), background.indexOf("case ACTION_TYPES.COPY_ALL_TABS:"));
+  assert.match(waitCase, /chrome\.tabs\.get\(targetTabId\)/, "wait_for_navigation 挂监听后必须检查当前状态是否已完成，防止快页面死等超时");
+  assert.match(waitCase, /status === "complete"/, "wait_for_navigation 必须检查 complete 状态");
 });

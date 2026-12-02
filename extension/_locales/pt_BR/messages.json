@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "Cartão de conhecimento de IA"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "Cartão de conhecimento de IA gerado e copiado"
-  },
   "defaultChain_pureReader": {
     "message": "Leitura pura sem distrações"
   },
@@ -1758,7 +1755,7 @@
     "message": "Leitura bilíngue lado a lado"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "Duplica a guia em uma nova janela e traduz para leitura lado a lado"
+    "message": "Abra uma versão traduzida da página atual e separe-a em uma nova janela para leitura lado a lado"
   },
   "tmpl_noteClipper": {
     "message": "Recorte de notas Markdown"

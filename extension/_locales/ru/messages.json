@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "Карточка знаний ИИ"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "Карточка знаний ИИ создана и скопирована"
-  },
   "defaultChain_pureReader": {
     "message": "Чистое чтение без помех"
   },
@@ -1758,7 +1755,7 @@
     "message": "Чтение с переводом в новом окне"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "Дублирует вкладку в новом окне и открывает перевод для сравнения"
+    "message": "Открывает перевод текущей страницы и выносит вкладку в новое окно для удобного параллельного чтения"
   },
   "tmpl_noteClipper": {
     "message": "Заметка Markdown из выделения"

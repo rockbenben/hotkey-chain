@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "بطاقة معرفة الذكاء الاصطناعي"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "تم إنشاء بطاقة معرفة الذكاء الاصطناعي ونسخها"
-  },
   "defaultChain_pureReader": {
     "message": "قراءة نقية بدون تشتيت"
   },
@@ -1758,7 +1755,7 @@
     "message": "قراءة متوازية مع الترجمة"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "تكرار علامة التبويب في نافذة جديدة وترجمتها للقراءة المتوازية"
+    "message": "افتح نسخة مترجمة من الصفحة الحالية وانقل علامة التبويب إلى نافذة مستقلة للقراءة المتقابلة"
   },
   "tmpl_noteClipper": {
     "message": "قصاصة ملاحظات ماركداون"

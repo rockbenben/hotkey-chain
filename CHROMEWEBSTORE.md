@@ -66,7 +66,7 @@ English
 ### Screenshot Notes
 - Screenshot 1: Options dashboard — chain cards with trigger badges, live step timeline, and quick-run controls.
 - Screenshot 2: Visual chain editor — drag-and-drop actions, per-step delays, and template variables.
-- Screenshot 3: Template gallery — 28 presets with category filters and instant search.
+- Screenshot 3: Template gallery — 36 presets with category filters and instant search.
 - Screenshot 4: Per-chain schedule and URL auto-run triggers.
 - Screenshot 5: Grouped action picker covering tab management, on-device AI actions, and in-page utilities.
 

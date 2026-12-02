@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "KI-Wissenskarte"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "KI-Wissenskarte erstellt und kopiert"
-  },
   "defaultChain_pureReader": {
     "message": "Pures ablenkungsfreies Lesen"
   },
@@ -1758,7 +1755,7 @@
     "message": "Zweisprachiges Lesen im neuen Fenster"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "Dupliziert den Tab in einem neuen Fenster und öffnet die Übersetzung"
+    "message": "Öffnet eine übersetzte Version der aktuellen Seite und verschiebt den Tab zum Parallel-Lesen in ein neues Fenster"
   },
   "tmpl_noteClipper": {
     "message": "Markdown-Notiz-Clipper"

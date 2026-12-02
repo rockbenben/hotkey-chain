@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "Tarjeta de conocimiento IA"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "Tarjeta de conocimiento de IA generada y copiada"
-  },
   "defaultChain_pureReader": {
     "message": "Lectura pura sin distracciones"
   },
@@ -1758,7 +1755,7 @@
     "message": "Lectura bilingüe en paralelo"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "Duplica la pestaña en una nueva ventana y la traduce para leer en paralelo"
+    "message": "Abre una copia traducida de la página actual y separa la pestaña en una ventana nueva para leer en paralelo"
   },
   "tmpl_noteClipper": {
     "message": "Recortador de notas Markdown"

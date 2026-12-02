@@ -225,23 +225,21 @@ function createDefaultConfig() {
           { type: ACTION_TYPES.GROUP_TABS_BY_DOMAIN, delay: 200 },
         ],
       },
-      // 3. 工作台一键启航：打开常访工作台站点 → 等待加载 → 整理标签页 → 通知（工作流流水线）
+      // 3. 工作台一键启航：打开常访工作台站点 → 整理标签页 → 通知（工作流流水线）
       chain_3: {
         name: t("defaultChain_workstation", "Morning workstation"),
         actions: [
           { type: ACTION_TYPES.OPEN_TOP_SITES, delay: 0, count: 5 },
-          { type: ACTION_TYPES.WAIT_FOR_NAVIGATION, delay: 300, timeoutMs: 5000 },
-          { type: ACTION_TYPES.RUN_CHAIN, delay: 200, chainKey: "chain_2", passOutput: true },
+          { type: ACTION_TYPES.RUN_CHAIN, delay: 400, chainKey: "chain_2", passOutput: true },
           { type: ACTION_TYPES.SHOW_NOTIFICATION, delay: 0, text: t("defaultChain_workstation_note", "Workstation ready: top sites opened & organized") },
         ],
       },
-      // 4. AI 智能速读卡片：端侧 AI 提炼要点 → 格式化复制引用卡片 → 桌面通知
+      // 4. AI 智能速读卡片：端侧 AI 提炼要点 → 格式化复制引用卡片
       chain_4: {
         name: t("defaultChain_aiKnowledge", "AI knowledge card"),
         actions: [
-          { type: ACTION_TYPES.AI_SUMMARIZE, delay: 0, summaryLang: "auto", format: "concise" },
+          { type: ACTION_TYPES.AI_SUMMARIZE, delay: 0, summaryLang: "auto", format: "concise", noCopy: true },
           { type: ACTION_TYPES.COPY_TEXT, delay: 200, text: "> [!NOTE] {title}\n> 💡 **Core Takeaway**:\n{output}\n\n- 🔗 Source: [{title}]({url})\n- 📅 Date: {date}" },
-          { type: ACTION_TYPES.SHOW_NOTIFICATION, delay: 200, text: t("defaultChain_aiKnowledge_note", "AI knowledge card generated & copied") },
         ],
       },
       // 5. 纯净无扰阅读：拦截弹窗 → 禁用图片 → 切换深色模式（沉浸纯文本）
@@ -267,13 +265,13 @@ function createDefaultConfig() {
           { type: ACTION_TYPES.RELOAD_PAGE, delay: 200 },
         ],
       },
-      // 8. 独占专注沙盒：移至独立新窗口 → 最大化 → 休眠其他标签页释放内存
+      // 8. 独占专注沙盒：先休眠原窗口其余标签释放内存 → 当前标签移至独立新窗口 → 最大化
       chain_8: {
         name: t("defaultChain_focusSandbox", "Focus sandbox"),
         actions: [
-          { type: ACTION_TYPES.MOVE_TAB_TO_NEW_WINDOW, delay: 0 },
+          { type: ACTION_TYPES.DISCARD_OTHER_TABS, delay: 0 },
+          { type: ACTION_TYPES.MOVE_TAB_TO_NEW_WINDOW, delay: 200 },
           { type: ACTION_TYPES.MAXIMIZE_WINDOW, delay: 200 },
-          { type: ACTION_TYPES.DISCARD_OTHER_TABS, delay: 200 },
         ],
       },
     },
@@ -2884,32 +2882,39 @@ async function executeAction(tab, action, ctx = {}) {
       case ACTION_TYPES.WAIT_FOR_NAVIGATION: {
         const timeoutMs = Math.max(500, Math.min(60000, parseInt(action.timeoutMs, 10) || 10000));
         const targetTabId = tab.id;
-        await new Promise((resolve) => {
-          let timer = null;
-          const onUpdated = (tid, changeInfo) => {
-            if (tid === targetTabId && changeInfo.status === "complete") {
-              cleanup();
-              resolve();
-            }
-          };
-          const onRemoved = (tid) => {
-            if (tid === targetTabId) {
-              cleanup();
-              resolve();
-            }
-          };
-          const cleanup = () => {
-            if (timer) clearTimeout(timer);
-            chrome.tabs.onUpdated.removeListener(onUpdated);
-            chrome.tabs.onRemoved.removeListener(onRemoved);
-          };
-          timer = setTimeout(() => {
-            cleanup();
-            resolve();
-          }, timeoutMs);
-          chrome.tabs.onUpdated.addListener(onUpdated);
-          chrome.tabs.onRemoved.addListener(onRemoved);
+        let settled = false;
+        let resolveWait;
+        const waitPromise = new Promise((resolve) => {
+          resolveWait = resolve;
         });
+        let timer = null;
+        const cleanup = () => {
+          if (timer) clearTimeout(timer);
+          chrome.tabs.onUpdated.removeListener(onUpdated);
+          chrome.tabs.onRemoved.removeListener(onRemoved);
+        };
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          resolveWait();
+        };
+        const onUpdated = (tid, changeInfo) => {
+          if (tid === targetTabId && changeInfo.status === "complete") finish();
+        };
+        const onRemoved = (tid) => {
+          if (tid === targetTabId) finish();
+        };
+        timer = setTimeout(finish, timeoutMs);
+        chrome.tabs.onUpdated.addListener(onUpdated);
+        chrome.tabs.onRemoved.addListener(onRemoved);
+        try {
+          const cur = await chrome.tabs.get(targetTabId);
+          if (!cur || cur.status === "complete") finish();
+        } catch {
+          finish();
+        }
+        await waitPromise;
         return {};
       }
 

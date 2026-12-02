@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "Thẻ kiến thức AI"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "Đã tạo và sao chép thẻ kiến thức AI"
-  },
   "defaultChain_pureReader": {
     "message": "Đọc thuần khiết không phân tâm"
   },
@@ -1758,7 +1755,7 @@
     "message": "Đọc song ngữ cửa sổ mới"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "Nhân đôi thẻ sang cửa sổ mới và dịch để đọc đối chiếu"
+    "message": "Mở bản dịch của trang hiện tại và tách sang cửa sổ mới để dễ dàng đọc đối chiếu song song"
   },
   "tmpl_noteClipper": {
     "message": "Trích xuất thẻ ghi chú Markdown"

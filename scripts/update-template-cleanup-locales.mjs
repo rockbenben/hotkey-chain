@@ -15,9 +15,30 @@ const REMOVE_KEYS = [
   "tmpl_sidePanelCompanion_desc",
   "tmpl_focusKeepAwake",
   "tmpl_focusKeepAwake_desc",
+  "defaultChain_aiKnowledge_note",
 ];
 
 const UPDATES = {
+  tmpl_bilingualSplit_desc: {
+    en: "Open a translated copy of the current page and move the active tab to a new window for side-by-side reading",
+    zh_CN: "打开当前网页的翻译版本并将页面拆出至独立新窗口，方便中英文对照阅读",
+    zh_TW: "開啟目前網頁的翻譯版本並將頁面拆出至獨立新視窗，方便中英文對照閱讀",
+    ja: "現在のページを翻訳版で開き、比較しやすいよう別ウィンドウに分離して見比べられます",
+    ko: "현재 페이지의 번역본을 열고 나란히 비교할 수 있도록 새 창으로 분리합니다",
+    es: "Abre una copia traducida de la página actual y separa la pestaña en una ventana nueva para leer en paralelo",
+    fr: "Ouvre une version traduite de la page actuelle et la sépare dans une nouvelle fenêtre pour une lecture côte à côte",
+    de: "Öffnet eine übersetzte Version der aktuellen Seite und verschiebt den Tab zum Parallel-Lesen in ein neues Fenster",
+    pt_BR: "Abra uma versão traduzida da página atual e separe-a em uma nova janela para leitura lado a lado",
+    ru: "Открывает перевод текущей страницы и выносит вкладку в новое окно для удобного параллельного чтения",
+    it: "Apre una copia tradotta della pagina corrente e sposta la scheda in una nuova finestra per la lettura affiancata",
+    ar: "افتح نسخة مترجمة من الصفحة الحالية وانقل علامة التبويب إلى نافذة مستقلة للقراءة المتقابلة",
+    hi: "वर्तमान पेज का अनुवादित संस्करण खोलें और साथ-साथ पढ़ने के लिए एक नई विंडो में अलग करें",
+    id: "Buka versi terjemahan halaman saat ini lalu pisahkan ke jendela baru untuk dibaca berdampingan",
+    tr: "Geçerli sayfanın çevrilmiş kopyasını açın ve yan yana okuma için sekmeyi yeni bir pencereye taşıyın",
+    vi: "Mở bản dịch của trang hiện tại và tách sang cửa sổ mới để dễ dàng đọc đối chiếu song song",
+    th: "เปิดหน้าเว็บเวอร์ชันแปลภาษาและแยกไปยังหน้าต่างใหม่เพื่ออ่านเทียบเคียงกันได้สะดวก",
+    pl: "Otwórz przetłumaczoną wersję bieżącej strony i przenieś kartę do nowego okna, aby czytać obok siebie",
+  },
   tmpl_aiExplain_desc: {
     en: "Select any text to get an instant on-device AI explanation copied to your clipboard",
     zh_CN: "选中网页段落，呼叫端侧 AI 进行深度答疑解析并自动复制到剪贴板",

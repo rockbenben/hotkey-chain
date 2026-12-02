@@ -1439,9 +1439,6 @@
   "defaultChain_aiKnowledge": {
     "message": "AI knowledge card"
   },
-  "defaultChain_aiKnowledge_note": {
-    "message": "AI knowledge card generated & copied"
-  },
   "defaultChain_pureReader": {
     "message": "Pure distraction-free reader"
   },
@@ -1758,7 +1755,7 @@
     "message": "Side-by-Side Translation"
   },
   "tmpl_bilingualSplit_desc": {
-    "message": "Duplicate the current tab in a new window and translate it for side-by-side reading"
+    "message": "Open a translated copy of the current page and move the active tab to a new window for side-by-side reading"
   },
   "tmpl_noteClipper": {
     "message": "Markdown Note Clipper"

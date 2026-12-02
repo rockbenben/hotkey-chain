@@ -567,9 +567,9 @@ const CHAIN_TEMPLATES_METAS = [
     icon: "bi-search-heart",
     actionCount: 3,
     build: (tFn) => [
-      { type: "prompt_input", delay: 0, text: tFn ? tFn("tmpl_promptMultiSearch_ask", "Search keyword:") : "Search keyword:", defaultValue: "" },
-      { type: "open_url", delay: 150, url: "https://www.google.com/search?q={output}", openIn: "new" },
-      { type: "open_url", delay: 150, url: "https://github.com/search?q={output}", openIn: "new" },
+      { type: "prompt_input", delay: 0, text: tFn ? tFn("tmpl_promptMultiSearch_ask", "Search keyword:") : "Search keyword:", defaultValue: "", outputVar: "searchQuery" },
+      { type: "open_url", delay: 150, url: "https://www.google.com/search?q={searchQuery}", openIn: "new" },
+      { type: "open_url", delay: 150, url: "https://github.com/search?q={searchQuery}", openIn: "new" },
     ],
   },
   {

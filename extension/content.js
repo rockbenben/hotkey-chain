@@ -1022,10 +1022,11 @@ function showPromptDialog(message, defaultValue = "") {
     };
     const timeout = setTimeout(() => close(false), 5 * 60 * 1000);
     const onKeyDown = (e) => {
+      if (e.isComposing) return;
       if (e.key === "Escape") {
         e.preventDefault();
         close(false);
-      } else if (e.key === "Enter") {
+      } else if (e.key === "Enter" && e.target === input) {
         e.preventDefault();
         close(true);
       }
@@ -1049,40 +1050,36 @@ function showPromptDialog(message, defaultValue = "") {
 
 // Compute a concise, unique CSS selector for a picked page element
 function computeUniqueSelector(el) {
-  if (!el || el.nodeType !== 1) return "";
-  const esc = (s) => (window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/([^\w-])/g, "\\$1"));
+  if (!el || el.nodeType !== 1 || el.getRootNode() !== document) return "";
   const isUnique = (sel) => {
     try {
-      return document.querySelectorAll(sel).length === 1;
+      const matches = document.querySelectorAll(sel);
+      return matches.length === 1 && matches[0] === el;
     } catch {
       return false;
     }
   };
   if (el.id) {
-    const idSel = `#${esc(el.id)}`;
+    const idSel = `#${CSS.escape(el.id)}`;
     if (isUnique(idSel)) return idSel;
   }
   for (const attr of ["data-testid", "name", "aria-label"]) {
     const val = el.getAttribute(attr);
     if (val) {
-      const attrSel = `${el.tagName.toLowerCase()}[${attr}="${val.replace(/"/g, '\\"')}"]`;
+      const attrSel = `${CSS.escape(el.localName)}[${attr}="${CSS.escape(val)}"]`;
       if (isUnique(attrSel)) return attrSel;
     }
   }
   const parts = [];
-  let cur = el;
-  while (cur && cur.nodeType === 1 && cur !== document.documentElement && parts.length < 5) {
-    let part = cur.tagName.toLowerCase();
+  for (let cur = el; cur; cur = cur.parentElement) {
+    let part = CSS.escape(cur.localName);
     if (cur.id) {
-      part = `#${esc(cur.id)}`;
-      parts.unshift(part);
-      const joined = parts.join(" > ");
-      if (isUnique(joined)) return joined;
-      break;
+      const candidate = [`#${CSS.escape(cur.id)}`, ...parts].join(" > ");
+      if (isUnique(candidate)) return candidate;
     }
     const classes = [...cur.classList].filter((c) => c && !/^(active|hover|focus|open|show|selected)$/i.test(c)).slice(0, 2);
     if (classes.length) {
-      part += "." + classes.map(esc).join(".");
+      part += "." + classes.map((name) => CSS.escape(name)).join(".");
     }
     const parent = cur.parentElement;
     if (parent) {
@@ -1094,9 +1091,8 @@ function computeUniqueSelector(el) {
     parts.unshift(part);
     const candidate = parts.join(" > ");
     if (isUnique(candidate)) return candidate;
-    cur = parent;
   }
-  return parts.join(" > ");
+  return "";
 }
 
 // Interactive visual element picker overlay (DOM API + textContent only)
@@ -1148,22 +1144,23 @@ function startElementPickerOverlay() {
     const onMove = (e) => {
       const el = document.elementFromPoint(e.clientX, e.clientY);
       if (!el || root.contains(el)) return;
-      lastTarget = el;
+      if (el !== lastTarget) {
+        lastTarget = el;
+        const sel = computeUniqueSelector(el);
+        banner.textContent = sel ? `${sel}  (${defaultHint})` : defaultHint;
+      }
       const r = el.getBoundingClientRect();
       box.style.display = "block";
       box.style.left = `${r.left}px`;
       box.style.top = `${r.top}px`;
       box.style.width = `${r.width}px`;
       box.style.height = `${r.height}px`;
-      const sel = computeUniqueSelector(el);
-      banner.textContent = sel ? `${sel}  (${defaultHint})` : defaultHint;
     };
     const onClick = (e) => {
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
-      const el = lastTarget || e.target;
-      const sel = computeUniqueSelector(el);
+      const sel = computeUniqueSelector(e.target);
       finish(!sel, sel);
     };
     const onKeyDown = (e) => {

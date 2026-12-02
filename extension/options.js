@@ -1286,9 +1286,9 @@ const CHAIN_TEMPLATES = [
     descFallback: "弹出输入框接收关键词，自动在新标签同时打开 Google 与 GitHub 搜索结果",
     icon: "bi-search-heart",
     build: () => [
-      { type: ACTION_TYPES.PROMPT_INPUT, delay: 0, text: t("tmpl_promptMultiSearch_ask", "输入搜索关键词："), defaultValue: "" },
-      { type: ACTION_TYPES.OPEN_URL, delay: 150, url: "https://www.google.com/search?q={output}", openIn: "new" },
-      { type: ACTION_TYPES.OPEN_URL, delay: 150, url: "https://github.com/search?q={output}", openIn: "new" },
+      { type: ACTION_TYPES.PROMPT_INPUT, delay: 0, text: t("tmpl_promptMultiSearch_ask", "输入搜索关键词："), defaultValue: "", outputVar: "searchQuery" },
+      { type: ACTION_TYPES.OPEN_URL, delay: 150, url: "https://www.google.com/search?q={searchQuery}", openIn: "new" },
+      { type: ACTION_TYPES.OPEN_URL, delay: 150, url: "https://github.com/search?q={searchQuery}", openIn: "new" },
     ],
   },
   {

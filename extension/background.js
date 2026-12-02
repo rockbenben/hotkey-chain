@@ -1123,6 +1123,7 @@ async function executeChain(chainKey, context = {}) {
         chainKey,
         callStack,
         tabId: context.tabId,
+        focusPrompt: context.focusPrompt,
         variables: context.variables,
         lastOutput: context.lastOutput,
       };
@@ -1156,6 +1157,7 @@ async function executeChain(chainKey, context = {}) {
       const nested = await executeChain(chain.nextChainKey, {
         tabId: context.tabId,
         noFocus: context.noFocus,
+        focusPrompt: context.focusPrompt,
         callStack: [...callStack, chainKey],
         variables: passData ? { ...context.variables } : {},
         lastOutput: passData ? context.lastOutput : "",
@@ -1169,6 +1171,7 @@ async function executeChain(chainKey, context = {}) {
       const nested = await executeChain(chain.fallbackChainKey, {
         tabId: context.tabId,
         noFocus: context.noFocus,
+        focusPrompt: context.focusPrompt,
         callStack: [...callStack, chainKey],
         variables: { ...context.variables, errorCount },
         lastOutput: context.lastOutput,
@@ -1197,7 +1200,7 @@ async function executeChain(chainKey, context = {}) {
     if (errorCount > 0 && chain && isOutermost) {
       await showSystemNotification(t("msg_chainErrors", `Chain ${chain.name}: ${errorCount} action(s) failed`, [chain.name, String(errorCount)]));
     }
-    if (isOutermost && chain) {
+    if (callStack.length === 0 && chain) {
       const doneSteps = cancelledRun || stoppedEarly ? stepsDone : totalSteps;
       await appendRunHistory({
         ts: Date.now(),
@@ -2363,6 +2366,7 @@ async function executeAction(tab, action, ctx = {}) {
           if (action.elseChainKey) {
             await executeChain(action.elseChainKey, {
               tabId: ctx.tabId,
+              focusPrompt: ctx.focusPrompt,
               callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
               variables: { ...(ctx.variables || {}) },
               lastOutput: ctx.lastOutput,
@@ -2378,6 +2382,7 @@ async function executeAction(tab, action, ctx = {}) {
           if (action.elseChainKey) {
             await executeChain(action.elseChainKey, {
               tabId: ctx.tabId,
+              focusPrompt: ctx.focusPrompt,
               callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
               variables: { ...(ctx.variables || {}) },
               lastOutput: ctx.lastOutput,
@@ -2396,6 +2401,7 @@ async function executeAction(tab, action, ctx = {}) {
           if (action.elseChainKey) {
             await executeChain(action.elseChainKey, {
               tabId: ctx.tabId,
+              focusPrompt: ctx.focusPrompt,
               callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
               variables: { ...(ctx.variables || {}) },
               lastOutput: ctx.lastOutput,
@@ -2420,6 +2426,7 @@ async function executeAction(tab, action, ctx = {}) {
           const passData = action.passOutput !== false;
           const nested = await executeChain(action.chainKey, {
             tabId: ctx.tabId,
+            focusPrompt: ctx.focusPrompt,
             callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
             variables: passData ? { ...(ctx.variables || {}) } : {},
             lastOutput: passData ? ctx.lastOutput : "",
@@ -2940,17 +2947,27 @@ async function executeAction(tab, action, ctx = {}) {
       }
 
       case ACTION_TYPES.PROMPT_INPUT: {
+        if (ctx.focusPrompt) {
+          try {
+            await chrome.tabs.update(tab.id, { active: true });
+            await chrome.windows.update(tab.windowId, { focused: true });
+          } catch (error) {
+            return { error, stop: true };
+          }
+        }
         const promptText = await expandTemplate(action.text || t("prompt_defaultText", "Enter value"), tab, { ctx });
         const defaultVal = await expandTemplate(action.defaultValue || "", tab, { ctx });
         const res = await askUserForInput(tab.id, promptText, defaultVal);
         if (!res.confirmed) {
           if (action.elseChainKey) {
-            await executeChain(action.elseChainKey, {
+            const nested = await executeChain(action.elseChainKey, {
               tabId: ctx.tabId,
+              focusPrompt: ctx.focusPrompt,
               callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
               variables: { ...(ctx.variables || {}) },
               lastOutput: ctx.lastOutput,
             });
+            return { stop: true, nestedErrors: nested?.errorCount || 0 };
           }
           return { stop: true };
         }
@@ -2963,12 +2980,14 @@ async function executeAction(tab, action, ctx = {}) {
         const passed = action.negate ? !matched : matched;
         if (!passed) {
           if (action.elseChainKey) {
-            await executeChain(action.elseChainKey, {
+            const nested = await executeChain(action.elseChainKey, {
               tabId: ctx.tabId,
+              focusPrompt: ctx.focusPrompt,
               callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
               variables: { ...(ctx.variables || {}) },
               lastOutput: ctx.lastOutput,
             });
+            return { stop: true, nestedErrors: nested?.errorCount || 0 };
           }
           return { stop: true };
         }
@@ -3424,7 +3443,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
           sendResponse({ success: false, reason: "noWebTab" });
           return;
         }
-        const run = await executeChain(request.chainKey, ctx);
+        const run = await executeChain(request.chainKey, { ...ctx, focusPrompt: true });
         const errorCount = run?.errorCount || 0;
         // 有动作失败时不能回 success: true —— 侧边栏/设置页会把「已运行」当成成功，
         // 而用户可能只看到一条系统通知，或者在通知被系统静音时什么都没看到。
@@ -3450,7 +3469,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
           sendResponse({ success: false, reason: "noWebTab" });
           return;
         }
-        const result = await executeTemplate(request.templateKey, ctx);
+        const result = await executeTemplate(request.templateKey, { ...ctx, focusPrompt: true });
         sendResponse({
           ...result,
           hadErrors: (result?.errorCount || 0) > 0,

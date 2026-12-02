@@ -1697,6 +1697,14 @@ test("options.js 与 shortcuts.js 模板列表、动作序列及关键顺序完�
   assert.equal(aiResearch[aiIdx]?.noCopy, true, "workflowAiResearch 的 ai_summarize 应设 noCopy: true");
   assert.equal(aiResearch[linksIdx]?.noCopy, true, "workflowAiResearch 的 extract_all_links 应设 noCopy: true");
 
+  for (const definitions of [TPL, METAS]) {
+    const [prompt, ...searches] = definitions.find((tpl) => tpl.key === "promptMultiSearch").build();
+    assert.ok(prompt.outputVar && prompt.outputVar !== "output", "搜索词必须单独保存");
+    for (const action of searches) {
+      assert.equal(new URL(action.url).searchParams.get("q"), `{${prompt.outputVar}}`);
+    }
+  }
+
   const bilingual = Array.from(TPL.find((x) => x.key === "bilingualSplit")?.build().map((a) => a.type) || []);
   assert.deepEqual(bilingual, ["translate_page", "move_tab_to_new_window"], "bilingualSplit 应使用 translate_page + move_tab_to_new_window");
 });
@@ -1735,4 +1743,53 @@ test("页面盯盘去重播报与普通用户大白话文案一致", () => {
       assert.ok(!msgs[key].message.includes("{{output}}"), `${loc}/${key} 不应混用 {{output}} 造成用户困惑`);
     }
   }
+});
+
+
+test("并发运行各自记入历史，输入和匹配分支失败计入父链", async () => {
+  const between = (start, end) => background.slice(background.indexOf(start), background.indexOf(end));
+  const tab = { id: 1, windowId: 1 };
+  const chains = { child: { name: "Child", actions: [{ type: "click_element", selector: "#missing" }] } };
+  const history = [];
+  const ctx = vm.createContext({
+    console,
+    chrome: { tabs: { get: async () => tab } },
+    getConfig: async () => ({ chains }),
+    badgeChainStarted: async () => { ctx.activeChainRuns++; },
+    badgeChainFinished: async () => { ctx.activeChainRuns--; },
+    badgeChainStep: async () => {},
+    sendProgress: async () => {},
+    actionDisplayName: (type) => type,
+    appendRunHistory: async (entry) => { history.push(entry); },
+    chainDisplayNameWith: (chain) => chain.name,
+    showSystemNotification: async () => {},
+    t: (_key, fallback) => fallback,
+    askUserForInput: async () => ({ confirmed: false }),
+    sendToContent: async () => ({ success: false, error: "Element not found" }),
+    activeChainRuns: 0,
+    MAX_CHAIN_DEPTH: 20,
+  });
+  vm.runInContext([
+    objectBlock(background, "ACTION_TYPES") + "};",
+    "let chainCancelled = false;",
+    between("async function executeChain(", "// Send a message to the page"),
+    between("function outputMatchesPattern(", "// --- URL pattern matching"),
+    between("async function expandTemplate(", "// Read clipboard"),
+    between("async function executeAction(", "// Execute command for other extensions"),
+  ].join("\n"), ctx);
+  const actions = [
+    { type: "prompt_input", elseChainKey: "child" },
+    { type: "if_output_matches", pattern: "match", elseChainKey: "child" },
+  ];
+  const results = await Promise.all(actions.map((action) =>
+    ctx.executeChain(action.type, { tabId: tab.id, chain: { name: action.type, actions: [action] } }),
+  ));
+  for (const result of results) {
+    assert.equal(result.errorCount, 1);
+    assert.equal(result.stoppedEarly, true);
+  }
+  assert.deepEqual(history.map(({ chainKey, status }) => [chainKey, status]).sort(), [
+    ["if_output_matches", "error"],
+    ["prompt_input", "error"],
+  ]);
 });

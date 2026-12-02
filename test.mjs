@@ -1716,3 +1716,23 @@ test("开箱默认链与 wait_for_navigation 不存在卡死、顺序错误或�
   assert.match(waitCase, /chrome\.tabs\.get\(targetTabId\)/, "wait_for_navigation 挂监听后必须检查当前状态是否已完成，防止快页面死等超时");
   assert.match(waitCase, /status === "complete"/, "wait_for_navigation 必须检查 complete 状态");
 });
+
+test("页面盯盘去重播报与普通用户大白话文案一致", () => {
+  const content = read("extension/content.js");
+  const extractBlk = content.slice(content.indexOf('case "extract_selector":'), content.indexOf('case "inject_css":'));
+  assert.match(extractBlk, /other\.contains\(el\)/, "extract_selector 应过滤祖先已命中的子节点，避免重叠选择器重复拼接正文");
+
+  const watchBlk = options.slice(options.indexOf('key: "pageWatchMonitor"'), options.indexOf('key: "zenReaderCss"'));
+  assert.ok(watchBlk.includes("tmpl_pageWatchMonitor_alert"), "pageWatchMonitor 应使用简短语音播报文案");
+  assert.ok(!watchBlk.includes('text: "{title}: {output}"'), "pageWatchMonitor 不应把整页提取结果全部塞给 TTS");
+
+  const varFn = options.slice(options.indexOf("function renderVarChips("), options.indexOf("function renderSelectorPickerField("));
+  assert.ok(varFn.includes("varChip_output") && varFn.includes("varChip_selection"), "变量按钮应显示本地化大白话标签");
+
+  for (const loc of ["en", "zh_CN"]) {
+    const msgs = JSON.parse(read(`extension/_locales/${loc}/messages.json`));
+    for (const key of ["hint_hasSelection", "hint_promptInput", "workflow_passOutput"]) {
+      assert.ok(!msgs[key].message.includes("{{output}}"), `${loc}/${key} 不应混用 {{output}} 造成用户困惑`);
+    }
+  }
+});

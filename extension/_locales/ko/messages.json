@@ -291,7 +291,7 @@
     "message": "Markdown 링크로 복사"
   },
   "actionName_clear_cache": {
-    "message": "강력 새로고침(캐시 무시)"
+    "message": "강제 새로고침(캐시 무시)"
   },
   "actionName_duplicate_tab": {
     "message": "탭 복제"
@@ -453,7 +453,7 @@
     "message": "다운로드 폴더 표시"
   },
   "actionName_save_page_mhtml": {
-    "message": "페이지 저장(MHTML)"
+    "message": "전체 페이지 오프라인 저장 (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "조건: URL이 일치하면 계속"
@@ -579,7 +579,7 @@
     "message": "-- 체인 선택 --"
   },
   "hint_templateVars": {
-    "message": "변수: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "아래 칩을 눌러 동적 값을 삽입하세요: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "이 확장 프로그램을 선택하면 직접 만든 동작 체인을 실행하고, 다른 확장 프로그램을 선택하면 해당 프로그램의 단축키가 아닌 관리 작업(사용 설정/해제, 제거, 옵션 열기 등)을 수행합니다."
@@ -822,7 +822,7 @@
     "message": "잘못된 구성 파일입니다"
   },
   "content_urlCopied": {
-    "message": "URL을 클립보드에 복사했습니다"
+    "message": "웹페이지 주소가 복사되었습니다"
   },
   "content_titleCopied": {
     "message": "제목을 클립보드에 복사했습니다"
@@ -1206,7 +1206,7 @@
     "message": "중복 탭을 닫고 비활성 탭을 절전 모드로 전환하여 RAM을 확보한 뒤 그룹화합니다"
   },
   "tmpl_webEditor_desc": {
-    "message": "디자인 모드를 전환하여 문서 편집기처럼 페이지 텍스트와 레이아웃을 직접 수정합니다"
+    "message": "문서를 고치듯 웹페이지 글자와 배치를 바로 수정할 수 있어 화면 캡처나 시연에 편리합니다"
   },
   "tmpl_extractMedia_desc": {
     "message": "현재 페이지의 모든 이미지와 링크 목록을 한 번에 파싱하여 추출합니다"
@@ -1272,10 +1272,10 @@
     "message": "다음 워크플로 단계로 자동 연결되며 이전 출력이 다운스트림으로 전달됩니다"
   },
   "workflow_nextChain": {
-    "message": "성공 시: 다음 체인으로 이동"
+    "message": "성공 시 다음 체인 실행"
   },
   "workflow_fallbackChain": {
-    "message": "오류 시: 대체 체인으로 이동"
+    "message": "오류 시 대체 체인 실행"
   },
   "workflow_noNextChain": {
     "message": "(없음 - 워크플로 종료)"
@@ -1284,7 +1284,7 @@
     "message": "(없음 - 오류 시 정지)"
   },
   "workflow_passOutput": {
-    "message": "출력 데이터를 다운스트림에 전달 ({{output}} / 선택 텍스트)"
+    "message": "이 체인의 결과를 다음 체인으로 전달 ({output}으로 사용)"
   },
   "workflow_chipTooltip": {
     "message": "워크플로: 완료 후 $1(으)로 자동 연결됩니다"
@@ -1320,7 +1320,7 @@
     "message": "끝"
   },
   "hint_hasSelection": {
-    "message": "텍스트가 선택되어 있으면 계속 진행하며, 선택된 텍스트를 {{output}}으로 후속 작업에 전달합니다."
+    "message": "페이지에 선택한 텍스트가 있을 때만 계속 진행하며, 해당 텍스트를 {output}으로 다음 단계에 전달합니다."
   },
   "tmpl_workflowAiResearch": {
     "message": "AI 추출 및 요약 워크플로"
@@ -1743,7 +1743,7 @@
     "message": "선택자 텍스트 추출"
   },
   "actionName_inject_css": {
-    "message": "사용자 지정 CSS 토글"
+    "message": "사용자 지정 페이지 스타일 (CSS)"
   },
   "tmpl_bossKey": {
     "message": "회의 음소거 및 숨기기 (보스 키)"
@@ -1821,7 +1821,7 @@
     "message": "단계 복제"
   },
   "btn_pickElement": {
-    "message": "선택"
+    "message": "페이지에서 선택"
   },
   "content_cssApplied": {
     "message": "사용자 지정 CSS가 적용되었습니다"
@@ -1836,7 +1836,7 @@
     "message": "유효하지 않은 CSS 선택자입니다"
   },
   "hint_promptInput": {
-    "message": "실행 시 입력 창을 띄워 입력된 값을 다음 단계의 {{output}}으로 전달합니다."
+    "message": "실행 중 입력 창을 띄워 텍스트를 받아 {output}으로 다음 단계에 전달합니다."
   },
   "history_title": {
     "message": "실행 기록"
@@ -1860,7 +1860,7 @@
     "message": "중지됨"
   },
   "history_status_stopped": {
-    "message": "조기 중단"
+    "message": "조건 미충족 / 취소됨"
   },
   "label_buttonTextFallback": {
     "message": "버튼 텍스트 대체 (선택)"
@@ -1869,7 +1869,7 @@
     "message": "출력 형식"
   },
   "label_cssSelector": {
-    "message": "CSS 선택자"
+    "message": "대상 웹페이지 요소"
   },
   "label_customCss": {
     "message": "사용자 지정 CSS (다시 실행하면 제거됨)"
@@ -1896,7 +1896,7 @@
     "message": "{clipboard} 또는 {output} 등의 템플릿 변수 지원"
   },
   "placeholder_outputPattern": {
-    "message": "키워드(쉼표 구분), * 와일드카드 또는 /정규식/"
+    "message": "쉼표로 구분된 키워드 입력(예: 재고 있음, 할인)"
   },
   "placeholder_promptText": {
     "message": "예: 검색어를 입력하세요"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "선택자가 입력됨: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: 관심 키워드가 감지되었습니다"
+  },
+  "varChip_output": {
+    "message": "이전 결과"
+  },
+  "varChip_selection": {
+    "message": "선택한 텍스트"
+  },
+  "varChip_title": {
+    "message": "페이지 제목"
+  },
+  "varChip_url": {
+    "message": "페이지 주소"
+  },
+  "varChip_clipboard": {
+    "message": "클립보드"
+  },
+  "varChip_date": {
+    "message": "오늘 날짜"
+  },
+  "varChip_time": {
+    "message": "현재 시간"
+  },
+  "placeholder_pickElement": {
+    "message": "오른쪽 '페이지에서 선택'을 누르거나 요소를 입력하세요"
   }
 }

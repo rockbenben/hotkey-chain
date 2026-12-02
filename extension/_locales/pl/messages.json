@@ -291,7 +291,7 @@
     "message": "Kopiuj jako link Markdown"
   },
   "actionName_clear_cache": {
-    "message": "Twarde odświeżenie (z pominięciem pamięci podręcznej)"
+    "message": "Wymuś odświeżenie (pomiń pamięć podręczną)"
   },
   "actionName_duplicate_tab": {
     "message": "Duplikuj kartę"
@@ -453,7 +453,7 @@
     "message": "Pokaż folder pobranych"
   },
   "actionName_save_page_mhtml": {
-    "message": "Zapisz stronę (MHTML)"
+    "message": "Zapisz całą stronę offline (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "Warunek: kontynuuj, jeśli URL pasuje"
@@ -579,7 +579,7 @@
     "message": "-- Wybierz łańcuch --"
   },
   "hint_templateVars": {
-    "message": "Zmienne: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "Kliknij, aby wstawić wartości dynamiczne: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "Wybierz to rozszerzenie, aby uruchamiać własne łańcuchy akcji; wybranie innego rozszerzenia wykonuje na nim akcje zarządzania (włącz/wyłącz, odinstaluj, otwórz opcje…), a nie jego własne skróty."
@@ -822,7 +822,7 @@
     "message": "Nieprawidłowy plik konfiguracyjny"
   },
   "content_urlCopied": {
-    "message": "Skopiowano URL do schowka"
+    "message": "Skopiowano link strony"
   },
   "content_titleCopied": {
     "message": "Skopiowano tytuł do schowka"
@@ -1206,7 +1206,7 @@
     "message": "Zamknij duplikaty, uśpij nieaktywne karty, aby zwolnić pamięć RAM, i pogrupuj je"
   },
   "tmpl_webEditor_desc": {
-    "message": "Włącz tryb projektowania, aby swobodnie edytować tekst i układ strony"
+    "message": "Edytuj tekst i układ dowolnej strony bezpośrednio jak dokument — świetne do zrzutów ekranu"
   },
   "tmpl_extractMedia_desc": {
     "message": "Przeskanuj stronę i wyodrębnij wszystkie obrazy oraz łącza za jednym razem"
@@ -1272,10 +1272,10 @@
     "message": "Automatycznie łącz z kolejnym etapem, przekazując dane wyjściowe dalej"
   },
   "workflow_nextChain": {
-    "message": "W przypadku sukcesu: Przejdź do następnego łańcucha"
+    "message": "Uruchom kolejny łańcuch po sukcesie"
   },
   "workflow_fallbackChain": {
-    "message": "W przypadku błędu: Łańcuch zapasowy"
+    "message": "Uruchom łańcuch zapasowy w razie błędu"
   },
   "workflow_noNextChain": {
     "message": "(Brak - Zakończ przepływ)"
@@ -1284,7 +1284,7 @@
     "message": "(Brak - Zatrzymaj przy błędzie)"
   },
   "workflow_passOutput": {
-    "message": "Przekazuj dane wyjściowe dalej ({{output}} / zaznaczenie)"
+    "message": "Przekaż wynik tego łańcucha do następnego (użyj {output})"
   },
   "workflow_chipTooltip": {
     "message": "Przepływ: Po zakończeniu automatycznie przechodzi do $1"
@@ -1320,7 +1320,7 @@
     "message": "Koniec"
   },
   "hint_hasSelection": {
-    "message": "Kontynuuje, jeśli zaznaczono tekst, przekazując zaznaczony tekst jako {{output}} do kolejnych akcji."
+    "message": "Kontynuuje tylko wtedy, gdy na stronie zaznaczono tekst, przekazując go jako {output} do kolejnych kroków."
   },
   "tmpl_workflowAiResearch": {
     "message": "Przepływ pracy ekstrakcji i podsumowania AI"
@@ -1743,7 +1743,7 @@
     "message": "Wyodrębnij tekst selektora"
   },
   "actionName_inject_css": {
-    "message": "Przełącz własny CSS"
+    "message": "Własny styl strony (CSS)"
   },
   "tmpl_bossKey": {
     "message": "Wycisz i zminimalizuj"
@@ -1821,7 +1821,7 @@
     "message": "Duplikuj krok"
   },
   "btn_pickElement": {
-    "message": "Wybierz"
+    "message": "Wskaż na stronie"
   },
   "content_cssApplied": {
     "message": "Zastosowano własny CSS"
@@ -1836,7 +1836,7 @@
     "message": "Nieprawidłowy selektor CSS"
   },
   "hint_promptInput": {
-    "message": "Pokazuje okno wpisu; wprowadzony tekst trafia do {{output}}."
+    "message": "Pyta o wpisanie tekstu w trakcie działania i przekazuje go jako {output} do kolejnych kroków."
   },
   "history_title": {
     "message": "Historia uruchomień"
@@ -1860,7 +1860,7 @@
     "message": "Zatrzymano"
   },
   "history_status_stopped": {
-    "message": "Przerwano wcześniej"
+    "message": "Pominięto / Anulowano"
   },
   "label_buttonTextFallback": {
     "message": "Zapasowy tekst przycisku (opcjonalnie)"
@@ -1869,7 +1869,7 @@
     "message": "Format wyjściowy"
   },
   "label_cssSelector": {
-    "message": "Selektor CSS"
+    "message": "Docelowy element strony"
   },
   "label_customCss": {
     "message": "Własny CSS (uruchom ponownie, aby usunąć)"
@@ -1896,7 +1896,7 @@
     "message": "Obsługuje zmienne takie jak {clipboard} lub {output}"
   },
   "placeholder_outputPattern": {
-    "message": "Słowa kluczowe (po przecinku), * lub /regex/"
+    "message": "Słowa kluczowe oddzielone przecinkami (np. dostępny, w magazynie)"
   },
   "placeholder_promptText": {
     "message": "np. Wpisz słowo kluczowe"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "Wstawiono selektor: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: wykryto obserwowane słowo kluczowe"
+  },
+  "varChip_output": {
+    "message": "Poprz. wynik"
+  },
+  "varChip_selection": {
+    "message": "Zaznaczony tekst"
+  },
+  "varChip_title": {
+    "message": "Tytuł strony"
+  },
+  "varChip_url": {
+    "message": "Adres strony"
+  },
+  "varChip_clipboard": {
+    "message": "Schowek"
+  },
+  "varChip_date": {
+    "message": "Dzisiejsza data"
+  },
+  "varChip_time": {
+    "message": "Aktualny czas"
+  },
+  "placeholder_pickElement": {
+    "message": "Kliknij „Wskaż na stronie” po prawej lub wpisz identyfikator elementu"
   }
 }

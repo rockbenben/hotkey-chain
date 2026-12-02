@@ -291,7 +291,7 @@
     "message": "Copier comme lien Markdown"
   },
   "actionName_clear_cache": {
-    "message": "Actualisation forcée (ignorer le cache)"
+    "message": "Rechargement forcé (sans cache)"
   },
   "actionName_duplicate_tab": {
     "message": "Dupliquer l'onglet"
@@ -453,7 +453,7 @@
     "message": "Afficher le dossier des téléchargements"
   },
   "actionName_save_page_mhtml": {
-    "message": "Enregistrer la page (MHTML)"
+    "message": "Enregistrer toute la page hors ligne (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "Condition : continuer si l'URL correspond"
@@ -579,7 +579,7 @@
     "message": "-- Sélectionner une chaîne --"
   },
   "hint_templateVars": {
-    "message": "Variables : {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "Cliquez pour insérer des valeurs dynamiques : {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "Choisissez cette extension pour exécuter vos propres chaînes d'actions ; choisir une autre extension effectue des actions de gestion sur celle-ci (activer/désactiver, désinstaller, ouvrir les options…), et non ses propres raccourcis."
@@ -822,7 +822,7 @@
     "message": "Fichier de configuration non valide"
   },
   "content_urlCopied": {
-    "message": "URL copiée dans le presse-papiers"
+    "message": "Lien de la page copié"
   },
   "content_titleCopied": {
     "message": "Titre copié dans le presse-papiers"
@@ -1206,7 +1206,7 @@
     "message": "Fermez les doublons, mettez en veille les onglets inactifs pour libérer la RAM et regroupez-les"
   },
   "tmpl_webEditor_desc": {
-    "message": "Activez le mode conception pour éditer le texte et la mise en page comme un traitement de texte"
+    "message": "Modifiez directement le texte et la mise en page comme dans un document, idéal pour les captures"
   },
   "tmpl_extractMedia_desc": {
     "message": "Analysez la page actuelle pour extraire tous les liens et images d'un coup"
@@ -1272,10 +1272,10 @@
     "message": "Enchaînez automatiquement avec l'étape suivante en transmettant les données en aval"
   },
   "workflow_nextChain": {
-    "message": "En cas de succès : Passer à la chaîne suivante"
+    "message": "Exécuter ensuite en cas de succès"
   },
   "workflow_fallbackChain": {
-    "message": "En cas d'échec : Chaîne de secours"
+    "message": "Exécuter en secours en cas d'erreur"
   },
   "workflow_noNextChain": {
     "message": "(Aucune - Terminer le workflow)"
@@ -1284,7 +1284,7 @@
     "message": "(Aucune - Arrêt sur erreur)"
   },
   "workflow_passOutput": {
-    "message": "Transmettre les données de sortie en aval ({{output}} / sélection)"
+    "message": "Transmettre le résultat à la chaîne suivante (utiliser {output})"
   },
   "workflow_chipTooltip": {
     "message": "Workflow : Continue automatiquement vers $1 une fois terminé"
@@ -1320,7 +1320,7 @@
     "message": "Fin"
   },
   "hint_hasSelection": {
-    "message": "Continue si du texte est sélectionné, en passant le texte sélectionné comme {{output}} aux actions suivantes."
+    "message": "Continue uniquement si du texte est sélectionné et le transmet comme {output} aux étapes suivantes."
   },
   "tmpl_workflowAiResearch": {
     "message": "Workflow d'extraction et de résumé IA"
@@ -1743,7 +1743,7 @@
     "message": "Extraire le texte du sélecteur"
   },
   "actionName_inject_css": {
-    "message": "Activer/désactiver CSS personnalisé"
+    "message": "Style de page personnalisé (CSS)"
   },
   "tmpl_bossKey": {
     "message": "Mode réunion muet et réduit"
@@ -1821,7 +1821,7 @@
     "message": "Dupliquer l'étape"
   },
   "btn_pickElement": {
-    "message": "Choisir"
+    "message": "Choisir sur la page"
   },
   "content_cssApplied": {
     "message": "CSS personnalisé appliqué"
@@ -1836,7 +1836,7 @@
     "message": "Sélecteur CSS invalide"
   },
   "hint_promptInput": {
-    "message": "Affiche une boîte de saisie ; le texte devient {{output}} pour les étapes suivantes."
+    "message": "Ouvre une boîte de saisie lors de l'exécution et transmet le texte saisi comme {output} aux étapes suivantes."
   },
   "history_title": {
     "message": "Historique d'exécution"
@@ -1860,7 +1860,7 @@
     "message": "Arrêté"
   },
   "history_status_stopped": {
-    "message": "Arrêt anticipé"
+    "message": "Ignoré / Annulé"
   },
   "label_buttonTextFallback": {
     "message": "Texte du bouton (optionnel)"
@@ -1869,7 +1869,7 @@
     "message": "Format de sortie"
   },
   "label_cssSelector": {
-    "message": "Sélecteur CSS"
+    "message": "Élément de page ciblé"
   },
   "label_customCss": {
     "message": "CSS personnalisé (relancez pour retirer)"
@@ -1896,7 +1896,7 @@
     "message": "Prend en charge les variables {clipboard} ou {output}"
   },
   "placeholder_outputPattern": {
-    "message": "Mots-clés (virgule), * ou /regex/"
+    "message": "Mots-clés séparés par des virgules (ex. : disponible, en stock)"
   },
   "placeholder_promptText": {
     "message": "ex. Entrez un mot-clé"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "Sélecteur rempli : $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title} : mot-clé surveillé détecté"
+  },
+  "varChip_output": {
+    "message": "Résultat préc."
+  },
+  "varChip_selection": {
+    "message": "Texte sélect."
+  },
+  "varChip_title": {
+    "message": "Titre page"
+  },
+  "varChip_url": {
+    "message": "URL page"
+  },
+  "varChip_clipboard": {
+    "message": "Presse-papiers"
+  },
+  "varChip_date": {
+    "message": "Date du jour"
+  },
+  "varChip_time": {
+    "message": "Heure actuelle"
+  },
+  "placeholder_pickElement": {
+    "message": "Cliquez sur « Choisir sur la page » à droite ou saisissez un sélecteur"
   }
 }

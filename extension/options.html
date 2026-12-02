@@ -326,7 +326,7 @@
 
                       <div class="mb-3">
                         <label class="form-label small fw-semibold" for="chainNextStepSelect">
-                          <i class="bi bi-arrow-right-circle me-1 text-success" aria-hidden="true"></i><span data-i18n="workflow_nextChain">执行成功后流转至下一链</span>
+                          <i class="bi bi-arrow-right-circle me-1 text-success" aria-hidden="true"></i><span data-i18n="workflow_nextChain">成功后自动运行</span>
                         </label>
                         <select class="form-select form-select-sm" id="chainNextStepSelect">
                           <option value="" data-i18n="workflow_noNextChain">（无 - 执行完毕即终止）</option>
@@ -335,7 +335,7 @@
 
                       <div class="mb-3">
                         <label class="form-label small fw-semibold" for="chainFallbackStepSelect">
-                          <i class="bi bi-shield-exclamation me-1 text-warning" aria-hidden="true"></i><span data-i18n="workflow_fallbackChain">执行出错时流转至备用链</span>
+                          <i class="bi bi-shield-exclamation me-1 text-warning" aria-hidden="true"></i><span data-i18n="workflow_fallbackChain">出错时改为运行</span>
                         </label>
                         <select class="form-select form-select-sm" id="chainFallbackStepSelect">
                           <option value="" data-i18n="workflow_noFallbackChain">（无 - 遇错停止）</option>
@@ -345,7 +345,7 @@
                       <div class="form-check form-switch mb-3">
                         <input class="form-check-input" type="checkbox" id="chainPassOutputCheck" checked />
                         <label class="form-check-label small" for="chainPassOutputCheck" data-i18n="workflow_passOutput">
-                          向下游传递输出数据（{{output}} / 选中文本）
+                          把本链的结果传给下一条链（可用 {output} 引用）
                         </label>
                       </div>
 

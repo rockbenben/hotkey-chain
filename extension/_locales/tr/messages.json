@@ -291,7 +291,7 @@
     "message": "Markdown bağlantısı olarak kopyala"
   },
   "actionName_clear_cache": {
-    "message": "Tam yenileme (önbelleği atla)"
+    "message": "Önbelleği yoksayarak yenile"
   },
   "actionName_duplicate_tab": {
     "message": "Sekmeyi çoğalt"
@@ -453,7 +453,7 @@
     "message": "İndirilenler klasörünü göster"
   },
   "actionName_save_page_mhtml": {
-    "message": "Sayfayı kaydet (MHTML)"
+    "message": "Tüm sayfayı çevrimdışı kaydet (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "Koşul: URL eşleşirse devam et"
@@ -579,7 +579,7 @@
     "message": "-- Bir zincir seçin --"
   },
   "hint_templateVars": {
-    "message": "Değişkenler: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "Dinamik değer eklemek için dokunun: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "Kendi eylem zincirlerinizi çalıştırmak için bu uzantıyı seçin; başka bir uzantı seçmek, kendi kısayollarını değil, o uzantı üzerinde yönetim eylemleri (etkinleştirme/devre dışı bırakma, kaldırma, seçenekleri açma…) gerçekleştirir."
@@ -822,7 +822,7 @@
     "message": "Geçersiz yapılandırma dosyası"
   },
   "content_urlCopied": {
-    "message": "URL panoya kopyalandı"
+    "message": "Sayfa bağlantısı kopyalandı"
   },
   "content_titleCopied": {
     "message": "Başlık panoya kopyalandı"
@@ -1206,7 +1206,7 @@
     "message": "Yinelenenleri kapatın, RAM boşaltmak için boş sekmeleri uyutun ve gruplayın"
   },
   "tmpl_webEditor_desc": {
-    "message": "Metin ve düzeni bir Word belgesi gibi serbestçe düzenlemek için Tasarım Modunu açın"
+    "message": "Herhangi bir web sayfasının metnini ve düzenini doğrudan belge gibi düzenleyin; ekran görüntüleri için ideal"
   },
   "tmpl_extractMedia_desc": {
     "message": "Mevcut sayfadaki tüm görselleri ve bağlantıları tek seferde çıkarın"
@@ -1272,10 +1272,10 @@
     "message": "Çıktı verilerini aşağı aktararak bir sonraki aşamaya otomatik olarak bağlanın"
   },
   "workflow_nextChain": {
-    "message": "Başarılıysa: Sonraki zincire geç"
+    "message": "Başarılı olunca sonraki zinciri çalıştır"
   },
   "workflow_fallbackChain": {
-    "message": "Hata durumunda: Yedek zincir"
+    "message": "Hata durumunda yedek zinciri çalıştır"
   },
   "workflow_noNextChain": {
     "message": "(Yok - Akışı sonlandır)"
@@ -1284,7 +1284,7 @@
     "message": "(Yok - Hatada dur)"
   },
   "workflow_passOutput": {
-    "message": "Çıktı verisini sonraki adımlara ilet ({{output}} / seçim)"
+    "message": "Bu zincirin sonucunu sonraki zincire aktar ({output} ile kullanın)"
   },
   "workflow_chipTooltip": {
     "message": "İş akışı: Tamamlandığında otomatik olarak $1 adımına geçer"
@@ -1320,7 +1320,7 @@
     "message": "Bitiş"
   },
   "hint_hasSelection": {
-    "message": "Metin seçiliyse devam eder ve seçilen metni sonraki eylemlere {{output}} olarak iletir."
+    "message": "Yalnızca sayfada metin seçiliyse devam eder ve sonraki adımlara {output} olarak aktarır."
   },
   "tmpl_workflowAiResearch": {
     "message": "Yapay Zeka Çıkarma ve Özetleme İş Akışı"
@@ -1743,7 +1743,7 @@
     "message": "Seçici metnini çıkar"
   },
   "actionName_inject_css": {
-    "message": "Özel CSS'yi aç/kapat"
+    "message": "Özel sayfa stili (CSS)"
   },
   "tmpl_bossKey": {
     "message": "Toplantı Sessiz ve Gizle"
@@ -1821,7 +1821,7 @@
     "message": "Adımı çoğalt"
   },
   "btn_pickElement": {
-    "message": "Seç"
+    "message": "Sayfadan seç"
   },
   "content_cssApplied": {
     "message": "Özel CSS uygulandı"
@@ -1836,7 +1836,7 @@
     "message": "Geçersiz CSS seçicisi"
   },
   "hint_promptInput": {
-    "message": "Çalıştırıldığında girdi kutusu açar; girilen metin {{output}} olarak aktarılır."
+    "message": "Çalışırken sizden metin girmenizi ister ve girilen metni sonraki adımlara {output} olarak aktarır."
   },
   "history_title": {
     "message": "Çalıştırma Geçmişi"
@@ -1860,7 +1860,7 @@
     "message": "Durduruldu"
   },
   "history_status_stopped": {
-    "message": "Erken durdu"
+    "message": "Atlandı / İptal edildi"
   },
   "label_buttonTextFallback": {
     "message": "Düğme metni yedeği (isteğe bağlı)"
@@ -1869,7 +1869,7 @@
     "message": "Çıktı biçimi"
   },
   "label_cssSelector": {
-    "message": "CSS seçicisi"
+    "message": "Hedef sayfa öğesi"
   },
   "label_customCss": {
     "message": "Özel CSS (kaldırmak için tekrar çalıştırın)"
@@ -1896,7 +1896,7 @@
     "message": "{clipboard} veya {output} gibi değişkenleri destekler"
   },
   "placeholder_outputPattern": {
-    "message": "Anahtar kelimeler (virgüllü), * veya /regex/"
+    "message": "Virgülle ayrılmış anahtar kelimeler (ör. stokta, indirim)"
   },
   "placeholder_promptText": {
     "message": "örn. Arama kelimesini girin"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "Seçici dolduruldu: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: izlenen anahtar kelime algılandı"
+  },
+  "varChip_output": {
+    "message": "Önceki sonuç"
+  },
+  "varChip_selection": {
+    "message": "Seçili metin"
+  },
+  "varChip_title": {
+    "message": "Sayfa başlığı"
+  },
+  "varChip_url": {
+    "message": "Sayfa adresi"
+  },
+  "varChip_clipboard": {
+    "message": "Pano"
+  },
+  "varChip_date": {
+    "message": "Bugünün tarihi"
+  },
+  "varChip_time": {
+    "message": "Şimdiki saat"
+  },
+  "placeholder_pickElement": {
+    "message": "Sağdaki 'Sayfadan seç'e tıklayın veya bir öğe seçicisi girin"
   }
 }

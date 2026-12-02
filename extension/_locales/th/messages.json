@@ -291,7 +291,7 @@
     "message": "คัดลอกเป็นลิงก์ Markdown"
   },
   "actionName_clear_cache": {
-    "message": "รีเฟรชแบบล้างแคช (ข้ามแคช)"
+    "message": "โหลดซ้ำแบบบังคับ (ข้ามแคช)"
   },
   "actionName_duplicate_tab": {
     "message": "ทำสำเนาแท็บ"
@@ -453,7 +453,7 @@
     "message": "แสดงโฟลเดอร์ดาวน์โหลด"
   },
   "actionName_save_page_mhtml": {
-    "message": "บันทึกหน้า (MHTML)"
+    "message": "บันทึกทั้งหน้าแบบออฟไลน์ (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "เงื่อนไข: ดำเนินการต่อหาก URL ตรงกัน"
@@ -579,7 +579,7 @@
     "message": "-- เลือกห่วงโซ่ --"
   },
   "hint_templateVars": {
-    "message": "ตัวแปร: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "คลิกเพื่อแทรกค่าแบบไดนามิก: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "เลือกส่วนขยายนี้เพื่อเรียกใช้ห่วงโซ่การกระทำของคุณเอง การเลือกส่วนขยายอื่นจะดำเนินการจัดการกับส่วนขยายนั้น (เปิด/ปิด ถอนการติดตั้ง เปิดตัวเลือก…) ไม่ใช่ทางลัดของมันเอง"
@@ -822,7 +822,7 @@
     "message": "ไฟล์การกำหนดค่าไม่ถูกต้อง"
   },
   "content_urlCopied": {
-    "message": "คัดลอก URL ไปยังคลิปบอร์ดแล้ว"
+    "message": "คัดลอกลิงก์หน้าเว็บแล้ว"
   },
   "content_titleCopied": {
     "message": "คัดลอกชื่อเรื่องไปยังคลิปบอร์ดแล้ว"
@@ -1206,7 +1206,7 @@
     "message": "ปิดแท็บที่ซ้ำ พักแท็บที่ไม่ได้ใช้เพื่อประหยัด RAM และจัดกลุ่มตามโดเมน"
   },
   "tmpl_webEditor_desc": {
-    "message": "สลับโหมดออกแบบเพื่อแก้ไขข้อความและเลย์เอาต์บนหน้าเว็บได้อย่างอิสระเหมือน Word"
+    "message": "แก้ไขข้อความและเลย์เอาต์บนหน้าเว็บได้โดยตรงเหมือนแก้เอกสาร เหมาะสำหรับแต่งหน้าจอก่อนแคป"
   },
   "tmpl_extractMedia_desc": {
     "message": "แยกรูปภาพและลิงก์ทั้งหมดจากหน้าเว็บปัจจุบันในครั้งเดียว"
@@ -1272,10 +1272,10 @@
     "message": "เชื่อมต่อไปยังขั้นตอนถัดไปโดยอัตโนมัติพร้อมส่งต่อข้อมูลผลลัพธ์"
   },
   "workflow_nextChain": {
-    "message": "เมื่อสำเร็จ: ดำเนินการต่อในห่วงโซ่ถัดไป"
+    "message": "ทำงานเชนถัดไปอัตโนมัติเมื่อสำเร็จ"
   },
   "workflow_fallbackChain": {
-    "message": "เมื่อเกิดข้อผิดพลาด: ไปยังห่วงโซ่สำรอง"
+    "message": "ทำงานเชนสำรองเมื่อเกิดข้อผิดพลาด"
   },
   "workflow_noNextChain": {
     "message": "(ไม่มี - สิ้นสุดเวิร์กโฟลว์)"
@@ -1284,7 +1284,7 @@
     "message": "(ไม่มี - หยุดเมื่อเกิดข้อผิดพลาด)"
   },
   "workflow_passOutput": {
-    "message": "ส่งต่อข้อมูลผลลัพธ์ไปยังขั้นตอนถัดไป ({{output}} / ข้อความที่เลือก)"
+    "message": "ส่งต่อผลลัพธ์ของเชนนี้ไปยังเชนถัดไป (ใช้ {output})"
   },
   "workflow_chipTooltip": {
     "message": "เวิร์กโฟลว์: ดำเนินการต่อไปยัง $1 โดยอัตโนมัติเมื่อเสร็จสิ้น"
@@ -1320,7 +1320,7 @@
     "message": "สิ้นสุด"
   },
   "hint_hasSelection": {
-    "message": "ดำเนินการต่อหากมีข้อความที่เลือก โดยส่งต่อข้อความที่เลือกเป็น {{output}} ไปยังการกระทำถัดไป"
+    "message": "ทำงานต่อเมื่อมีข้อความที่เลือกไว้บนหน้า และส่งต่อเป็น {output} ให้ขั้นตอนถัดไป"
   },
   "tmpl_workflowAiResearch": {
     "message": "เวิร์กโฟลว์การสกัดและสรุปด้วย AI"
@@ -1743,7 +1743,7 @@
     "message": "ดึงข้อความจากตัวเลือก"
   },
   "actionName_inject_css": {
-    "message": "สลับใช้ CSS กำหนดเอง"
+    "message": "ปรับแต่งหน้าตาเว็บ (CSS)"
   },
   "tmpl_bossKey": {
     "message": "ปิดเสียงและย่อหน้าต่างด่วน"
@@ -1821,7 +1821,7 @@
     "message": "ทำซ้ำขั้นตอนนี้"
   },
   "btn_pickElement": {
-    "message": "เลือก"
+    "message": "เลือกบนหน้าเว็บ"
   },
   "content_cssApplied": {
     "message": "ใช้ CSS กำหนดเองแล้ว"
@@ -1836,7 +1836,7 @@
     "message": "ตัวเลือก CSS ไม่ถูกต้อง"
   },
   "hint_promptInput": {
-    "message": "แสดงช่องกรอกข้อความเมื่อทำงาน ค่าที่ป้อนจะอยู่ใน {{output}}"
+    "message": "แสดงกล่องให้คุณพิมพ์ข้อความขณะทำงาน และส่งต่อเป็น {output} ให้ขั้นตอนถัดไป"
   },
   "history_title": {
     "message": "ประวัติการทำงาน"
@@ -1860,7 +1860,7 @@
     "message": "หยุดแล้ว"
   },
   "history_status_stopped": {
-    "message": "หยุดก่อนกำหนด"
+    "message": "ข้าม / ยกเลิกแล้ว"
   },
   "label_buttonTextFallback": {
     "message": "ข้อความปุ่มสำรอง (ไม่บังคับ)"
@@ -1869,7 +1869,7 @@
     "message": "รูปแบบผลลัพธ์"
   },
   "label_cssSelector": {
-    "message": "ตัวเลือก CSS"
+    "message": "องค์ประกอบบนหน้าเป้าหมาย"
   },
   "label_customCss": {
     "message": "CSS กำหนดเอง (รันซ้ำเพื่อนำออก)"
@@ -1896,7 +1896,7 @@
     "message": "รองรับตัวแปร เช่น {clipboard} หรือ {output}"
   },
   "placeholder_outputPattern": {
-    "message": "คำสำคัญ (คั่นด้วยจุลภาค), * หรือ /regex/"
+    "message": "พิมพ์คำสำคัญคั่นด้วยจุลภาค (เช่น มีสินค้า, ลดราคา)"
   },
   "placeholder_promptText": {
     "message": "เช่น ป้อนคำค้นหา"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "กรอกตัวเลือกแล้ว: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: พบคำสำคัญที่ติดตามแล้ว"
+  },
+  "varChip_output": {
+    "message": "ผลลัพธ์ก่อนหน้า"
+  },
+  "varChip_selection": {
+    "message": "ข้อความที่เลือก"
+  },
+  "varChip_title": {
+    "message": "ชื่อหน้าเว็บ"
+  },
+  "varChip_url": {
+    "message": "ลิงก์หน้าเว็บ"
+  },
+  "varChip_clipboard": {
+    "message": "คลิปบอร์ด"
+  },
+  "varChip_date": {
+    "message": "วันที่วันนี้"
+  },
+  "varChip_time": {
+    "message": "เวลาปัจจุบัน"
+  },
+  "placeholder_pickElement": {
+    "message": "กด 'เลือกบนหน้าเว็บ' ทางขวา หรือระบุตัวเลือกองค์ประกอบ"
   }
 }

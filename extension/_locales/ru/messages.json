@@ -291,7 +291,7 @@
     "message": "Копировать как ссылку Markdown"
   },
   "actionName_clear_cache": {
-    "message": "Жёсткое обновление (минуя кэш)"
+    "message": "Обновить без кэша"
   },
   "actionName_duplicate_tab": {
     "message": "Дублировать вкладку"
@@ -453,7 +453,7 @@
     "message": "Показать папку загрузок"
   },
   "actionName_save_page_mhtml": {
-    "message": "Сохранить страницу (MHTML)"
+    "message": "Сохранить страницу целиком офлайн (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "Условие: продолжить, если URL совпадает"
@@ -579,7 +579,7 @@
     "message": "-- Выберите цепочку --"
   },
   "hint_templateVars": {
-    "message": "Переменные: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "Нажмите на кнопку, чтобы вставить значение: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "Выберите это расширение, чтобы запускать собственные цепочки действий; выбор другого расширения выполняет действия по управлению им (включение/отключение, удаление, открытие настроек…), а не его собственные горячие клавиши."
@@ -822,7 +822,7 @@
     "message": "Недопустимый файл конфигурации"
   },
   "content_urlCopied": {
-    "message": "URL скопирован в буфер обмена"
+    "message": "Ссылка на страницу скопирована"
   },
   "content_titleCopied": {
     "message": "Заголовок скопирован в буфер обмена"
@@ -1206,7 +1206,7 @@
     "message": "Закройте дубликаты, усыпите неактивные вкладки для освобождения RAM и сгруппируйте их"
   },
   "tmpl_webEditor_desc": {
-    "message": "Включите режим редактирования, чтобы свободно менять текст и верстку для скриншотов"
+    "message": "Редактируйте текст и вёрстку любой веб-страницы прямо как документ — удобно для скриншотов и макетов"
   },
   "tmpl_extractMedia_desc": {
     "message": "Просканируйте страницу и извлеките все изображения и ссылки в один клик"
@@ -1272,10 +1272,10 @@
     "message": "Автоматический переход к следующему этапу с передачей контекста дальше"
   },
   "workflow_nextChain": {
-    "message": "При успехе: Перейти к следующей цепочке"
+    "message": "Запустить следом при успехе"
   },
   "workflow_fallbackChain": {
-    "message": "При ошибке: Запасная цепочка"
+    "message": "Запустить при ошибке"
   },
   "workflow_noNextChain": {
     "message": "(Нет - Завершить процесс)"
@@ -1284,7 +1284,7 @@
     "message": "(Нет - Остановить при ошибке)"
   },
   "workflow_passOutput": {
-    "message": "Передавать вывод дальше ({{output}} / выделение)"
+    "message": "Передавать результат в следующую цепь (доступно как {output})"
   },
   "workflow_chipTooltip": {
     "message": "Процесс: После завершения переходит к $1"
@@ -1320,7 +1320,7 @@
     "message": "Конец"
   },
   "hint_hasSelection": {
-    "message": "Продолжает выполнение, если выделен текст, передавая его как {{output}} следующим действиям."
+    "message": "Продолжает только при наличии выделенного текста, передавая его следующим шагам как {output}."
   },
   "tmpl_workflowAiResearch": {
     "message": "Рабочий процесс извлечения и обобщения с ИИ"
@@ -1743,7 +1743,7 @@
     "message": "Извлечь текст по селектору"
   },
   "actionName_inject_css": {
-    "message": "Переключить свой CSS"
+    "message": "Свой стиль страницы (CSS)"
   },
   "tmpl_bossKey": {
     "message": "Быстрое отключение звука и скрытие"
@@ -1821,7 +1821,7 @@
     "message": "Дублировать шаг"
   },
   "btn_pickElement": {
-    "message": "Выбрать"
+    "message": "Выбрать на странице"
   },
   "content_cssApplied": {
     "message": "Свой CSS применён"
@@ -1836,7 +1836,7 @@
     "message": "Некорректный CSS-селектор"
   },
   "hint_promptInput": {
-    "message": "Показывает окно ввода; введённый текст сохраняется в {{output}}."
+    "message": "Запрашивает ввод текста при запуске и передаёт введённое значение следующим шагам как {output}."
   },
   "history_title": {
     "message": "История запусков"
@@ -1860,7 +1860,7 @@
     "message": "Остановлено"
   },
   "history_status_stopped": {
-    "message": "Остановлено условием"
+    "message": "Пропущено / Отменено"
   },
   "label_buttonTextFallback": {
     "message": "Запасной текст кнопки (опционально)"
@@ -1869,7 +1869,7 @@
     "message": "Формат вывода"
   },
   "label_cssSelector": {
-    "message": "CSS-селектор"
+    "message": "Целевой элемент страницы"
   },
   "label_customCss": {
     "message": "Свой CSS (повторный запуск отменяет)"
@@ -1896,7 +1896,7 @@
     "message": "Поддерживает переменные {clipboard} или {output}"
   },
   "placeholder_outputPattern": {
-    "message": "Ключевые слова (через запятую), * или /regex/"
+    "message": "Ключевые слова через запятую (напр.: в наличии, скидка)"
   },
   "placeholder_promptText": {
     "message": "напр. Введите поисковый запрос"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "Селектор подставлен: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: найдено отслеживаемое ключевое слово"
+  },
+  "varChip_output": {
+    "message": "Пред. вывод"
+  },
+  "varChip_selection": {
+    "message": "Выделение"
+  },
+  "varChip_title": {
+    "message": "Заголовок"
+  },
+  "varChip_url": {
+    "message": "Адрес URL"
+  },
+  "varChip_clipboard": {
+    "message": "Буфер обмена"
+  },
+  "varChip_date": {
+    "message": "Сегодняшняя дата"
+  },
+  "varChip_time": {
+    "message": "Текущее время"
+  },
+  "placeholder_pickElement": {
+    "message": "Нажмите «Выбрать на странице» справа или укажите селектор"
   }
 }

@@ -291,7 +291,7 @@
     "message": "Markdown リンクとしてコピー"
   },
   "actionName_clear_cache": {
-    "message": "ハードリフレッシュ（キャッシュを無視）"
+    "message": "強制再読み込み（キャッシュ無視）"
   },
   "actionName_duplicate_tab": {
     "message": "タブを複製"
@@ -453,7 +453,7 @@
     "message": "ダウンロードフォルダを表示"
   },
   "actionName_save_page_mhtml": {
-    "message": "ページを保存（MHTML）"
+    "message": "ページ全体をオフライン保存 (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "条件: URL が一致する場合に続行"
@@ -579,7 +579,7 @@
     "message": "-- チェーンを選択 --"
   },
   "hint_templateVars": {
-    "message": "変数: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "下のチップをクリックして動的な値を挿入：{output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "この拡張機能を選ぶと独自のアクションチェーンを実行できます。他の拡張機能を選ぶと、その拡張機能に対する管理操作（有効化/無効化、アンインストール、オプションを開くなど）が行われ、その拡張機能自身のショートカットは実行されません。"
@@ -822,7 +822,7 @@
     "message": "無効な設定ファイルです"
   },
   "content_urlCopied": {
-    "message": "URL をクリップボードにコピーしました"
+    "message": "ページのURLをコピーしました"
   },
   "content_titleCopied": {
     "message": "タイトルをクリップボードにコピーしました"
@@ -1206,7 +1206,7 @@
     "message": "重複タブを閉じ、非アクティブなタブを休眠させてメモリを節約し、ドメインごとにグループ化します"
   },
   "tmpl_webEditor_desc": {
-    "message": "デザインモードを切り替え、Wordのように文字やレイアウトを自由に編集できます"
+    "message": "Webページの文字やレイアウトを文書のように直接編集できます（モック作成やスクショ撮影に便利）"
   },
   "tmpl_extractMedia_desc": {
     "message": "現在のページからすべての画像とハイパーリンクを一度に抽出します"
@@ -1272,10 +1272,10 @@
     "message": "次のワークフローステージに自動接続し、前の出力データを下流へ引き渡します"
   },
   "workflow_nextChain": {
-    "message": "成功時：次のチェーンへ遷移"
+    "message": "成功時に次のチェーンを実行"
   },
   "workflow_fallbackChain": {
-    "message": "エラー時：フォールバックチェーンを実行"
+    "message": "エラー時に予備チェーンを実行"
   },
   "workflow_noNextChain": {
     "message": "(なし - 実行終了)"
@@ -1284,7 +1284,7 @@
     "message": "(なし - エラー時に停止)"
   },
   "workflow_passOutput": {
-    "message": "出力を下流へ引き渡す（{{output}} / 選択文字列）"
+    "message": "このチェーンの結果を次のチェーンへ引き継ぐ（{output} で参照）"
   },
   "workflow_chipTooltip": {
     "message": "ワークフロー：完了後に自動で $1 へ進みます"
@@ -1320,7 +1320,7 @@
     "message": "終了"
   },
   "hint_hasSelection": {
-    "message": "テキストが選択されていれば続行し、選択されたテキストを {{output}} として後続アクションに渡します。"
+    "message": "ページ上でテキストが選択されている場合のみ続行し、その内容を {output} として次の手順へ渡します。"
   },
   "tmpl_workflowAiResearch": {
     "message": "AI抽出＆要約ワークフロー"
@@ -1743,7 +1743,7 @@
     "message": "指定要素のテキストを抽出"
   },
   "actionName_inject_css": {
-    "message": "カスタム CSS を切り替え"
+    "message": "カスタムスタイル切り替え (CSS)"
   },
   "tmpl_bossKey": {
     "message": "会議ミュート＆最小化（ボスキー）"
@@ -1821,7 +1821,7 @@
     "message": "ステップを複製"
   },
   "btn_pickElement": {
-    "message": "選択"
+    "message": "ページ上で選択"
   },
   "content_cssApplied": {
     "message": "カスタム CSS を適用しました"
@@ -1836,7 +1836,7 @@
     "message": "無効な CSS セレクタです"
   },
   "hint_promptInput": {
-    "message": "実行時に入力ボックスを表示し、入力値を後続ステップ用の {{output}} に格納します。"
+    "message": "実行時にダイアログで入力を求め、入力された文字を {output} として次の手順へ渡します。"
   },
   "history_title": {
     "message": "実行履歴"
@@ -1860,7 +1860,7 @@
     "message": "停止"
   },
   "history_status_stopped": {
-    "message": "条件停止"
+    "message": "条件不一致 / キャンセル"
   },
   "label_buttonTextFallback": {
     "message": "ボタン文言フォールバック (任意)"
@@ -1869,7 +1869,7 @@
     "message": "出力形式"
   },
   "label_cssSelector": {
-    "message": "CSS セレクタ"
+    "message": "対象のページ要素"
   },
   "label_customCss": {
     "message": "カスタム CSS（再実行で解除）"
@@ -1896,7 +1896,7 @@
     "message": "{clipboard} や {output} などの変数に対応"
   },
   "placeholder_outputPattern": {
-    "message": "キーワード (カンマ区切り)、*、または /正規表現/"
+    "message": "キーワードをカンマ区切りで入力（例: 在庫あり, セール）"
   },
   "placeholder_promptText": {
     "message": "例：検索キーワードを入力"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "セレクタを設定しました：$1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}：監視中のキーワードが見つかりました"
+  },
+  "varChip_output": {
+    "message": "前の結果"
+  },
+  "varChip_selection": {
+    "message": "選択テキスト"
+  },
+  "varChip_title": {
+    "message": "ページタイトル"
+  },
+  "varChip_url": {
+    "message": "ページ URL"
+  },
+  "varChip_clipboard": {
+    "message": "クリップボード"
+  },
+  "varChip_date": {
+    "message": "今日の日付"
+  },
+  "varChip_time": {
+    "message": "現在時刻"
+  },
+  "placeholder_pickElement": {
+    "message": "右の「ページ上で選択」を押すか、要素を指定してください"
   }
 }

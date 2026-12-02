@@ -192,7 +192,7 @@ const ACTION_NAMES = {
   [ACTION_TYPES.BOOKMARK]: () => t("actionName_bookmark_page", "添加书签"),
   [ACTION_TYPES.COPY_AS_MARKDOWN]: () => t("actionName_copy_as_markdown", "复制为 Markdown 链接"),
   [ACTION_TYPES.COPY_TEXT]: () => t("actionName_copy_text", "按格式复制文字"),
-  [ACTION_TYPES.CLEAR_CACHE]: () => t("actionName_clear_cache", "硬刷新（绕过缓存）"),
+  [ACTION_TYPES.CLEAR_CACHE]: () => t("actionName_clear_cache", "强制刷新（忽略缓存）"),
   [ACTION_TYPES.DUPLICATE_TAB]: () => t("actionName_duplicate_tab", "复制标签页"),
   [ACTION_TYPES.PIN_TAB]: () => t("actionName_pin_tab", "固定/取消固定标签页"),
   [ACTION_TYPES.MUTE_TAB]: () => t("actionName_mute_tab", "静音/取消静音标签页"),
@@ -250,7 +250,7 @@ const ACTION_NAMES = {
   [ACTION_TYPES.DELETE_URL_FROM_HISTORY]: () => t("actionName_delete_url_from_history", "从历史记录删除本页"),
   [ACTION_TYPES.TOGGLE_KEEP_AWAKE]: () => t("actionName_toggle_keep_awake", "保持唤醒开/关"),
   [ACTION_TYPES.SHOW_DOWNLOADS_FOLDER]: () => t("actionName_show_downloads_folder", "打开下载文件夹"),
-  [ACTION_TYPES.SAVE_PAGE_MHTML]: () => t("actionName_save_page_mhtml", "保存页面 (MHTML)"),
+  [ACTION_TYPES.SAVE_PAGE_MHTML]: () => t("actionName_save_page_mhtml", "离线保存整页（单文件）"),
   [ACTION_TYPES.IF_URL_MATCHES]: () => t("actionName_if_url_matches", "条件：网址匹配则继续"),
   [ACTION_TYPES.IF_HAS_SELECTION]: () => t("actionName_if_has_selection", "条件：有选中文字则继续"),
   [ACTION_TYPES.CONFIRM]: () => t("actionName_confirm", "询问确认后继续"),
@@ -286,7 +286,7 @@ const ACTION_NAMES = {
   [ACTION_TYPES.CLICK_ELEMENT]: () => t("actionName_click_element", "点击页面元素"),
   [ACTION_TYPES.FILL_INPUT]: () => t("actionName_fill_input", "填充页面输入框"),
   [ACTION_TYPES.EXTRACT_SELECTOR]: () => t("actionName_extract_selector", "提取指定元素文本"),
-  [ACTION_TYPES.INJECT_CSS]: () => t("actionName_inject_css", "注入/切换自定义 CSS"),
+  [ACTION_TYPES.INJECT_CSS]: () => t("actionName_inject_css", "自定义网页样式 (CSS)"),
 };
 
 // Common extension action templates.
@@ -876,7 +876,7 @@ const CHAIN_TEMPLATES = [
     nameKey: "tmpl_webEditor",
     fallback: "网页原地自由编辑",
     descKey: "tmpl_webEditor_desc",
-    descFallback: "切换页面 DesignMode，支持像 Word 一样任意修改网页文字与布局用于排版截图",
+    descFallback: "开启网页自由编辑，像改文档一样直接修改页面文字与排版，方便截图演示",
     icon: "bi-pencil-square",
     build: () => [
       { type: ACTION_TYPES.TOGGLE_DESIGN_MODE, delay: 0 },
@@ -1304,7 +1304,7 @@ const CHAIN_TEMPLATES = [
       { type: ACTION_TYPES.WAIT_FOR_NAVIGATION, delay: 200, timeoutMs: 12000 },
       { type: ACTION_TYPES.EXTRACT_SELECTOR, delay: 200, selector: "main, article, body", noCopy: true },
       { type: ACTION_TYPES.IF_OUTPUT_MATCHES, delay: 100, pattern: "available, in stock, 有货" },
-      { type: ACTION_TYPES.SPEAK_TEXT, delay: 100, text: "{title}: {output}", lang: "auto", rate: 1.0 },
+      { type: ACTION_TYPES.SPEAK_TEXT, delay: 100, text: t("tmpl_pageWatchMonitor_alert", "{title}：已检测到关注内容更新"), lang: "auto", rate: 1.0 },
     ],
   },
   {
@@ -3340,9 +3340,39 @@ function renderChainEdit(chainKey) {
 
 // Render clickable template variable chips for text/URL fields
 function renderVarChips() {
-  const vars = ["{output}", "{selection}", "{title}", "{url}", "{clipboard}", "{date}", "{time}"];
-  const tip = escapeHtmlAttr(t("hint_templateVars", "支持变量: {url} {title} {selection} {clipboard} {output} {date} {time}"));
-  return `<div class="var-chips" title="${tip}">${vars.map((v) => `<button type="button" class="var-chip" data-var="${v}">${v}</button>`).join("")}</div>`;
+  const vars = [
+    { token: "{output}", key: "varChip_output", fallback: "上一步结果" },
+    { token: "{selection}", key: "varChip_selection", fallback: "选中文字" },
+    { token: "{title}", key: "varChip_title", fallback: "网页标题" },
+    { token: "{url}", key: "varChip_url", fallback: "网页网址" },
+    { token: "{clipboard}", key: "varChip_clipboard", fallback: "剪贴板" },
+    { token: "{date}", key: "varChip_date", fallback: "今天日期" },
+    { token: "{time}", key: "varChip_time", fallback: "当前时间" },
+  ];
+  const tip = escapeHtmlAttr(t("hint_templateVars", "点击下方标签可插入动态内容：{output} {selection} {title} {url} {clipboard} {date} {time}"));
+  return `<div class="var-chips" title="${tip}">${vars
+    .map((v) => {
+      const label = escapeHtmlAttr(t(v.key, v.fallback));
+      return `<button type="button" class="var-chip" data-var="${v.token}" title="${label} (${v.token})">${label}</button>`;
+    })
+    .join("")}</div>`;
+}
+
+// Render the target-element selector field with its live page picker button
+function renderSelectorPickerField(chainKey, index, action) {
+  const placeholder = escapeHtmlAttr(t("placeholder_pickElement", "点右侧「去网页点选」即可，或填元素标识"));
+  const pickLabel = escapeHtmlAttr(t("btn_pickElement", "去网页点选"));
+  return `
+    <label class="form-label small">${t("label_cssSelector", "目标网页元素")}:</label>
+    <div class="input-group input-group-sm">
+      <input type="text" class="form-control dom-selector-input" placeholder="${placeholder}"
+             value="${action.selector ? escapeHtmlAttr(action.selector) : ""}"
+             data-chain-key="${chainKey}" data-action-index="${index}">
+      <button type="button" class="btn btn-outline-secondary pick-element-btn" data-chain-key="${chainKey}" data-action-index="${index}" title="${pickLabel}">
+        <i class="bi bi-crosshair" aria-hidden="true"></i><span>${pickLabel}</span>
+      </button>
+    </div>
+  `;
 }
 
 // Generate action-specific controls based on action type
@@ -3572,7 +3602,7 @@ function generateActionSpecificControls(chainKey, index, action) {
       <div class="mt-2">
         <div class="row g-2">
           <div class="col-md-7">
-            <div class="form-text small mt-2">${t("hint_hasSelection", "若当前页面有选中文本则继续，并将选中文本作为 {{output}} 传递给后续动作。")}</div>
+            <div class="form-text small mt-2">${t("hint_hasSelection", "若当前页面有选中文字则继续，并把它作为上一步结果 {output} 传给后续步骤。")}</div>
           </div>
           <div class="col-md-5">
             <label class="form-label small">${t("workflow_elseChain", "未选中时分支 (可选)")}:</label>
@@ -3606,7 +3636,7 @@ function generateActionSpecificControls(chainKey, index, action) {
         </div>
         <div class="form-check form-switch mb-1">
           <input class="form-check-input run-chain-pass-check" type="checkbox" data-chain-key="${chainKey}" data-action-index="${index}" ${action.passOutput !== false ? "checked" : ""}>
-          <label class="form-check-label small">${t("workflow_passOutput", "向下游传递输出数据（{{output}} / 选中文本）")}</label>
+          <label class="form-check-label small">${t("workflow_passOutput", "把本链的结果传给下一条链（可用 {output} 引用）")}</label>
         </div>
       </div>
     `;
@@ -3659,7 +3689,7 @@ function generateActionSpecificControls(chainKey, index, action) {
         </div>
         <div class="row g-2">
           <div class="col-md-7">
-            <div class="form-text small">${t("hint_promptInput", "运行时弹窗输入文本，结果存入 {{output}} 供后续步骤使用。")}</div>
+            <div class="form-text small">${t("hint_promptInput", "运行时弹窗让你输入文字，输入的内容会作为上一步结果 {output} 传给后续步骤。")}</div>
           </div>
           <div class="col-md-5">
             <label class="form-label small">${t("workflow_elseChain", "取消时分支 (可选)")}:</label>
@@ -3678,7 +3708,7 @@ function generateActionSpecificControls(chainKey, index, action) {
         <div class="row g-2 mb-2">
           <div class="col-md-7">
             <label class="form-label small">${t("label_pattern", "匹配规则")}:</label>
-            <input type="text" class="form-control form-control-sm condition-pattern-input" placeholder="${t("placeholder_outputPattern", "关键词（逗号分隔）、* 通配或 /正则/")}"
+            <input type="text" class="form-control form-control-sm condition-pattern-input" placeholder="${t("placeholder_outputPattern", "输入关键词（多个用逗号隔开，如：有货, 降价）")}"
                    value="${action.pattern ? escapeHtmlAttr(action.pattern) : ""}"
                    data-chain-key="${chainKey}" data-action-index="${index}">
           </div>
@@ -3701,15 +3731,7 @@ function generateActionSpecificControls(chainKey, index, action) {
       <div class="mt-2">
         <div class="row g-2">
           <div class="col-md-7">
-            <label class="form-label small">${t("label_cssSelector", "CSS 选择器")}:</label>
-            <div class="input-group input-group-sm">
-              <input type="text" class="form-control dom-selector-input" placeholder="#submit, .load-more"
-                     value="${action.selector ? escapeHtmlAttr(action.selector) : ""}"
-                     data-chain-key="${chainKey}" data-action-index="${index}">
-              <button type="button" class="btn btn-outline-secondary pick-element-btn" data-chain-key="${chainKey}" data-action-index="${index}" title="${t("btn_pickElement", "从网页点选")}">
-                <i class="bi bi-crosshair" aria-hidden="true"></i><span>${t("btn_pickElement", "点选")}</span>
-              </button>
-            </div>
+            ${renderSelectorPickerField(chainKey, index, action)}
           </div>
           <div class="col-md-5">
             <label class="form-label small">${t("label_buttonTextFallback", "按钮文字备选 (可选)")}:</label>
@@ -3724,15 +3746,7 @@ function generateActionSpecificControls(chainKey, index, action) {
     return `
       <div class="mt-2">
         <div class="mb-2">
-          <label class="form-label small">${t("label_cssSelector", "CSS 选择器")}:</label>
-          <div class="input-group input-group-sm">
-            <input type="text" class="form-control dom-selector-input" placeholder="input[name='q'], textarea"
-                   value="${action.selector ? escapeHtmlAttr(action.selector) : ""}"
-                   data-chain-key="${chainKey}" data-action-index="${index}">
-            <button type="button" class="btn btn-outline-secondary pick-element-btn" data-chain-key="${chainKey}" data-action-index="${index}" title="${t("btn_pickElement", "从网页点选")}">
-              <i class="bi bi-crosshair" aria-hidden="true"></i><span>${t("btn_pickElement", "点选")}</span>
-            </button>
-          </div>
+          ${renderSelectorPickerField(chainKey, index, action)}
         </div>
         <div class="var-field-group">
           <label class="form-label small">${t("label_fillValue", "填入内容")}:</label>
@@ -3746,15 +3760,7 @@ function generateActionSpecificControls(chainKey, index, action) {
     return `
       <div class="mt-2">
         <div class="mb-2">
-          <label class="form-label small">${t("label_cssSelector", "CSS 选择器")}:</label>
-          <div class="input-group input-group-sm">
-            <input type="text" class="form-control dom-selector-input" placeholder="article, .price, h1"
-                   value="${action.selector ? escapeHtmlAttr(action.selector) : ""}"
-                   data-chain-key="${chainKey}" data-action-index="${index}">
-            <button type="button" class="btn btn-outline-secondary pick-element-btn" data-chain-key="${chainKey}" data-action-index="${index}" title="${t("btn_pickElement", "从网页点选")}">
-              <i class="bi bi-crosshair" aria-hidden="true"></i><span>${t("btn_pickElement", "点选")}</span>
-            </button>
-          </div>
+          ${renderSelectorPickerField(chainKey, index, action)}
         </div>
         <div class="form-check form-switch">
           <input class="form-check-input extract-nocopy-check" type="checkbox" data-chain-key="${chainKey}" data-action-index="${index}" ${action.noCopy ? "checked" : ""}>
@@ -5060,7 +5066,7 @@ function renderRunHistory(history) {
   const statusLabel = (st) => {
     if (st === "error") return t("history_status_error", "失败");
     if (st === "cancelled") return t("history_status_cancelled", "已停止");
-    if (st === "stopped") return t("history_status_stopped", "提前中止");
+    if (st === "stopped") return t("history_status_stopped", "未满足条件 / 已取消");
     return t("history_status_success", "完成");
   };
 

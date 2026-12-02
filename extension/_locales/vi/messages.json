@@ -291,7 +291,7 @@
     "message": "Sao chép dưới dạng liên kết Markdown"
   },
   "actionName_clear_cache": {
-    "message": "Làm mới toàn bộ (bỏ qua bộ nhớ đệm)"
+    "message": "Tải lại trang (bỏ qua bộ nhớ đệm)"
   },
   "actionName_duplicate_tab": {
     "message": "Nhân bản thẻ"
@@ -453,7 +453,7 @@
     "message": "Hiển thị thư mục tải xuống"
   },
   "actionName_save_page_mhtml": {
-    "message": "Lưu trang (MHTML)"
+    "message": "Lưu toàn bộ trang ngoại tuyến (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "Điều kiện: tiếp tục nếu URL khớp"
@@ -579,7 +579,7 @@
     "message": "-- Chọn một chuỗi --"
   },
   "hint_templateVars": {
-    "message": "Biến: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "Nhấn để chèn giá trị động: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "Chọn tiện ích này để chạy chuỗi hành động của riêng bạn; chọn tiện ích khác sẽ thực hiện các thao tác quản lý trên nó (bật/tắt, gỡ cài đặt, mở tùy chọn…), không phải phím tắt của nó."
@@ -822,7 +822,7 @@
     "message": "Tệp cấu hình không hợp lệ"
   },
   "content_urlCopied": {
-    "message": "Đã sao chép URL vào bộ nhớ tạm"
+    "message": "Đã sao chép liên kết trang"
   },
   "content_titleCopied": {
     "message": "Đã sao chép tiêu đề vào bộ nhớ tạm"
@@ -1206,7 +1206,7 @@
     "message": "Đóng thẻ trùng, đóng băng thẻ không hoạt động để giải phóng RAM và nhóm theo tên miền"
   },
   "tmpl_webEditor_desc": {
-    "message": "Bật Chế độ Thiết kế để chỉnh sửa văn bản và bố cục trang như tài liệu Word"
+    "message": "Chỉnh sửa trực tiếp chữ và bố cục trang web như soạn tài liệu — rất tiện để chụp màn hình minh họa"
   },
   "tmpl_extractMedia_desc": {
     "message": "Trích xuất danh sách toàn bộ hình ảnh và liên kết từ trang web hiện tại"
@@ -1272,10 +1272,10 @@
     "message": "Tự động nối tiếp bước tiếp theo với dữ liệu đầu ra truyền xuống"
   },
   "workflow_nextChain": {
-    "message": "Khi thành công: Chuyển sang chuỗi tiếp theo"
+    "message": "Chạy chuỗi tiếp theo khi thành công"
   },
   "workflow_fallbackChain": {
-    "message": "Khi lỗi: Chuỗi dự phòng"
+    "message": "Chạy chuỗi dự phòng khi gặp lỗi"
   },
   "workflow_noNextChain": {
     "message": "(Không - Kết thúc luồng)"
@@ -1284,7 +1284,7 @@
     "message": "(Không - Dừng khi lỗi)"
   },
   "workflow_passOutput": {
-    "message": "Truyền dữ liệu đầu ra xuống hạ lưu ({{output}} / vùng chọn)"
+    "message": "Truyền kết quả của chuỗi này sang chuỗi tiếp theo (dùng {output})"
   },
   "workflow_chipTooltip": {
     "message": "Luồng công việc: Tự động tiếp tục tới $1 sau khi hoàn thành"
@@ -1320,7 +1320,7 @@
     "message": "Kết thúc"
   },
   "hint_hasSelection": {
-    "message": "Tiếp tục nếu có văn bản được chọn, chuyển văn bản đã chọn dưới dạng {{output}} cho các hành động sau."
+    "message": "Chỉ tiếp tục khi trang có văn bản được chọn và truyền nó làm {output} cho các bước sau."
   },
   "tmpl_workflowAiResearch": {
     "message": "Quy trình trích xuất & tóm tắt bằng AI"
@@ -1743,7 +1743,7 @@
     "message": "Trích xuất văn bản phần tử"
   },
   "actionName_inject_css": {
-    "message": "Bật/tắt CSS tùy chỉnh"
+    "message": "Kiểu trang tùy chỉnh (CSS)"
   },
   "tmpl_bossKey": {
     "message": "Tắt tiếng & thu nhỏ khẩn cấp"
@@ -1821,7 +1821,7 @@
     "message": "Nhân bản bước"
   },
   "btn_pickElement": {
-    "message": "Chọn"
+    "message": "Chọn trên trang"
   },
   "content_cssApplied": {
     "message": "Đã áp dụng CSS tùy chỉnh"
@@ -1836,7 +1836,7 @@
     "message": "Bộ chọn CSS không hợp lệ"
   },
   "hint_promptInput": {
-    "message": "Hiện ô nhập khi chạy; giá trị được lưu vào {{output}} cho các bước sau."
+    "message": "Hiện hộp thoại để bạn nhập văn bản khi chạy và truyền làm {output} cho các bước sau."
   },
   "history_title": {
     "message": "Lịch sử chạy"
@@ -1860,7 +1860,7 @@
     "message": "Đã dừng"
   },
   "history_status_stopped": {
-    "message": "Dừng sớm"
+    "message": "Đã bỏ qua / Đã hủy"
   },
   "label_buttonTextFallback": {
     "message": "Chữ trên nút dự phòng (tùy chọn)"
@@ -1869,7 +1869,7 @@
     "message": "Định dạng đầu ra"
   },
   "label_cssSelector": {
-    "message": "Bộ chọn CSS"
+    "message": "Phần tử trang mục tiêu"
   },
   "label_customCss": {
     "message": "CSS tùy chỉnh (chạy lại để gỡ)"
@@ -1896,7 +1896,7 @@
     "message": "Hỗ trợ biến mẫu như {clipboard} hoặc {output}"
   },
   "placeholder_outputPattern": {
-    "message": "Từ khóa (cách nhau dấu phẩy), * hoặc /regex/"
+    "message": "Nhập từ khóa cách nhau bởi dấu phẩy (vd: còn hàng, giảm giá)"
   },
   "placeholder_promptText": {
     "message": "vd. Nhập từ khóa tìm kiếm"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "Đã điền bộ chọn: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: đã phát hiện từ khóa theo dõi"
+  },
+  "varChip_output": {
+    "message": "Kết quả trước"
+  },
+  "varChip_selection": {
+    "message": "Văn bản chọn"
+  },
+  "varChip_title": {
+    "message": "Tiêu đề trang"
+  },
+  "varChip_url": {
+    "message": "Địa chỉ trang"
+  },
+  "varChip_clipboard": {
+    "message": "Khay nhớ tạm"
+  },
+  "varChip_date": {
+    "message": "Ngày hôm nay"
+  },
+  "varChip_time": {
+    "message": "Giờ hiện tại"
+  },
+  "placeholder_pickElement": {
+    "message": "Nhấn \"Chọn trên trang\" ở bên phải hoặc nhập bộ chọn phần tử"
   }
 }

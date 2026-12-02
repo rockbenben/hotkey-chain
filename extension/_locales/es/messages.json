@@ -291,7 +291,7 @@
     "message": "Copiar como enlace Markdown"
   },
   "actionName_clear_cache": {
-    "message": "Recarga forzada (omitir caché)"
+    "message": "Recarga forzada (ignorar caché)"
   },
   "actionName_duplicate_tab": {
     "message": "Duplicar pestaña"
@@ -453,7 +453,7 @@
     "message": "Mostrar carpeta de descargas"
   },
   "actionName_save_page_mhtml": {
-    "message": "Guardar página (MHTML)"
+    "message": "Guardar página completa sin conexión (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "Condición: continuar si la URL coincide"
@@ -579,7 +579,7 @@
     "message": "-- Selecciona una cadena --"
   },
   "hint_templateVars": {
-    "message": "Variables: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "Haz clic en un botón para insertar valores: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "Elige esta extensión para ejecutar tus propias cadenas de acciones; elegir otra extensión realiza acciones de gestión sobre ella (activar/desactivar, desinstalar, abrir opciones…), no sus propios atajos."
@@ -822,7 +822,7 @@
     "message": "Archivo de configuración no válido"
   },
   "content_urlCopied": {
-    "message": "URL copiada al portapapeles"
+    "message": "Enlace de la página copiado"
   },
   "content_titleCopied": {
     "message": "Título copiado al portapapeles"
@@ -1206,7 +1206,7 @@
     "message": "Cierra duplicados, hiberna pestañas inactivas para liberar RAM y agrúpalas por dominio"
   },
   "tmpl_webEditor_desc": {
-    "message": "Activa el modo diseño para editar textos y maquetación directamente como en un documento"
+    "message": "Edita directamente cualquier texto o diseño web como si fuera un documento, ideal para capturas"
   },
   "tmpl_extractMedia_desc": {
     "message": "Analiza la página actual para extraer todas las imágenes y enlaces a la vez"
@@ -1272,10 +1272,10 @@
     "message": "Encadena automáticamente con la siguiente etapa pasando los datos hacia abajo"
   },
   "workflow_nextChain": {
-    "message": "Si tiene éxito: Pasar a la siguiente cadena"
+    "message": "Ejecutar siguiente cadena al completar"
   },
   "workflow_fallbackChain": {
-    "message": "Si falla: Cadena de respaldo"
+    "message": "Ejecutar cadena alternativa si hay error"
   },
   "workflow_noNextChain": {
     "message": "(Ninguna - Finalizar workflow)"
@@ -1284,7 +1284,7 @@
     "message": "(Ninguna - Detener en error)"
   },
   "workflow_passOutput": {
-    "message": "Pasar datos de salida hacia abajo ({{output}} / selección)"
+    "message": "Pasar el resultado a la siguiente cadena (usar {output})"
   },
   "workflow_chipTooltip": {
     "message": "Workflow: Continúa automáticamente hacia $1 al finalizar"
@@ -1320,7 +1320,7 @@
     "message": "Fin"
   },
   "hint_hasSelection": {
-    "message": "Continúa si hay texto seleccionado, pasando el texto seleccionado como {{output}} a las siguientes acciones."
+    "message": "Continúa solo si hay texto seleccionado y lo pasa como {output} a los siguientes pasos."
   },
   "tmpl_workflowAiResearch": {
     "message": "Flujo de trabajo de extracción y resumen con IA"
@@ -1743,7 +1743,7 @@
     "message": "Extraer texto del selector"
   },
   "actionName_inject_css": {
-    "message": "Alternar CSS personalizado"
+    "message": "Estilo de página personalizado (CSS)"
   },
   "tmpl_bossKey": {
     "message": "Silenciar y minimizar (Tecla jefe)"
@@ -1821,7 +1821,7 @@
     "message": "Duplicar paso"
   },
   "btn_pickElement": {
-    "message": "Elegir"
+    "message": "Elegir en página"
   },
   "content_cssApplied": {
     "message": "CSS personalizado aplicado"
@@ -1836,7 +1836,7 @@
     "message": "Selector CSS no válido"
   },
   "hint_promptInput": {
-    "message": "Muestra un cuadro de entrada al ejecutarse; el texto pasa a {{output}}."
+    "message": "Muestra un cuadro para escribir texto al ejecutarse y lo pasa como {output} a los siguientes pasos."
   },
   "history_title": {
     "message": "Historial de ejecuciones"
@@ -1860,7 +1860,7 @@
     "message": "Detenido"
   },
   "history_status_stopped": {
-    "message": "Detenido antes"
+    "message": "Omitido / Cancelado"
   },
   "label_buttonTextFallback": {
     "message": "Texto de botón alternativo (opcional)"
@@ -1869,7 +1869,7 @@
     "message": "Formato de salida"
   },
   "label_cssSelector": {
-    "message": "Selector CSS"
+    "message": "Elemento de página objetivo"
   },
   "label_customCss": {
     "message": "CSS personalizado (ejecuta de nuevo para quitar)"
@@ -1896,7 +1896,7 @@
     "message": "Admite variables como {clipboard} o {output}"
   },
   "placeholder_outputPattern": {
-    "message": "Palabras (separadas por coma), * o /regex/"
+    "message": "Palabras clave separadas por comas (ej.: disponible, en stock)"
   },
   "placeholder_promptText": {
     "message": "ej. Introduce una palabra clave"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "Selector rellenado: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: palabra clave detectada"
+  },
+  "varChip_output": {
+    "message": "Resultado ant."
+  },
+  "varChip_selection": {
+    "message": "Texto selec."
+  },
+  "varChip_title": {
+    "message": "Título"
+  },
+  "varChip_url": {
+    "message": "URL página"
+  },
+  "varChip_clipboard": {
+    "message": "Portapapeles"
+  },
+  "varChip_date": {
+    "message": "Fecha hoy"
+  },
+  "varChip_time": {
+    "message": "Hora actual"
+  },
+  "placeholder_pickElement": {
+    "message": "Pulsa «Elegir en página» a la derecha o indica un selector"
   }
 }

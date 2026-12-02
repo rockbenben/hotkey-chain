@@ -291,7 +291,7 @@
     "message": "Copy as Markdown link"
   },
   "actionName_clear_cache": {
-    "message": "Hard refresh (bypass cache)"
+    "message": "Force reload (ignore cache)"
   },
   "actionName_duplicate_tab": {
     "message": "Duplicate tab"
@@ -453,7 +453,7 @@
     "message": "Show downloads folder"
   },
   "actionName_save_page_mhtml": {
-    "message": "Save page (MHTML)"
+    "message": "Save whole page offline (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "Condition: continue if URL matches"
@@ -579,7 +579,7 @@
     "message": "-- Select a chain --"
   },
   "hint_templateVars": {
-    "message": "Variables: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "Click a chip to insert dynamic values: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "Pick this extension to run your own action chains; picking another extension performs management actions on it (enable/disable, uninstall, open options…), not its own shortcuts."
@@ -822,7 +822,7 @@
     "message": "Invalid configuration file"
   },
   "content_urlCopied": {
-    "message": "URL copied to clipboard"
+    "message": "Page link copied"
   },
   "content_titleCopied": {
     "message": "Title copied to clipboard"
@@ -1206,7 +1206,7 @@
     "message": "Deduplicate tabs, hibernate inactive tabs to free RAM, and organize by domain groups"
   },
   "tmpl_webEditor_desc": {
-    "message": "Toggle Design Mode to edit text and layout freely like a Word document"
+    "message": "Edit any webpage text and layout directly like a document — great for quick mockups and screenshots"
   },
   "tmpl_extractMedia_desc": {
     "message": "Inspect current webpage to parse and extract all media images and hyperlinks"
@@ -1272,10 +1272,10 @@
     "message": "Automatically chain to the next workflow stage with context data flowing downstream"
   },
   "workflow_nextChain": {
-    "message": "On success: Proceed to next chain"
+    "message": "Run next chain on success"
   },
   "workflow_fallbackChain": {
-    "message": "On failure: Fallback to chain"
+    "message": "Run fallback chain on error"
   },
   "workflow_noNextChain": {
     "message": "(None - Terminate workflow)"
@@ -1284,7 +1284,7 @@
     "message": "(None - Stop on error)"
   },
   "workflow_passOutput": {
-    "message": "Pass output data downstream ({{output}} / selection)"
+    "message": "Pass this chain's result to the next chain (use {output})"
   },
   "workflow_chipTooltip": {
     "message": "Workflow: Automatically continues to $1 upon completion"
@@ -1320,7 +1320,7 @@
     "message": "End"
   },
   "hint_hasSelection": {
-    "message": "Continues if text is selected, passing the selected text as {{output}} to downstream actions."
+    "message": "Continues only if text is selected on the page, passing it as {output} to later steps."
   },
   "tmpl_workflowAiResearch": {
     "message": "AI Extraction & Summarize Workflow"
@@ -1743,7 +1743,7 @@
     "message": "Extract selector text"
   },
   "actionName_inject_css": {
-    "message": "Toggle custom CSS"
+    "message": "Custom page style (CSS)"
   },
   "tmpl_bossKey": {
     "message": "Meeting Mute & Hide (Boss Key)"
@@ -1821,7 +1821,7 @@
     "message": "Duplicate step"
   },
   "btn_pickElement": {
-    "message": "Pick"
+    "message": "Pick on page"
   },
   "content_cssApplied": {
     "message": "Custom CSS applied"
@@ -1836,7 +1836,7 @@
     "message": "Invalid CSS selector"
   },
   "hint_promptInput": {
-    "message": "Shows an input box when run; the entered text becomes {{output}} for following steps."
+    "message": "Prompts you to type text while running and passes it as {output} to later steps."
   },
   "history_title": {
     "message": "Run History"
@@ -1860,7 +1860,7 @@
     "message": "Stopped"
   },
   "history_status_stopped": {
-    "message": "Stopped early"
+    "message": "Skipped / Cancelled"
   },
   "label_buttonTextFallback": {
     "message": "Button text fallback (optional)"
@@ -1869,7 +1869,7 @@
     "message": "Output format"
   },
   "label_cssSelector": {
-    "message": "CSS selector"
+    "message": "Target page element"
   },
   "label_customCss": {
     "message": "Custom CSS (run again to remove)"
@@ -1896,7 +1896,7 @@
     "message": "Supports template vars like {clipboard} or {output}"
   },
   "placeholder_outputPattern": {
-    "message": "Keywords (comma-separated), * wildcard, or /regex/"
+    "message": "Keywords separated by commas (e.g. available, in stock)"
   },
   "placeholder_promptText": {
     "message": "e.g. Enter search keyword"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "Selector filled: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: watched keyword detected"
+  },
+  "varChip_output": {
+    "message": "Prev result"
+  },
+  "varChip_selection": {
+    "message": "Selected text"
+  },
+  "varChip_title": {
+    "message": "Page title"
+  },
+  "varChip_url": {
+    "message": "Page URL"
+  },
+  "varChip_clipboard": {
+    "message": "Clipboard"
+  },
+  "varChip_date": {
+    "message": "Today's date"
+  },
+  "varChip_time": {
+    "message": "Current time"
+  },
+  "placeholder_pickElement": {
+    "message": "Click 'Pick on page' on the right, or enter an element selector"
   }
 }

@@ -227,7 +227,7 @@ Hotkey Chain 使用 Google Chrome 原生的端侧大模型能力（`LanguageMode
 
 - **18 种语言**：English、简体中文、繁體中文、日本語、한국어、Español、Français、Deutsch、Português (Brasil)、Русский、Italiano、العربية、हिन्दी、Bahasa Indonesia、Türkçe、Tiếng Việt、ไทย、Polski——默认跟随浏览器
 - 选项页提供语言选择器，覆盖整套扩展——后台、菜单、通知、命令；阿拉伯语自动启用从右到左（RTL）布局
-- 语言文件位于 `extension/_locales/<code>/messages.json`（如 `en`、`zh_CN`、`ja`、`ar`），每种语言 636+ 条 key —— 任何一种语言漂移，`npm test` 就会失败
+- 语言文件位于 `extension/_locales/<code>/messages.json`（如 `en`、`zh_CN`、`ja`、`ar`），每种语言 645+ 条 key —— 任何一种语言漂移，`npm test` 就会失败
 - Chrome 的 i18n 没有复数规则，所以随数量变化的文案用一对 key（`actions_count_one` / `actions_count`）；无复数变化的语言两条写成一样即可
 
 ## 关于 365 开源计划

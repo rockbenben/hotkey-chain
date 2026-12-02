@@ -291,7 +291,7 @@
     "message": "Copia come link Markdown"
   },
   "actionName_clear_cache": {
-    "message": "Aggiornamento forzato (ignora cache)"
+    "message": "Ricarica forzata (ignora cache)"
   },
   "actionName_duplicate_tab": {
     "message": "Duplica scheda"
@@ -453,7 +453,7 @@
     "message": "Mostra cartella download"
   },
   "actionName_save_page_mhtml": {
-    "message": "Salva pagina (MHTML)"
+    "message": "Salva intera pagina offline (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "Condizione: continua se l'URL corrisponde"
@@ -579,7 +579,7 @@
     "message": "-- Seleziona una catena --"
   },
   "hint_templateVars": {
-    "message": "Variabili: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "Fai clic per inserire valori dinamici: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "Scegli questa estensione per eseguire le tue catene di azioni; scegliendo un'altra estensione esegui azioni di gestione su di essa (abilita/disabilita, disinstalla, apri opzioni…), non le sue scorciatoie."
@@ -822,7 +822,7 @@
     "message": "File di configurazione non valido"
   },
   "content_urlCopied": {
-    "message": "URL copiato negli appunti"
+    "message": "Link della pagina copiato"
   },
   "content_titleCopied": {
     "message": "Titolo copiato negli appunti"
@@ -1206,7 +1206,7 @@
     "message": "Chiudi i duplicati, iberna le schede inattive per liberare RAM e raggruppale per dominio"
   },
   "tmpl_webEditor_desc": {
-    "message": "Attiva la modalità design per modificare liberamente testi e layout come in un editor di testo"
+    "message": "Modifica testo e layout della pagina direttamente come un documento, utile per screenshot rapidi"
   },
   "tmpl_extractMedia_desc": {
     "message": "Analizza la pagina per estrarre tutti i link e le immagini multimediali"
@@ -1272,10 +1272,10 @@
     "message": "Concatena automaticamente alla fase successiva trasferendo i dati a valle"
   },
   "workflow_nextChain": {
-    "message": "In caso di successo: Passa alla catena successiva"
+    "message": "Esegui catena successiva in caso di successo"
   },
   "workflow_fallbackChain": {
-    "message": "In caso di errore: Catena di fallback"
+    "message": "Esegui catena di riserva in caso di errore"
   },
   "workflow_noNextChain": {
     "message": "(Nessuna - Termina flusso)"
@@ -1284,7 +1284,7 @@
     "message": "(Nessuna - Arresta in errore)"
   },
   "workflow_passOutput": {
-    "message": "Trasferisci i dati di output a valle ({{output}} / selezione)"
+    "message": "Passa il risultato di questa catena alla successiva (usa {output})"
   },
   "workflow_chipTooltip": {
     "message": "Flusso: Passa automaticamente a $1 al termine"
@@ -1320,7 +1320,7 @@
     "message": "Fine"
   },
   "hint_hasSelection": {
-    "message": "Continua se è selezionato del testo, passando il testo selezionato come {{output}} alle azioni successive."
+    "message": "Continua solo se è presente testo selezionato, passandolo come {output} ai passaggi successivi."
   },
   "tmpl_workflowAiResearch": {
     "message": "Flusso di lavoro di estrazione e riassunto con IA"
@@ -1743,7 +1743,7 @@
     "message": "Estrai testo dal selettore"
   },
   "actionName_inject_css": {
-    "message": "Attiva/disattiva CSS personalizzato"
+    "message": "Stile pagina personalizzato (CSS)"
   },
   "tmpl_bossKey": {
     "message": "Silenzia e riduci a icona"
@@ -1821,7 +1821,7 @@
     "message": "Duplica passaggio"
   },
   "btn_pickElement": {
-    "message": "Seleziona"
+    "message": "Scegli nella pagina"
   },
   "content_cssApplied": {
     "message": "CSS personalizzato applicato"
@@ -1836,7 +1836,7 @@
     "message": "Selettore CSS non valido"
   },
   "hint_promptInput": {
-    "message": "Mostra una casella di input; il testo diventa {{output}} per i passaggi successivi."
+    "message": "Chiede di inserire del testo durante l'esecuzione e lo passa come {output} ai passaggi successivi."
   },
   "history_title": {
     "message": "Cronologia esecuzioni"
@@ -1860,7 +1860,7 @@
     "message": "Interrotto"
   },
   "history_status_stopped": {
-    "message": "Interrotto prima"
+    "message": "Saltato / Annullato"
   },
   "label_buttonTextFallback": {
     "message": "Testo pulsante alternativo (opzionale)"
@@ -1869,7 +1869,7 @@
     "message": "Formato di output"
   },
   "label_cssSelector": {
-    "message": "Selettore CSS"
+    "message": "Elemento pagina di destinazione"
   },
   "label_customCss": {
     "message": "CSS personalizzato (riesegui per rimuovere)"
@@ -1896,7 +1896,7 @@
     "message": "Supporta variabili come {clipboard} o {output}"
   },
   "placeholder_outputPattern": {
-    "message": "Parole chiave (virgola), * o /regex/"
+    "message": "Parole chiave separate da virgole (es. disponibile, in stock)"
   },
   "placeholder_promptText": {
     "message": "es. Inserisci parola chiave"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "Selettore inserito: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: parola chiave monitorata rilevata"
+  },
+  "varChip_output": {
+    "message": "Risultato prec."
+  },
+  "varChip_selection": {
+    "message": "Testo selez."
+  },
+  "varChip_title": {
+    "message": "Titolo pagina"
+  },
+  "varChip_url": {
+    "message": "URL pagina"
+  },
+  "varChip_clipboard": {
+    "message": "Appunti"
+  },
+  "varChip_date": {
+    "message": "Data odierna"
+  },
+  "varChip_time": {
+    "message": "Ora attuale"
+  },
+  "placeholder_pickElement": {
+    "message": "Fai clic su «Scegli nella pagina» a destra o inserisci un selettore"
   }
 }

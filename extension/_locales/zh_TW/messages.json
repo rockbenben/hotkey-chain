@@ -291,7 +291,7 @@
     "message": "複製為 Markdown 連結"
   },
   "actionName_clear_cache": {
-    "message": "強制重新整理（略過快取）"
+    "message": "強制重新整理（忽略快取）"
   },
   "actionName_duplicate_tab": {
     "message": "複製分頁"
@@ -453,7 +453,7 @@
     "message": "顯示下載資料夾"
   },
   "actionName_save_page_mhtml": {
-    "message": "儲存頁面（MHTML）"
+    "message": "離線儲存整頁（單檔案）"
   },
   "actionName_if_url_matches": {
     "message": "條件：網址符合時繼續"
@@ -579,7 +579,7 @@
     "message": "-- 選擇動作鏈 --"
   },
   "hint_templateVars": {
-    "message": "變數：{url} {title} {selection} {clipboard} {date} {time}"
+    "message": "點擊下方標籤可插入動態內容：{output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "選擇此擴充功能可執行你自己的動作鏈；選擇其他擴充功能則會對其進行管理操作（啟用／停用、解除安裝、開啟選項…），而非執行該擴充功能本身的快捷功能。"
@@ -822,7 +822,7 @@
     "message": "無效的設定檔"
   },
   "content_urlCopied": {
-    "message": "已將網址複製到剪貼簿"
+    "message": "網址已複製到剪貼簿"
   },
   "content_titleCopied": {
     "message": "已將標題複製到剪貼簿"
@@ -1206,7 +1206,7 @@
     "message": "關閉重複分頁，休眠凍結非活躍分頁釋放記憶體，並依網域名稱分組折疊"
   },
   "tmpl_webEditor_desc": {
-    "message": "切換頁面 DesignMode，支援像 Word 一樣任意修改網頁文字與版面用於排版截圖"
+    "message": "開啟網頁自由編輯，像改文件一樣直接修改頁面文字與排版，方便截圖示範"
   },
   "tmpl_extractMedia_desc": {
     "message": "從目前頁面一鍵解析並擷取全部媒體圖片與連結清單"
@@ -1272,10 +1272,10 @@
     "message": "自動銜接下一步工作流程，上一步輸出數據自動流向下游"
   },
   "workflow_nextChain": {
-    "message": "執行成功後流轉至下一鏈"
+    "message": "成功後自動執行"
   },
   "workflow_fallbackChain": {
-    "message": "執行出錯時流轉至備用鏈"
+    "message": "出錯時改為執行"
   },
   "workflow_noNextChain": {
     "message": "（無 - 執行完畢即終止）"
@@ -1284,7 +1284,7 @@
     "message": "（無 - 遇錯停止）"
   },
   "workflow_passOutput": {
-    "message": "向下游傳遞輸出數據（{{output}} / 選中文本）"
+    "message": "把本鏈的結果傳給下一條鏈（可用 {output} 引用）"
   },
   "workflow_chipTooltip": {
     "message": "工作流程：執行完畢後自動流轉至 $1"
@@ -1320,7 +1320,7 @@
     "message": "終點"
   },
   "hint_hasSelection": {
-    "message": "若當前頁面有選中文本則繼續，並將選中文本作為 {{output}} 傳遞給後續動作。"
+    "message": "若目前頁面有選取文字則繼續，並把它作為上一步結果 {output} 傳給後續步驟。"
   },
   "tmpl_workflowAiResearch": {
     "message": "AI 擷取與總結工作流程"
@@ -1743,7 +1743,7 @@
     "message": "擷取指定元素文字"
   },
   "actionName_inject_css": {
-    "message": "注入/切換自訂 CSS"
+    "message": "自訂網頁樣式 (CSS)"
   },
   "tmpl_bossKey": {
     "message": "開會靜音救急（老闆鍵）"
@@ -1821,7 +1821,7 @@
     "message": "複製此步"
   },
   "btn_pickElement": {
-    "message": "點選"
+    "message": "去網頁點選"
   },
   "content_cssApplied": {
     "message": "已注入自訂 CSS"
@@ -1836,7 +1836,7 @@
     "message": "CSS 選擇器格式無效"
   },
   "hint_promptInput": {
-    "message": "執行時彈窗輸入文字，結果存入 {{output}} 供後續步驟使用。"
+    "message": "執行時彈窗讓你輸入文字，輸入的內容會作為上一步結果 {output} 傳給後續步驟。"
   },
   "history_title": {
     "message": "最近執行記錄"
@@ -1860,7 +1860,7 @@
     "message": "已停止"
   },
   "history_status_stopped": {
-    "message": "提前中止"
+    "message": "未滿足條件 / 已取消"
   },
   "label_buttonTextFallback": {
     "message": "按鈕文字備選 (可選)"
@@ -1869,7 +1869,7 @@
     "message": "輸出格式"
   },
   "label_cssSelector": {
-    "message": "CSS 選擇器"
+    "message": "目標網頁元素"
   },
   "label_customCss": {
     "message": "自訂 CSS 樣式（再次執行可切換移除）"
@@ -1896,7 +1896,7 @@
     "message": "支援範本變數，如 {clipboard} 或 {output}"
   },
   "placeholder_outputPattern": {
-    "message": "關鍵字（逗號分隔）、* 萬用字元或 /正則/"
+    "message": "輸入關鍵詞（多個用逗號隔開，如：有貨, 降價）"
   },
   "placeholder_promptText": {
     "message": "如：請輸入搜尋關鍵字"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "已填入選擇器：$1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}：已偵測到關注內容更新"
+  },
+  "varChip_output": {
+    "message": "上一步結果"
+  },
+  "varChip_selection": {
+    "message": "選取文字"
+  },
+  "varChip_title": {
+    "message": "網頁標題"
+  },
+  "varChip_url": {
+    "message": "網頁網址"
+  },
+  "varChip_clipboard": {
+    "message": "剪貼簿"
+  },
+  "varChip_date": {
+    "message": "今天日期"
+  },
+  "varChip_time": {
+    "message": "目前時間"
+  },
+  "placeholder_pickElement": {
+    "message": "點右側「去網頁點選」即可，或填元素標識"
   }
 }

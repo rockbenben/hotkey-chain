@@ -338,7 +338,8 @@ function handleBackgroundMessage(request, sender, sendResponse) {
             return;
           }
         }
-        const items = nodes
+        const topNodes = nodes.filter((el) => !nodes.some((other) => other !== el && other.contains(el)));
+        const items = topNodes
           .map((el) => (el.innerText || el.textContent || el.value || "").trim())
           .filter(Boolean);
         actionOutput = items.join("\n");

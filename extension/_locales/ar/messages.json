@@ -291,7 +291,7 @@
     "message": "نسخ كرابط Markdown"
   },
   "actionName_clear_cache": {
-    "message": "تحديث كامل (تجاوز ذاكرة التخزين المؤقت)"
+    "message": "إعادة تحميل إجبارية (تجاهل ذاكرة التخزين)"
   },
   "actionName_duplicate_tab": {
     "message": "تكرار علامة التبويب"
@@ -453,7 +453,7 @@
     "message": "إظهار مجلد التنزيلات"
   },
   "actionName_save_page_mhtml": {
-    "message": "حفظ الصفحة (MHTML)"
+    "message": "حفظ الصفحة كاملة دون اتصال (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "شرط: المتابعة إذا تطابق عنوان URL"
@@ -579,7 +579,7 @@
     "message": "-- اختر سلسلة --"
   },
   "hint_templateVars": {
-    "message": "المتغيرات: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "اضغط لإدراج قيم متغيرة: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "اختر هذه الإضافة لتشغيل سلاسل الإجراءات الخاصة بك؛ اختيار إضافة أخرى يؤدي إجراءات إدارة عليها (تمكين/تعطيل، إلغاء التثبيت، فتح الخيارات…)، وليس اختصاراتها الخاصة."
@@ -822,7 +822,7 @@
     "message": "ملف إعدادات غير صالح"
   },
   "content_urlCopied": {
-    "message": "تم نسخ عنوان URL إلى الحافظة"
+    "message": "تم نسخ رابط الصفحة"
   },
   "content_titleCopied": {
     "message": "تم نسخ العنوان إلى الحافظة"
@@ -1206,7 +1206,7 @@
     "message": "إغلاق التكرارات وإسبات التبويبات غير النشطة لتوفير الذاكرة وتجميعها حسب النطاق"
   },
   "tmpl_webEditor_desc": {
-    "message": "تبديل وضع التصميم لتعديل نصوص الصفحة وتنسيقها بحرية مثل مستند Word"
+    "message": "عدّل نصوص وتنسيق أي صفحة ويب مباشرةً كأنها مستند، مثالي للقطات الشاشة والعروض"
   },
   "tmpl_extractMedia_desc": {
     "message": "فحص الصفحة الحالية واستخراج جميع الصور والروابط دفعة واحدة"
@@ -1272,10 +1272,10 @@
     "message": "الربط التلقائي بالمرحلة التالية مع تمرير البيانات في المسار"
   },
   "workflow_nextChain": {
-    "message": "عند النجاح: الانتقال إلى السلسلة التالية"
+    "message": "تشغيل السلسلة التالية عند النجاح"
   },
   "workflow_fallbackChain": {
-    "message": "عند الفشل: السلسلة الاحتياطية"
+    "message": "تشغيل السلسلة البديلة عند الخطأ"
   },
   "workflow_noNextChain": {
     "message": "(لا يوجد - إنهاء سير العمل)"
@@ -1284,7 +1284,7 @@
     "message": "(لا يوجد - إيقاف عند الخطأ)"
   },
   "workflow_passOutput": {
-    "message": "تمرير مخرجات البيانات للمراحل التالية ({{output}} / النص المحدد)"
+    "message": "تمرير نتيجة هذه السلسلة إلى السلسلة التالية (استخدم {output})"
   },
   "workflow_chipTooltip": {
     "message": "سير العمل: يتابع تلقائيًا إلى $1 بعد الاكتمال"
@@ -1320,7 +1320,7 @@
     "message": "نهاية"
   },
   "hint_hasSelection": {
-    "message": "يتابع إذا كان هناك نص محدد، ويمرره كـ {{output}} للإجراءات التالية."
+    "message": "يواصل فقط عند وجود نص محدد في الصفحة ويمرره كـ {output} إلى الخطوات التالية."
   },
   "tmpl_workflowAiResearch": {
     "message": "سير عمل استخراج وتلخيص الذكاء الاصطناعي"
@@ -1743,7 +1743,7 @@
     "message": "استخراج نص المحدد"
   },
   "actionName_inject_css": {
-    "message": "تبديل CSS المخصص"
+    "message": "تنسيق مخصص للصفحة (CSS)"
   },
   "tmpl_bossKey": {
     "message": "كتم الصوت وإخفاء النافذة للاجتماعات"
@@ -1821,7 +1821,7 @@
     "message": "تكرار الخطوة"
   },
   "btn_pickElement": {
-    "message": "اختر"
+    "message": "اختر من الصفحة"
   },
   "content_cssApplied": {
     "message": "تم تطبيق CSS المخصص"
@@ -1836,7 +1836,7 @@
     "message": "محدد CSS غير صالح"
   },
   "hint_promptInput": {
-    "message": "يعرض مربع إدخال عند التشغيل؛ ويُحفظ النص في {{output}} للخطوات التالية."
+    "message": "يعرض مربع إدخال أثناء التشغيل ويمرر النص المدخل كـ {output} إلى الخطوات التالية."
   },
   "history_title": {
     "message": "سجل التشغيل"
@@ -1860,7 +1860,7 @@
     "message": "متوقف"
   },
   "history_status_stopped": {
-    "message": "توقف مبكراً"
+    "message": "تم التخطي / أُلغي"
   },
   "label_buttonTextFallback": {
     "message": "نص الزر البديل (اختياري)"
@@ -1869,7 +1869,7 @@
     "message": "تنسيق الإخراج"
   },
   "label_cssSelector": {
-    "message": "محدد CSS"
+    "message": "عنصر الصفحة المستهدف"
   },
   "label_customCss": {
     "message": "CSS مخصص (أعد التشغيل للإزالة)"
@@ -1896,7 +1896,7 @@
     "message": "يدعم متغيرات القالب مثل {clipboard} أو {output}"
   },
   "placeholder_outputPattern": {
-    "message": "كلمات مفتاحية (بفاصلة)، * أو /تعبير نمطي/"
+    "message": "كلمات مفتاحية مفصولة بفاصلة (مثل: متوفر، تخفيض)"
   },
   "placeholder_promptText": {
     "message": "مثال: أدخل كلمة البحث"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "تم تعبئة المحدد: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: تم رصد الكلمة المراقبة"
+  },
+  "varChip_output": {
+    "message": "النتيجة السابقة"
+  },
+  "varChip_selection": {
+    "message": "النص المحدد"
+  },
+  "varChip_title": {
+    "message": "عنوان الصفحة"
+  },
+  "varChip_url": {
+    "message": "رابط الصفحة"
+  },
+  "varChip_clipboard": {
+    "message": "الحافظة"
+  },
+  "varChip_date": {
+    "message": "تاريخ اليوم"
+  },
+  "varChip_time": {
+    "message": "الوقت الحالي"
+  },
+  "placeholder_pickElement": {
+    "message": "اضغط «اختر من الصفحة» على اليسار أو أدخل محدّد العنصر"
   }
 }

@@ -291,7 +291,7 @@
     "message": "Salin sebagai tautan Markdown"
   },
   "actionName_clear_cache": {
-    "message": "Segarkan paksa (lewati cache)"
+    "message": "Muat ulang paksa (abaikan cache)"
   },
   "actionName_duplicate_tab": {
     "message": "Duplikat tab"
@@ -453,7 +453,7 @@
     "message": "Tampilkan folder unduhan"
   },
   "actionName_save_page_mhtml": {
-    "message": "Simpan halaman (MHTML)"
+    "message": "Simpan seluruh halaman offline (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "Kondisi: lanjutkan jika URL cocok"
@@ -579,7 +579,7 @@
     "message": "-- Pilih rangkaian --"
   },
   "hint_templateVars": {
-    "message": "Variabel: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "Klik chip di bawah untuk menyisipkan nilai: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "Pilih ekstensi ini untuk menjalankan rangkaian tindakan Anda sendiri; memilih ekstensi lain akan melakukan tindakan pengelolaan padanya (aktifkan/nonaktifkan, copot, buka opsi…), bukan pintasannya sendiri."
@@ -822,7 +822,7 @@
     "message": "File konfigurasi tidak valid"
   },
   "content_urlCopied": {
-    "message": "URL disalin ke clipboard"
+    "message": "Tautan halaman disalin"
   },
   "content_titleCopied": {
     "message": "Judul disalin ke clipboard"
@@ -1206,7 +1206,7 @@
     "message": "Tutup duplikat, hibernasikan tab tidak aktif untuk menghemat RAM, dan kelompokkan per domain"
   },
   "tmpl_webEditor_desc": {
-    "message": "Beralih ke Mode Desain untuk mengedit teks dan tata letak secara bebas"
+    "message": "Edit langsung teks dan tata letak halaman web seperti dokumen — praktis untuk tangkapan layar"
   },
   "tmpl_extractMedia_desc": {
     "message": "Pindai halaman web saat ini untuk mengekstrak semua gambar dan tautan sekaligus"
@@ -1272,10 +1272,10 @@
     "message": "Hubungkan otomatis ke tahap berikutnya dengan data mengalir ke bawah"
   },
   "workflow_nextChain": {
-    "message": "Saat berhasil: Lanjutkan ke rantai berikutnya"
+    "message": "Jalankan rantai berikutnya saat berhasil"
   },
   "workflow_fallbackChain": {
-    "message": "Saat gagal: Beralih ke rantai cadangan"
+    "message": "Jalankan rantai cadangan jika gagal"
   },
   "workflow_noNextChain": {
     "message": "(Tidak ada - Akhiri alur kerja)"
@@ -1284,7 +1284,7 @@
     "message": "(Tidak ada - Berhenti jika error)"
   },
   "workflow_passOutput": {
-    "message": "Teruskan data output ke tahap selanjutnya ({{output}} / seleksi)"
+    "message": "Teruskan hasil rantai ini ke rantai berikutnya (gunakan {output})"
   },
   "workflow_chipTooltip": {
     "message": "Alur kerja: Otomatis berlanjut ke $1 setelah selesai"
@@ -1320,7 +1320,7 @@
     "message": "Selesai"
   },
   "hint_hasSelection": {
-    "message": "Lanjutkan jika ada teks yang dipilih, meneruskan teks yang dipilih sebagai {{output}} ke aksi berikutnya."
+    "message": "Hanya lanjut jika ada teks terpilih di halaman, lalu mengirimkannya sebagai {output} ke langkah berikutnya."
   },
   "tmpl_workflowAiResearch": {
     "message": "Alur Kerja Ekstraksi & Ringkasan AI"
@@ -1743,7 +1743,7 @@
     "message": "Ekstrak teks selektor"
   },
   "actionName_inject_css": {
-    "message": "Alihkan CSS kustom"
+    "message": "Gaya halaman kustom (CSS)"
   },
   "tmpl_bossKey": {
     "message": "Bisukan & Sembunyikan (Rapat)"
@@ -1821,7 +1821,7 @@
     "message": "Duplikat langkah"
   },
   "btn_pickElement": {
-    "message": "Pilih"
+    "message": "Pilih di halaman"
   },
   "content_cssApplied": {
     "message": "CSS kustom diterapkan"
@@ -1836,7 +1836,7 @@
     "message": "Selektor CSS tidak valid"
   },
   "hint_promptInput": {
-    "message": "Menampilkan kotak input saat dijalankan; teks disimpan ke {{output}}."
+    "message": "Meminta Anda mengetik teks saat dijalankan lalu mengirimkannya sebagai {output} ke langkah berikutnya."
   },
   "history_title": {
     "message": "Riwayat Eksekusi"
@@ -1860,7 +1860,7 @@
     "message": "Dihentikan"
   },
   "history_status_stopped": {
-    "message": "Berhenti lebih awal"
+    "message": "Dilewati / Dibatalkan"
   },
   "label_buttonTextFallback": {
     "message": "Teks tombol cadangan (opsional)"
@@ -1869,7 +1869,7 @@
     "message": "Format output"
   },
   "label_cssSelector": {
-    "message": "Selektor CSS"
+    "message": "Elemen halaman target"
   },
   "label_customCss": {
     "message": "CSS kustom (jalankan lagi untuk menghapus)"
@@ -1896,7 +1896,7 @@
     "message": "Mendukung variabel seperti {clipboard} atau {output}"
   },
   "placeholder_outputPattern": {
-    "message": "Kata kunci (dipisah koma), * atau /regex/"
+    "message": "Kata kunci dipisah koma (mis.: tersedia, diskon)"
   },
   "placeholder_promptText": {
     "message": "mis. Masukkan kata kunci"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "Selektor diisi: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: kata kunci pantauan terdeteksi"
+  },
+  "varChip_output": {
+    "message": "Hasil sblmnya"
+  },
+  "varChip_selection": {
+    "message": "Teks terpilih"
+  },
+  "varChip_title": {
+    "message": "Judul halaman"
+  },
+  "varChip_url": {
+    "message": "URL halaman"
+  },
+  "varChip_clipboard": {
+    "message": "Papan klip"
+  },
+  "varChip_date": {
+    "message": "Tanggal hari ini"
+  },
+  "varChip_time": {
+    "message": "Waktu saat ini"
+  },
+  "placeholder_pickElement": {
+    "message": "Klik 'Pilih di halaman' di kanan, atau masukkan penanda elemen"
   }
 }

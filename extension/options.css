@@ -1316,10 +1316,10 @@ optgroup { font-weight: 700; color: var(--ink-2); }
 }
 
 .var-chip {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  font-weight: 600;
-  padding: 2px 7px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 3px 8px;
   border-radius: 6px;
   border: 1px solid var(--line-2);
   background: var(--bg-tint);

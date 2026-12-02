@@ -150,7 +150,7 @@ const CHAIN_TEMPLATES_METAS = [
     nameKey: "tmpl_webEditor",
     fallback: "网页原地自由编辑",
     descKey: "tmpl_webEditor_desc",
-    descFallback: "切换页面 DesignMode，支持像 Word 一样任意修改网页文字与布局用于排版截图",
+    descFallback: "开启网页自由编辑，像改文档一样直接修改页面文字与排版，方便截图演示",
     icon: "bi-pencil-square",
     actionCount: 1,
     build: () => [{ type: "toggle_design_mode", delay: 0 }],
@@ -581,12 +581,12 @@ const CHAIN_TEMPLATES_METAS = [
     descFallback: "刷新等待页面加载并提取指定区域文本，命中关键词后自动语音播报提醒",
     icon: "bi-broadcast",
     actionCount: 5,
-    build: () => [
+    build: (tFn) => [
       { type: "reload_page", delay: 0 },
       { type: "wait_for_navigation", delay: 200, timeoutMs: 12000 },
       { type: "extract_selector", delay: 200, selector: "main, article, body", noCopy: true },
       { type: "if_output_matches", delay: 100, pattern: "available, in stock, 有货" },
-      { type: "speak_text", delay: 100, text: "{title}: {output}", lang: "auto", rate: 1.0 },
+      { type: "speak_text", delay: 100, text: tFn ? tFn("tmpl_pageWatchMonitor_alert", "{title}：已检测到关注内容更新") : "{title}：已检测到关注内容更新", lang: "auto", rate: 1.0 },
     ],
   },
   {

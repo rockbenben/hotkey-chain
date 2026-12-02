@@ -291,7 +291,7 @@
     "message": "Markdown लिंक के रूप में कॉपी करें"
   },
   "actionName_clear_cache": {
-    "message": "हार्ड रिफ़्रेश (कैश बायपास करें)"
+    "message": "कैश अनदेखा कर पेज रीलोड करें"
   },
   "actionName_duplicate_tab": {
     "message": "टैब डुप्लिकेट करें"
@@ -453,7 +453,7 @@
     "message": "डाउनलोड फ़ोल्डर दिखाएँ"
   },
   "actionName_save_page_mhtml": {
-    "message": "पेज सहेजें (MHTML)"
+    "message": "पूरा पेज ऑफ़लाइन सहेजें (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "शर्त: यदि URL मैच हो तो जारी रखें"
@@ -579,7 +579,7 @@
     "message": "-- एक चेन चुनें --"
   },
   "hint_templateVars": {
-    "message": "वेरिएबल्स: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "डायनामिक मान डालने के लिए क्लिक करें: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "अपनी क्रिया चेन चलाने के लिए इस एक्सटेंशन को चुनें; किसी अन्य एक्सटेंशन को चुनने पर उस पर प्रबंधन क्रियाएँ की जाती हैं (सक्षम/अक्षम करें, अनइंस्टॉल करें, विकल्प खोलें…), न कि उसके अपने शॉर्टकट।"
@@ -822,7 +822,7 @@
     "message": "अमान्य कॉन्फ़िगरेशन फ़ाइल"
   },
   "content_urlCopied": {
-    "message": "URL क्लिपबोर्ड पर कॉपी किया गया"
+    "message": "पेज लिंक कॉपी हो गया"
   },
   "content_titleCopied": {
     "message": "शीर्षक क्लिपबोर्ड पर कॉपी किया गया"
@@ -1206,7 +1206,7 @@
     "message": "डुप्लिकेट बंद करें, निष्क्रिय टैब को हाइबरनेट करें और डोमेन द्वारा समूहित करें"
   },
   "tmpl_webEditor_desc": {
-    "message": "वर्ड दस्तावेज़ की तरह टेक्स्ट और लेआउट संपादित करने के लिए डिज़ाइन मोड टॉगल करें"
+    "message": "किसी भी वेबपेज का टेक्स्ट और लेआउट सीधे दस्तावेज़ की तरह संपादित करें — स्क्रीनशॉट और डेमो के लिए उपयोगी"
   },
   "tmpl_extractMedia_desc": {
     "message": "वर्तमान वेबपेज से सभी मीडिया छवियां और लिंक एक साथ निकालें"
@@ -1272,10 +1272,10 @@
     "message": "अगले चरण से स्वचालित रूप से जुड़ें और डेटा आगे प्रवाहित करें"
   },
   "workflow_nextChain": {
-    "message": "सफलता पर: अगली श्रृंखला पर जाएं"
+    "message": "सफल होने पर अगली चेन चलाएँ"
   },
   "workflow_fallbackChain": {
-    "message": "विफलता पर: फ़ॉलबैक श्रृंखला"
+    "message": "त्रुटि होने पर वैकल्पिक चेन चलाएँ"
   },
   "workflow_noNextChain": {
     "message": "(कोई नहीं - समाप्त करें)"
@@ -1284,7 +1284,7 @@
     "message": "(कोई नहीं - त्रुटि पर रोकें)"
   },
   "workflow_passOutput": {
-    "message": "आउटपुट डेटा आगे भेजें ({{output}} / चयन)"
+    "message": "इस चेन का परिणाम अगली चेन को भेजें ({output} का उपयोग करें)"
   },
   "workflow_chipTooltip": {
     "message": "वर्कफ़्लो: पूरा होने पर $1 पर स्वचालित रूप से जारी रहता है"
@@ -1320,7 +1320,7 @@
     "message": "समाप्त"
   },
   "hint_hasSelection": {
-    "message": "यदि पाठ चयनित है तो जारी रहता है, और चयनित पाठ को {{output}} के रूप में आगे भेजता है।"
+    "message": "केवल तभी आगे बढ़ता है जब पेज पर कोई टेक्स्ट चुना गया हो, और उसे अगले चरणों को {output} के रूप में भेजता है।"
   },
   "tmpl_workflowAiResearch": {
     "message": "एआई निष्कर्षण और सारांश वर्कफ़्लो"
@@ -1743,7 +1743,7 @@
     "message": "चयनित तत्व का टेक्स्ट निकालें"
   },
   "actionName_inject_css": {
-    "message": "कस्टम CSS टॉगल करें"
+    "message": "कस्टम पेज स्टाइल (CSS)"
   },
   "tmpl_bossKey": {
     "message": "मीटिंग म्यूट और मिनिमाइज़"
@@ -1821,7 +1821,7 @@
     "message": "चरण डुप्लिकेट करें"
   },
   "btn_pickElement": {
-    "message": "चुनें"
+    "message": "पेज से चुनें"
   },
   "content_cssApplied": {
     "message": "कस्टम CSS लागू हो गया"
@@ -1836,7 +1836,7 @@
     "message": "अमान्य CSS सेलेक्टर"
   },
   "hint_promptInput": {
-    "message": "रन होने पर इनपुट बॉक्स दिखाता है; दर्ज टेक्स्ट {{output}} में सहेजा जाता है।"
+    "message": "चलते समय आपसे टेक्स्ट टाइप करने के लिए पूछता है और उसे अगले चरणों को {output} के रूप में भेजता है।"
   },
   "history_title": {
     "message": "रन इतिहास"
@@ -1860,7 +1860,7 @@
     "message": "रुका"
   },
   "history_status_stopped": {
-    "message": "पहले रुका"
+    "message": "छोड़ा गया / रद्द"
   },
   "label_buttonTextFallback": {
     "message": "बटन टेक्स्ट फ़ॉलबैक (वैकल्पिक)"
@@ -1869,7 +1869,7 @@
     "message": "आउटपुट प्रारूप"
   },
   "label_cssSelector": {
-    "message": "CSS सेलेक्टर"
+    "message": "लक्षित पेज एलिमेंट"
   },
   "label_customCss": {
     "message": "कस्टम CSS (हटाने के लिए फिर चलाएं)"
@@ -1896,7 +1896,7 @@
     "message": "{clipboard} या {output} जैसे वेरिएबल का समर्थन करता है"
   },
   "placeholder_outputPattern": {
-    "message": "कीवर्ड (कॉमा से अलग), * वाइल्डकार्ड या /regex/"
+    "message": "कॉमा से अलग किए गए कीवर्ड लिखें (जैसे: उपलब्ध, स्टॉक में)"
   },
   "placeholder_promptText": {
     "message": "जैसे: खोज शब्द दर्ज करें"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "सेलेक्टर भरा गया: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: निगरानी किया गया शब्द मिल गया"
+  },
+  "varChip_output": {
+    "message": "पिछला परिणाम"
+  },
+  "varChip_selection": {
+    "message": "चयनित टेक्स्ट"
+  },
+  "varChip_title": {
+    "message": "पेज शीर्षक"
+  },
+  "varChip_url": {
+    "message": "पेज लिंक"
+  },
+  "varChip_clipboard": {
+    "message": "क्लिपबोर्ड"
+  },
+  "varChip_date": {
+    "message": "आज की तारीख"
+  },
+  "varChip_time": {
+    "message": "वर्तमान समय"
+  },
+  "placeholder_pickElement": {
+    "message": "दाईं ओर 'पेज से चुनें' दबाएँ या एलिमेंट पहचान दर्ज करें"
   }
 }

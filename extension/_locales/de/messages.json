@@ -291,7 +291,7 @@
     "message": "Als Markdown-Link kopieren"
   },
   "actionName_clear_cache": {
-    "message": "Vollständig neu laden (Cache umgehen)"
+    "message": "Neu laden erzwingen (ohne Cache)"
   },
   "actionName_duplicate_tab": {
     "message": "Tab duplizieren"
@@ -453,7 +453,7 @@
     "message": "Download-Ordner anzeigen"
   },
   "actionName_save_page_mhtml": {
-    "message": "Seite speichern (MHTML)"
+    "message": "Ganze Seite offline speichern (.mhtml)"
   },
   "actionName_if_url_matches": {
     "message": "Bedingung: fortfahren, wenn URL passt"
@@ -579,7 +579,7 @@
     "message": "-- Kette auswählen --"
   },
   "hint_templateVars": {
-    "message": "Variablen: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "Anklicken zum Einfügen dynamischer Werte: {output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "Wähle diese Erweiterung, um deine eigenen Aktionsketten auszuführen; wählst du eine andere Erweiterung, werden Verwaltungsaktionen darauf ausgeführt (aktivieren/deaktivieren, deinstallieren, Optionen öffnen …), nicht deren eigene Tastenkürzel."
@@ -822,7 +822,7 @@
     "message": "Ungültige Konfigurationsdatei"
   },
   "content_urlCopied": {
-    "message": "URL in die Zwischenablage kopiert"
+    "message": "Seitenlink kopiert"
   },
   "content_titleCopied": {
     "message": "Titel in die Zwischenablage kopiert"
@@ -1206,7 +1206,7 @@
     "message": "Schließe Duplikate, versetze inaktive Tabs in den Ruhezustand und gruppiere nach Domain"
   },
   "tmpl_webEditor_desc": {
-    "message": "Designmodus umschalten, um Texte und Layout wie in einem Dokument frei zu bearbeiten"
+    "message": "Texte und Layout jeder Webseite direkt wie ein Dokument bearbeiten — ideal für Screenshots"
   },
   "tmpl_extractMedia_desc": {
     "message": "Aktuelle Webseite scannen und alle Medienbilder und Links auf einmal extrahieren"
@@ -1272,10 +1272,10 @@
     "message": "Automatisch mit der nächsten Stufe verketten und Ausgabedaten weiterleiten"
   },
   "workflow_nextChain": {
-    "message": "Bei Erfolg: Mit nächster Kette fortfahren"
+    "message": "Bei Erfolg nächste Kette starten"
   },
   "workflow_fallbackChain": {
-    "message": "Bei Fehler: Fallback-Kette ausführen"
+    "message": "Bei Fehler Ausweichkette starten"
   },
   "workflow_noNextChain": {
     "message": "(Keine - Workflow beenden)"
@@ -1284,7 +1284,7 @@
     "message": "(Keine - Bei Fehler stoppen)"
   },
   "workflow_passOutput": {
-    "message": "Ausgabedaten weiterleiten ({{output}} / Auswahl)"
+    "message": "Ergebnis an die nächste Kette übergeben (mit {output} nutzen)"
   },
   "workflow_chipTooltip": {
     "message": "Workflow: Fährt nach Abschluss automatisch mit $1 fort"
@@ -1320,7 +1320,7 @@
     "message": "Ende"
   },
   "hint_hasSelection": {
-    "message": "Wird fortgesetzt, wenn Text ausgewählt ist, und übergibt den Text als {{output}} an nachfolgende Aktionen."
+    "message": "Fährt nur fort, wenn Text markiert ist, und gibt ihn als {output} an spätere Schritte weiter."
   },
   "tmpl_workflowAiResearch": {
     "message": "KI-Extraktions- und Zusammenfassungs-Workflow"
@@ -1743,7 +1743,7 @@
     "message": "Selektor-Text extrahieren"
   },
   "actionName_inject_css": {
-    "message": "Benutzerdefiniertes CSS umschalten"
+    "message": "Eigener Seitenstil (CSS)"
   },
   "tmpl_bossKey": {
     "message": "Meeting-Stumm & Minimieren"
@@ -1821,7 +1821,7 @@
     "message": "Schritt duplizieren"
   },
   "btn_pickElement": {
-    "message": "Wählen"
+    "message": "Auf Seite wählen"
   },
   "content_cssApplied": {
     "message": "Benutzerdefiniertes CSS angewendet"
@@ -1836,7 +1836,7 @@
     "message": "Ungültiger CSS-Selektor"
   },
   "hint_promptInput": {
-    "message": "Zeigt bei Ausführung ein Eingabefeld; der Text wird als {{output}} übergeben."
+    "message": "Fragt beim Ausführen nach einer Eingabe und übergibt den Text als {output} an spätere Schritte."
   },
   "history_title": {
     "message": "Ausführungsverlauf"
@@ -1860,7 +1860,7 @@
     "message": "Gestoppt"
   },
   "history_status_stopped": {
-    "message": "Vorzeitig beendet"
+    "message": "Übersprungen / Abgebrochen"
   },
   "label_buttonTextFallback": {
     "message": "Button-Text als Fallback (optional)"
@@ -1869,7 +1869,7 @@
     "message": "Ausgabeformat"
   },
   "label_cssSelector": {
-    "message": "CSS-Selektor"
+    "message": "Ziel-Seitenelement"
   },
   "label_customCss": {
     "message": "Benutzerdefiniertes CSS (erneut ausführen zum Entfernen)"
@@ -1896,7 +1896,7 @@
     "message": "Unterstützt Variablen wie {clipboard} oder {output}"
   },
   "placeholder_outputPattern": {
-    "message": "Schlüsselwörter (kommagetrennt), * oder /Regex/"
+    "message": "Stichwörter kommagetrennt eingeben (z. B. verfügbar, auf Lager)"
   },
   "placeholder_promptText": {
     "message": "z. B. Suchbegriff eingeben"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "Selektor übernommen: $1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}: Gesuchtes Stichwort gefunden"
+  },
+  "varChip_output": {
+    "message": "Vorh. Ergebnis"
+  },
+  "varChip_selection": {
+    "message": "Markierter Text"
+  },
+  "varChip_title": {
+    "message": "Seitentitel"
+  },
+  "varChip_url": {
+    "message": "Seiten-URL"
+  },
+  "varChip_clipboard": {
+    "message": "Zwischenablage"
+  },
+  "varChip_date": {
+    "message": "Heutiges Datum"
+  },
+  "varChip_time": {
+    "message": "Aktuelle Uhrzeit"
+  },
+  "placeholder_pickElement": {
+    "message": "Rechts auf „Auf Seite wählen“ klicken oder Element-Auswahl eingeben"
   }
 }

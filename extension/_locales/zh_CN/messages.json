@@ -291,7 +291,7 @@
     "message": "复制为 Markdown 链接"
   },
   "actionName_clear_cache": {
-    "message": "硬刷新（绕过缓存）"
+    "message": "强制刷新（忽略缓存）"
   },
   "actionName_duplicate_tab": {
     "message": "复制标签页"
@@ -453,7 +453,7 @@
     "message": "打开下载文件夹"
   },
   "actionName_save_page_mhtml": {
-    "message": "保存页面 (MHTML)"
+    "message": "离线保存整页（单文件）"
   },
   "actionName_if_url_matches": {
     "message": "条件：网址匹配则继续"
@@ -579,7 +579,7 @@
     "message": "-- 选择动作链 --"
   },
   "hint_templateVars": {
-    "message": "支持变量: {url} {title} {selection} {clipboard} {date} {time}"
+    "message": "点击下方标签可插入动态内容：{output} {selection} {title} {url} {clipboard} {date} {time}"
   },
   "hint_executeCommand": {
     "message": "选「本扩展」运行你自己的动作链；选其它扩展则是对它执行管理操作（启用/停用、卸载、打开选项等），不是触发该扩展自己的快捷键。"
@@ -822,7 +822,7 @@
     "message": "无效的配置文件"
   },
   "content_urlCopied": {
-    "message": "URL 已复制到剪贴板"
+    "message": "网址已复制到剪贴板"
   },
   "content_titleCopied": {
     "message": "标题已复制到剪贴板"
@@ -1206,7 +1206,7 @@
     "message": "关闭重复标签，休眠冻结非活跃标签释放内存，并按域名分组折叠"
   },
   "tmpl_webEditor_desc": {
-    "message": "切换页面 DesignMode，支持像 Word 一样任意修改网页文字与布局用于排版截图"
+    "message": "开启网页自由编辑，像改文档一样直接修改页面文字与排版，方便截图演示"
   },
   "tmpl_extractMedia_desc": {
     "message": "从当前页面一键解析并提取全部媒体图片与链接清单"
@@ -1272,10 +1272,10 @@
     "message": "自动衔接下一步工作流，上一步输出数据自动流向下游"
   },
   "workflow_nextChain": {
-    "message": "执行成功后流转至下一链"
+    "message": "成功后自动运行"
   },
   "workflow_fallbackChain": {
-    "message": "执行出错时流转至备用链"
+    "message": "出错时改为运行"
   },
   "workflow_noNextChain": {
     "message": "（无 - 执行完毕即终止）"
@@ -1284,7 +1284,7 @@
     "message": "（无 - 遇错停止）"
   },
   "workflow_passOutput": {
-    "message": "向下游传递输出数据（{{output}} / 选中文本）"
+    "message": "把本链的结果传给下一条链（可用 {output} 引用）"
   },
   "workflow_chipTooltip": {
     "message": "工作流：执行完毕后自动流转至 $1"
@@ -1320,7 +1320,7 @@
     "message": "终点"
   },
   "hint_hasSelection": {
-    "message": "若当前页面有选中文本则继续，并将选中文本作为 {{output}} 传递给后续动作。"
+    "message": "若当前页面有选中文字则继续，并把它作为上一步结果 {output} 传给后续步骤。"
   },
   "tmpl_workflowAiResearch": {
     "message": "AI 提取与总结工作流"
@@ -1743,7 +1743,7 @@
     "message": "提取指定元素文本"
   },
   "actionName_inject_css": {
-    "message": "注入/切换自定义 CSS"
+    "message": "自定义网页样式 (CSS)"
   },
   "tmpl_bossKey": {
     "message": "开会静音救急（老板键）"
@@ -1821,7 +1821,7 @@
     "message": "复制此步"
   },
   "btn_pickElement": {
-    "message": "点选"
+    "message": "去网页点选"
   },
   "content_cssApplied": {
     "message": "已注入自定义 CSS"
@@ -1836,7 +1836,7 @@
     "message": "CSS 选择器格式无效"
   },
   "hint_promptInput": {
-    "message": "运行时弹窗输入文本，结果存入 {{output}} 供后续步骤使用。"
+    "message": "运行时弹窗让你输入文字，输入的内容会作为上一步结果 {output} 传给后续步骤。"
   },
   "history_title": {
     "message": "最近运行记录"
@@ -1860,7 +1860,7 @@
     "message": "已停止"
   },
   "history_status_stopped": {
-    "message": "提前中止"
+    "message": "未满足条件 / 已取消"
   },
   "label_buttonTextFallback": {
     "message": "按钮文字备选 (可选)"
@@ -1869,7 +1869,7 @@
     "message": "输出格式"
   },
   "label_cssSelector": {
-    "message": "CSS 选择器"
+    "message": "目标网页元素"
   },
   "label_customCss": {
     "message": "自定义 CSS 样式（再次运行可切换移除）"
@@ -1896,7 +1896,7 @@
     "message": "支持模板变量，如 {clipboard} 或 {output}"
   },
   "placeholder_outputPattern": {
-    "message": "关键词（逗号分隔）、* 通配或 /正则/"
+    "message": "输入关键词（多个用逗号隔开，如：有货, 降价）"
   },
   "placeholder_promptText": {
     "message": "如：请输入搜索关键词"
@@ -1906,5 +1906,32 @@
   },
   "toast_selectorPicked": {
     "message": "已填入选择器：$1"
+  },
+  "tmpl_pageWatchMonitor_alert": {
+    "message": "{title}：已检测到关注内容更新"
+  },
+  "varChip_output": {
+    "message": "上一步结果"
+  },
+  "varChip_selection": {
+    "message": "选中文字"
+  },
+  "varChip_title": {
+    "message": "网页标题"
+  },
+  "varChip_url": {
+    "message": "网页网址"
+  },
+  "varChip_clipboard": {
+    "message": "剪贴板"
+  },
+  "varChip_date": {
+    "message": "今天日期"
+  },
+  "varChip_time": {
+    "message": "当前时间"
+  },
+  "placeholder_pickElement": {
+    "message": "点右侧「去网页点选」即可，或填元素标识"
   }
 }

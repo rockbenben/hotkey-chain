@@ -130,7 +130,7 @@
 - `if_url_matches` - 网址匹配 `pattern`（支持 `*` 通配/子串，逗号分隔多规则）则继续，否则停止或跳转至 `elseChainKey` 备用链
 - `if_has_selection` - 页面有选中文字则继续，并将选中文本作为 `{{output}}` 传递给下游；否则停止或跳转至 `elseChainKey` 备用链
 - `if_output_matches` - 校验上一步 `{{output}}` 是否命中关键词、通配符或 `/regex/`（支持 `negate` 取反），否则停止或跳转至 `elseChainKey`
-- `prompt_input` - 在页面弹窗输入临时文本并写入 `{{output}}`（取消则停止或跳转 `elseChainKey`）
+- `prompt_input` - 在扩展弹窗输入临时文本并写入 `{{output}}`（取消则停止或跳转 `elseChainKey`）
 - `confirm` - 在页面上弹出询问框，用户点「继续」才执行后续动作，点「取消」停止本链或跳转至 `elseChainKey`（`text` 字段支持模板变量）。无法注入内容脚本的页面（`chrome://`、应用商店）视为取消
 - `run_chain` - 运行另一条链（`chainKey` 字段；支持 `passOutput` 决定是否传递上下文输出数据；防循环、嵌套深度上限 20）
 - `wait` - 等待指定毫秒延迟
@@ -166,7 +166,7 @@
 - `open_url` - 打开指定网址（`url` 字段；`openIn` 字段可选 `new`/`current`，默认新标签页）
 - `click_element` - 按 CSS 选择器（或按钮可见文字备选）滚动并点击页面元素
 - `fill_input` - 向指定 CSS 选择器对应的输入框 / `contentEditable` 填充文本（支持模板变量，兼容 React/Vue 受控组件事件）
-- `inject_css` - 向当前网页注入或再次运行移除自定义 CSS 样式（按链 ID 切换开关）
+- `inject_css` - 向当前网页注入或再次运行移除自定义 CSS 样式（按动作步骤切换开关）
 
 ### 标签管理
 
@@ -416,7 +416,7 @@
 | **外文页面对照阅读** | 阅读与视听 | `translate_page` → `move_tab_to_new_window` | 打开页面翻译并拆出独立新窗口，方便对照阅读 |
 | **双链笔记摘录卡片** | 日常工作流 | `copy_text` → `read_later` | 划选段落与来源排版写入剪贴板并加入阅读清单 |
 | **网课 / 视频 1.5x 速看** | 阅读与视听 | `media_play` → `media_speed_up` → `media_speed_up` → `toggle_dark_mode` | 播放并加速至 1.5x，切换深色护眼 |
-| **调研清场与批量书签归档** | 标签与内存 | `close_duplicate_tabs` → `bookmark_all_tabs` → `confirm` → `close_other_tabs` | 去重并将所有标签存书签夹，确认后关闭其他标签 |
+| **调研清场与批量书签归档** | 标签与内存 | `bookmark_all_tabs` → `confirm` → `close_other_tabs` | 网页去重存入书签夹，确认后仅关闭已归档的其他标签页 |
 | **网页纯净导出 PDF** | 阅读与视听 | `zoom_reset` → `scroll_to_top` → `print_page` | 重置缩放回顶部并调起打印 / PDF |
 | **复制全部标签页为 Markdown** | 标签与内存 | `close_duplicate_tabs` → `copy_all_tabs` | 去重后将当前窗口全部标签导出为 Markdown 列表 |
 | **弹窗输入多站并行搜索** | 日常工作流 | `prompt_input` → `open_url` → `open_url` | 弹窗输入关键词，同时打开 Google 与 GitHub 搜索 |

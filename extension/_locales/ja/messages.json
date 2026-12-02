@@ -1773,7 +1773,10 @@
     "message": "全タブをブックマークして他を閉じる"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "重複を閉じて全タブをブックマーク保存し、確認後に他のタブをすべて閉じます"
+    "message": "重複を除いたウェブページをブックマークフォルダに保存し、確認後に保存済みの他のタブだけを閉じます。"
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "ブックマークに保存した他のタブだけを閉じますか？"
   },
   "tmpl_cleanPdfPrint": {
     "message": "ページをリセットして PDF 印刷"

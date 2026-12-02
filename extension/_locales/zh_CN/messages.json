@@ -1773,7 +1773,10 @@
     "message": "调研清场与批量书签归档"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "去重并将所有标签存入新建书签夹，二次确认后关闭其他标签页清爽收尾"
+    "message": "将当前窗口的网页去重存入书签夹，确认后仅关闭已归档的其他标签页。"
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "确定要关闭已存为书签的其他标签页吗？"
   },
   "tmpl_cleanPdfPrint": {
     "message": "网页纯净导出 PDF"

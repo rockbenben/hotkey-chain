@@ -1773,7 +1773,10 @@
     "message": "Dodaj karty do zakładek i zamknij resztę"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "Usuwa duplikaty, zapisuje karty w zakładkach i po potwierdzeniu zamyka pozostałe"
+    "message": "Zapisuje każdą unikalną stronę w folderze zakładek i po potwierdzeniu zamyka tylko inne zarchiwizowane karty."
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "Zamknąć tylko inne karty zapisane w zakładkach?"
   },
   "tmpl_cleanPdfPrint": {
     "message": "Czysty wydruk / eksport do PDF"

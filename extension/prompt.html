@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hotkey Chain</title>
+    <link rel="stylesheet" href="assets/bootstrap.min.css" />
+    <script src="theme.js"></script>
+    <script src="direction.js" defer></script>
+    <script src="prompt.js" defer></script>
+  </head>
+  <body>
+    <main class="container p-4">
+      <form id="promptForm" autocomplete="off">
+        <fieldset id="promptControls" disabled>
+          <label id="promptLabel" class="form-label fw-semibold text-break" for="promptValue"></label>
+          <input id="promptValue" class="form-control mb-3" type="text" />
+          <div class="d-flex justify-content-end gap-2">
+            <button id="promptCancel" class="btn btn-outline-secondary" type="button"></button>
+            <button id="promptSubmit" class="btn btn-primary" type="submit"></button>
+          </div>
+        </fieldset>
+      </form>
+    </main>
+  </body>
+</html>

@@ -1773,7 +1773,10 @@
     "message": "Tout mettre en favoris et fermer le reste"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "Déduplique, enregistre tous les onglets en favoris puis ferme les autres après confirmation"
+    "message": "Ajoute chaque page web unique à un dossier de favoris, puis ferme uniquement les autres onglets archivés après confirmation."
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "Fermer uniquement les autres onglets ajoutés aux favoris ?"
   },
   "tmpl_cleanPdfPrint": {
     "message": "Imprimer / Exporter en PDF propre"

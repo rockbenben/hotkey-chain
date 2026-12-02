@@ -1773,7 +1773,10 @@
     "message": "調研清場與批次書籤歸檔"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "去重並將所有標籤存入新建書籤夾，二次確認後關閉其他標籤頁清爽收尾"
+    "message": "將目前視窗的網頁去除重複後存入書籤資料夾，確認後只關閉已封存的其他分頁。"
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "確定要關閉已存為書籤的其他分頁嗎？"
   },
   "tmpl_cleanPdfPrint": {
     "message": "網頁純淨匯出 PDF"

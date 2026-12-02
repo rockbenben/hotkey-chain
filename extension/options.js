@@ -1241,13 +1241,12 @@ const CHAIN_TEMPLATES = [
     nameKey: "tmpl_researchArchiveClean",
     fallback: "调研清场与批量书签归档",
     descKey: "tmpl_researchArchiveClean_desc",
-    descFallback: "去重并将所有标签存入新建书签夹，二次确认后关闭其他标签页清爽收尾",
+    descFallback: "将网页去重存入书签夹，确认后仅关闭已归档的其他标签页",
     icon: "bi-archive",
     build: () => [
-      { type: ACTION_TYPES.CLOSE_DUPLICATE_TABS, delay: 0 },
-      { type: ACTION_TYPES.BOOKMARK_ALL_TABS, delay: 200 },
-      { type: ACTION_TYPES.CONFIRM, delay: 200, text: t("tmpl_safeCloseOthers_ask", "确定要关闭其他所有标签页吗？") },
-      { type: ACTION_TYPES.CLOSE_OTHER_TABS, delay: 100 },
+      { type: ACTION_TYPES.BOOKMARK_ALL_TABS, delay: 0, archiveForClose: true },
+      { type: ACTION_TYPES.CONFIRM, delay: 200, text: t("tmpl_researchArchiveClean_confirm", "确定要关闭已存为书签的其他标签页吗？") },
+      { type: ACTION_TYPES.CLOSE_OTHER_TABS, delay: 100, onlyArchived: true },
     ],
   },
   {
@@ -1303,7 +1302,7 @@ const CHAIN_TEMPLATES = [
       { type: ACTION_TYPES.RELOAD_PAGE, delay: 0 },
       { type: ACTION_TYPES.WAIT_FOR_NAVIGATION, delay: 200, timeoutMs: 12000 },
       { type: ACTION_TYPES.EXTRACT_SELECTOR, delay: 200, selector: "main, article, body", noCopy: true },
-      { type: ACTION_TYPES.IF_OUTPUT_MATCHES, delay: 100, pattern: "available, in stock, 有货" },
+      { type: ACTION_TYPES.IF_OUTPUT_MATCHES, delay: 100, pattern: PAGE_WATCH_DEFAULT_PATTERN },
       { type: ACTION_TYPES.SPEAK_TEXT, delay: 100, text: t("tmpl_pageWatchMonitor_alert", "{title}：已检测到关注内容更新"), lang: "auto", rate: 1.0 },
     ],
   },
@@ -1714,8 +1713,8 @@ function setupEventListeners() {
   });
   document.getElementById("clearRunHistoryBtn")?.addEventListener("click", async () => {
     try {
-      await chrome.runtime.sendMessage({ action: "clearRunHistory" });
-      renderRunHistory([]);
+      const result = await chrome.runtime.sendMessage({ action: "clearRunHistory" });
+      if (result?.success) renderRunHistory([]);
     } catch (e) {}
   });
   document.getElementById("runHistoryList")?.addEventListener("click", (e) => {
@@ -3256,6 +3255,7 @@ function renderMainView() {
 function renderChainEdit(chainKey) {
   const chain = currentConfig.chains[chainKey];
   if (!chain) return;
+  ensureCssStepIds(chain.actions);
 
   const actionsList = document.getElementById("chainEditConfig");
   if (!actionsList) return;
@@ -4821,6 +4821,7 @@ async function addActionToChain(chainKey, actionType) {
     newAction.selector = "";
   } else if (actionType === ACTION_TYPES.INJECT_CSS) {
     newAction.css = "";
+    newAction.cssStepId = crypto.randomUUID();
   }
 
   currentConfig.chains[chainKey].actions.push(newAction);
@@ -4971,6 +4972,7 @@ async function updateActionType(chainKey, actionIndex, newType) {
   }
   if (newType === ACTION_TYPES.INJECT_CSS) {
     if (!action.css) action.css = "";
+    if (!action.cssStepId) action.cssStepId = crypto.randomUUID();
   }
 
   await saveConfig();
@@ -4997,7 +4999,9 @@ async function moveAction(chainKey, index, delta) {
 async function duplicateAction(chainKey, index) {
   const actions = currentConfig.chains?.[chainKey]?.actions;
   if (!Array.isArray(actions) || !actions[index]) return;
+  ensureCssStepIds(actions);
   const clone = JSON.parse(JSON.stringify(actions[index]));
+  if (clone.type === ACTION_TYPES.INJECT_CSS) clone.cssStepId = crypto.randomUUID();
   actions.splice(index + 1, 0, clone);
   await saveConfig();
   if (editingChainId === chainKey) {

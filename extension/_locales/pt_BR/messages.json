@@ -1773,7 +1773,10 @@
     "message": "Salvar todas nos favoritos e limpar guias"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "Remove duplicadas, salva todas nos favoritos e fecha as outras após confirmação"
+    "message": "Salva cada página web única em uma pasta de favoritos e, após a confirmação, fecha apenas as outras abas arquivadas."
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "Fechar apenas as outras abas salvas nos favoritos?"
   },
   "tmpl_cleanPdfPrint": {
     "message": "Imprimir / Exportar PDF limpo"

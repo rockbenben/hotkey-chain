@@ -1773,7 +1773,10 @@
     "message": "Tümünü Yer İmlerine Ekle ve Temizle"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "Yinelenenleri kapatır, tümünü yer imlerine kaydeder ve onay sonrası diğer sekmeleri kapatır"
+    "message": "Her benzersiz web sayfasını bir yer imi klasörüne kaydeder ve onaydan sonra yalnızca arşivlenen diğer sekmeleri kapatır."
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "Yalnızca yer imlerine kaydedilen diğer sekmeler kapatılsın mı?"
   },
   "tmpl_cleanPdfPrint": {
     "message": "Temiz Sayfa Yazdır / PDF"

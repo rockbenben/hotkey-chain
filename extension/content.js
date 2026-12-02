@@ -71,13 +71,15 @@ function handleBackgroundMessage(request, sender, sendResponse) {
     return true;
   }
 
-  if (action === "prompt_input") {
+  if (action === "copy_text") {
     (async () => {
-      try {
-        const result = await showPromptDialog(request.text, request.defaultValue);
-        sendResponse({ success: true, confirmed: result.confirmed, value: result.value });
-      } catch (e) {
-        sendResponse({ success: false, confirmed: false, value: "" });
+      const output = request.text || "";
+      const success = await copyToClipboard(output);
+      if (success) {
+        showNotification(t("content_textCopied", "Copied to clipboard"));
+        sendResponse({ success: true, output });
+      } else {
+        sendResponse({ success: false, error: t("content_copyFailed", "Copy failed") });
       }
     })();
     return true;
@@ -131,12 +133,6 @@ function handleBackgroundMessage(request, sender, sendResponse) {
         actionOutput = `[${document.title}](${window.location.href})`;
         copyToClipboard(actionOutput);
         showNotification(t("content_markdownCopied", "Markdown link copied to clipboard"));
-        break;
-
-      case "copy_text":
-        actionOutput = request.text || "";
-        copyToClipboard(actionOutput);
-        showNotification(t("content_textCopied", "Copied to clipboard"));
         break;
 
       case "copy_selected_text": {
@@ -356,7 +352,7 @@ function handleBackgroundMessage(request, sender, sendResponse) {
       }
 
       case "inject_css": {
-        const rawId = String(request.styleId || "default").replace(/[^a-zA-Z0-9_-]/g, "_");
+        const rawId = encodeURIComponent(request.styleId || "default");
         const styleElId = `hotkey-chain-user-css-${rawId}`;
         const existing = document.getElementById(styleElId);
         if (existing) {
@@ -415,8 +411,10 @@ async function copyToClipboard(text) {
     } catch (fallbackError) {
       console.error("All copy methods failed:", fallbackError);
       showNotification(t("content_copyFailed", "复制失败，请手动复制"), true);
+      return false;
     }
   }
+  return true;
 }
 
 // 备用复制方法
@@ -952,100 +950,6 @@ function showExtensionInfoModal(extensionName, extensionInfo) {
     // 备用方案：显示简单通知
     showNotification(`${extensionName}\n${extensionInfo}`, false, 5000);
   }
-}
-
-// Runtime input dialog for the prompt_input action (DOM API + textContent only)
-function showPromptDialog(message, defaultValue = "") {
-  return new Promise((resolve) => {
-    const prior = document.getElementById("hotkey-chain-prompt-modal");
-    if (prior && typeof prior.__hotkeyChainClose === "function") prior.__hotkeyChainClose(false);
-
-    const overlay = document.createElement("div");
-    overlay.id = "hotkey-chain-prompt-modal";
-    overlay.style.cssText = `
-      position: fixed !important; top: 0 !important; left: 0 !important;
-      width: 100% !important; height: 100% !important;
-      background: rgba(14, 15, 18, 0.52) !important; z-index: 2147483647 !important;
-      display: flex !important; align-items: center !important; justify-content: center !important;
-      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif !important;
-    `;
-
-    const modal = document.createElement("div");
-    modal.style.cssText = `
-      background: #ffffff !important; border-radius: 14px !important; padding: 20px !important;
-      width: min(420px, 90vw) !important; box-shadow: 0 24px 60px -16px rgba(14, 15, 18, 0.45) !important;
-      border: 1px solid #e5e5df !important; color: #18181b !important;
-    `;
-
-    const label = document.createElement("div");
-    label.textContent = message || t("prompt_defaultText", "Enter value");
-    label.style.cssText =
-      "margin: 0 0 12px 0 !important; font-size: 14px !important; font-weight: 600 !important; color: #18181b !important;";
-
-    const input = document.createElement("input");
-    input.type = "text";
-    input.value = defaultValue || "";
-    input.style.cssText = `
-      width: 100% !important; box-sizing: border-box !important; padding: 9px 11px !important;
-      border: 1px solid #d4d4cc !important; border-radius: 8px !important; font-size: 14px !important;
-      margin: 0 0 16px 0 !important; color: #18181b !important; background: #ffffff !important;
-      outline: none !important; font-family: inherit !important;
-    `;
-
-    const buttons = document.createElement("div");
-    buttons.style.cssText = "display: flex !important; gap: 8px !important; justify-content: flex-end !important;";
-
-    const buttonBase = `
-      border: none !important; padding: 8px 16px !important; border-radius: 8px !important;
-      cursor: pointer !important; font-size: 13px !important; font-weight: 600 !important;
-      font-family: inherit !important;
-    `;
-    const cancelBtn = document.createElement("button");
-    cancelBtn.type = "button";
-    cancelBtn.textContent = t("content_cancel", "Cancel");
-    cancelBtn.style.cssText = `${buttonBase} background: #efefea !important; color: #52525b !important;`;
-
-    const okBtn = document.createElement("button");
-    okBtn.type = "button";
-    okBtn.textContent = t("content_continue", "Continue");
-    okBtn.style.cssText = `${buttonBase} background: #4338ca !important; color: #ffffff !important;`;
-
-    let settled = false;
-    const close = (confirmed) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timeout);
-      document.removeEventListener("keydown", onKeyDown, true);
-      const val = input.value;
-      overlay.remove();
-      resolve({ confirmed, value: confirmed ? val : "" });
-    };
-    const timeout = setTimeout(() => close(false), 5 * 60 * 1000);
-    const onKeyDown = (e) => {
-      if (e.isComposing) return;
-      if (e.key === "Escape") {
-        e.preventDefault();
-        close(false);
-      } else if (e.key === "Enter" && e.target === input) {
-        e.preventDefault();
-        close(true);
-      }
-    };
-    document.addEventListener("keydown", onKeyDown, true);
-    cancelBtn.onclick = () => close(false);
-    okBtn.onclick = () => close(true);
-    overlay.onclick = (e) => {
-      if (e.target === overlay) close(false);
-    };
-    overlay.__hotkeyChainClose = close;
-
-    buttons.append(cancelBtn, okBtn);
-    modal.append(label, input, buttons);
-    overlay.appendChild(modal);
-    document.body.appendChild(overlay);
-    input.focus();
-    input.select();
-  });
 }
 
 // Compute a concise, unique CSS selector for a picked page element

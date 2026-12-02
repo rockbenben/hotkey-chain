@@ -1773,7 +1773,10 @@
     "message": "Simpan Semua Tab ke Markah & Bersihkan"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "Hapus duplikat, simpan semua tab ke markah, lalu tutup tab lain setelah konfirmasi"
+    "message": "Simpan setiap halaman web unik dalam satu folder markah, lalu tutup hanya tab lain yang diarsipkan setelah konfirmasi."
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "Tutup hanya tab lain yang telah disimpan sebagai markah?"
   },
   "tmpl_cleanPdfPrint": {
     "message": "Cetak / Ekspor PDF Bersih"

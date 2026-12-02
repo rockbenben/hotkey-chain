@@ -54,6 +54,26 @@ function chainDisplayNameWith(chain, chainKey, index, tFn) {
 
 // 跨上下文共用的 36 个精选模板元数据与动作构建器
 // 被 options 模板库、sidepanel 快捷模板页与 background omnibox / 试跑引擎共同使用
+// Match standalone stock statuses so negative phrases cannot trigger the preset.
+const PAGE_WATCH_DEFAULT_PATTERN = '/^[ \\t]*(?:available|in stock|有货|有貨|現貨|现货)[.!。！]?[ \\t]*$/im';
+
+// Legacy actions receive deterministic IDs until the editor saves them.
+function ensureCssStepIds(actions) {
+  const cssSteps = actions.filter((action) => action?.type === "inject_css");
+  const used = new Set(cssSteps.map((action) => action.cssStepId));
+  const seen = new Set();
+  for (const [index, action] of cssSteps.entries()) {
+    let id = action.cssStepId;
+    if (typeof id !== "string" || !id || seen.has(id)) {
+      id = `step-${index + 1}`;
+      while (used.has(id)) id += "-";
+      action.cssStepId = id;
+      used.add(id);
+    }
+    seen.add(id);
+  }
+}
+
 const CHAIN_TEMPLATES_METAS = [
   {
     key: "aiExplain",
@@ -518,14 +538,13 @@ const CHAIN_TEMPLATES_METAS = [
     nameKey: "tmpl_researchArchiveClean",
     fallback: "调研清场与批量书签归档",
     descKey: "tmpl_researchArchiveClean_desc",
-    descFallback: "去重并将所有标签存入新建书签夹，二次确认后关闭其他标签页清爽收尾",
+    descFallback: "Bookmark unique web pages and close only archived tabs after confirmation",
     icon: "bi-archive",
-    actionCount: 4,
+    actionCount: 3,
     build: (tFn) => [
-      { type: "close_duplicate_tabs", delay: 0 },
-      { type: "bookmark_all_tabs", delay: 200 },
-      { type: "confirm", delay: 200, text: tFn ? tFn("tmpl_safeCloseOthers_ask", "Close all other tabs except this one?") : "Close all other tabs except this one?" },
-      { type: "close_other_tabs", delay: 100 },
+      { type: "bookmark_all_tabs", delay: 0, archiveForClose: true },
+      { type: "confirm", delay: 200, text: tFn ? tFn("tmpl_researchArchiveClean_confirm", "Close only the tabs that were bookmarked?") : "Close only the tabs that were bookmarked?" },
+      { type: "close_other_tabs", delay: 100, onlyArchived: true },
     ],
   },
   {
@@ -585,7 +604,7 @@ const CHAIN_TEMPLATES_METAS = [
       { type: "reload_page", delay: 0 },
       { type: "wait_for_navigation", delay: 200, timeoutMs: 12000 },
       { type: "extract_selector", delay: 200, selector: "main, article, body", noCopy: true },
-      { type: "if_output_matches", delay: 100, pattern: "available, in stock, 有货" },
+      { type: "if_output_matches", delay: 100, pattern: PAGE_WATCH_DEFAULT_PATTERN },
       { type: "speak_text", delay: 100, text: tFn ? tFn("tmpl_pageWatchMonitor_alert", "{title}：已检测到关注内容更新") : "{title}：已检测到关注内容更新", lang: "auto", rate: 1.0 },
     ],
   },

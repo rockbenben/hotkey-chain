@@ -912,6 +912,7 @@ test("API.md 的模板表动作序列与代码一致", () => {
   assert.notEqual(tplStart, -1, "源码里找不到 CHAIN_TEMPLATES");
   const tplSrc = options.slice(tplStart, options.indexOf("\n];", tplStart) + 3);
   const atSrc = objectBlock(background, "ACTION_TYPES").replace("const ACTION_TYPES = ", "") + "};";
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
   new vm.Script(
     `globalThis.ACTION_TYPES = ${atSrc}\n${tplSrc.replace("const CHAIN_TEMPLATES = ", "globalThis.__TPL = ")}`,
   ).runInContext(ctx);
@@ -1403,7 +1404,7 @@ test("被截断的文本有等价的全量出口", () => {
 
 test("每个带 id 的表单控件都有可访问名", () => {
   // 标签写在 <label> 里但没 for，等于读屏软件读不到
-  for (const htmlFile of ["extension/options.html", "extension/sidepanel.html"]) {
+  for (const htmlFile of ["extension/options.html", "extension/sidepanel.html", "extension/prompt.html"]) {
     const src = read(htmlFile);
     const ids = [...src.matchAll(/<(?:input|select|textarea)\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1]);
     const unlabeled = ids.filter((id) => {
@@ -1618,14 +1619,14 @@ test("新增 DOM 自动化、交互输入与多标签导出动作三端一致且
     assert.ok(background.includes(`"${act}"`), `background.js 缺少 ${act}`);
     assert.ok(options.includes(`"${act}"`), `options.js 缺少 ${act}`);
   }
-  for (const domAct of ["click_element", "fill_input", "extract_selector", "inject_css", "prompt_input", "pick_element"]) {
+  for (const domAct of ["click_element", "fill_input", "extract_selector", "inject_css", "pick_element"]) {
     assert.ok(content.includes(`"${domAct}"`), `content.js 缺少 ${domAct} 处理`);
   }
-  const promptFn = content.slice(content.indexOf("function showPromptDialog("), content.indexOf("function computeUniqueSelector("));
+  const prompt = read("extension/prompt.js");
   const pickerFn = content.slice(content.indexOf("function startElementPickerOverlay("));
-  assert.ok(!promptFn.includes("innerHTML"), "showPromptDialog 不得使用 innerHTML");
+  assert.ok(!content.includes('"prompt_input"'), "运行时输入必须留在扩展页面");
+  assert.ok(!prompt.includes("innerHTML") && prompt.includes("textContent"), "运行时输入标签必须以纯文本赋值");
   assert.ok(!pickerFn.includes("innerHTML"), "startElementPickerOverlay 不得使用 innerHTML");
-  assert.ok(promptFn.includes("textContent"), "showPromptDialog 应使用 textContent");
   assert.ok(pickerFn.includes("textContent"), "startElementPickerOverlay 应使用 textContent");
   assert.ok(shortcuts.includes("bossKey") && shortcuts.includes("zenReaderCss"), "shortcuts.js 缺少新模板元数据");
 });
@@ -1653,17 +1654,14 @@ test("options.js 与 shortcuts.js 模板列表、动作序列及关键顺序完�
   const tplStart = options.indexOf("const CHAIN_TEMPLATES = [");
   assert.notEqual(tplStart, -1, "options.js 找不到 CHAIN_TEMPLATES");
   const tplSrc = options.slice(tplStart, options.indexOf("\n];", tplStart) + 3);
-  const metaStart = shortcuts.indexOf("const CHAIN_TEMPLATES_METAS = [");
-  assert.notEqual(metaStart, -1, "shortcuts.js 找不到 CHAIN_TEMPLATES_METAS");
-  const metaSrc = shortcuts.slice(metaStart, shortcuts.indexOf("\n];", metaStart) + 3);
-
   const ctx = vm.createContext({ console, t: (k, f) => f || k });
+  vm.runInContext(shortcuts, ctx);
   new vm.Script(
-    `globalThis.ACTION_TYPES = ${atSrc}\n${tplSrc.replace("const CHAIN_TEMPLATES = ", "globalThis.__TPL = ")}\n${metaSrc.replace("const CHAIN_TEMPLATES_METAS = ", "globalThis.__METAS = ")}`,
+    `globalThis.ACTION_TYPES = ${atSrc}\n${tplSrc.replace("const CHAIN_TEMPLATES = ", "globalThis.__TPL = ")}`,
   ).runInContext(ctx);
 
   const TPL = ctx.__TPL;
-  const METAS = ctx.__METAS;
+  const METAS = vm.runInContext("CHAIN_TEMPLATES_METAS", ctx);
   const validActions = new Set(Object.values(ctx.ACTION_TYPES));
 
   assert.deepEqual(
@@ -1746,21 +1744,23 @@ test("页面盯盘去重播报与普通用户大白话文案一致", () => {
 });
 
 
-test("并发运行各自记入历史，输入和匹配分支失败计入父链", async () => {
-  const between = (start, end) => background.slice(background.indexOf(start), background.indexOf(end));
-  const tab = { id: 1, windowId: 1 };
-  const chains = { child: { name: "Child", actions: [{ type: "click_element", selector: "#missing" }] } };
-  const history = [];
+function backgroundBetween(start, end) {
+  return background.slice(background.indexOf(start), background.indexOf(end));
+}
+
+const chainTestTab = { id: 1, windowId: 1 };
+function createChainTestContext(overrides = {}) {
   const ctx = vm.createContext({
     console,
-    chrome: { tabs: { get: async () => tab } },
-    getConfig: async () => ({ chains }),
+    chrome: { tabs: { get: async () => chainTestTab } },
+    getConfig: async () => ({ chains: {} }),
     badgeChainStarted: async () => { ctx.activeChainRuns++; },
     badgeChainFinished: async () => { ctx.activeChainRuns--; },
     badgeChainStep: async () => {},
     sendProgress: async () => {},
     actionDisplayName: (type) => type,
-    appendRunHistory: async (entry) => { history.push(entry); },
+    appendRunHistory: async () => {},
+    chainSleep: async () => {},
     chainDisplayNameWith: (chain) => chain.name,
     showSystemNotification: async () => {},
     t: (_key, fallback) => fallback,
@@ -1768,21 +1768,33 @@ test("并发运行各自记入历史，输入和匹配分支失败计入父链",
     sendToContent: async () => ({ success: false, error: "Element not found" }),
     activeChainRuns: 0,
     MAX_CHAIN_DEPTH: 20,
+    ...overrides,
   });
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
   vm.runInContext([
     objectBlock(background, "ACTION_TYPES") + "};",
     "let chainCancelled = false;",
-    between("async function executeChain(", "// Send a message to the page"),
-    between("function outputMatchesPattern(", "// --- URL pattern matching"),
-    between("async function expandTemplate(", "// Read clipboard"),
-    between("async function executeAction(", "// Execute command for other extensions"),
+    backgroundBetween("async function executeChain(", "// Send a message to the page"),
+    backgroundBetween("function outputMatchesPattern(", "// --- URL pattern matching"),
+    backgroundBetween("async function expandTemplate(", "// Read clipboard"),
+    backgroundBetween("async function executeAction(", "// Execute command for other extensions"),
   ].join("\n"), ctx);
+  return ctx;
+}
+
+test("并发运行各自记入历史，输入和匹配分支失败计入父链", async () => {
+  const chains = { child: { name: "Child", actions: [{ type: "click_element", selector: "#missing" }] } };
+  const history = [];
+  const ctx = createChainTestContext({
+    getConfig: async () => ({ chains }),
+    appendRunHistory: async (entry) => { history.push(entry); },
+  });
   const actions = [
     { type: "prompt_input", elseChainKey: "child" },
     { type: "if_output_matches", pattern: "match", elseChainKey: "child" },
   ];
   const results = await Promise.all(actions.map((action) =>
-    ctx.executeChain(action.type, { tabId: tab.id, chain: { name: action.type, actions: [action] } }),
+    ctx.executeChain(action.type, { tabId: chainTestTab.id, chain: { name: action.type, actions: [action] } }),
   ));
   for (const result of results) {
     assert.equal(result.errorCount, 1);
@@ -1792,4 +1804,126 @@ test("并发运行各自记入历史，输入和匹配分支失败计入父链",
     ["if_output_matches", "error"],
     ["prompt_input", "error"],
   ]);
+});
+
+
+test("调研模板只关闭已归档且地址未变的标签，书签失败时停止", async () => {
+  const tab = (id, url, options = {}) => ({ ...chainTestTab, id, url, ...options });
+  const tabs = [
+    tab(1, "https://example.com/active"),
+    tab(2, "file:///document.pdf"),
+    tab(3, "https://example.com/one"),
+    tab(4, "https://example.com/one"),
+    tab(5, "https://example.com/pinned", { pinned: true }),
+    tab(6, "https://example.com/old"),
+  ];
+  const saved = [];
+  const closed = [];
+  let fail = false;
+  let confirmed = 0;
+  const ctx = createChainTestContext({
+    chrome: {
+      tabs: {
+        get: async () => tabs[0],
+        query: async () => tabs,
+        remove: async (ids) => { closed.push(...ids); },
+      },
+      bookmarks: {
+        create: async ({ url }) => {
+          if (url && fail) throw new Error("Archive failed");
+          if (url) saved.push(url);
+          return { id: "folder" };
+        },
+      },
+    },
+    sendToContent: async () => ({ success: true }),
+    askUserToConfirm: async () => {
+      confirmed++;
+      tabs[5].url = "https://example.com/changed";
+      return true;
+    },
+  });
+  const chain = { name: "Archive", actions: ctx.buildTemplateActions("researchArchiveClean") };
+  const run = () => ctx.executeChain("archive", { tabId: 1, chain });
+  assert.equal((await run()).errorCount, 0);
+  assert.deepEqual(saved, [tabs[0].url, tabs[2].url, tabs[4].url, "https://example.com/old"]);
+  assert.deepEqual(closed, [3, 4]);
+
+  fail = true;
+  closed.length = 0;
+  const failed = await run();
+  assert.equal(failed.errorCount, 1);
+  assert.equal(failed.stoppedEarly, true);
+  assert.equal(confirmed, 1);
+  assert.deepEqual(closed, []);
+});
+
+test("盯盘预设匹配独立的有货状态，跳过缺货用语", () => {
+  const ctx = createChainTestContext();
+  const { pattern } = ctx.buildTemplateActions("pageWatchMonitor").find((action) => action.type === "if_output_matches");
+  for (const text of ["Welcome\nIn stock!\nBuy now", " available ", "有货。", "有貨", "现货"]) {
+    assert.equal(ctx.outputMatchesPattern(text, pattern), true, text);
+  }
+  for (const text of ["Currently unavailable", "This item is not in stock", "暂时没有货", "暫時沒有貨", "Out of stock"]) {
+    assert.equal(ctx.outputMatchesPattern(text, pattern), false, text);
+  }
+});
+
+test("复制标签页区分复制失败、成功和仅输出", async () => {
+  let reply = null;
+  let attempts = 0;
+  const ctx = createChainTestContext({
+    chrome: { tabs: { query: async () => [{ url: "https://example.com/", title: "Example" }] } },
+    sendToContent: async () => { attempts++; return reply; },
+  });
+  const run = (options = {}) => ctx.executeAction(chainTestTab, { type: "copy_all_tabs", ...options });
+  assert.equal((await run()).error, "Copy failed");
+  reply = { success: false, error: "Clipboard denied" };
+  assert.equal((await run()).error, "Clipboard denied");
+  reply = { success: true };
+  assert.equal((await run()).output, "- [Example](https://example.com/)");
+  assert.equal((await run({ noCopy: true })).error, undefined);
+  assert.equal(attempts, 3);
+});
+
+test("清空运行历史等待已开始的写入，新记录不会带回旧历史", async () => {
+  let history = ["old"];
+  let notifyRead;
+  let finishRead;
+  const firstRead = new Promise((resolve) => { notifyRead = resolve; });
+  const readGate = new Promise((resolve) => { finishRead = resolve; });
+  const ctx = vm.createContext({
+    console,
+    chrome: { storage: { local: {
+      get: async () => {
+        const snapshot = history;
+        notifyRead();
+        await readGate;
+        return { hotkeyChainRunHistory: snapshot };
+      },
+      set: async (data) => { history = data.hotkeyChainRunHistory; },
+    } } },
+  });
+  vm.runInContext(backgroundBetween("let runHistoryWriteQueue", "function outputMatchesPattern"), ctx);
+  const append = ctx.appendRunHistory("in progress");
+  await firstRead;
+  const clear = ctx.clearRunHistory();
+  const newer = ctx.appendRunHistory("after clear");
+  finishRead();
+  await Promise.all([append, clear, newer]);
+  assert.deepEqual(Array.from(history), ["after clear"]);
+});
+
+test("同一链内的 CSS 样式标识互相独立，重排行为保持稳定", async () => {
+  const ids = [];
+  const ctx = createChainTestContext({
+    sendToContent: async (_tabId, message) => { ids.push(message.styleId); return { success: true }; },
+  });
+  const first = { type: "inject_css", css: "p { color: red; }" };
+  const second = { type: "inject_css", css: "p { font-size: 20px; }" };
+  const run = (actions) => ctx.executeChain("test-css", { tabId: 1, chain: { name: "CSS", actions } });
+  await run([first, second]);
+  assert.notEqual(ids[0], ids[1]);
+  await run([second, first]);
+  assert.deepEqual(ids.slice(2), [ids[1], ids[0]]);
 });

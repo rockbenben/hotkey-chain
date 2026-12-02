@@ -121,7 +121,7 @@ Hotkey Chain 内置了 36 款精心编排的开箱即用模板，覆盖 6 大高
 - **内存暴降与标签整理**：在去重排序的基础上，再休眠冻结非活跃标签释放内存，并折叠分组
 - **只保留正在发声**：静音除音频源外的其他标签，并自动跳转到正在发声的标签页
 - **关闭其他标签页（先确认）**：关闭其他所有标签页前先弹窗二次确认，避免误触丢失工作
-- **调研清场与批量书签归档**：去重并将整窗标签存为书签夹，经确认后关闭其他标签页
+- **调研清场与批量书签归档**：将当前窗口的网页去重存入书签夹，确认后仅关闭已归档的其他标签页
 - **复制全部标签页为 Markdown**：去重后把当前窗口全部标签导出为 Markdown 列表
 
 ### 📖 3. 深度阅读与提效
@@ -227,7 +227,7 @@ Hotkey Chain 使用 Google Chrome 原生的端侧大模型能力（`LanguageMode
 
 - **18 种语言**：English、简体中文、繁體中文、日本語、한국어、Español、Français、Deutsch、Português (Brasil)、Русский、Italiano、العربية、हिन्दी、Bahasa Indonesia、Türkçe、Tiếng Việt、ไทย、Polski——默认跟随浏览器
 - 选项页提供语言选择器，覆盖整套扩展——后台、菜单、通知、命令；阿拉伯语自动启用从右到左（RTL）布局
-- 语言文件位于 `extension/_locales/<code>/messages.json`（如 `en`、`zh_CN`、`ja`、`ar`），每种语言 646+ 条 key —— 任何一种语言漂移，`npm test` 就会失败
+- 语言文件位于 `extension/_locales/<code>/messages.json`（如 `en`、`zh_CN`、`ja`、`ar`），每种语言 647+ 条 key —— 任何一种语言漂移，`npm test` 就会失败
 - Chrome 的 i18n 没有复数规则，所以随数量变化的文案用一对 key（`actions_count_one` / `actions_count`）；无复数变化的语言两条写成一样即可
 
 ## 关于 365 开源计划

@@ -1773,7 +1773,10 @@
     "message": "Alle Tabs speichern & Rest schließen"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "Entfernt Duplikate, speichert alle Tabs als Lesezeichen und schließt nach Bestätigung die übrigen"
+    "message": "Speichert jede Webseite einmal in einem Lesezeichenordner und schließt nach Bestätigung nur andere archivierte Tabs."
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "Nur die anderen als Lesezeichen gespeicherten Tabs schließen?"
   },
   "tmpl_cleanPdfPrint": {
     "message": "Sauber drucken / Als PDF speichern"

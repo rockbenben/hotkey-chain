@@ -1076,6 +1076,8 @@ async function executeChain(chainKey, context = {}) {
     // Execute actions sequentially. Each action's delay is the wait applied
     // BEFORE that action runs (including the first one, if configured).
     // Cap at 30 s so crafted imports can't hang the service worker indefinitely.
+    ensureCssStepIds(chain.actions);
+    const archivedTabs = new Map();
     totalSteps = chain.actions.length;
     const checkCancelled = () => {
       if (!chainCancelled) return false;
@@ -1124,6 +1126,8 @@ async function executeChain(chainKey, context = {}) {
         callStack,
         tabId: context.tabId,
         focusPrompt: context.focusPrompt,
+        noFocus: context.noFocus,
+        archivedTabs,
         variables: context.variables,
         lastOutput: context.lastOutput,
       };
@@ -1261,23 +1265,67 @@ async function askUserToConfirm(tabId, text) {
   }
 }
 
-async function askUserForInput(tabId, text, defaultValue = "") {
-  let answered = false;
-  (async () => {
-    while (!answered) {
-      await sleep(20000);
-      if (answered) break;
-      try {
-        await chrome.runtime.getPlatformInfo();
-      } catch (e) {}
+async function askUserForInput(text, defaultValue, focused) {
+  const page = chrome.runtime.getURL("prompt.html");
+  const requestId = crypto.randomUUID();
+  const cancelled = { confirmed: false, value: "" };
+  let finish;
+  const response = new Promise((resolve) => { finish = resolve; });
+  let popupId;
+  let port;
+
+  const onConnect = (candidate) => {
+    if (port || candidate.name !== requestId || candidate.sender?.id !== chrome.runtime.id ||
+        candidate.sender.url?.split("#")[0] !== page) return;
+    port = candidate;
+    port.onDisconnect.addListener(() => finish(cancelled));
+    port.onMessage.addListener((message) => {
+      finish(message?.confirmed === true && typeof message.value === "string"
+        ? { confirmed: true, value: message.value }
+        : cancelled);
+    });
+    port.postMessage({
+      text,
+      defaultValue,
+      locale: localeOverride === "auto" ? chrome.i18n.getUILanguage() : localeOverride,
+      title: t("actionName_prompt_input", "Enter text"),
+      cancel: t("content_cancel", "Cancel"),
+      confirm: t("content_continue", "Continue"),
+    });
+  };
+  const onRemoved = (windowId) => {
+    if (windowId === popupId) {
+      popupId = undefined;
+      finish(cancelled);
     }
-  })();
+  };
+
+  chrome.runtime.onConnect.addListener(onConnect);
+  chrome.windows.onRemoved.addListener(onRemoved);
+  const timeout = setTimeout(() => finish(cancelled), 5 * 60 * 1000);
+  // MV3 needs activity while the user is deciding.
+  const keepAlive = setInterval(async () => {
+    try { await chrome.runtime.getPlatformInfo(); } catch (e) {}
+  }, 20000);
   try {
-    const response = await sendToContent(tabId, { action: "prompt_input", text, defaultValue });
-    if (!response || !response.confirmed) return { confirmed: false, value: "" };
-    return { confirmed: true, value: String(response.value ?? "") };
+    const popup = await chrome.windows.create({
+      url: `${page}#${requestId}`,
+      type: "popup",
+      width: 460,
+      height: 300,
+      focused,
+    });
+    popupId = popup?.id;
+    if (popupId == null) throw new Error("Could not open input window");
+    if (!await chrome.windows.get(popupId).catch(() => null)) finish(cancelled);
+    return await response;
   } finally {
-    answered = true;
+    clearTimeout(timeout);
+    clearInterval(keepAlive);
+    chrome.runtime.onConnect.removeListener(onConnect);
+    chrome.windows.onRemoved.removeListener(onRemoved);
+    port?.disconnect();
+    if (popupId != null) await chrome.windows.remove(popupId).catch(() => {});
   }
 }
 
@@ -1302,7 +1350,7 @@ async function pickElementInTab(tabId) {
 }
 
 let runHistoryWriteQueue = Promise.resolve();
-async function appendRunHistory(entry) {
+async function withRunHistoryWrite(task) {
   const prev = runHistoryWriteQueue;
   let release;
   runHistoryWriteQueue = new Promise((resolve) => {
@@ -1310,15 +1358,26 @@ async function appendRunHistory(entry) {
   });
   await prev;
   try {
-    const { hotkeyChainRunHistory } = await chrome.storage.local.get(["hotkeyChainRunHistory"]);
-    const list = Array.isArray(hotkeyChainRunHistory) ? hotkeyChainRunHistory : [];
-    const next = [entry, ...list].slice(0, 20);
-    await chrome.storage.local.set({ hotkeyChainRunHistory: next });
-  } catch (e) {
-    console.warn("Failed to record run history:", e);
+    return await task();
   } finally {
     release();
   }
+}
+
+async function appendRunHistory(entry) {
+  try {
+    await withRunHistoryWrite(async () => {
+      const { hotkeyChainRunHistory } = await chrome.storage.local.get(["hotkeyChainRunHistory"]);
+      const list = Array.isArray(hotkeyChainRunHistory) ? hotkeyChainRunHistory : [];
+      await chrome.storage.local.set({ hotkeyChainRunHistory: [entry, ...list].slice(0, 20) });
+    });
+  } catch (e) {
+    console.warn("Failed to record run history:", e);
+  }
+}
+
+function clearRunHistory() {
+  return withRunHistoryWrite(() => chrome.storage.local.set({ hotkeyChainRunHistory: [] }));
 }
 
 function outputMatchesPattern(text, patternString) {
@@ -1973,7 +2032,10 @@ async function executeAction(tab, action, ctx = {}) {
 
       case ACTION_TYPES.CLOSE_OTHER_TABS: {
         const tabs = await chrome.tabs.query({ windowId: tab.windowId });
-        const ids = tabs.filter((t) => t.id !== tab.id && !t.pinned).map((t) => t.id);
+        const ids = tabs
+          .filter((other) => other.id !== tab.id && !other.pinned &&
+            (!action.onlyArchived || (other.url && !other.pendingUrl && ctx.archivedTabs?.get(other.id) === other.url)))
+          .map((other) => other.id);
         if (ids.length) await chrome.tabs.remove(ids);
         break;
       }
@@ -2250,19 +2312,35 @@ async function executeAction(tab, action, ctx = {}) {
       }
 
       case ACTION_TYPES.BOOKMARK_ALL_TABS: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId });
-        const savable = tabs.filter((tb) => tb.url && /^https?:/i.test(tb.url));
-        if (savable.length) {
+        const archive = action.archiveForClose ? ctx.archivedTabs : null;
+        archive?.clear();
+        try {
+          const tabs = await chrome.tabs.query({ windowId: tab.windowId });
+          const savable = tabs.filter((tb) => /^https?:/i.test(tb.url || "") && (!archive || !tb.pendingUrl));
+          if (savable.length === 0) return archive ? { stop: true } : {};
+
           const stamp = new Date().toISOString().slice(0, 16).replace("T", " ");
           const folder = await chrome.bookmarks.create({ title: `Tabs ${stamp}` });
+          const savedUrls = new Set();
+          let savedCount = 0;
           for (const tb of savable) {
-            await chrome.bookmarks.create({ parentId: folder.id, title: tb.title || tb.url, url: tb.url });
+            if (!archive || !savedUrls.has(tb.url)) {
+              await chrome.bookmarks.create({ parentId: folder.id, title: tb.title || tb.url, url: tb.url });
+              savedCount++;
+            }
+            if (archive) {
+              savedUrls.add(tb.url);
+              archive.set(tb.id, tb.url);
+            }
           }
           await sendToContent(tab.id, {
             action: "show_extension_notification",
-            message: t("msg_tabsBookmarked", `Bookmarked ${savable.length} tabs`, [String(savable.length)]),
+            message: t("msg_tabsBookmarked", `Bookmarked ${savedCount} tabs`, [String(savedCount)]),
             isError: false,
           });
+        } catch (error) {
+          archive?.clear();
+          return { error, stop: !!archive };
         }
         break;
       }
@@ -2367,6 +2445,7 @@ async function executeAction(tab, action, ctx = {}) {
             await executeChain(action.elseChainKey, {
               tabId: ctx.tabId,
               focusPrompt: ctx.focusPrompt,
+              noFocus: ctx.noFocus,
               callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
               variables: { ...(ctx.variables || {}) },
               lastOutput: ctx.lastOutput,
@@ -2383,6 +2462,7 @@ async function executeAction(tab, action, ctx = {}) {
             await executeChain(action.elseChainKey, {
               tabId: ctx.tabId,
               focusPrompt: ctx.focusPrompt,
+              noFocus: ctx.noFocus,
               callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
               variables: { ...(ctx.variables || {}) },
               lastOutput: ctx.lastOutput,
@@ -2402,6 +2482,7 @@ async function executeAction(tab, action, ctx = {}) {
             await executeChain(action.elseChainKey, {
               tabId: ctx.tabId,
               focusPrompt: ctx.focusPrompt,
+              noFocus: ctx.noFocus,
               callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
               variables: { ...(ctx.variables || {}) },
               lastOutput: ctx.lastOutput,
@@ -2427,6 +2508,7 @@ async function executeAction(tab, action, ctx = {}) {
           const nested = await executeChain(action.chainKey, {
             tabId: ctx.tabId,
             focusPrompt: ctx.focusPrompt,
+            noFocus: ctx.noFocus,
             callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
             variables: passData ? { ...(ctx.variables || {}) } : {},
             lastOutput: passData ? ctx.lastOutput : "",
@@ -2941,7 +3023,10 @@ async function executeAction(tab, action, ctx = {}) {
           return { output: "" };
         }
         if (!action.noCopy) {
-          await sendToContent(tab.id, { action: "copy_text", text });
+          const copied = await sendToContent(tab.id, { action: "copy_text", text });
+          if (!copied?.success) {
+            return { output: text, error: copied?.error || t("content_copyFailed", "Copy failed") };
+          }
         }
         return { output: text };
       }
@@ -2957,12 +3042,20 @@ async function executeAction(tab, action, ctx = {}) {
         }
         const promptText = await expandTemplate(action.text || t("prompt_defaultText", "Enter value"), tab, { ctx });
         const defaultVal = await expandTemplate(action.defaultValue || "", tab, { ctx });
-        const res = await askUserForInput(tab.id, promptText, defaultVal);
+        let res;
+        try {
+          const focused = !!(ctx.focusPrompt ||
+            (!ctx.noFocus && tab.active && (await chrome.windows.get(tab.windowId)).focused));
+          res = await askUserForInput(promptText, defaultVal, focused);
+        } catch (error) {
+          return { error, stop: true };
+        }
         if (!res.confirmed) {
           if (action.elseChainKey) {
             const nested = await executeChain(action.elseChainKey, {
               tabId: ctx.tabId,
               focusPrompt: ctx.focusPrompt,
+              noFocus: ctx.noFocus,
               callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
               variables: { ...(ctx.variables || {}) },
               lastOutput: ctx.lastOutput,
@@ -2983,6 +3076,7 @@ async function executeAction(tab, action, ctx = {}) {
             const nested = await executeChain(action.elseChainKey, {
               tabId: ctx.tabId,
               focusPrompt: ctx.focusPrompt,
+              noFocus: ctx.noFocus,
               callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
               variables: { ...(ctx.variables || {}) },
               lastOutput: ctx.lastOutput,
@@ -3035,7 +3129,7 @@ async function executeAction(tab, action, ctx = {}) {
         const res = await sendToContent(tab.id, {
           action: "inject_css",
           css: action.css || "",
-          styleId: action.styleId || String(ctx.chainKey || "default"),
+          styleId: JSON.stringify([ctx.chainKey, action.cssStepId, action.styleId]),
         });
         if (!res || res.success === false) {
           return { error: res?.error || "Inject CSS failed" };
@@ -3588,7 +3682,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   } else if (request.action === "clearRunHistory") {
     (async () => {
       try {
-        await chrome.storage.local.set({ hotkeyChainRunHistory: [] });
+        await clearRunHistory();
         sendResponse({ success: true });
       } catch (e) {
         sendResponse({ success: false });

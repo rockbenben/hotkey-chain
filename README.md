@@ -121,7 +121,7 @@ Hotkey Chain includes 36 pre-configured, production-ready workflow templates acr
 - **Reclaim Memory & Organize Tabs**: also hibernates inactive tabs to free RAM, then collapses the groups
 - **Keep Only Audible Tab**: mutes every tab except audio sources and jumps to the active stream
 - **Close Other Tabs (confirm first)**: asks for confirmation before closing every other tab
-- **Research Archive & Clean**: deduplicates tabs, bookmarks the full window to a folder, asks to confirm, and closes other tabs
+- **Research Archive & Clean**: bookmarks each unique web page in the window, then asks before closing the other archived tabs
 - **Export All Tabs as Markdown**: deduplicates and copies every open tab in the window as a Markdown list
 
 ### 📖 3. Deep Reading & Efficiency
@@ -227,7 +227,7 @@ Working on the extension — tests, packaging, releasing, brand assets — is in
 
 - **18 languages**: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, Italiano, العربية, हिन्दी, Bahasa Indonesia, Türkçe, Tiếng Việt, ไทย, Polski — default follows the browser
 - The options page has a language selector that overrides the entire extension — background, menus, notifications, and commands; right-to-left layout is applied automatically for Arabic
-- Locale files live in `extension/_locales/<code>/messages.json` (e.g. `en`, `zh_CN`, `ja`, `ar`), 646+ keys each — `npm test` fails if any locale drifts out of sync
+- Locale files live in `extension/_locales/<code>/messages.json` (e.g. `en`, `zh_CN`, `ja`, `ar`), 647+ keys each — `npm test` fails if any locale drifts out of sync
 - Chrome's i18n has no plural rules, so counts that vary use a pair of keys (`actions_count_one` / `actions_count`); languages without a plural distinction simply repeat the same string
 
 ## About the 365 Open Source Plan

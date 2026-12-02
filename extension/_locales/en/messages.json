@@ -1773,7 +1773,10 @@
     "message": "Bookmark All & Clean Other Tabs"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "Deduplicate tabs, bookmark all tabs into a folder, confirm, and close other tabs"
+    "message": "Bookmark each unique web page in a folder, then confirm before closing only the other archived tabs."
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "Close only the other tabs that were bookmarked?"
   },
   "tmpl_cleanPdfPrint": {
     "message": "Clean Page Print / PDF"

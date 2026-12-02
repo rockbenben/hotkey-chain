@@ -1773,7 +1773,10 @@
     "message": "Lưu dấu tất cả thẻ & dọn dẹp"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "Xóa thẻ trùng, lưu dấu tất cả vào thư mục và đóng các thẻ khác sau khi xác nhận"
+    "message": "Lưu mỗi trang web duy nhất vào một thư mục dấu trang, rồi chỉ đóng các thẻ khác đã lưu sau khi xác nhận."
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "Chỉ đóng các thẻ khác đã được lưu vào dấu trang?"
   },
   "tmpl_cleanPdfPrint": {
     "message": "In trang / Xuất PDF gọn gàng"

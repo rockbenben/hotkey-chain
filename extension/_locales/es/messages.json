@@ -1773,7 +1773,10 @@
     "message": "Guardar pestañas en marcadores y limpiar"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "Elimina duplicadas, guarda todas las pestañas en marcadores y cierra las demás tras confirmar"
+    "message": "Guarda cada página web única en una carpeta de marcadores y, tras confirmar, cierra solo las otras pestañas archivadas."
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "¿Cerrar solo las otras pestañas guardadas en marcadores?"
   },
   "tmpl_cleanPdfPrint": {
     "message": "Imprimir / Exportar PDF limpio"

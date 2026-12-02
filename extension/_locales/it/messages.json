@@ -1773,7 +1773,10 @@
     "message": "Salva tutte nei segnalibri e pulisci"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "Rimuove i duplicati, salva le schede nei segnalibri e chiude le altre dopo conferma"
+    "message": "Salva ogni pagina web distinta in una cartella di preferiti e chiudi solo le altre schede archiviate dopo la conferma."
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "Chiudere solo le altre schede salvate nei preferiti?"
   },
   "tmpl_cleanPdfPrint": {
     "message": "Stampa / Esporta PDF pulito"

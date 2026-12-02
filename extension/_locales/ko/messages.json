@@ -1773,7 +1773,10 @@
     "message": "모든 탭 북마크 후 나머지 닫기"
   },
   "tmpl_researchArchiveClean_desc": {
-    "message": "중복 탭을 닫고 모든 탭을 북마크 폴더에 저장한 뒤 확인 후 다른 탭을 닫습니다"
+    "message": "중복된 웹페이지를 제외하고 북마크 폴더에 저장한 뒤, 확인 후 저장된 다른 탭만 닫습니다."
+  },
+  "tmpl_researchArchiveClean_confirm": {
+    "message": "북마크에 저장된 다른 탭만 닫을까요?"
   },
   "tmpl_cleanPdfPrint": {
     "message": "깔끔한 웹페이지 PDF 인쇄"

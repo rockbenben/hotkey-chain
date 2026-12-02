@@ -141,7 +141,7 @@
     "message": "Automatyczne uruchamianie przy wczytaniu strony (wzorce URL)"
   },
   "info_autoRun_placeholder": {
-    "message": "np. *://github.com/*; oddziel wiele wzorców przecinkami lub nowymi wierszami"
+    "message": "Np. github.com, youtube.com (wiele oddziel przecinkami lub nowymi liniami)"
   },
   "info_basic": {
     "message": "Informacje podstawowe"
@@ -438,16 +438,16 @@
     "message": "Dodaj do listy do przeczytania"
   },
   "actionName_clear_browsing_cache": {
-    "message": "Wyczyść pamięć podręczną przeglądarki"
+    "message": "Wyczyść pamięć podręczną (wszystkie strony)"
   },
   "actionName_clear_site_data": {
-    "message": "Wyczyść dane tej witryny"
+    "message": "Wyczyść dane tylko tej strony"
   },
   "actionName_delete_url_from_history": {
     "message": "Usuń stronę z historii"
   },
   "actionName_toggle_keep_awake": {
-    "message": "Przełącz zapobieganie uśpieniu"
+    "message": "Zapobiegaj uśpieniu ekranu (wł./wył.)"
   },
   "actionName_show_downloads_folder": {
     "message": "Pokaż folder pobranych"
@@ -570,7 +570,7 @@
     "message": "Wzorce URL"
   },
   "placeholder_pattern": {
-    "message": "np. *://github.com/* lub słowo kluczowe; oddziel przecinkami"
+    "message": "Np. github.com, docs.google.com (oddziel przecinkami)"
   },
   "label_runChain": {
     "message": "Łańcuch do uruchomienia"
@@ -1044,10 +1044,10 @@
     "message": "Otwórz okienko rozszerzenia"
   },
   "actionName_clear_cookies": {
-    "message": "Wyczyść wszystkie pliki cookie"
+    "message": "Wyczyść wszystkie pliki cookie (wyloguje)"
   },
   "actionName_clear_downloads_history": {
-    "message": "Wyczyść historię pobierania"
+    "message": "Wyczyść całą historię pobrań"
   },
   "actionName_speak_text": {
     "message": "Przeczytaj własny tekst"
@@ -1245,7 +1245,7 @@
     "message": "Nie znaleziono pasujących akcji. Spróbuj innego słowa kluczowego."
   },
   "shortcut_badge_omnibox": {
-    "message": "Pasek adresu: hc + nazwa"
+    "message": "Wpisz „hc” + spacja + nazwa na pasku adresu, aby uruchomić"
   },
   "shortcut_hint_click": {
     "message": "Kliknij, aby otworzyć ustawienia skrótów Chrome"
@@ -1368,7 +1368,7 @@
     "message": "Przełącz wyskakujące okna dla tej witryny"
   },
   "actionName_open_top_sites": {
-    "message": "Otwórz najczęściej odwiedzane witryny"
+    "message": "Otwórz najczęściej odwiedzane strony"
   },
   "actionName_wait_for_navigation": {
     "message": "Czekaj na zakończenie nawigacji"
@@ -1584,7 +1584,7 @@
     "message": "Język wyjściowy AI"
   },
   "hint_actionLangOverrides": {
-    "message": "Język ustawiony w akcji zastępuje globalny język interfejsu; wybranie „Automatycznie” oznacza język interfejsu (patrz diagnostyka pod ikoną CPU na pasku narzędzi)."
+    "message": "Wybranie języka tutaj nadpisuje język interfejsu; „Auto” używa języka UI (sprawdź w Ustawienia → Sprawdź stan lokalnej AI)."
   },
   "shortcut_badge_withKey": {
     "message": "Skrót: {key}"
@@ -1731,7 +1731,7 @@
     "message": "Poproś o wpisanie tekstu"
   },
   "actionName_if_output_matches": {
-    "message": "Warunek: dane wyjściowe pasują"
+    "message": "Warunek: poprzedni wynik pasuje"
   },
   "actionName_click_element": {
     "message": "Kliknij element strony"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "Kliknij „Wskaż na stronie” po prawej lub wpisz identyfikator elementu"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "Pasek URL: hc"
   }
 }

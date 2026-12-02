@@ -141,7 +141,7 @@
     "message": "Executar automaticamente ao carregar a página (padrões de URL)"
   },
   "info_autoRun_placeholder": {
-    "message": "ex.: *://github.com/*; separe vários padrões com vírgulas ou novas linhas"
+    "message": "Ex.: github.com, youtube.com (separe vários por vírgula ou quebra de linha)"
   },
   "info_basic": {
     "message": "Informações básicas"
@@ -438,16 +438,16 @@
     "message": "Adicionar à lista de leitura"
   },
   "actionName_clear_browsing_cache": {
-    "message": "Limpar cache do navegador"
+    "message": "Limpar cache (todos os sites)"
   },
   "actionName_clear_site_data": {
-    "message": "Limpar dados deste site"
+    "message": "Limpar dados apenas deste site"
   },
   "actionName_delete_url_from_history": {
     "message": "Remover página do histórico"
   },
   "actionName_toggle_keep_awake": {
-    "message": "Ativar/desativar manter ativo"
+    "message": "Impedir suspensão de tela (ligar/desligar)"
   },
   "actionName_show_downloads_folder": {
     "message": "Mostrar pasta de downloads"
@@ -570,7 +570,7 @@
     "message": "Padrões de URL"
   },
   "placeholder_pattern": {
-    "message": "ex.: *://github.com/* ou uma palavra-chave; separe com vírgulas"
+    "message": "Ex.: github.com, docs.google.com (separados por vírgula)"
   },
   "label_runChain": {
     "message": "Cadeia a executar"
@@ -1044,10 +1044,10 @@
     "message": "Abrir pop-up da extensão"
   },
   "actionName_clear_cookies": {
-    "message": "Limpar todos os cookies"
+    "message": "Limpar todos os cookies (encerra sessões)"
   },
   "actionName_clear_downloads_history": {
-    "message": "Limpar histórico de downloads"
+    "message": "Limpar todo o histórico de downloads"
   },
   "actionName_speak_text": {
     "message": "Ler texto personalizado"
@@ -1245,7 +1245,7 @@
     "message": "Nenhuma ação correspondente encontrada. Tente outra palavra-chave."
   },
   "shortcut_badge_omnibox": {
-    "message": "Barra de endereços: hc + nome"
+    "message": "Digite 'hc' + espaço + nome na barra de endereços para executar"
   },
   "shortcut_hint_click": {
     "message": "Clique para abrir as configurações de atalhos do Chrome"
@@ -1584,7 +1584,7 @@
     "message": "Idioma de saída da IA"
   },
   "hint_actionLangOverrides": {
-    "message": "Um idioma definido na ação substitui o idioma global da interface; ao escolher Automático, vale o idioma da interface (veja o diagnóstico no ícone de CPU da barra de ferramentas)."
+    "message": "Definir um idioma aqui substitui o da interface; 'Automático' segue o idioma da interface (veja em Configurações → Verificar status da IA)."
   },
   "shortcut_badge_withKey": {
     "message": "Atalho: {key}"
@@ -1731,7 +1731,7 @@
     "message": "Solicitar entrada de texto"
   },
   "actionName_if_output_matches": {
-    "message": "Condição: se a saída corresponder"
+    "message": "Condição: se o resultado anterior corresponder"
   },
   "actionName_click_element": {
     "message": "Clicar no elemento da página"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "Clique em \"Escolher na página\" à direita ou informe o elemento"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "Barra URL: hc"
   }
 }

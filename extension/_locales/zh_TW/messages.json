@@ -141,7 +141,7 @@
     "message": "頁面載入時自動執行（網址模式）"
   },
   "info_autoRun_placeholder": {
-    "message": "例如 *://github.com/*；多個模式請以逗號或換行分隔"
+    "message": "如 github.com, youtube.com（多個用逗號或換行隔開）"
   },
   "info_basic": {
     "message": "基本資訊"
@@ -438,16 +438,16 @@
     "message": "加入閱讀清單"
   },
   "actionName_clear_browsing_cache": {
-    "message": "清除瀏覽器快取"
+    "message": "清除全部網站快取"
   },
   "actionName_clear_site_data": {
-    "message": "清除此網站的資料"
+    "message": "僅清除目前網站資料"
   },
   "actionName_delete_url_from_history": {
     "message": "從歷史記錄中移除此頁面"
   },
   "actionName_toggle_keep_awake": {
-    "message": "切換保持喚醒"
+    "message": "防電腦關閉螢幕/休眠開/關"
   },
   "actionName_show_downloads_folder": {
     "message": "顯示下載資料夾"
@@ -570,7 +570,7 @@
     "message": "網址模式"
   },
   "placeholder_pattern": {
-    "message": "例如 *://github.com/* 或關鍵字；以逗號分隔"
+    "message": "如 github.com, youtube.com（多個用逗號隔開）"
   },
   "label_runChain": {
     "message": "要執行的動作鏈"
@@ -1044,10 +1044,10 @@
     "message": "開啟擴充功能彈出視窗"
   },
   "actionName_clear_cookies": {
-    "message": "清除所有 Cookie"
+    "message": "清除全部網站 Cookie（會登出）"
   },
   "actionName_clear_downloads_history": {
-    "message": "清除下載紀錄"
+    "message": "清除全部下載紀錄"
   },
   "actionName_speak_text": {
     "message": "朗讀指定文字"
@@ -1245,7 +1245,7 @@
     "message": "未找到相關動作，請嘗試更換關鍵字"
   },
   "shortcut_badge_omnibox": {
-    "message": "網址列輸入 hc + 鏈名"
+    "message": "在瀏覽器網址列輸入 hc + 空格 + 鏈名即可執行"
   },
   "shortcut_hint_click": {
     "message": "點擊前往 Chrome 快捷鍵設定頁面"
@@ -1368,7 +1368,7 @@
     "message": "目前站台彈跳視窗攔截開/關"
   },
   "actionName_open_top_sites": {
-    "message": "開啟常用工作台站台"
+    "message": "開啟最常造訪的網站"
   },
   "actionName_wait_for_navigation": {
     "message": "等待頁面載入/導覽完成"
@@ -1584,7 +1584,7 @@
     "message": "AI 輸出語言"
   },
   "hint_actionLangOverrides": {
-    "message": "動作中指定語言時會覆寫全域介面語言；選「自動」則跟隨介面語言（見工具列 CPU 圖示的診斷）。"
+    "message": "動作中指定了語言時會覆蓋全域介面語言；選「自動」則跟隨介面語言（可在右上角「設定 → 檢測端側 AI 狀態」查看）。"
   },
   "shortcut_badge_withKey": {
     "message": "快速鍵: {key}"
@@ -1731,7 +1731,7 @@
     "message": "彈窗輸入文字"
   },
   "actionName_if_output_matches": {
-    "message": "條件：輸出符合則繼續"
+    "message": "條件：上一步結果含關鍵詞才繼續"
   },
   "actionName_click_element": {
     "message": "點擊頁面元素"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "點右側「去網頁點選」即可，或填元素標識"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "網址列 hc"
   }
 }

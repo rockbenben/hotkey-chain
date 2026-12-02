@@ -141,7 +141,7 @@
     "message": "Автозапуск при загрузке страницы (шаблоны URL)"
   },
   "info_autoRun_placeholder": {
-    "message": "напр. *://github.com/*; разделяйте несколько шаблонов запятыми или переносами строк"
+    "message": "Напр.: github.com, youtube.com (несколько — через запятую или с новой строки)"
   },
   "info_basic": {
     "message": "Основная информация"
@@ -438,16 +438,16 @@
     "message": "Добавить в список для чтения"
   },
   "actionName_clear_browsing_cache": {
-    "message": "Очистить кэш браузера"
+    "message": "Очистить кэш (все сайты)"
   },
   "actionName_clear_site_data": {
-    "message": "Очистить данные этого сайта"
+    "message": "Очистить данные только этого сайта"
   },
   "actionName_delete_url_from_history": {
     "message": "Удалить страницу из истории"
   },
   "actionName_toggle_keep_awake": {
-    "message": "Не давать системе засыпать (вкл./выкл.)"
+    "message": "Не давать экрану гаснуть (вкл/выкл)"
   },
   "actionName_show_downloads_folder": {
     "message": "Показать папку загрузок"
@@ -570,7 +570,7 @@
     "message": "Шаблоны URL"
   },
   "placeholder_pattern": {
-    "message": "напр. *://github.com/* или ключевое слово; разделяйте запятыми"
+    "message": "Напр.: github.com, docs.google.com (через запятую)"
   },
   "label_runChain": {
     "message": "Цепочка для запуска"
@@ -1044,10 +1044,10 @@
     "message": "Открыть всплывающее окно расширения"
   },
   "actionName_clear_cookies": {
-    "message": "Удалить все cookie"
+    "message": "Удалить все cookie (выйдет из аккаунтов)"
   },
   "actionName_clear_downloads_history": {
-    "message": "Очистить историю загрузок"
+    "message": "Очистить всю историю загрузок"
   },
   "actionName_speak_text": {
     "message": "Озвучить указанный текст"
@@ -1245,7 +1245,7 @@
     "message": "Действия не найдены. Попробуйте другие ключевые слова."
   },
   "shortcut_badge_omnibox": {
-    "message": "Адресная строка: hc + имя"
+    "message": "Введите «hc» + пробел + название в адресной строке для запуска"
   },
   "shortcut_hint_click": {
     "message": "Нажмите, чтобы открыть настройки горячих клавиш Chrome"
@@ -1584,7 +1584,7 @@
     "message": "Язык вывода ИИ"
   },
   "hint_actionLangOverrides": {
-    "message": "Язык, заданный в действии, переопределяет глобальный язык интерфейса; при выборе «Авто» используется язык интерфейса (см. диагностику по значку ЦП на панели инструментов)."
+    "message": "Выбранный язык переопределяет язык интерфейса; «Авто» использует язык интерфейса (проверить можно в Настройки → Статус локального ИИ)."
   },
   "shortcut_badge_withKey": {
     "message": "Сочетание: {key}"
@@ -1731,7 +1731,7 @@
     "message": "Запросить ввод текста"
   },
   "actionName_if_output_matches": {
-    "message": "Условие: вывод совпадает"
+    "message": "Условие: пред. результат совпадает"
   },
   "actionName_click_element": {
     "message": "Нажать на элемент страницы"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "Нажмите «Выбрать на странице» справа или укажите селектор"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "Строка URL: hc"
   }
 }

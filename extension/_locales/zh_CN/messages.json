@@ -141,7 +141,7 @@
     "message": "页面加载时自动运行（网址规则）"
   },
   "info_autoRun_placeholder": {
-    "message": "如 *://github.com/*，多个规则用逗号或换行分隔"
+    "message": "如 github.com, bilibili.com（多个用逗号或换行隔开）"
   },
   "info_basic": {
     "message": "基本信息"
@@ -438,16 +438,16 @@
     "message": "加入阅读清单"
   },
   "actionName_clear_browsing_cache": {
-    "message": "清除浏览器缓存"
+    "message": "清除全部网站缓存"
   },
   "actionName_clear_site_data": {
-    "message": "清除本站数据"
+    "message": "仅清除当前网站数据"
   },
   "actionName_delete_url_from_history": {
     "message": "从历史记录删除本页"
   },
   "actionName_toggle_keep_awake": {
-    "message": "保持唤醒开/关"
+    "message": "防电脑息屏/休眠开/关"
   },
   "actionName_show_downloads_folder": {
     "message": "打开下载文件夹"
@@ -570,7 +570,7 @@
     "message": "匹配规则"
   },
   "placeholder_pattern": {
-    "message": "如 *://github.com/* 或关键字，多个用逗号分隔"
+    "message": "如 github.com, bilibili.com（多个用逗号隔开）"
   },
   "label_runChain": {
     "message": "选择动作链"
@@ -1044,10 +1044,10 @@
     "message": "打开扩展弹窗"
   },
   "actionName_clear_cookies": {
-    "message": "清除所有 Cookie"
+    "message": "清除全部网站 Cookie（会退出登录）"
   },
   "actionName_clear_downloads_history": {
-    "message": "清除下载记录"
+    "message": "清除全部下载记录"
   },
   "actionName_speak_text": {
     "message": "朗读指定文本"
@@ -1245,7 +1245,7 @@
     "message": "未找到相关动作，请尝试更换关键词"
   },
   "shortcut_badge_omnibox": {
-    "message": "地址栏输入 hc + 链名"
+    "message": "在浏览器地址栏输入 hc + 空格 + 链名即可运行"
   },
   "shortcut_hint_click": {
     "message": "点击前往 Chrome 快捷键设置页面"
@@ -1368,7 +1368,7 @@
     "message": "当前站点弹窗拦截开/关"
   },
   "actionName_open_top_sites": {
-    "message": "打开常用工作台站点"
+    "message": "打开最常访问的网站"
   },
   "actionName_wait_for_navigation": {
     "message": "等待页面加载/导航完成"
@@ -1584,7 +1584,7 @@
     "message": "AI 输出语言"
   },
   "hint_actionLangOverrides": {
-    "message": "动作里指定了语言时会覆盖全局界面语言；选「自动」则跟随界面语言（见工具栏 CPU 图标的诊断）。"
+    "message": "动作里指定了语言时会覆盖全局界面语言；选「自动」则跟随界面语言（可在右上角「设置 → 检测端侧 AI 状态」查看）。"
   },
   "shortcut_badge_withKey": {
     "message": "快捷键: {key}"
@@ -1731,7 +1731,7 @@
     "message": "弹窗输入文本"
   },
   "actionName_if_output_matches": {
-    "message": "条件：输出匹配则继续"
+    "message": "条件：上一步结果含关键词才继续"
   },
   "actionName_click_element": {
     "message": "点击页面元素"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "点右侧「去网页点选」即可，或填元素标识"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "地址栏 hc"
   }
 }

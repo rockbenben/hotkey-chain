@@ -141,7 +141,7 @@
     "message": "Esecuzione automatica al caricamento pagina (pattern URL)"
   },
   "info_autoRun_placeholder": {
-    "message": "es. *://github.com/*; separa più pattern con virgole o a capo"
+    "message": "Es.: github.com, youtube.com (separa più indirizzi con virgole o a capo)"
   },
   "info_basic": {
     "message": "Informazioni di base"
@@ -438,16 +438,16 @@
     "message": "Aggiungi all'elenco di lettura"
   },
   "actionName_clear_browsing_cache": {
-    "message": "Svuota cache del browser"
+    "message": "Svuota cache (tutti i siti)"
   },
   "actionName_clear_site_data": {
-    "message": "Cancella i dati di questo sito"
+    "message": "Cancella solo i dati di questo sito"
   },
   "actionName_delete_url_from_history": {
     "message": "Rimuovi pagina dalla cronologia"
   },
   "actionName_toggle_keep_awake": {
-    "message": "Attiva/disattiva mantieni attivo"
+    "message": "Mantieni schermo attivo on/off"
   },
   "actionName_show_downloads_folder": {
     "message": "Mostra cartella download"
@@ -570,7 +570,7 @@
     "message": "Pattern URL"
   },
   "placeholder_pattern": {
-    "message": "es. *://github.com/* o una parola chiave; separa con virgole"
+    "message": "Es.: github.com, docs.google.com (separati da virgole)"
   },
   "label_runChain": {
     "message": "Catena da eseguire"
@@ -1044,10 +1044,10 @@
     "message": "Apri popup estensione"
   },
   "actionName_clear_cookies": {
-    "message": "Cancella tutti i cookie"
+    "message": "Cancella tutti i cookie (disconnette)"
   },
   "actionName_clear_downloads_history": {
-    "message": "Cancella cronologia download"
+    "message": "Cancella tutta la cronologia download"
   },
   "actionName_speak_text": {
     "message": "Leggi testo personalizzato"
@@ -1245,7 +1245,7 @@
     "message": "Nessuna azione corrispondente trovata. Prova con un'altra parola chiave."
   },
   "shortcut_badge_omnibox": {
-    "message": "Barra indirizzi: hc + nome"
+    "message": "Digita «hc» + spazio + nome nella barra degli indirizzi per eseguire"
   },
   "shortcut_hint_click": {
     "message": "Fai clic per aprire le impostazioni delle scorciatoie di Chrome"
@@ -1584,7 +1584,7 @@
     "message": "Lingua di output dell'IA"
   },
   "hint_actionLangOverrides": {
-    "message": "Una lingua impostata sull'azione sostituisce la lingua globale dell'interfaccia; scegliendo Automatico vale la lingua dell'interfaccia (vedi la diagnostica dietro l'icona CPU nella barra degli strumenti)."
+    "message": "Scegliendo una lingua qui prevale su quella dell'interfaccia; 'Auto' segue la lingua UI (vedi Impostazioni → Stato IA su dispositivo)."
   },
   "shortcut_badge_withKey": {
     "message": "Scorciatoia: {key}"
@@ -1731,7 +1731,7 @@
     "message": "Richiedi input di testo"
   },
   "actionName_if_output_matches": {
-    "message": "Condizione: output corrispondente"
+    "message": "Condizione: risultato precedente corrispondente"
   },
   "actionName_click_element": {
     "message": "Fai clic sull'elemento"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "Fai clic su «Scegli nella pagina» a destra o inserisci un selettore"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "Barra URL: hc"
   }
 }

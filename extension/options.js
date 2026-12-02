@@ -245,10 +245,10 @@ const ACTION_NAMES = {
   [ACTION_TYPES.GOTO_AUDIBLE_TAB]: () => t("actionName_goto_audible_tab", "跳到发声标签页"),
   [ACTION_TYPES.BOOKMARK_ALL_TABS]: () => t("actionName_bookmark_all_tabs", "收藏所有标签页"),
   [ACTION_TYPES.READ_LATER]: () => t("actionName_read_later", "加入阅读清单"),
-  [ACTION_TYPES.CLEAR_BROWSING_CACHE]: () => t("actionName_clear_browsing_cache", "清除浏览器缓存"),
-  [ACTION_TYPES.CLEAR_SITE_DATA]: () => t("actionName_clear_site_data", "清除本站数据"),
+  [ACTION_TYPES.CLEAR_BROWSING_CACHE]: () => t("actionName_clear_browsing_cache", "清除全部网站缓存"),
+  [ACTION_TYPES.CLEAR_SITE_DATA]: () => t("actionName_clear_site_data", "仅清除当前网站数据"),
   [ACTION_TYPES.DELETE_URL_FROM_HISTORY]: () => t("actionName_delete_url_from_history", "从历史记录删除本页"),
-  [ACTION_TYPES.TOGGLE_KEEP_AWAKE]: () => t("actionName_toggle_keep_awake", "保持唤醒开/关"),
+  [ACTION_TYPES.TOGGLE_KEEP_AWAKE]: () => t("actionName_toggle_keep_awake", "防电脑息屏/休眠开/关"),
   [ACTION_TYPES.SHOW_DOWNLOADS_FOLDER]: () => t("actionName_show_downloads_folder", "打开下载文件夹"),
   [ACTION_TYPES.SAVE_PAGE_MHTML]: () => t("actionName_save_page_mhtml", "离线保存整页（单文件）"),
   [ACTION_TYPES.IF_URL_MATCHES]: () => t("actionName_if_url_matches", "条件：网址匹配则继续"),
@@ -268,8 +268,8 @@ const ACTION_NAMES = {
   [ACTION_TYPES.OPEN_SHORTCUTS_PAGE]: () => t("actionName_open_shortcuts_page", "打开快捷键管理"),
   [ACTION_TYPES.RELOAD_EXTENSION]: () => t("actionName_reload_extension", "重新加载扩展"),
   [ACTION_TYPES.OPEN_ACTION_POPUP]: () => t("actionName_open_action_popup", "打开扩展弹窗"),
-  [ACTION_TYPES.CLEAR_COOKIES]: () => t("actionName_clear_cookies", "清除所有 Cookie"),
-  [ACTION_TYPES.CLEAR_DOWNLOADS_HISTORY]: () => t("actionName_clear_downloads_history", "清除下载记录"),
+  [ACTION_TYPES.CLEAR_COOKIES]: () => t("actionName_clear_cookies", "清除全部网站 Cookie（会退出登录）"),
+  [ACTION_TYPES.CLEAR_DOWNLOADS_HISTORY]: () => t("actionName_clear_downloads_history", "清除全部下载记录"),
   [ACTION_TYPES.SPEAK_TEXT]: () => t("actionName_speak_text", "朗读指定文本"),
   [ACTION_TYPES.TOGGLE_DESIGN_MODE]: () => t("actionName_toggle_design_mode", "页面实时编辑开/关"),
   [ACTION_TYPES.COPY_PAGE_HTML]: () => t("actionName_copy_page_html", "复制页面 HTML 源码"),
@@ -278,11 +278,11 @@ const ACTION_NAMES = {
   [ACTION_TYPES.TOGGLE_SITE_JAVASCRIPT]: () => t("actionName_toggle_site_javascript", "当前站点 JavaScript 开/关"),
   [ACTION_TYPES.TOGGLE_SITE_IMAGES]: () => t("actionName_toggle_site_images", "当前站点图片加载开/关"),
   [ACTION_TYPES.TOGGLE_SITE_POPUPS]: () => t("actionName_toggle_site_popups", "当前站点弹窗拦截开/关"),
-  [ACTION_TYPES.OPEN_TOP_SITES]: () => t("actionName_open_top_sites", "打开常用工作台站点"),
+  [ACTION_TYPES.OPEN_TOP_SITES]: () => t("actionName_open_top_sites", "打开最常访问的网站"),
   [ACTION_TYPES.WAIT_FOR_NAVIGATION]: () => t("actionName_wait_for_navigation", "等待页面加载/导航完成"),
   [ACTION_TYPES.COPY_ALL_TABS]: () => t("actionName_copy_all_tabs", "复制全部标签页清单"),
   [ACTION_TYPES.PROMPT_INPUT]: () => t("actionName_prompt_input", "弹窗输入文本"),
-  [ACTION_TYPES.IF_OUTPUT_MATCHES]: () => t("actionName_if_output_matches", "条件：输出匹配则继续"),
+  [ACTION_TYPES.IF_OUTPUT_MATCHES]: () => t("actionName_if_output_matches", "条件：上一步结果含关键词才继续"),
   [ACTION_TYPES.CLICK_ELEMENT]: () => t("actionName_click_element", "点击页面元素"),
   [ACTION_TYPES.FILL_INPUT]: () => t("actionName_fill_input", "填充页面输入框"),
   [ACTION_TYPES.EXTRACT_SELECTOR]: () => t("actionName_extract_selector", "提取指定元素文本"),
@@ -3152,7 +3152,7 @@ function renderMainView() {
         // 有命令但没分配到快捷键 —— 明说，别显示一个假的
         shortcutBadge = `<span dir="ltr" class="cc-chip hotkey hotkey-unset" title="${t("shortcut_hint_click", "点击前往 Chrome 快捷键设置页面")}"><i class="bi bi-keyboard me-1" aria-hidden="true"></i>${t("shortcut_badge_unset", "未设置快捷键")}</span>`;
       } else {
-        shortcutBadge = `<span class="cc-chip hotkey-subtle" title="${t("shortcut_badge_omnibox", "地址栏输入 hc + 链名")}"><i class="bi bi-terminal me-1" aria-hidden="true"></i>hc</span>`;
+        shortcutBadge = `<span class="cc-chip hotkey-subtle" title="${t("shortcut_badge_omnibox", "在浏览器地址栏输入 hc + 空格 + 链名即可运行")}"><i class="bi bi-terminal me-1" aria-hidden="true"></i>${t("shortcut_badge_omniboxShort", "地址栏 hc")}</span>`;
       }
 
       const scheduleMin = Number(chain.scheduleMinutes) > 0 ? Number(chain.scheduleMinutes) : 0;
@@ -3582,7 +3582,7 @@ function generateActionSpecificControls(chainKey, index, action) {
         <div class="row g-2">
           <div class="col-md-7">
             <label class="form-label small">${t("label_pattern", "匹配规则")}:</label>
-            <input type="text" class="form-control form-control-sm condition-pattern-input" placeholder="${t("placeholder_pattern", "如 *://github.com/* 或关键字，多个用逗号分隔")}"
+            <input type="text" class="form-control form-control-sm condition-pattern-input" placeholder="${t("placeholder_pattern", "如 github.com, bilibili.com（多个用逗号隔开）")}"
                    value="${action.pattern ? escapeHtmlAttr(action.pattern) : ""}"
                    data-chain-key="${chainKey}" data-action-index="${index}">
           </div>
@@ -3798,7 +3798,7 @@ function generateActionSpecificControls(chainKey, index, action) {
   } else if (action.type === ACTION_TYPES.OPEN_TOP_SITES) {
     return `
       <div class="mt-2">
-        <label class="form-label small">${t("actionName_open_top_sites", "打开常用工作台站点")}:</label>
+        <label class="form-label small">${t("actionName_open_top_sites", "打开最常访问的网站")}:</label>
         <input type="number" class="form-control form-control-sm top-sites-count-input" min="1" max="20"
                value="${parseInt(action.count, 10) || 5}"
                data-chain-key="${chainKey}" data-action-index="${index}">
@@ -3825,7 +3825,7 @@ function generateActionSpecificControls(chainKey, index, action) {
             <select class="form-select form-select-sm ai-summary-lang-select" data-chain-key="${chainKey}" data-action-index="${index}">
               ${generateLanguageOptions(action.summaryLang || "auto")}
             </select>
-            <div class="form-text small">${t("hint_actionLangOverrides", "动作里指定了语言时会覆盖全局界面语言；选「自动」则跟随界面语言（见工具栏 CPU 图标的诊断）。")}</div>
+            <div class="form-text small">${t("hint_actionLangOverrides", "动作里指定了语言时会覆盖全局界面语言；选「自动」则跟随界面语言（可在右上角「设置 → 检测端侧 AI 状态」查看）。")}</div>
           </div>
           <div class="col-md-6">
             <label class="form-label small">${t("label_summaryFormat", "总结形式")}:</label>
@@ -3858,7 +3858,7 @@ function generateActionSpecificControls(chainKey, index, action) {
             <select class="form-select form-select-sm ai-explain-lang-select" data-chain-key="${chainKey}" data-action-index="${index}">
               ${generateLanguageOptions(action.explainLang || "auto")}
             </select>
-            <div class="form-text small">${t("hint_actionLangOverrides", "动作里指定了语言时会覆盖全局界面语言；选「自动」则跟随界面语言（见工具栏 CPU 图标的诊断）。")}</div>
+            <div class="form-text small">${t("hint_actionLangOverrides", "动作里指定了语言时会覆盖全局界面语言；选「自动」则跟随界面语言（可在右上角「设置 → 检测端侧 AI 状态」查看）。")}</div>
           </div>
           <div class="col-md-6">
             <label class="form-label small">${t("label_explainStyle", "解释风格")}:</label>
@@ -3887,7 +3887,7 @@ function generateActionSpecificControls(chainKey, index, action) {
             <select class="form-select form-select-sm ai-target-lang-select" data-chain-key="${chainKey}" data-action-index="${index}">
               ${generateLanguageOptions(action.targetLang || "auto")}
             </select>
-            <div class="form-text small">${t("hint_actionLangOverrides", "动作里指定了语言时会覆盖全局界面语言；选「自动」则跟随界面语言（见工具栏 CPU 图标的诊断）。")}</div>
+            <div class="form-text small">${t("hint_actionLangOverrides", "动作里指定了语言时会覆盖全局界面语言；选「自动」则跟随界面语言（可在右上角「设置 → 检测端侧 AI 状态」查看）。")}</div>
           </div>
           <div class="col-md-6">
             <label class="form-label small">${t("label_translateStyle", "翻译风格")}:</label>

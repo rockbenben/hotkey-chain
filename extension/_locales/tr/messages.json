@@ -141,7 +141,7 @@
     "message": "Sayfa yüklendiğinde otomatik çalıştır (URL desenleri)"
   },
   "info_autoRun_placeholder": {
-    "message": "örn. *://github.com/*; birden fazla deseni virgülle veya yeni satırlarla ayırın"
+    "message": "Örn.: github.com, youtube.com (birden fazlasını virgül veya satırla ayırın)"
   },
   "info_basic": {
     "message": "Temel Bilgiler"
@@ -438,16 +438,16 @@
     "message": "Okuma listesine ekle"
   },
   "actionName_clear_browsing_cache": {
-    "message": "Tarayıcı önbelleğini temizle"
+    "message": "Önbelleği temizle (tüm siteler)"
   },
   "actionName_clear_site_data": {
-    "message": "Bu sitenin verilerini temizle"
+    "message": "Yalnızca bu sitenin verilerini temizle"
   },
   "actionName_delete_url_from_history": {
     "message": "Sayfayı geçmişten kaldır"
   },
   "actionName_toggle_keep_awake": {
-    "message": "Uyanık tutmayı aç/kapat"
+    "message": "Ekranı uyanık tut aç/kapat"
   },
   "actionName_show_downloads_folder": {
     "message": "İndirilenler klasörünü göster"
@@ -570,7 +570,7 @@
     "message": "URL desenleri"
   },
   "placeholder_pattern": {
-    "message": "örn. *://github.com/* veya bir anahtar kelime; virgülle ayırın"
+    "message": "Örn.: github.com, docs.google.com (virgülle ayırın)"
   },
   "label_runChain": {
     "message": "Çalıştırılacak zincir"
@@ -1044,10 +1044,10 @@
     "message": "Uzantı açılır penceresini aç"
   },
   "actionName_clear_cookies": {
-    "message": "Tüm çerezleri temizle"
+    "message": "Tüm çerezleri temizle (oturumları kapatır)"
   },
   "actionName_clear_downloads_history": {
-    "message": "İndirme geçmişini temizle"
+    "message": "Tüm indirme geçmişini temizle"
   },
   "actionName_speak_text": {
     "message": "Özel metni seslendir"
@@ -1245,7 +1245,7 @@
     "message": "Eşleşen eylem bulunamadı. Başka bir anahtar kelime deneyin."
   },
   "shortcut_badge_omnibox": {
-    "message": "Adres çubuğu: hc + ad"
+    "message": "Çalıştırmak için adres çubuğuna 'hc' + boşluk + zincir adını yazın"
   },
   "shortcut_hint_click": {
     "message": "Chrome kısayol ayarlarını açmak için tıklayın"
@@ -1368,7 +1368,7 @@
     "message": "Bu site için açılır pencereleri aç/kapat"
   },
   "actionName_open_top_sites": {
-    "message": "En çok ziyaret edilen siteleri aç"
+    "message": "En sık ziyaret edilen siteleri aç"
   },
   "actionName_wait_for_navigation": {
     "message": "Gezinmenin tamamlanmasını bekle"
@@ -1584,7 +1584,7 @@
     "message": "AI çıktı dili"
   },
   "hint_actionLangOverrides": {
-    "message": "Eylemde ayarlanan dil genel arayüz dilini geçersiz kılar; Otomatik seçilirse arayüz dili geçerlidir (araç çubuğundaki CPU simgesinin tanılamasına bakın)."
+    "message": "Buradan dil seçmek arayüz dilini geçersiz kılar; 'Otomatik' arayüz dilini izler (Ayarlar → Cihaz İçi Yapay Zeka Durumu'ndan kontrol edin)."
   },
   "shortcut_badge_withKey": {
     "message": "Kısayol: {key}"
@@ -1731,7 +1731,7 @@
     "message": "Girdi penceresi aç"
   },
   "actionName_if_output_matches": {
-    "message": "Koşul: çıktı eşleşirse devam et"
+    "message": "Koşul: önceki sonuç eşleşirse devam et"
   },
   "actionName_click_element": {
     "message": "Sayfa öğesine tıkla"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "Sağdaki 'Sayfadan seç'e tıklayın veya bir öğe seçicisi girin"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "Adres çubuğu: hc"
   }
 }

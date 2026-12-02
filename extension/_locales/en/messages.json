@@ -141,7 +141,7 @@
     "message": "Auto-run on page load (URL patterns)"
   },
   "info_autoRun_placeholder": {
-    "message": "e.g. *://github.com/*; separate multiple patterns with commas or new lines"
+    "message": "e.g. github.com, youtube.com (separate multiple with commas or new lines)"
   },
   "info_basic": {
     "message": "Basic Info"
@@ -438,16 +438,16 @@
     "message": "Add to reading list"
   },
   "actionName_clear_browsing_cache": {
-    "message": "Clear browser cache"
+    "message": "Clear cache (all sites)"
   },
   "actionName_clear_site_data": {
-    "message": "Clear this site's data"
+    "message": "Clear this site's data only"
   },
   "actionName_delete_url_from_history": {
     "message": "Remove page from history"
   },
   "actionName_toggle_keep_awake": {
-    "message": "Toggle keep awake"
+    "message": "Keep screen awake on/off"
   },
   "actionName_show_downloads_folder": {
     "message": "Show downloads folder"
@@ -570,7 +570,7 @@
     "message": "URL patterns"
   },
   "placeholder_pattern": {
-    "message": "e.g. *://github.com/* or a keyword; separate with commas"
+    "message": "e.g. github.com, docs.google.com (separate multiple with commas)"
   },
   "label_runChain": {
     "message": "Chain to run"
@@ -1044,10 +1044,10 @@
     "message": "Open extension popup"
   },
   "actionName_clear_cookies": {
-    "message": "Clear all cookies"
+    "message": "Clear all cookies (signs you out)"
   },
   "actionName_clear_downloads_history": {
-    "message": "Clear downloads history"
+    "message": "Clear all download history"
   },
   "actionName_speak_text": {
     "message": "Speak custom text"
@@ -1245,7 +1245,7 @@
     "message": "No matching actions found. Try another keyword."
   },
   "shortcut_badge_omnibox": {
-    "message": "Address bar: hc + name"
+    "message": "Type 'hc' + space + chain name in the address bar to run"
   },
   "shortcut_hint_click": {
     "message": "Click to open Chrome shortcut settings"
@@ -1368,7 +1368,7 @@
     "message": "Toggle popups for site"
   },
   "actionName_open_top_sites": {
-    "message": "Open top sites"
+    "message": "Open most-visited sites"
   },
   "actionName_wait_for_navigation": {
     "message": "Wait for navigation"
@@ -1584,7 +1584,7 @@
     "message": "AI output language"
   },
   "hint_actionLangOverrides": {
-    "message": "A language set on the action overrides the global interface language; choosing Auto follows the interface language (see the diagnostic behind the CPU icon in the toolbar)."
+    "message": "Setting a language here overrides the interface language; 'Auto' follows the UI language (check in Settings → Check On-Device AI Status)."
   },
   "shortcut_badge_withKey": {
     "message": "Shortcut: {key}"
@@ -1731,7 +1731,7 @@
     "message": "Prompt for input"
   },
   "actionName_if_output_matches": {
-    "message": "Condition: Output matches"
+    "message": "Condition: Previous result matches"
   },
   "actionName_click_element": {
     "message": "Click page element"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "Click 'Pick on page' on the right, or enter an element selector"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "URL bar: hc"
   }
 }

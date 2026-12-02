@@ -141,7 +141,7 @@
     "message": "التشغيل التلقائي عند تحميل الصفحة (أنماط URL)"
   },
   "info_autoRun_placeholder": {
-    "message": "مثال: *://github.com/*؛ افصل بين الأنماط المتعددة بفواصل أو أسطر جديدة"
+    "message": "مثل: github.com، youtube.com (افصل بينها بفاصلة أو سطر جديد)"
   },
   "info_basic": {
     "message": "المعلومات الأساسية"
@@ -438,16 +438,16 @@
     "message": "الإضافة إلى قائمة القراءة"
   },
   "actionName_clear_browsing_cache": {
-    "message": "مسح ذاكرة التخزين المؤقت للمتصفح"
+    "message": "مسح ذاكرة التخزين (كل المواقع)"
   },
   "actionName_clear_site_data": {
-    "message": "مسح بيانات هذا الموقع"
+    "message": "مسح بيانات هذا الموقع فقط"
   },
   "actionName_delete_url_from_history": {
     "message": "إزالة الصفحة من السجل"
   },
   "actionName_toggle_keep_awake": {
-    "message": "تبديل إبقاء الجهاز نشطًا"
+    "message": "منع إطفاء الشاشة / السكون (تشغيل/إيقاف)"
   },
   "actionName_show_downloads_folder": {
     "message": "إظهار مجلد التنزيلات"
@@ -570,7 +570,7 @@
     "message": "أنماط URL"
   },
   "placeholder_pattern": {
-    "message": "مثال: *://github.com/* أو كلمة مفتاحية؛ افصل بفواصل"
+    "message": "مثل: github.com، docs.google.com (مفصولة بفاصلة)"
   },
   "label_runChain": {
     "message": "السلسلة المراد تشغيلها"
@@ -1044,10 +1044,10 @@
     "message": "فتح نافذة الإضافة المنبثقة"
   },
   "actionName_clear_cookies": {
-    "message": "مسح جميع ملفات تعريف الارتباط"
+    "message": "مسح جميع ملفات تعريف الارتباط (يسجّل الخروج)"
   },
   "actionName_clear_downloads_history": {
-    "message": "مسح سجل التنزيلات"
+    "message": "مسح كل سجل التنزيلات"
   },
   "actionName_speak_text": {
     "message": "قراءة نص مخصص"
@@ -1245,7 +1245,7 @@
     "message": "لم يتم العثور على إجراءات مطابقة. جرب كلمة رئيسية أخرى."
   },
   "shortcut_badge_omnibox": {
-    "message": "شريط العناوين: hc + اسم السلسلة"
+    "message": "اكتب hc ثم مسافة واسم السلسلة في شريط العنوان للتشغيل"
   },
   "shortcut_hint_click": {
     "message": "انقر لفتح إعدادات اختصارات Chrome"
@@ -1584,7 +1584,7 @@
     "message": "لغة مخرجات الذكاء الاصطناعي"
   },
   "hint_actionLangOverrides": {
-    "message": "اللغة المحددة في الإجراء تلغي لغة الواجهة العامة؛ واختيار «تلقائي» يتبع لغة الواجهة (راجع التشخيص خلف أيقونة المعالج في شريط الأدوات)."
+    "message": "تحديد لغة هنا يتجاوز لغة الواجهة؛ «تلقائي» يتبع لغة الواجهة (تحقق عبر الإعدادات ← فحص حالة الذكاء الاصطناعي)."
   },
   "shortcut_badge_withKey": {
     "message": "اختصار: {key}"
@@ -1731,7 +1731,7 @@
     "message": "طلب إدخال نص"
   },
   "actionName_if_output_matches": {
-    "message": "شرط: تطابق المخرجات"
+    "message": "شرط: تطابق النتيجة السابقة"
   },
   "actionName_click_element": {
     "message": "النقر على عنصر الصفحة"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "اضغط «اختر من الصفحة» على اليسار أو أدخل محدّد العنصر"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "شريط العنوان: hc"
   }
 }

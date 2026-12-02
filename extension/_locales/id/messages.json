@@ -141,7 +141,7 @@
     "message": "Jalankan otomatis saat halaman dimuat (pola URL)"
   },
   "info_autoRun_placeholder": {
-    "message": "mis. *://github.com/*; pisahkan beberapa pola dengan koma atau baris baru"
+    "message": "Mis.: github.com, youtube.com (pisahkan beberapa dengan koma atau baris baru)"
   },
   "info_basic": {
     "message": "Info Dasar"
@@ -438,16 +438,16 @@
     "message": "Tambahkan ke daftar bacaan"
   },
   "actionName_clear_browsing_cache": {
-    "message": "Hapus cache browser"
+    "message": "Hapus cache (semua situs)"
   },
   "actionName_clear_site_data": {
-    "message": "Hapus data situs ini"
+    "message": "Hapus data situs ini saja"
   },
   "actionName_delete_url_from_history": {
     "message": "Hapus halaman dari riwayat"
   },
   "actionName_toggle_keep_awake": {
-    "message": "Alihkan jaga tetap aktif"
+    "message": "Cegah layar tidur hidup/mati"
   },
   "actionName_show_downloads_folder": {
     "message": "Tampilkan folder unduhan"
@@ -570,7 +570,7 @@
     "message": "Pola URL"
   },
   "placeholder_pattern": {
-    "message": "mis. *://github.com/* atau kata kunci; pisahkan dengan koma"
+    "message": "Mis.: github.com, docs.google.com (pisahkan dengan koma)"
   },
   "label_runChain": {
     "message": "Rangkaian yang dijalankan"
@@ -1044,10 +1044,10 @@
     "message": "Buka popup ekstensi"
   },
   "actionName_clear_cookies": {
-    "message": "Hapus semua cookie"
+    "message": "Hapus semua cookie (akan keluar akun)"
   },
   "actionName_clear_downloads_history": {
-    "message": "Hapus riwayat unduhan"
+    "message": "Hapus semua riwayat unduhan"
   },
   "actionName_speak_text": {
     "message": "Bacakan teks kustom"
@@ -1245,7 +1245,7 @@
     "message": "Tidak ada tindakan yang cocok ditemukan. Coba kata kunci lain."
   },
   "shortcut_badge_omnibox": {
-    "message": "Bilah alamat: hc + nama"
+    "message": "Ketik 'hc' + spasi + nama di bilah alamat untuk menjalankan"
   },
   "shortcut_hint_click": {
     "message": "Klik untuk membuka pengaturan pintasan Chrome"
@@ -1368,7 +1368,7 @@
     "message": "Aktifkan/nonaktifkan pop-up untuk situs ini"
   },
   "actionName_open_top_sites": {
-    "message": "Buka situs yang sering dikunjungi"
+    "message": "Buka situs yang paling sering dikunjungi"
   },
   "actionName_wait_for_navigation": {
     "message": "Tunggu navigasi/pemuatan halaman selesai"
@@ -1584,7 +1584,7 @@
     "message": "Bahasa keluaran AI"
   },
   "hint_actionLangOverrides": {
-    "message": "Bahasa yang disetel pada tindakan akan menimpa bahasa antarmuka global; memilih Otomatis berarti mengikuti bahasa antarmuka (lihat diagnostik di ikon CPU bilah alat)."
+    "message": "Memilih bahasa di sini menggantikan bahasa antarmuka; 'Otomatis' mengikuti bahasa UI (cek di Pengaturan → Cek Status AI Lokal)."
   },
   "shortcut_badge_withKey": {
     "message": "Pintasan: {key}"
@@ -1731,7 +1731,7 @@
     "message": "Minta input teks"
   },
   "actionName_if_output_matches": {
-    "message": "Kondisi: output cocok"
+    "message": "Kondisi: hasil sebelumnya cocok"
   },
   "actionName_click_element": {
     "message": "Klik elemen halaman"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "Klik 'Pilih di halaman' di kanan, atau masukkan penanda elemen"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "Bilah URL: hc"
   }
 }

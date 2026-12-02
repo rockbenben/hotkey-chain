@@ -141,7 +141,7 @@
     "message": "ページ読み込み時に自動実行（URL パターン）"
   },
   "info_autoRun_placeholder": {
-    "message": "例: *://github.com/*；複数のパターンはカンマまたは改行で区切ります"
+    "message": "例: github.com, youtube.com（複数ある場合はカンマか改行で区切る）"
   },
   "info_basic": {
     "message": "基本情報"
@@ -438,16 +438,16 @@
     "message": "リーディングリストに追加"
   },
   "actionName_clear_browsing_cache": {
-    "message": "ブラウザのキャッシュを削除"
+    "message": "キャッシュを削除（全サイト）"
   },
   "actionName_clear_site_data": {
-    "message": "このサイトのデータを削除"
+    "message": "このサイトのデータのみ削除"
   },
   "actionName_delete_url_from_history": {
     "message": "履歴からページを削除"
   },
   "actionName_toggle_keep_awake": {
-    "message": "スリープ防止の切り替え"
+    "message": "スリープ・画面オフ防止の切り替え"
   },
   "actionName_show_downloads_folder": {
     "message": "ダウンロードフォルダを表示"
@@ -570,7 +570,7 @@
     "message": "URL パターン"
   },
   "placeholder_pattern": {
-    "message": "例: *://github.com/* またはキーワード；カンマで区切ります"
+    "message": "例: github.com, docs.google.com（複数ある場合はカンマ区切り）"
   },
   "label_runChain": {
     "message": "実行するチェーン"
@@ -1044,10 +1044,10 @@
     "message": "拡張機能ポップアップを開く"
   },
   "actionName_clear_cookies": {
-    "message": "すべての Cookie を削除"
+    "message": "全サイトの Cookie を削除（ログアウトされます）"
   },
   "actionName_clear_downloads_history": {
-    "message": "ダウンロード履歴を削除"
+    "message": "すべてのダウンロード履歴を削除"
   },
   "actionName_speak_text": {
     "message": "指定したテキストを読み上げ"
@@ -1245,7 +1245,7 @@
     "message": "該当するアクションが見つかりません。別のキーワードをお試しください"
   },
   "shortcut_badge_omnibox": {
-    "message": "アドレスバー: hc + チェーン名"
+    "message": "アドレスバーに「hc + 半角スペース + チェーン名」で実行できます"
   },
   "shortcut_hint_click": {
     "message": "クリックして Chrome ショートカット設定を開く"
@@ -1584,7 +1584,7 @@
     "message": "AI 出力言語"
   },
   "hint_actionLangOverrides": {
-    "message": "アクションで言語を指定するとグローバルなインターフェース言語を上書きします。「自動」を選ぶとインターフェース言語に従います（ツールバーの CPU アイコンの診断を参照）。"
+    "message": "ここで言語を指定すると画面言語より優先されます。「自動」は画面言語に従います（右上の「設定 → オンデバイス AI 状態を確認」で確認可）。"
   },
   "shortcut_badge_withKey": {
     "message": "ショートカット: {key}"
@@ -1731,7 +1731,7 @@
     "message": "ダイアログでテキスト入力"
   },
   "actionName_if_output_matches": {
-    "message": "条件：出力が一致したら続行"
+    "message": "条件：前の結果が一致したら続行"
   },
   "actionName_click_element": {
     "message": "ページ要素をクリック"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "右の「ページ上で選択」を押すか、要素を指定してください"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "アドレス欄 hc"
   }
 }

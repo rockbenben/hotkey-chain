@@ -141,7 +141,7 @@
     "message": "Tự động chạy khi tải trang (mẫu URL)"
   },
   "info_autoRun_placeholder": {
-    "message": "vd: *://github.com/*; phân tách nhiều mẫu bằng dấu phẩy hoặc dòng mới"
+    "message": "Vd: github.com, youtube.com (nhiều trang cách nhau bằng dấu phẩy hoặc xuống dòng)"
   },
   "info_basic": {
     "message": "Thông tin cơ bản"
@@ -438,16 +438,16 @@
     "message": "Thêm vào danh sách đọc"
   },
   "actionName_clear_browsing_cache": {
-    "message": "Xóa bộ nhớ đệm trình duyệt"
+    "message": "Xóa bộ nhớ đệm (mọi trang web)"
   },
   "actionName_clear_site_data": {
-    "message": "Xóa dữ liệu của trang này"
+    "message": "Chỉ xóa dữ liệu của trang web này"
   },
   "actionName_delete_url_from_history": {
     "message": "Xóa trang khỏi lịch sử"
   },
   "actionName_toggle_keep_awake": {
-    "message": "Bật/tắt chống ngủ"
+    "message": "Bật/tắt chống tắt màn hình & ngủ"
   },
   "actionName_show_downloads_folder": {
     "message": "Hiển thị thư mục tải xuống"
@@ -570,7 +570,7 @@
     "message": "Mẫu URL"
   },
   "placeholder_pattern": {
-    "message": "vd: *://github.com/* hoặc một từ khóa; phân tách bằng dấu phẩy"
+    "message": "Vd: github.com, docs.google.com (cách nhau bằng dấu phẩy)"
   },
   "label_runChain": {
     "message": "Chuỗi cần chạy"
@@ -1044,10 +1044,10 @@
     "message": "Mở cửa sổ bật lên của tiện ích"
   },
   "actionName_clear_cookies": {
-    "message": "Xóa tất cả cookie"
+    "message": "Xóa toàn bộ cookie (sẽ đăng xuất)"
   },
   "actionName_clear_downloads_history": {
-    "message": "Xóa lịch sử tải xuống"
+    "message": "Xóa toàn bộ lịch sử tải xuống"
   },
   "actionName_speak_text": {
     "message": "Đọc văn bản tùy chỉnh"
@@ -1245,7 +1245,7 @@
     "message": "Không tìm thấy hành động phù hợp. Hãy thử từ khóa khác."
   },
   "shortcut_badge_omnibox": {
-    "message": "Thanh địa chỉ: hc + tên"
+    "message": "Nhập 'hc' + dấu cách + tên chuỗi trên thanh địa chỉ để chạy"
   },
   "shortcut_hint_click": {
     "message": "Nhấp để mở cài đặt phím tắt Chrome"
@@ -1368,7 +1368,7 @@
     "message": "Bật/tắt cửa sổ bật lên cho trang này"
   },
   "actionName_open_top_sites": {
-    "message": "Mở các trang thường truy cập"
+    "message": "Mở các trang web truy cập nhiều nhất"
   },
   "actionName_wait_for_navigation": {
     "message": "Chờ tải xong trang/điều hướng"
@@ -1584,7 +1584,7 @@
     "message": "Ngôn ngữ đầu ra của AI"
   },
   "hint_actionLangOverrides": {
-    "message": "Ngôn ngữ đặt trên hành động sẽ ghi đè ngôn ngữ giao diện toàn cục; chọn Tự động nghĩa là theo ngôn ngữ giao diện (xem chẩn đoán ở biểu tượng CPU trên thanh công cụ)."
+    "message": "Chọn ngôn ngữ tại đây sẽ ghi đè ngôn ngữ giao diện; 'Tự động' theo ngôn ngữ giao diện (xem tại Cài đặt → Kiểm tra AI trên thiết bị)."
   },
   "shortcut_badge_withKey": {
     "message": "Phím tắt: {key}"
@@ -1731,7 +1731,7 @@
     "message": "Hộp thoại nhập văn bản"
   },
   "actionName_if_output_matches": {
-    "message": "Điều kiện: đầu ra khớp"
+    "message": "Điều kiện: kết quả trước khớp từ khóa"
   },
   "actionName_click_element": {
     "message": "Nhấp phần tử trang"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "Nhấn \"Chọn trên trang\" ở bên phải hoặc nhập bộ chọn phần tử"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "Thanh địa chỉ: hc"
   }
 }

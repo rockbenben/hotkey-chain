@@ -141,7 +141,7 @@
     "message": "페이지 로드 시 자동 실행(URL 패턴)"
   },
   "info_autoRun_placeholder": {
-    "message": "예: *://github.com/*; 여러 패턴은 쉼표나 줄바꿈으로 구분"
+    "message": "예: github.com, youtube.com (여러 개는 쉼표나 줄바꿈으로 구분)"
   },
   "info_basic": {
     "message": "기본 정보"
@@ -438,16 +438,16 @@
     "message": "읽기 목록에 추가"
   },
   "actionName_clear_browsing_cache": {
-    "message": "브라우저 캐시 지우기"
+    "message": "전체 사이트 캐시 삭제"
   },
   "actionName_clear_site_data": {
-    "message": "이 사이트 데이터 지우기"
+    "message": "현재 사이트 데이터만 삭제"
   },
   "actionName_delete_url_from_history": {
     "message": "기록에서 페이지 삭제"
   },
   "actionName_toggle_keep_awake": {
-    "message": "화면 켜짐 유지 전환"
+    "message": "화면 꺼짐/절전 방지 켜기/끄기"
   },
   "actionName_show_downloads_folder": {
     "message": "다운로드 폴더 표시"
@@ -570,7 +570,7 @@
     "message": "URL 패턴"
   },
   "placeholder_pattern": {
-    "message": "예: *://github.com/* 또는 키워드; 쉼표로 구분"
+    "message": "예: github.com, docs.google.com (여러 개는 쉼표로 구분)"
   },
   "label_runChain": {
     "message": "실행할 체인"
@@ -1044,10 +1044,10 @@
     "message": "확장 프로그램 팝업 열기"
   },
   "actionName_clear_cookies": {
-    "message": "모든 쿠키 삭제"
+    "message": "모든 사이트 쿠키 삭제(로그아웃됨)"
   },
   "actionName_clear_downloads_history": {
-    "message": "다운로드 기록 삭제"
+    "message": "전체 다운로드 기록 삭제"
   },
   "actionName_speak_text": {
     "message": "지정한 텍스트 읽기"
@@ -1245,7 +1245,7 @@
     "message": "일치하는 동작이 없습니다. 다른 키워드로 검색해 보세요"
   },
   "shortcut_badge_omnibox": {
-    "message": "주소창: hc + 체인명"
+    "message": "주소창에 'hc + 공백 + 체인 이름'을 입력해 실행하세요"
   },
   "shortcut_hint_click": {
     "message": "Chrome 단축키 설정 페이지로 이동하려면 클릭"
@@ -1368,7 +1368,7 @@
     "message": "현재 사이트 팝업 차단 켜기/끄기"
   },
   "actionName_open_top_sites": {
-    "message": "자주 찾는 사이트 열기"
+    "message": "가장 자주 방문한 사이트 열기"
   },
   "actionName_wait_for_navigation": {
     "message": "페이지 이동/로드 완료 대기"
@@ -1584,7 +1584,7 @@
     "message": "AI 출력 언어"
   },
   "hint_actionLangOverrides": {
-    "message": "동작에서 언어를 지정하면 전역 인터페이스 언어를 덮어씁니다. 「자동」을 선택하면 인터페이스 언어를 따릅니다(툴바의 CPU 아이콘 진단 참조)."
+    "message": "여기서 언어를 지정하면 인터페이스 언어보다 우선 적용됩니다. '자동'은 화면 언어를 따릅니다(우측 상단 '설정 → 온디바이스 AI 상태 확인')."
   },
   "shortcut_badge_withKey": {
     "message": "단축키: {key}"
@@ -1731,7 +1731,7 @@
     "message": "입력 팝업 창 표시"
   },
   "actionName_if_output_matches": {
-    "message": "조건: 출력 일치 시 계속"
+    "message": "조건: 이전 결과와 일치하면 계속"
   },
   "actionName_click_element": {
     "message": "페이지 요소 클릭"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "오른쪽 '페이지에서 선택'을 누르거나 요소를 입력하세요"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "주소창 hc"
   }
 }

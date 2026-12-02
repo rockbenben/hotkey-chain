@@ -141,7 +141,7 @@
     "message": "Automatisch beim Laden der Seite ausführen (URL-Muster)"
   },
   "info_autoRun_placeholder": {
-    "message": "z. B. *://github.com/*; mehrere Muster mit Kommas oder Zeilenumbrüchen trennen"
+    "message": "Z. B. github.com, youtube.com (mehrere durch Komma oder Zeilenumbruch trennen)"
   },
   "info_basic": {
     "message": "Grundinformationen"
@@ -438,16 +438,16 @@
     "message": "Zur Leseliste hinzufügen"
   },
   "actionName_clear_browsing_cache": {
-    "message": "Browser-Cache leeren"
+    "message": "Cache leeren (alle Websites)"
   },
   "actionName_clear_site_data": {
-    "message": "Daten dieser Website löschen"
+    "message": "Nur Daten dieser Website löschen"
   },
   "actionName_delete_url_from_history": {
     "message": "Seite aus Verlauf entfernen"
   },
   "actionName_toggle_keep_awake": {
-    "message": "Wachhalten umschalten"
+    "message": "Bildschirm wach halten ein/aus"
   },
   "actionName_show_downloads_folder": {
     "message": "Download-Ordner anzeigen"
@@ -570,7 +570,7 @@
     "message": "URL-Muster"
   },
   "placeholder_pattern": {
-    "message": "z. B. *://github.com/* oder ein Schlüsselwort; mit Kommas trennen"
+    "message": "Z. B. github.com, docs.google.com (durch Komma trennen)"
   },
   "label_runChain": {
     "message": "Auszuführende Kette"
@@ -1044,10 +1044,10 @@
     "message": "Erweiterungs-Popup öffnen"
   },
   "actionName_clear_cookies": {
-    "message": "Alle Cookies löschen"
+    "message": "Alle Cookies löschen (meldet ab)"
   },
   "actionName_clear_downloads_history": {
-    "message": "Download-Verlauf löschen"
+    "message": "Gesamten Download-Verlauf löschen"
   },
   "actionName_speak_text": {
     "message": "Benutzerdefinierten Text vorlesen"
@@ -1245,7 +1245,7 @@
     "message": "Keine passenden Aktionen gefunden. Versuchen Sie einen anderen Suchbegriff."
   },
   "shortcut_badge_omnibox": {
-    "message": "Adressleiste: hc + Name"
+    "message": "„hc“ + Leerzeichen + Name in die Adressleiste eingeben zum Starten"
   },
   "shortcut_hint_click": {
     "message": "Klicken, um die Chrome-Tastenkürzel-Einstellungen zu öffnen"
@@ -1584,7 +1584,7 @@
     "message": "KI-Ausgabesprache"
   },
   "hint_actionLangOverrides": {
-    "message": "Eine in der Aktion festgelegte Sprache überschreibt die globale Oberflächensprache; bei „Automatisch“ gilt die Oberflächensprache (siehe Diagnose hinter dem CPU-Symbol in der Symbolleiste)."
+    "message": "Eine Sprachauswahl überschreibt die Oberflächensprache; 'Auto' folgt der UI-Sprache (siehe Einstellungen → Lokalen KI-Status prüfen)."
   },
   "shortcut_badge_withKey": {
     "message": "Tastenkürzel: {key}"
@@ -1731,7 +1731,7 @@
     "message": "Eingabe abfragen"
   },
   "actionName_if_output_matches": {
-    "message": "Bedingung: Ausgabe stimmt überein"
+    "message": "Bedingung: Vorheriges Ergebnis stimmt überein"
   },
   "actionName_click_element": {
     "message": "Seitenelement anklicken"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "Rechts auf „Auf Seite wählen“ klicken oder Element-Auswahl eingeben"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "Adressleiste: hc"
   }
 }

@@ -141,7 +141,7 @@
     "message": "पेज लोड होने पर ऑटो-रन (URL पैटर्न)"
   },
   "info_autoRun_placeholder": {
-    "message": "उदा. *://github.com/*; एकाधिक पैटर्न को कॉमा या नई पंक्तियों से अलग करें"
+    "message": "जैसे: github.com, youtube.com (एक से अधिक के लिए कॉमा या नई लाइन इस्तेमाल करें)"
   },
   "info_basic": {
     "message": "बुनियादी जानकारी"
@@ -438,16 +438,16 @@
     "message": "रीडिंग सूची में जोड़ें"
   },
   "actionName_clear_browsing_cache": {
-    "message": "ब्राउज़र कैश साफ़ करें"
+    "message": "कैश साफ़ करें (सभी साइटें)"
   },
   "actionName_clear_site_data": {
-    "message": "इस साइट का डेटा साफ़ करें"
+    "message": "केवल इस साइट का डेटा साफ़ करें"
   },
   "actionName_delete_url_from_history": {
     "message": "इतिहास से पेज हटाएँ"
   },
   "actionName_toggle_keep_awake": {
-    "message": "स्क्रीन जगाए रखना टॉगल करें"
+    "message": "स्क्रीन जागृत रखें (चालू/बंद)"
   },
   "actionName_show_downloads_folder": {
     "message": "डाउनलोड फ़ोल्डर दिखाएँ"
@@ -570,7 +570,7 @@
     "message": "URL पैटर्न"
   },
   "placeholder_pattern": {
-    "message": "उदा. *://github.com/* या एक कीवर्ड; कॉमा से अलग करें"
+    "message": "जैसे: github.com, docs.google.com (कॉमा से अलग करें)"
   },
   "label_runChain": {
     "message": "चलाने के लिए चेन"
@@ -1044,10 +1044,10 @@
     "message": "एक्सटेंशन पॉपअप खोलें"
   },
   "actionName_clear_cookies": {
-    "message": "सभी कुकी साफ़ करें"
+    "message": "सभी कुकीज़ साफ़ करें (लॉग आउट हो जाएगा)"
   },
   "actionName_clear_downloads_history": {
-    "message": "डाउनलोड इतिहास साफ़ करें"
+    "message": "सारा डाउनलोड इतिहास साफ़ करें"
   },
   "actionName_speak_text": {
     "message": "कस्टम टेक्स्ट पढ़ें"
@@ -1245,7 +1245,7 @@
     "message": "कोई मेल खाती क्रिया नहीं मिली। अन्य कीवर्ड आज़माएं।"
   },
   "shortcut_badge_omnibox": {
-    "message": "एड्रेस बार: hc + चेन नाम"
+    "message": "चलाने के लिए एड्रेस बार में 'hc' + स्पेस + चेन का नाम लिखें"
   },
   "shortcut_hint_click": {
     "message": "Chrome शॉर्टकट सेटिंग्स खोलने के लिए क्लिक करें"
@@ -1368,7 +1368,7 @@
     "message": "इस साइट के लिए पॉपअप टॉगल करें"
   },
   "actionName_open_top_sites": {
-    "message": "शीर्ष साइटें खोलें"
+    "message": "सबसे अधिक देखी जाने वाली साइटें खोलें"
   },
   "actionName_wait_for_navigation": {
     "message": "नेविगेशन पूरा होने की प्रतीक्षा करें"
@@ -1584,7 +1584,7 @@
     "message": "AI आउटपुट भाषा"
   },
   "hint_actionLangOverrides": {
-    "message": "क्रिया में चुनी भाषा वैश्विक इंटरफ़ेस भाषा को ओवरराइड करती है; 「स्वतः」 चुनने पर इंटरफ़ेस भाषा मानी जाती है (टूलबार के CPU आइकन के निदान देखें)।"
+    "message": "यहाँ भाषा चुनने से इंटरफ़ेस भाषा ओवरराइड हो जाती है; 'ऑटो' इंटरफ़ेस भाषा का पालन करता है (सेटिंग्स → ऑन-डिवाइस AI स्थिति देखें)।"
   },
   "shortcut_badge_withKey": {
     "message": "शॉर्टकट: {key}"
@@ -1731,7 +1731,7 @@
     "message": "इनपुट के लिए पूछें"
   },
   "actionName_if_output_matches": {
-    "message": "शर्त: आउटपुट मेल खाने पर जारी रखें"
+    "message": "शर्त: पिछला परिणाम मेल खाने पर जारी रखें"
   },
   "actionName_click_element": {
     "message": "पेज एलिमेंट पर क्लिक करें"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "दाईं ओर 'पेज से चुनें' दबाएँ या एलिमेंट पहचान दर्ज करें"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "एड्रेस बार: hc"
   }
 }

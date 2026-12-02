@@ -141,7 +141,7 @@
     "message": "เรียกใช้อัตโนมัติเมื่อโหลดหน้า (รูปแบบ URL)"
   },
   "info_autoRun_placeholder": {
-    "message": "เช่น *://github.com/* คั่นหลายรูปแบบด้วยเครื่องหมายจุลภาคหรือขึ้นบรรทัดใหม่"
+    "message": "เช่น github.com, youtube.com (คั่นหลายรายการด้วยจุลภาคหรือขึ้นบรรทัดใหม่)"
   },
   "info_basic": {
     "message": "ข้อมูลพื้นฐาน"
@@ -438,16 +438,16 @@
     "message": "เพิ่มลงรายการอ่าน"
   },
   "actionName_clear_browsing_cache": {
-    "message": "ล้างแคชเบราว์เซอร์"
+    "message": "ล้างแคช (ทุกเว็บไซต์)"
   },
   "actionName_clear_site_data": {
-    "message": "ล้างข้อมูลของเว็บไซต์นี้"
+    "message": "ล้างข้อมูลเฉพาะเว็บไซต์นี้เท่านั้น"
   },
   "actionName_delete_url_from_history": {
     "message": "ลบหน้านี้ออกจากประวัติ"
   },
   "actionName_toggle_keep_awake": {
-    "message": "สลับการป้องกันหน้าจอดับ"
+    "message": "เปิด/ปิดป้องกันหน้าจอดับและพักเครื่อง"
   },
   "actionName_show_downloads_folder": {
     "message": "แสดงโฟลเดอร์ดาวน์โหลด"
@@ -570,7 +570,7 @@
     "message": "รูปแบบ URL"
   },
   "placeholder_pattern": {
-    "message": "เช่น *://github.com/* หรือคำสำคัญ คั่นด้วยเครื่องหมายจุลภาค"
+    "message": "เช่น github.com, docs.google.com (คั่นด้วยจุลภาค)"
   },
   "label_runChain": {
     "message": "ห่วงโซ่ที่จะเรียกใช้"
@@ -1044,10 +1044,10 @@
     "message": "เปิดป๊อปอัปส่วนขยาย"
   },
   "actionName_clear_cookies": {
-    "message": "ล้างคุกกี้ทั้งหมด"
+    "message": "ล้างคุกกี้ทั้งหมด (จะออกจากระบบ)"
   },
   "actionName_clear_downloads_history": {
-    "message": "ล้างประวัติการดาวน์โหลด"
+    "message": "ล้างประวัติการดาวน์โหลดทั้งหมด"
   },
   "actionName_speak_text": {
     "message": "อ่านออกเสียงข้อความที่กำหนด"
@@ -1245,7 +1245,7 @@
     "message": "ไม่พบการกระทำที่ตรงกัน โปรดลองใช้คำค้นอื่น"
   },
   "shortcut_badge_omnibox": {
-    "message": "แถบที่อยู่: hc + ชื่อ"
+    "message": "พิมพ์ 'hc' + เว้นวรรค + ชื่อเชนในช่องที่อยู่เพื่อสั่งทำงาน"
   },
   "shortcut_hint_click": {
     "message": "คลิกเพื่อเปิดการตั้งค่าปุ่มลัดของ Chrome"
@@ -1368,7 +1368,7 @@
     "message": "สลับป๊อปอัปสำหรับไซต์นี้"
   },
   "actionName_open_top_sites": {
-    "message": "เปิดไซต์ยอดนิยมที่เข้าบ่อย"
+    "message": "เปิดเว็บไซต์ที่เข้าชมบ่อยที่สุด"
   },
   "actionName_wait_for_navigation": {
     "message": "รอหน้าเว็บโหลดหรือนำทางเสร็จสิ้น"
@@ -1584,7 +1584,7 @@
     "message": "ภาษาที่ AI ใช้ส่งออก"
   },
   "hint_actionLangOverrides": {
-    "message": "ภาษาที่ตั้งในแอ็กชันจะแทนที่ภาษาอินเทอร์เฟซส่วนกลาง การเลือก 「อัตโนมัติ」 หมายถึงใช้ภาษาของอินเทอร์เฟซ (ดูการวินิจฉัยที่ไอคอน CPU บนแถบเครื่องมือ)"
+    "message": "การเลือกภาษาที่นี่จะแทนที่ภาษาอินเทอร์เฟซ หากเลือก 'อัตโนมัติ' จะตามภาษา UI (ดูได้ใน การตั้งค่า → ตรวจสอบสถานะ AI บนอุปกรณ์)"
   },
   "shortcut_badge_withKey": {
     "message": "คีย์ลัด: {key}"
@@ -1731,7 +1731,7 @@
     "message": "แสดงกล่องรับข้อความ"
   },
   "actionName_if_output_matches": {
-    "message": "เงื่อนไข: ผลลัพธ์ตรงกัน"
+    "message": "เงื่อนไข: ผลลัพธ์ก่อนหน้าตรงกับคำที่กำหนด"
   },
   "actionName_click_element": {
     "message": "คลิกองค์ประกอบบนหน้า"
@@ -1933,5 +1933,8 @@
   },
   "placeholder_pickElement": {
     "message": "กด 'เลือกบนหน้าเว็บ' ทางขวา หรือระบุตัวเลือกองค์ประกอบ"
+  },
+  "shortcut_badge_omniboxShort": {
+    "message": "ช่องที่อยู่: hc"
   }
 }

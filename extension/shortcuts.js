@@ -52,24 +52,9 @@ function chainDisplayNameWith(chain, chainKey, index, tFn) {
   return tFn ? tFn("label_unnamedChain", "未命名动作链 $1", n) : `未命名动作链 ${n}`;
 }
 
-// 跨上下文共用的 31 个精选模板元数据与动作构建器
+// 跨上下文共用的 36 个精选模板元数据与动作构建器
 // 被 options 模板库、sidepanel 快捷模板页与 background omnibox / 试跑引擎共同使用
 const CHAIN_TEMPLATES_METAS = [
-  {
-    key: "aiSummarize",
-    category: "ai",
-    requiresAi: true,
-    nameKey: "tmpl_aiSummarize",
-    fallback: "AI 智能页面速读",
-    descKey: "tmpl_aiSummarize_desc",
-    descFallback: "使用端侧 Gemini Nano AI 提取网页核心摘要，并在侧边栏中整理展示",
-    icon: "bi-robot",
-    actionCount: 2,
-    build: () => [
-      { type: "ai_summarize", delay: 0, summaryLang: "auto", format: "concise" },
-      { type: "open_side_panel", delay: 300 },
-    ],
-  },
   {
     key: "aiExplain",
     category: "ai",
@@ -77,12 +62,11 @@ const CHAIN_TEMPLATES_METAS = [
     nameKey: "tmpl_aiExplain",
     fallback: "AI 划词深度解析",
     descKey: "tmpl_aiExplain_desc",
-    descFallback: "选中网页段落，呼叫端侧 AI 进行逐段答疑解析并在侧边栏记录",
+    descFallback: "选中网页段落，呼叫端侧 AI 进行深度答疑解析并自动复制到剪贴板",
     icon: "bi-lightbulb",
-    actionCount: 2,
+    actionCount: 1,
     build: () => [
       { type: "ai_explain", delay: 0, explainLang: "auto", style: "concise" },
-      { type: "open_side_panel", delay: 200 },
     ],
   },
   {
@@ -157,7 +141,7 @@ const CHAIN_TEMPLATES_METAS = [
     build: () => [
       { type: "mute_all_tabs", delay: 0 },
       { type: "toggle_dark_mode", delay: 200 },
-      { type: "fullscreen", delay: 200 },
+      { type: "toggle_fullscreen", delay: 200 },
     ],
   },
   {
@@ -190,26 +174,15 @@ const CHAIN_TEMPLATES_METAS = [
     key: "cinema",
     category: "reading",
     nameKey: "tmpl_cinemaMode",
-    fallback: "画中画与观影模式",
+    fallback: "视频播放与全屏",
     descKey: "tmpl_cinemaMode_desc",
-    descFallback: "弹出网页视频画中画独立浮窗，并开启全屏无干扰观影",
+    descFallback: "确保页面视频处于播放状态，再切入全屏获得无干扰的观影体验",
     icon: "bi-pip",
     actionCount: 2,
     build: () => [
       { type: "media_play", delay: 0 },
-      { type: "fullscreen", delay: 200 },
+      { type: "toggle_fullscreen", delay: 200 },
     ],
-  },
-  {
-    key: "readAloud",
-    category: "reading",
-    nameKey: "tmpl_readAloud",
-    fallback: "语音朗读当前选区",
-    descKey: "tmpl_readAloud_desc",
-    descFallback: "调用浏览器原生语音合成引擎朗读当前高亮选中的文章段落",
-    icon: "bi-megaphone",
-    actionCount: 1,
-    build: () => [{ type: "speak_selection", delay: 0, lang: "auto", rate: 1.0, preferOutput: false }],
   },
   {
     key: "privacyWipe",
@@ -227,17 +200,6 @@ const CHAIN_TEMPLATES_METAS = [
     ],
   },
   {
-    key: "copyMarkdown",
-    category: "workflow",
-    nameKey: "tmpl_copyMarkdown",
-    fallback: "Markdown 引用链接复制",
-    descKey: "tmpl_copyMarkdown_desc",
-    descFallback: "快速提取当前网页标题与网址，按 Markdown 标准格式格式化拷贝到剪贴板",
-    icon: "bi-markdown",
-    actionCount: 1,
-    build: () => [{ type: "copy_text", delay: 0, text: "[{title}]({url})" }],
-  },
-  {
     key: "snapshot",
     category: "workflow",
     nameKey: "tmpl_snapshot",
@@ -248,7 +210,7 @@ const CHAIN_TEMPLATES_METAS = [
     actionCount: 2,
     build: () => [
       { type: "capture_screenshot", delay: 0 },
-      { type: "bookmark", delay: 300 },
+      { type: "bookmark_page", delay: 300 },
     ],
   },
   {
@@ -257,25 +219,14 @@ const CHAIN_TEMPLATES_METAS = [
     nameKey: "tmpl_wrapUp",
     fallback: "一键收工模式",
     descKey: "tmpl_wrapUp_desc",
-    descFallback: "保存书签防丢失，静音所有声音并最小化窗口准备下班",
+    descFallback: "将当前窗口全部标签页保存为书签防丢失，静音所有声音并最小化窗口准备下班",
     icon: "bi-cup-hot",
     actionCount: 3,
     build: () => [
-      { type: "bookmark", delay: 0 },
+      { type: "bookmark_all_tabs", delay: 0 },
       { type: "mute_all_tabs", delay: 200 },
       { type: "minimize_window", delay: 200 },
     ],
-  },
-  {
-    key: "sidePanelCompanion",
-    category: "workflow",
-    nameKey: "tmpl_sidePanelCompanion",
-    fallback: "侧边栏效率助手",
-    descKey: "tmpl_sidePanelCompanion_desc",
-    descFallback: "一键呼出 Hotkey Chain 侧边栏伴侣，随时执行快捷链与管理配置",
-    icon: "bi-layout-sidebar-reverse",
-    actionCount: 1,
-    build: () => [{ type: "open_side_panel", delay: 0 }],
   },
   {
     key: "workflowAiResearch",
@@ -288,9 +239,9 @@ const CHAIN_TEMPLATES_METAS = [
     icon: "bi-diagram-3",
     actionCount: 3,
     build: () => [
-      { type: "extract_all_links", delay: 0 },
-      { type: "ai_summarize", delay: 300, summaryLang: "auto", format: "bullets", noCopy: true },
-      { type: "copy_text", delay: 200, text: "## {title}\n{url}\n\n### AI Summary\n{output}" },
+      { type: "ai_summarize", delay: 0, summaryLang: "auto", format: "bullets", outputVar: "summary", noCopy: true },
+      { type: "extract_all_links", delay: 200, outputVar: "links", noCopy: true },
+      { type: "copy_text", delay: 200, text: "## {title}\n{url}\n\n### AI Summary\n{summary}\n\n### Links\n{links}" },
     ],
   },
   {
@@ -305,7 +256,7 @@ const CHAIN_TEMPLATES_METAS = [
     build: () => [
       { type: "copy_as_markdown", delay: 0 },
       { type: "read_later", delay: 300 },
-      { type: "bookmark", delay: 200 },
+      { type: "bookmark_page", delay: 200 },
     ],
   },
   {
@@ -344,13 +295,13 @@ const CHAIN_TEMPLATES_METAS = [
     nameKey: "tmpl_workflowCleanWorkspace",
     fallback: "独占任务专注沙盒",
     descKey: "tmpl_workflowCleanWorkspace_desc",
-    descFallback: "将当前标签页移至全新独立窗口并最大化，同时冻结休眠原窗口其余标签释放内存",
+    descFallback: "先冻结休眠原窗口其余标签释放内存，再将当前标签页移至全新独立窗口并最大化",
     icon: "bi-window-stack",
     actionCount: 3,
     build: () => [
-      { type: "move_tab_to_new_window", delay: 0 },
+      { type: "discard_other_tabs", delay: 0 },
+      { type: "move_tab_to_new_window", delay: 200 },
       { type: "maximize_window", delay: 200 },
-      { type: "discard_other_tabs", delay: 200 },
     ],
   },
   {
@@ -387,13 +338,14 @@ const CHAIN_TEMPLATES_METAS = [
     key: "siteScriptShield",
     category: "privacy",
     nameKey: "tmpl_siteScriptShield",
-    fallback: "站点脚本急停防护",
+    fallback: "极客脚本与弹窗防护",
     descKey: "tmpl_siteScriptShield_desc",
-    descFallback: "一键切换禁用当前站点的 JavaScript 执行并重新加载，阻断恶意弹窗与反复制行为",
+    descFallback: "一键关闭当前站点的 JavaScript 执行权限并拦截弹窗，重新加载抵御恶意脚本",
     icon: "bi-shield-slash",
-    actionCount: 2,
+    actionCount: 3,
     build: () => [
       { type: "toggle_site_javascript", delay: 0 },
+      { type: "toggle_site_popups", delay: 100 },
       { type: "reload_page", delay: 200 },
     ],
   },
@@ -401,15 +353,15 @@ const CHAIN_TEMPLATES_METAS = [
     key: "workstationLaunch",
     category: "workflow",
     nameKey: "tmpl_workstationLaunch",
-    fallback: "每日工作台一键启动",
+    fallback: "常访工作台启航流水线",
     descKey: "tmpl_workstationLaunch_desc",
-    descFallback: "一键打开高频常用网站、整理重复标签页并唤出侧边栏伴侣，迅速进入工作状态",
+    descFallback: "批量在后台打开常用工作台站点，自动整理去重并按域名归类分组",
     icon: "bi-speedometer2",
     actionCount: 3,
     build: () => [
       { type: "open_top_sites", delay: 0, count: 5 },
       { type: "close_duplicate_tabs", delay: 300 },
-      { type: "open_side_panel", delay: 300 },
+      { type: "group_tabs_by_domain", delay: 300 },
     ],
   },
   {
@@ -500,21 +452,6 @@ const CHAIN_TEMPLATES_METAS = [
     build: () => [
       { type: "save_page_mhtml", delay: 0 },
       { type: "show_downloads_folder", delay: 800 },
-    ],
-  },
-  {
-    key: "focusKeepAwake",
-    category: "workflow",
-    nameKey: "tmpl_focusKeepAwake",
-    fallback: "专注 30 秒防休眠",
-    descKey: "tmpl_focusKeepAwake_desc",
-    descFallback: "开启防休眠并计时 30 秒，到点自动关闭防休眠（开关动作自带通知）；适合调试或短时专注",
-    icon: "bi-cup-hot",
-    actionCount: 3,
-    build: () => [
-      { type: "toggle_keep_awake", delay: 0 },
-      { type: "wait", delay: 30000 },
-      { type: "toggle_keep_awake", delay: 300 },
     ],
   },
   {

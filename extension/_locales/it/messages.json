@@ -44,9 +44,6 @@
   "tmpl_snapshot": {
     "message": "Istantanea e salvataggio"
   },
-  "tmpl_readAloud": {
-    "message": "Lettura ad alta voce"
-  },
   "tmpl_wrapUp": {
     "message": "Modalità chiusura"
   },
@@ -1169,9 +1166,6 @@
   "tmpl_gallery_empty_reset": {
     "message": "Ripristina ricerca"
   },
-  "tmpl_aiSummarize": {
-    "message": "Riassunto pagina intelligente IA"
-  },
   "tmpl_aiExplain": {
     "message": "Spiegazione approfondita selezione IA"
   },
@@ -1193,12 +1187,6 @@
   "tmpl_privacyWipe": {
     "message": "Pulizia rapida dati personali"
   },
-  "tmpl_copyMarkdown": {
-    "message": "Copia come link Markdown"
-  },
-  "tmpl_sidePanelCompanion": {
-    "message": "Compagno pannello laterale"
-  },
   "tmpl_focusMode_desc": {
     "message": "Disattiva l'audio di tutte le schede, attiva la modalità scura ed entra a schermo intero"
   },
@@ -1208,11 +1196,8 @@
   "tmpl_safeCloseOthers_desc": {
     "message": "Mostra una conferma prima di chiudere tutte le altre schede"
   },
-  "tmpl_aiSummarize_desc": {
-    "message": "Estrai il riassunto della pagina con Gemini Nano IA locale e visualizzalo nel pannello laterale"
-  },
   "tmpl_aiExplain_desc": {
-    "message": "Seleziona del testo per ricevere spiegazioni istantanee dall'IA nel pannello laterale"
+    "message": "Seleziona un testo per ottenere una spiegazione IA locale copiata negli appunti"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Traduci il testo selezionato con l'IA e ascoltalo tramite sintesi vocale"
@@ -1229,23 +1214,14 @@
   "tmpl_cinemaMode_desc": {
     "message": "Assicura che il video della pagina sia in riproduzione, poi passa a schermo intero per una visione senza interruzioni"
   },
-  "tmpl_readAloud_desc": {
-    "message": "Usa il sintetizzatore vocale nativo per leggere ad alta voce il testo selezionato"
-  },
   "tmpl_privacyWipe_desc": {
     "message": "Chiede conferma, poi cancella TUTTI i cookie e TUTTA la cronologia dei download — di tutti i siti, non solo quello corrente"
-  },
-  "tmpl_copyMarkdown_desc": {
-    "message": "Formatta titolo e URL in Markdown standard e copiali negli appunti"
   },
   "tmpl_snapshot_desc": {
     "message": "Cattura l'area visibile della schermata e aggiungi la pagina ai segnalibri"
   },
   "tmpl_wrapUp_desc": {
-    "message": "Salva nei preferiti, disattiva l'audio e riduci a icona la finestra a fine giornata"
-  },
-  "tmpl_sidePanelCompanion_desc": {
-    "message": "Apri il pannello laterale di Hotkey Chain per eseguire catene accanto alla pagina"
+    "message": "Salva nei segnalibri tutte le schede della finestra, silenzia l'audio e riduci a icona a fine giornata"
   },
   "tmpl_privacyWipe_ask": {
     "message": "Questo cancella cookie e cronologia download di TUTTI i siti, non solo di questo. Continuare?"
@@ -1669,12 +1645,6 @@
   },
   "tmpl_archivePageAndReveal_desc": {
     "message": "Salva l'intera pagina in un unico file .mhtml e apre la cartella dei download"
-  },
-  "tmpl_focusKeepAwake": {
-    "message": "Concentrazione 30 s senza sospensione"
-  },
-  "tmpl_focusKeepAwake_desc": {
-    "message": "Mantiene il sistema attivo per 30 s, poi lo disattiva (il interruttore avvisa da sé); utile per il debug o una breve sessione"
   },
   "actionName_mute_other_tabs": {
     "message": "Muta le altre schede"

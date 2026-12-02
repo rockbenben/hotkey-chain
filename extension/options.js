@@ -788,31 +788,16 @@ const TEMPLATE_CATEGORIES = {
 // `build` is a function so action text/names are localized at creation time.
 const CHAIN_TEMPLATES = [
   {
-    key: "aiSummarize",
-    category: "ai",
-    requiresAi: true,
-    nameKey: "tmpl_aiSummarize",
-    fallback: "AI 智能页面速读",
-    descKey: "tmpl_aiSummarize_desc",
-    descFallback: "使用端侧 Gemini Nano AI 提取网页核心摘要，并在侧边栏中整理展示",
-    icon: "bi-robot",
-    build: () => [
-      { type: ACTION_TYPES.AI_SUMMARIZE, delay: 0, summaryLang: "auto", format: "concise" },
-      { type: ACTION_TYPES.OPEN_SIDE_PANEL, delay: 300 },
-    ],
-  },
-  {
     key: "aiExplain",
     category: "ai",
     requiresAi: true,
     nameKey: "tmpl_aiExplain",
     fallback: "AI 划词深度解析",
     descKey: "tmpl_aiExplain_desc",
-    descFallback: "选中网页段落，呼叫端侧 AI 进行逐段答疑解析并在侧边栏记录",
+    descFallback: "选中网页段落，呼叫端侧 AI 进行深度答疑解析并自动复制到剪贴板",
     icon: "bi-lightbulb",
     build: () => [
       { type: ACTION_TYPES.AI_EXPLAIN, delay: 0, explainLang: "auto", style: "concise" },
-      { type: ACTION_TYPES.OPEN_SIDE_PANEL, delay: 200 },
     ],
   },
   {
@@ -910,7 +895,7 @@ const CHAIN_TEMPLATES = [
       { type: ACTION_TYPES.EXTRACT_ALL_LINKS, delay: 300, outputVar: "links", noCopy: true },
       // 两个提取动作都会覆盖剪贴板，所以这里必须把两份清单合成一次再写入 ——
       // 否则后一步的链接清单会把前一步的图片清单顶掉，而通知还说两者都提取了。
-      // （Markdown 载荷按仓库既有做法内联，不走 i18n，见 copyMarkdown / aiKnowledgeCard。）
+      // （Markdown 载荷按仓库既有做法内联，不走 i18n，见 aiKnowledgeCard / noteClipper。）
       { type: ACTION_TYPES.COPY_TEXT, delay: 200, text: "## Images\n{images}\n\n## Links\n{links}" },
     ],
   },
@@ -918,24 +903,14 @@ const CHAIN_TEMPLATES = [
     key: "cinema",
     category: "reading",
     nameKey: "tmpl_cinemaMode",
-    fallback: "画中画与观影模式",
+    fallback: "视频播放与全屏",
     descKey: "tmpl_cinemaMode_desc",
-    descFallback: "弹出网页视频画中画独立浮窗，并开启全屏无干扰观影",
+    descFallback: "确保页面视频处于播放状态，再切入全屏获得无干扰的观影体验",
     icon: "bi-pip",
     build: () => [
       { type: ACTION_TYPES.MEDIA_PLAY, delay: 0 },
       { type: ACTION_TYPES.FULLSCREEN, delay: 200 },
     ],
-  },
-  {
-    key: "readAloud",
-    category: "reading",
-    nameKey: "tmpl_readAloud",
-    fallback: "语音朗读当前选区",
-    descKey: "tmpl_readAloud_desc",
-    descFallback: "调用浏览器原生语音合成引擎朗读当前高亮选中的文章段落",
-    icon: "bi-megaphone",
-    build: () => [{ type: ACTION_TYPES.SPEAK_SELECTION, delay: 0, lang: "auto", rate: 1.0, preferOutput: false }],
   },
   {
     key: "privacyWipe",
@@ -949,18 +924,6 @@ const CHAIN_TEMPLATES = [
       { type: ACTION_TYPES.CONFIRM, delay: 0, text: t("tmpl_privacyWipe_ask", "确定要清理浏览数据（Cookie与下载历史）吗？") },
       { type: ACTION_TYPES.CLEAR_COOKIES, delay: 100 },
       { type: ACTION_TYPES.CLEAR_DOWNLOADS_HISTORY, delay: 100 },
-    ],
-  },
-  {
-    key: "copyMarkdown",
-    category: "workflow",
-    nameKey: "tmpl_copyMarkdown",
-    fallback: "Markdown 引用链接复制",
-    descKey: "tmpl_copyMarkdown_desc",
-    descFallback: "快速提取当前网页标题与网址，按 Markdown 标准格式格式化拷贝到剪贴板",
-    icon: "bi-markdown",
-    build: () => [
-      { type: ACTION_TYPES.COPY_TEXT, delay: 0, text: "[{title}]({url})" },
     ],
   },
   {
@@ -982,24 +945,12 @@ const CHAIN_TEMPLATES = [
     nameKey: "tmpl_wrapUp",
     fallback: "一键收工模式",
     descKey: "tmpl_wrapUp_desc",
-    descFallback: "保存书签防丢失，静音所有声音并最小化窗口准备下班",
+    descFallback: "将当前窗口全部标签页保存为书签防丢失，静音所有声音并最小化窗口准备下班",
     icon: "bi-cup-hot",
     build: () => [
-      { type: ACTION_TYPES.BOOKMARK, delay: 0 },
+      { type: ACTION_TYPES.BOOKMARK_ALL_TABS, delay: 0 },
       { type: ACTION_TYPES.MUTE_ALL_TABS, delay: 200 },
       { type: ACTION_TYPES.MINIMIZE_WINDOW, delay: 200 },
-    ],
-  },
-  {
-    key: "sidePanelCompanion",
-    category: "workflow",
-    nameKey: "tmpl_sidePanelCompanion",
-    fallback: "侧边栏效率助手",
-    descKey: "tmpl_sidePanelCompanion_desc",
-    descFallback: "一键呼出 Hotkey Chain 侧边栏伴侣，随时执行快捷链与管理配置",
-    icon: "bi-layout-sidebar-reverse",
-    build: () => [
-      { type: ACTION_TYPES.OPEN_SIDE_PANEL, delay: 0 },
     ],
   },
   {
@@ -1012,9 +963,9 @@ const CHAIN_TEMPLATES = [
     descFallback: "自动提取网页链接并由端侧 AI 智能总结要点，格式化写入剪贴板",
     icon: "bi-diagram-3",
     build: () => [
-      { type: ACTION_TYPES.EXTRACT_ALL_LINKS, delay: 0 },
-      { type: ACTION_TYPES.AI_SUMMARIZE, delay: 300, summaryLang: "auto", format: "bullets", noCopy: true },
-      { type: ACTION_TYPES.COPY_TEXT, delay: 200, text: "## {title}\n{url}\n\n### AI Summary\n{output}" },
+      { type: ACTION_TYPES.AI_SUMMARIZE, delay: 0, summaryLang: "auto", format: "bullets", outputVar: "summary", noCopy: true },
+      { type: ACTION_TYPES.EXTRACT_ALL_LINKS, delay: 200, outputVar: "links", noCopy: true },
+      { type: ACTION_TYPES.COPY_TEXT, delay: 200, text: "## {title}\n{url}\n\n### AI Summary\n{summary}\n\n### Links\n{links}" },
     ],
   },
   {
@@ -1067,12 +1018,12 @@ const CHAIN_TEMPLATES = [
     nameKey: "tmpl_workflowCleanWorkspace",
     fallback: "独占任务专注沙盒",
     descKey: "tmpl_workflowCleanWorkspace_desc",
-    descFallback: "将当前标签页移至全新独立窗口并最大化，同时冻结休眠原窗口其余标签释放内存",
+    descFallback: "先冻结休眠原窗口其余标签释放内存，再将当前标签页移至全新独立窗口并最大化",
     icon: "bi-window-stack",
     build: () => [
-      { type: ACTION_TYPES.MOVE_TAB_TO_NEW_WINDOW, delay: 0 },
+      { type: ACTION_TYPES.DISCARD_OTHER_TABS, delay: 0 },
+      { type: ACTION_TYPES.MOVE_TAB_TO_NEW_WINDOW, delay: 200 },
       { type: ACTION_TYPES.MAXIMIZE_WINDOW, delay: 200 },
-      { type: ACTION_TYPES.DISCARD_OTHER_TABS, delay: 200 },
     ],
   },
   {
@@ -1107,12 +1058,13 @@ const CHAIN_TEMPLATES = [
     key: "siteScriptShield",
     category: "privacy",
     nameKey: "tmpl_siteScriptShield",
-    fallback: "站点脚本急停防护",
+    fallback: "极客脚本与弹窗防护",
     descKey: "tmpl_siteScriptShield_desc",
-    descFallback: "一键切换禁用当前站点的 JavaScript 执行并重新加载，阻断恶意弹窗与反复制行为",
+    descFallback: "一键关闭当前站点的 JavaScript 执行权限并拦截弹窗，重新加载抵御恶意脚本",
     icon: "bi-shield-slash",
     build: () => [
       { type: ACTION_TYPES.TOGGLE_SITE_JAVASCRIPT, delay: 0 },
+      { type: ACTION_TYPES.TOGGLE_SITE_POPUPS, delay: 100 },
       { type: ACTION_TYPES.RELOAD_PAGE, delay: 200 },
     ],
   },
@@ -1120,14 +1072,14 @@ const CHAIN_TEMPLATES = [
     key: "workstationLaunch",
     category: "workflow",
     nameKey: "tmpl_workstationLaunch",
-    fallback: "每日工作台一键启动",
+    fallback: "常访工作台启航流水线",
     descKey: "tmpl_workstationLaunch_desc",
-    descFallback: "一键打开高频常用网站、整理重复标签页并唤出侧边栏伴侣，迅速进入工作状态",
+    descFallback: "批量在后台打开常用工作台站点，自动整理去重并按域名归类分组",
     icon: "bi-speedometer2",
     build: () => [
       { type: ACTION_TYPES.OPEN_TOP_SITES, delay: 0, count: 5 },
       { type: ACTION_TYPES.CLOSE_DUPLICATE_TABS, delay: 300 },
-      { type: ACTION_TYPES.OPEN_SIDE_PANEL, delay: 300 },
+      { type: ACTION_TYPES.GROUP_TABS_BY_DOMAIN, delay: 300 },
     ],
   },
   {
@@ -1227,26 +1179,6 @@ const CHAIN_TEMPLATES = [
     build: () => [
       { type: ACTION_TYPES.SAVE_PAGE_MHTML, delay: 0 },
       { type: ACTION_TYPES.SHOW_DOWNLOADS_FOLDER, delay: 800 },
-    ],
-  },
-  {
-    // 防休眠短时专注：keepAwake 是全局开关且不会自己恢复，所以这里成对开关，
-    // 到点必须再 toggle 一次关掉，否则屏幕会一直不熄。
-    // 25 分钟做不了：delay 被 Math.min(..., 30000) 钳在 30 秒上限，动作链等不了那么久。
-    // 要真番茄钟得走 chrome.alarms 的定时触发（链级 schedule），不是链内 delay。
-    key: "focusKeepAwake",
-    category: "workflow",
-    nameKey: "tmpl_focusKeepAwake",
-    fallback: "专注 30 秒防休眠",
-    descKey: "tmpl_focusKeepAwake_desc",
-    descFallback: "开启防休眠并计时 30 秒，到点自动关闭防休眠（开关动作自带通知）；适合调试或短时专注",
-    icon: "bi-cup-hot",
-    build: () => [
-      { type: ACTION_TYPES.TOGGLE_KEEP_AWAKE, delay: 0 },
-      { type: ACTION_TYPES.WAIT, delay: 30000 },
-      // 末尾不挂 show_notification：toggle_keep_awake 自己已经弹了开关状态，
-      // 再弹一次是重复打扰（test.mjs 的「模板不再重复弹系统通知」守着这条）。
-      { type: ACTION_TYPES.TOGGLE_KEEP_AWAKE, delay: 300 },
     ],
   },
   {

@@ -44,9 +44,6 @@
   "tmpl_snapshot": {
     "message": "Aufnahme & speichern"
   },
-  "tmpl_readAloud": {
-    "message": "Vorlesen"
-  },
   "tmpl_wrapUp": {
     "message": "Abschlussmodus"
   },
@@ -1169,9 +1166,6 @@
   "tmpl_gallery_empty_reset": {
     "message": "Suche zurücksetzen"
   },
-  "tmpl_aiSummarize": {
-    "message": "Smarte KI-Seitenzusammenfassung"
-  },
   "tmpl_aiExplain": {
     "message": "Detaillierte KI-Textanalyse"
   },
@@ -1193,12 +1187,6 @@
   "tmpl_privacyWipe": {
     "message": "Schnelle Datenschutz-Bereinigung"
   },
-  "tmpl_copyMarkdown": {
-    "message": "Als Markdown-Link kopieren"
-  },
-  "tmpl_sidePanelCompanion": {
-    "message": "Seitenleisten-Begleiter"
-  },
   "tmpl_focusMode_desc": {
     "message": "Alle Tabs stummschalten, in den Dunkelmodus wechseln und in Vollbild arbeiten"
   },
@@ -1208,11 +1196,8 @@
   "tmpl_safeCloseOthers_desc": {
     "message": "Bestätigungsdialog vor dem Schließen aller anderen Tabs anzeigen"
   },
-  "tmpl_aiSummarize_desc": {
-    "message": "Kernzusammenfassung mit lokaler Gemini Nano KI extrahieren und in der Seitenleiste anzeigen"
-  },
   "tmpl_aiExplain_desc": {
-    "message": "Markieren Sie Text für sofortige KI-Erklärungen in der Seitenleiste"
+    "message": "Text markieren, von der lokalen KI erklären lassen und das Ergebnis automatisch in die Zwischenablage kopieren"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Übersetzen Sie markierten Text mit lokaler KI und lassen Sie ihn vorlesen"
@@ -1229,23 +1214,14 @@
   "tmpl_cinemaMode_desc": {
     "message": "Stellt sicher, dass das Video der Seite läuft, und wechselt dann ins Vollbild für ungestörtes Ansehen"
   },
-  "tmpl_readAloud_desc": {
-    "message": "Verwenden Sie die native Sprachsynthese, um markierten Text vorzulesen"
-  },
   "tmpl_privacyWipe_desc": {
     "message": "Fragt nach Bestätigung und löscht dann ALLE Cookies und den GESAMTEN Download-Verlauf — alle Websites, nicht nur die aktuelle"
-  },
-  "tmpl_copyMarkdown_desc": {
-    "message": "Titel und URL im Markdown-Format formatieren und in die Zwischenablage kopieren"
   },
   "tmpl_snapshot_desc": {
     "message": "Sichtbaren Bereich per Screenshot erfassen und Lesezeichen setzen"
   },
   "tmpl_wrapUp_desc": {
-    "message": "Lesezeichen speichern, Audio stummschalten und Fenster zum Feierabend minimieren"
-  },
-  "tmpl_sidePanelCompanion_desc": {
-    "message": "Öffnen Sie das Hotkey Chain Seitenleisten-Panel, um Ketten neben der Seite auszuführen"
+    "message": "Speichert alle Tabs des Fensters als Lesezeichen, schaltet alle Tabs stumm und minimiert das Fenster zum Feierabend"
   },
   "tmpl_privacyWipe_ask": {
     "message": "Dies löscht Cookies und Download-Verlauf für ALLE Websites, nicht nur für diese. Fortfahren?"
@@ -1669,12 +1645,6 @@
   },
   "tmpl_archivePageAndReveal_desc": {
     "message": "Speichert die ganze Seite als einzelne .mhtml-Datei und öffnet den Download-Ordner"
-  },
-  "tmpl_focusKeepAwake": {
-    "message": "30 Sekunden Fokus ohne Ruhezustand"
-  },
-  "tmpl_focusKeepAwake_desc": {
-    "message": "Hält das System 30 Sekunden wach und schaltet danach ab (der Schalter meldet seinen Zustand selbst) – gut zum Debuggen oder für kurze Fokusphasen"
   },
   "actionName_mute_other_tabs": {
     "message": "Andere Tabs stummschalten"

@@ -19,7 +19,7 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 - [Triggers](#-triggers)
 - [Actions](#-actions)
 - [Flow control & variables](#-flow-control--variables)
-- [Curated Template Library (31 Presets)](#-curated-template-library-31-presets)
+- [Curated Template Library (36 Presets)](#-curated-template-library-36-presets)
 - [On-Device AI Requirements](#-on-device-ai-requirements)
 - [Permissions & privacy](#-permissions--privacy)
 - [Installation](#-installation)
@@ -46,7 +46,7 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 - **Seven ways to trigger** a chain: hotkey, customizable toolbar icon click (open side panel / run default chain / open settings), side panel companion, right-click context menu, address bar (omnibox `hc`), scheduled timer & countdown, and URL & SPA auto-run
 - **Dedicated Side Panel companion**: browse any webpage while triggering, inspecting, and monitoring chains with live AI dependency badges side-by-side, plus a curated template showcase with instant test-run and one-click add
 - **Site permissions & content controls**: toggle per-site JavaScript, images, and popups on the fly; wait for page navigation and single-page app (SPA) loading completion
-- **Modern template gallery**: 31 categorized ready-to-run presets (AI knowledge card, workstation launch, dev reset pipeline, pure reader, focus sandbox, tab cleanup, …), with zero-configuration instant test-running, including two that ship as a chain *pair* to show off pipeline orchestration and conditional branching
+- **Modern template gallery**: 36 categorized ready-to-run presets (AI knowledge card, workstation launch, dev reset pipeline, pure reader, focus sandbox, boss key, tab cleanup, …), with zero-configuration instant test-running, including two that ship as a chain *pair* to show off pipeline orchestration and conditional branching
 - **Visual editor**: build chains with grouped action pickers, per-step delays (ms), drag-and-drop ordering, and visual timeline previews — it saves as you type and says so in the header, and the destructive steps come back with an undo
 - **Follows your system theme**: the settings page and the side panel go dark with the OS, no setting to hunt for
 - **Backup & share**: export/import the whole config as JSON, or share a single chain as its own file
@@ -106,13 +106,12 @@ A chain is not just a linear list — it is a versatile automation pipeline:
 - **Sub-chain Execution** — `Run another chain` invokes modular chains as steps, guarded by recursion depth and circular loop protection
 - **Visual Feedback** — the toolbar badge shows live step progress (`3/5`) while a chain runs, hovering it names the action being executed, and an in-page HUD shows which action is running right now plus how far along the chain is; the HUD carries a **Stop** button so a long chain can be ended from the page. Errors surface a warning badge and a system notification
 
-## 📚 Curated Template Library (31 Presets)
+## 📚 Curated Template Library (36 Presets)
 
-Hotkey Chain includes 31 pre-configured, production-ready workflow templates across 6 major productivity categories, all capable of instant test-running without prior setup. Two of them ship as a **pair of chains** to demonstrate pipeline orchestration.
+Hotkey Chain includes 36 pre-configured, production-ready workflow templates across 6 major productivity categories, all capable of instant test-running without prior setup. Two of them ship as a **pair of chains** to demonstrate pipeline orchestration.
 
 ### 🤖 1. AI Intelligence & Assistance
-- **AI Smart Page Summarizer**: extracts core page summaries locally via on-device AI and shows them in the side panel
-- **AI Selection Deep Dive**: select any passage and have on-device AI explain it, with the notes kept in the side panel
+- **AI Selection Deep Dive**: select any passage and have on-device AI explain it and copy the explanation to your clipboard
 - **AI Translate & Read Aloud**: translates the selection into the target language and reads it out with system TTS
 - **AI Knowledge Card Clipper**: distils the key takeaways and formats them into a Markdown note card with source and date
 - **Long-form Summary & Read-Aloud Pipeline**: summarizes the page, then *auto-advances to a second chain* that speaks the summary — the pipeline (`nextChainKey`) example
@@ -120,34 +119,43 @@ Hotkey Chain includes 31 pre-configured, production-ready workflow templates acr
 ### 📑 2. Tab & Window Management
 - **Tab Cleanup**: deduplicates tabs, sorts them by URL, and groups them by domain
 - **Reclaim Memory & Organize Tabs**: also hibernates inactive tabs to free RAM, then collapses the groups
+- **Keep Only Audible Tab**: mutes every tab except audio sources and jumps to the active stream
 - **Close Other Tabs (confirm first)**: asks for confirmation before closing every other tab
+- **Research Archive & Clean**: deduplicates tabs, bookmarks the full window to a folder, asks to confirm, and closes other tabs
+- **Export All Tabs as Markdown**: deduplicates and copies every open tab in the window as a Markdown list
 
 ### 📖 3. Deep Reading & Efficiency
 - **Pure Distraction-Free Reader**: blocks popups, disables images, and switches to dark mode
-- **Read Aloud**: reads the highlighted passage aloud with the native speech engine
 - **Play Video & Fullscreen**: makes sure the page video is playing, then goes fullscreen
+- **Bilingual Side-by-Side Reader**: duplicates the tab into a new window and triggers page translation
+- **Course / Video 1.5x Speed**: plays video, speeds up to 1.5x, and toggles dark mode
+- **Clean Export PDF**: resets zoom, scrolls to top, and opens print / save-as-PDF
+- **Minimalist Reader (CSS Injection)**: hides sidebars/footers for distraction-free reading; run again to restore
 
 ### 🛠️ 4. Frontend & Developer Tools
 - **Frontend Dev Fast Reset Pipeline**: clears this site's storage, purges the browser cache, and hard-reloads
 - **In-Place Webpage Editor**: enables `designMode` so you can edit the page copy and layout like a document
 - **Extract Page Links & Images**: extracts every image URL *and* every hyperlink, then copies both as one structured list
 - **Extract Links After Full Load**: reloads and waits for loading to truly finish (good for SPAs) before extracting
+- **Page Watch & Voice Alert**: reloads, extracts a target CSS selector, checks keywords, and speaks an alert if matched
 
 ### 🛡️ 5. Privacy & Anti-Tracking
 - **Privacy Quick Wipe**: asks for confirmation, then clears **all** cookies and the **entire** download history — every site, not just the current one
-- **Script & Popup Shield**: turns off JavaScript execution for the current site and blocks its popups
+- **Script & Popup Shield**: turns off JavaScript execution and blocks popups for the current site, then reloads
 - **Incognito Handoff & History Purge**: hands the current page off to an incognito window, closes the tab, and wipes its URL from history
 
 ### ⚡ 6. Automation & Workflows
-- **Workstation Launch Pipeline**: opens your most-visited work sites, cleans duplicates, and organizes them into groups
-- **Copy as Markdown Link**: formats the page title and URL into a Markdown link on the clipboard
+- **Workstation Launch Pipeline**: opens your most-visited work sites, cleans duplicates, and groups them by domain
 - **Snapshot & Save**: captures the visible area and bookmarks the page
-- **Wrap-up Mode**: bookmarks the page, mutes all audio, and minimizes the window
-- **Side Panel Companion**: opens the side panel workspace alongside the page
+- **Wrap-up Mode**: bookmarks every tab in the window, mutes all audio, and minimizes the window
+- **Meeting Mute Panic (Boss Key)**: instantly mutes all tabs in the window and minimizes it
 - **Focus Mode**: mutes every tab, switches to dark mode, and enters fullscreen
-- **Isolated Focus Workspace Sandbox**: moves the tab into its own maximized window and hibernates the rest
-- **AI Extraction & Summarize Workflow**: extracts the links, summarizes them with on-device AI, and copies a Markdown digest
-- **Read Later & Archiving Pipeline**: saves the page as clean Markdown and bookmarks it
+- **Isolated Focus Workspace Sandbox**: hibernates background tabs first, then moves the active tab into its own maximized window
+- **AI Extraction & Summarize Workflow**: summarizes the page with on-device AI, extracts all links, and copies both into a Markdown digest
+- **Read Later & Archiving Pipeline**: saves the page as clean Markdown, adds it to Reading List, and bookmarks it
+- **Two-Way Note Clipper**: formats your selection with title, URL, and date to clipboard and adds the page to Reading List
+- **Prompted Multi-Site Search**: asks for a keyword via dialog and opens parallel Google and GitHub searches
+- **Archive Page & Open Downloads**: saves the page as a single `.mhtml` file and reveals the Downloads folder
 - **Search the Selection (conditional)**: checks whether anything is selected; if not, a *second chain* tells you to select text — the branch (`elseChainKey`) example
 
 ## 🧠 On-Device AI Requirements
@@ -157,7 +165,7 @@ Hotkey Chain uses Google Chrome's built-in on-device AI (`LanguageModel` / Promp
 - **Zero Cloud Data Transfer**: all prompts, selections, and page text are computed purely on your local hardware (NPU/GPU/CPU). After the one-time model download, no network request is made
 - **No API Key, No Flags**: no subscription, no token, and nothing to enable in `chrome://flags` — the API ships with Chrome
 - **Flexible Tuning**: configure target language (Auto-detect, English, Chinese, Japanese, etc.) and summarization/explanation styles (concise, detailed, casual, formal, etc.)
-- **Visual AI Badges**: options cards and the side panel companion prominently display a **"Needs Chrome's built-in AI"** badge, and 22 of the 28 templates never touch AI at all
+- **Visual AI Badges**: options cards and the side panel companion prominently display a **"Needs Chrome's built-in AI"** badge, and 31 of the 36 templates never touch AI at all
 - **Hardware Requirements**: desktop Chrome only — Windows 10/11, macOS 13+, Linux, or Chromebook Plus (not Android/iOS); about 22 GB free on the profile drive; either over 4 GB VRAM, or 16 GB RAM with 4+ cores. The model downloads on first use — watch progress at `chrome://on-device-internals`
 - **Honest Failure**: if the API is missing, the model is still downloading, or the hardware is unsupported, the action says which of those it is and stops the chain there — rather than failing silently and letting later steps build a card out of stale output
 - **Check It Yourself**: the CPU icon in the options toolbar probes every context that could host the model — the extension page, the service worker, and both page worlds — and reports exactly what Chrome said in each, so you can confirm whether AI works on your machine rather than guessing
@@ -219,7 +227,7 @@ Working on the extension — tests, packaging, releasing, brand assets — is in
 
 - **18 languages**: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, Italiano, العربية, हिन्दी, Bahasa Indonesia, Türkçe, Tiếng Việt, ไทย, Polski — default follows the browser
 - The options page has a language selector that overrides the entire extension — background, menus, notifications, and commands; right-to-left layout is applied automatically for Arabic
-- Locale files live in `extension/_locales/<code>/messages.json` (e.g. `en`, `zh_CN`, `ja`, `ar`), 647+ keys each — `npm test` fails if any locale drifts out of sync
+- Locale files live in `extension/_locales/<code>/messages.json` (e.g. `en`, `zh_CN`, `ja`, `ar`), 637+ keys each — `npm test` fails if any locale drifts out of sync
 - Chrome's i18n has no plural rules, so counts that vary use a pair of keys (`actions_count_one` / `actions_count`); languages without a plural distinction simply repeat the same string
 
 ## About the 365 Open Source Plan

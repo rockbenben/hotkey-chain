@@ -44,9 +44,6 @@
   "tmpl_snapshot": {
     "message": "Chụp & lưu"
   },
-  "tmpl_readAloud": {
-    "message": "Đọc to"
-  },
   "tmpl_wrapUp": {
     "message": "Chế độ thu dọn"
   },
@@ -1169,9 +1166,6 @@
   "tmpl_gallery_empty_reset": {
     "message": "Đặt lại tìm kiếm"
   },
-  "tmpl_aiSummarize": {
-    "message": "Tóm tắt trang thông minh bằng AI"
-  },
   "tmpl_aiExplain": {
     "message": "Giải thích văn bản đã chọn bằng AI"
   },
@@ -1193,12 +1187,6 @@
   "tmpl_privacyWipe": {
     "message": "Xóa nhanh dữ liệu riêng tư"
   },
-  "tmpl_copyMarkdown": {
-    "message": "Sao chép dưới dạng liên kết Markdown"
-  },
-  "tmpl_sidePanelCompanion": {
-    "message": "Trợ lý bảng điều khiển bên"
-  },
   "tmpl_focusMode_desc": {
     "message": "Tắt tiếng tất cả các thẻ, chuyển sang chế độ tối và mở toàn màn hình"
   },
@@ -1208,11 +1196,8 @@
   "tmpl_safeCloseOthers_desc": {
     "message": "Hiển thị hộp thoại xác nhận trước khi đóng các thẻ khác để tránh mất dữ liệu"
   },
-  "tmpl_aiSummarize_desc": {
-    "message": "Trích xuất tóm tắt trang web bằng AI Gemini Nano trên máy và hiển thị trong bảng điều khiển bên"
-  },
   "tmpl_aiExplain_desc": {
-    "message": "Chọn văn bản để nhận giải thích tức thì từ AI và lưu vào bảng điều khiển bên"
+    "message": "Chọn đoạn văn bản để AI trên thiết bị giải thích chi tiết và tự động sao chép vào khay nhớ tạm"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Dịch văn bản đã chọn bằng AI và đọc to bằng công cụ giọng nói"
@@ -1229,23 +1214,14 @@
   "tmpl_cinemaMode_desc": {
     "message": "Đảm bảo video trên trang đang phát, rồi chuyển sang toàn màn hình để xem không bị gián đoạn"
   },
-  "tmpl_readAloud_desc": {
-    "message": "Sử dụng công cụ tổng hợp giọng nói có sẵn của trình duyệt để đọc văn bản được chọn"
-  },
   "tmpl_privacyWipe_desc": {
     "message": "Yêu cầu xác nhận, rồi xóa TOÀN BỘ cookie và TOÀN BỘ lịch sử tải xuống — của mọi trang, không chỉ trang hiện tại"
-  },
-  "tmpl_copyMarkdown_desc": {
-    "message": "Định dạng tiêu đề và URL trang thành cú pháp Markdown và sao chép vào khay nhớ tạm"
   },
   "tmpl_snapshot_desc": {
     "message": "Chụp ảnh màn hình khu vực hiển thị và lưu trang vào dấu trang"
   },
   "tmpl_wrapUp_desc": {
-    "message": "Lưu dấu trang, tắt toàn bộ âm thanh và thu nhỏ cửa sổ khi kết thúc công việc"
-  },
-  "tmpl_sidePanelCompanion_desc": {
-    "message": "Mở bảng điều khiển bên của Hotkey Chain để chạy các chuỗi ngay cạnh trang của bạn"
+    "message": "Đánh dấu tất cả thẻ trong cửa sổ hiện tại, tắt toàn bộ âm thanh và thu nhỏ cửa sổ khi tan làm"
   },
   "tmpl_privacyWipe_ask": {
     "message": "Thao tác này xóa cookie và lịch sử tải xuống của TẤT CẢ các trang, không chỉ trang này. Tiếp tục?"
@@ -1669,12 +1645,6 @@
   },
   "tmpl_archivePageAndReveal_desc": {
     "message": "Lưu toàn bộ trang thành một tệp .mhtml rồi mở thư mục tải về"
-  },
-  "tmpl_focusKeepAwake": {
-    "message": "Tập trung 30 giây, chống ngủ"
-  },
-  "tmpl_focusKeepAwake_desc": {
-    "message": "Giữ màn hình sáng 30 giây, rồi tắt kèm thông báo (bản thao tác tự báo trạng thái); hợp để gỡ lỗi hoặc tập trung ngắn"
   },
   "actionName_mute_other_tabs": {
     "message": "Tắt tiếng các thẻ khác"

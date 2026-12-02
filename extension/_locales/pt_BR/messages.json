@@ -44,9 +44,6 @@
   "tmpl_snapshot": {
     "message": "Capturar e salvar"
   },
-  "tmpl_readAloud": {
-    "message": "Ler em voz alta"
-  },
   "tmpl_wrapUp": {
     "message": "Modo de encerramento"
   },
@@ -1169,9 +1166,6 @@
   "tmpl_gallery_empty_reset": {
     "message": "Redefinir pesquisa"
   },
-  "tmpl_aiSummarize": {
-    "message": "Resumo inteligente de página com IA"
-  },
   "tmpl_aiExplain": {
     "message": "Explicação aprofundada de seleção com IA"
   },
@@ -1193,12 +1187,6 @@
   "tmpl_privacyWipe": {
     "message": "Limpeza rápida de privacidade"
   },
-  "tmpl_copyMarkdown": {
-    "message": "Copiar como link Markdown"
-  },
-  "tmpl_sidePanelCompanion": {
-    "message": "Assistente de painel lateral"
-  },
   "tmpl_focusMode_desc": {
     "message": "Silencie todas as guias, mude para o modo escuro e entre em tela cheia"
   },
@@ -1208,11 +1196,8 @@
   "tmpl_safeCloseOthers_desc": {
     "message": "Exibe uma confirmação antes de fechar todas as outras guias"
   },
-  "tmpl_aiSummarize_desc": {
-    "message": "Extraia o resumo da página com a IA local Gemini Nano e visualize no painel lateral"
-  },
   "tmpl_aiExplain_desc": {
-    "message": "Selecione qualquer texto para obter explicações instantâneas de IA no painel lateral"
+    "message": "Selecione qualquer trecho para obter uma explicação da IA local copiada para a área de transferência"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Traduza o texto selecionado com IA e ouça a leitura em voz alta"
@@ -1229,23 +1214,14 @@
   "tmpl_cinemaMode_desc": {
     "message": "Garante que o vídeo da página esteja reproduzindo e passa para tela cheia para assistir sem interrupções"
   },
-  "tmpl_readAloud_desc": {
-    "message": "Use o sintetizador de voz nativo do navegador para ler o texto selecionado"
-  },
   "tmpl_privacyWipe_desc": {
     "message": "Pede confirmação e então apaga TODOS os cookies e TODO o histórico de downloads — de todos os sites, não só o atual"
-  },
-  "tmpl_copyMarkdown_desc": {
-    "message": "Formate o título e a URL da página em Markdown e copie para a área de transferência"
   },
   "tmpl_snapshot_desc": {
     "message": "Capture a área visível da página e adicione aos favoritos"
   },
   "tmpl_wrapUp_desc": {
-    "message": "Salve nos favoritos, silencie o áudio e minimize a janela ao encerrar"
-  },
-  "tmpl_sidePanelCompanion_desc": {
-    "message": "Abra o painel lateral do Hotkey Chain para executar cadeias ao lado da página"
+    "message": "Salve todas as guias da janela nos favoritos, silencie todo o áudio e minimize a janela ao encerrar o expediente"
   },
   "tmpl_privacyWipe_ask": {
     "message": "Isso apaga cookies e histórico de downloads de TODOS os sites, não apenas deste. Continuar?"
@@ -1669,12 +1645,6 @@
   },
   "tmpl_archivePageAndReveal_desc": {
     "message": "Salva a página inteira em um único arquivo .mhtml e abre a pasta de downloads"
-  },
-  "tmpl_focusKeepAwake": {
-    "message": "Foco de 30 s sem suspender"
-  },
-  "tmpl_focusKeepAwake_desc": {
-    "message": "Mantém o sistema acordado por 30 s e desliga ao final (a própria alternância avisa); bom para depurar ou focar por um instante"
   },
   "actionName_mute_other_tabs": {
     "message": "Silenciar outras abas"

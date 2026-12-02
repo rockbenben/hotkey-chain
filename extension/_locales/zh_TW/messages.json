@@ -44,9 +44,6 @@
   "tmpl_snapshot": {
     "message": "擷取並儲存"
   },
-  "tmpl_readAloud": {
-    "message": "朗讀"
-  },
   "tmpl_wrapUp": {
     "message": "收尾模式"
   },
@@ -1169,9 +1166,6 @@
   "tmpl_gallery_empty_reset": {
     "message": "重設搜尋"
   },
-  "tmpl_aiSummarize": {
-    "message": "AI 智慧頁面速讀"
-  },
   "tmpl_aiExplain": {
     "message": "AI 選字深度解析"
   },
@@ -1193,12 +1187,6 @@
   "tmpl_privacyWipe": {
     "message": "隱私資料快速抹除"
   },
-  "tmpl_copyMarkdown": {
-    "message": "Markdown 引用連結複製"
-  },
-  "tmpl_sidePanelCompanion": {
-    "message": "側邊欄效率助手"
-  },
   "tmpl_focusMode_desc": {
     "message": "一鍵將所有分頁設為靜音、切換深色保護眼睛並進入全螢幕專注"
   },
@@ -1208,11 +1196,8 @@
   "tmpl_safeCloseOthers_desc": {
     "message": "彈出安全二次確認，防止誤觸關閉其他所有分頁造成資料遺失"
   },
-  "tmpl_aiSummarize_desc": {
-    "message": "使用裝置端 Gemini Nano AI 擷取網頁核心摘要，並在側邊欄中整理呈現"
-  },
   "tmpl_aiExplain_desc": {
-    "message": "選取網頁段落，呼叫裝置端 AI 進行逐段答疑解析並在側邊欄記錄"
+    "message": "選取網頁段落，呼叫端側 AI 進行深度答疑解析並自動複製到剪貼簿"
   },
   "tmpl_aiTranslate_desc": {
     "message": "透過裝置端 AI 將劃選文字翻譯為目標語言，並調用系統語音引擎朗讀"
@@ -1229,23 +1214,14 @@
   "tmpl_cinemaMode_desc": {
     "message": "確保頁面影片處於播放狀態，再切換到全螢幕獲得無干擾的觀影體驗"
   },
-  "tmpl_readAloud_desc": {
-    "message": "調用瀏覽器原生語音合成引擎朗讀目前反白選取的文章段落"
-  },
   "tmpl_privacyWipe_desc": {
     "message": "經彈窗確認後，清除全部網站的 Cookie 與完整下載記錄 —— 不限於目前網站"
-  },
-  "tmpl_copyMarkdown_desc": {
-    "message": "快速擷取目前網頁標題與網址，按 Markdown 標準格式複製到剪貼簿"
   },
   "tmpl_snapshot_desc": {
     "message": "擷取可見區域影像，同時將頁面新增至書籤列備忘"
   },
   "tmpl_wrapUp_desc": {
-    "message": "儲存書籤防遺失，將所有聲音設為靜音並最小化視窗準備下班"
-  },
-  "tmpl_sidePanelCompanion_desc": {
-    "message": "一鍵開啟 Hotkey Chain 側邊欄助手，隨時執行快捷鏈與管理設定"
+    "message": "將目前視窗所有標籤頁儲存為書籤防遺失，靜音所有聲音並最小化視窗準備下班"
   },
   "tmpl_privacyWipe_ask": {
     "message": "這會清除【全部網站】的 Cookie 與下載記錄，不只是目前網站。確定繼續嗎？"
@@ -1669,12 +1645,6 @@
   },
   "tmpl_archivePageAndReveal_desc": {
     "message": "把目前頁面連同圖片樣式打包成一個 .mhtml 單一檔案封存，並立刻開啟下載目錄"
-  },
-  "tmpl_focusKeepAwake": {
-    "message": "專注 30 秒防休眠"
-  },
-  "tmpl_focusKeepAwake_desc": {
-    "message": "開啟防休眠並計時 30 秒，到點自動關閉防休眠（開關動作自帶通知）；適合除錯或短暫專注"
   },
   "actionName_mute_other_tabs": {
     "message": "靜音其他分頁"

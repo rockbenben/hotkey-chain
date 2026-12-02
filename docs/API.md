@@ -382,12 +382,11 @@
 
 ## 🧰 动作链模板库
 
-选项页「从模板新建」与侧边栏「精选模板」提供 41 个开箱即用的现代化自动化动作链，支持按分类筛选（AI 智能、标签与内存、阅读与视听、网页与开发、隐私与清理、日常工作流）与关键词即时检索。所有模板均支持免添加一键「试跑」，并可通过地址栏（omnibox `hc`）直接搜寻执行。其中两款以双链成对下发，用来演示流水线编排（`nextChainKey`）与条件分支（`elseChainKey`）：
+选项页「从模板新建」与侧边栏「精选模板」提供 36 个开箱即用的现代化自动化动作链，支持按分类筛选（AI 智能、标签与内存、阅读与视听、网页与开发、隐私与清理、日常工作流）与关键词即时检索。所有模板均支持免添加一键「试跑」，并可通过地址栏（omnibox `hc`）直接搜寻执行。其中两款以双链成对下发，用来演示流水线编排（`nextChainKey`）与条件分支（`elseChainKey`）：
 
 | 模板 | 分类 | 动作序列 | 说明 |
 | --- | --- | --- | --- |
-| **AI 智能页面速读** | AI 智能 | `ai_summarize` → `open_side_panel` | 端侧 AI 提取核心摘要并开启侧边栏 |
-| **AI 划词深度解析** | AI 智能 | `ai_explain` → `open_side_panel` | 划选文本端侧 AI 解析并在侧边栏记录 |
+| **AI 划词深度解析** | AI 智能 | `ai_explain` | 划选文本端侧 AI 解析并自动写入剪贴板 |
 | **AI 选区翻译与朗读** | AI 智能 | `ai_translate` → `speak_selection`（`preferOutput`） | 端侧 AI 选区翻译并调用系统语音引擎朗读 |
 | **AI 知识卡片速记** | AI 智能 | `ai_summarize`（`noCopy`） → `copy_text`（多行格式化模板） | 端侧 AI 提炼要点 ➔ Markdown 引用卡片写入剪贴板；摘要不重复抢剪贴板 |
 | **长文提炼与朗读流水线** | AI 智能 | `ai_summarize`（`noCopy`） → `copy_text`（多行格式化模板） ⇢ 伴侣链 `speak_selection`（`preferOutput`） | 端侧 AI 提炼摘要 ➔ 自动流转到第二条链朗读（`nextChainKey` + `passOutput` 流水线示例） |
@@ -396,7 +395,6 @@
 | **只保留正在发声** | 标签与内存 | `mute_other_tabs` → `goto_audible_tab` | 静音其它标签，让背景音乐独占输出并自动切到该标签 |
 | **关闭其他标签页（先确认）** | 标签与内存 | `confirm` → `close_other_tabs` | 弹窗二次确认，防止误触关闭其他所有标签页 |
 | **视频播放与全屏** | 阅读与视听 | `media_play` → `toggle_fullscreen` | 确保视频处于播放状态（只播放不切换）➔ 切入全屏 |
-| **朗读选中内容** | 阅读与视听 | `speak_selection` | 调用浏览器原生语音合成引擎朗读高亮选中文本 |
 | **纯净无扰阅读** | 阅读与视听 | `toggle_site_popups` → `toggle_site_images` → `toggle_dark_mode` | 拦截弹窗并屏蔽图片，切换深色纯文本阅读 |
 | **网页原地自由编辑** | 网页与开发 | `toggle_design_mode` | 开启页面 DesignMode，支持像 Word 一样任意修改网页排版与文字 |
 | **页面链接与图片提取** | 网页与开发 | `extract_all_images`（`noCopy`、`outputVar: images`） → `extract_all_links`（`noCopy`、`outputVar: links`） → `copy_text`（多行格式化模板） | 两份清单各存一个变量 ➔ 合并成一份写入剪贴板（避免后者覆盖前者） |
@@ -404,19 +402,16 @@
 | **加载完成后提取链接** | 网页与开发 | `reload_page` → `wait_for_navigation` → `extract_all_links` | 刷新并等待加载真正完成（适合 SPA）➔ 提取全部外链 |
 | **隐私数据极速抹除** | 隐私与清理 | `confirm` → `clear_cookies` → `clear_downloads_history` | 确认后清除**全部站点**的 Cookie 与**完整**下载记录（非仅当前站点） |
 | **无痕隐身交接与痕迹抹除** | 隐私与清理 | `open_incognito_window`（`openCurrentUrl`） → `delete_url_from_history` → `close_tab` | 把当前网页交给无痕窗口续接 ➔ 关闭原标签并抹除历史足迹 |
-| **极客脚本与弹窗防护** | 隐私与清理 | `toggle_site_javascript` → `reload_page` | 一键关闭当前站点的 JavaScript 并刷新页面 |
+| **极客脚本与弹窗防护** | 隐私与清理 | `toggle_site_javascript` → `toggle_site_popups` → `reload_page` | 一键关闭当前站点的 JavaScript 并拦截弹窗 ➔ 重新加载页面 |
 | **专注模式** | 日常工作流 | `mute_all_tabs` → `toggle_dark_mode` → `toggle_fullscreen` | 静音所有标签、切换深色并全屏专注 |
-| **Markdown 引用链接复制** | 日常工作流 | `copy_text`（`[{title}]({url})`） | 快速生成标准 Markdown 链接 |
 | **截图存档** | 日常工作流 | `capture_screenshot` → `bookmark_page` | 截取可见区域图像并加书签 |
-| **收工模式** | 日常工作流 | `bookmark_page` → `mute_all_tabs` → `minimize_window` | 加书签、静音并最小化窗口 |
-| **侧边栏效率助手** | 日常工作流 | `open_side_panel` | 呼出侧边栏伴侣随时管理和运行动作链 |
-| **AI 提取与总结工作流** | 日常工作流 | `extract_all_links` → `ai_summarize`（`noCopy`） → `copy_text`（多行格式化模板） | 链接提取 ➔ 端侧 AI 总结 ➔ Markdown 格式化写入剪贴板 |
-| **稍后读与正文归档流水线** | 日常工作流 | `copy_as_markdown` → `read_later` → `bookmark_page` | 网页提取 Markdown ➔ 加入书签备忘 |
-| **独占任务专注沙盒** | 日常工作流 | `move_tab_to_new_window` → `maximize_window` → `discard_other_tabs` | 标签页移入独立窗口并最大化 ➔ 后台标签冻结释放内存 |
-| **常访工作台启航流水线** | 日常工作流 | `open_top_sites` → `close_duplicate_tabs` → `open_side_panel` | 打开常访网站 ➔ 清理重复标签 ➔ 唤出侧边栏伴侣 |
+| **收工模式** | 日常工作流 | `bookmark_all_tabs` → `mute_all_tabs` → `minimize_window` | 整窗标签存书签、静音全部标签并最小化窗口 |
+| **AI 提取与总结工作流** | 日常工作流 | `ai_summarize`（`noCopy`、`outputVar: summary`） → `extract_all_links`（`noCopy`、`outputVar: links`） → `copy_text`（多行格式化模板） | 端侧 AI 总结正文 ➔ 提取页面链接 ➔ 合并写入 Markdown 剪贴板 |
+| **稍后读与正文归档流水线** | 日常工作流 | `copy_as_markdown` → `read_later` → `bookmark_page` | 网页提取 Markdown ➔ 加入阅读清单与书签备忘 |
+| **独占任务专注沙盒** | 日常工作流 | `discard_other_tabs` → `move_tab_to_new_window` → `maximize_window` | 先冻结原窗口其余标签释放内存 ➔ 当前标签移入新窗口并最大化 |
+| **常访工作台启航流水线** | 日常工作流 | `open_top_sites` → `close_duplicate_tabs` → `group_tabs_by_domain` | 打开常访网站 ➔ 清理重复标签 ➔ 按域名自动分组 |
 | **划词即搜（条件分支）** | 日常工作流 | `if_has_selection`（`elseChainKey`） → `search_selection`（`preferOutput`） ⇢ 伴侣链 `show_notification` | 有选中就搜索；没有则由第二条链提示先划词（条件分支示例） |
 | **整页存档并打开下载目录** | 日常工作流 | `save_page_mhtml` → `show_downloads_folder` | 整页打包成单个 .mhtml 存档 ➔ 立刻打开下载目录 |
-| **专注 30 秒防休眠** | 日常工作流 | `toggle_keep_awake` → `wait`（30s） → `toggle_keep_awake` | 计时期间防休眠，到点自动关闭（开关动作自带通知） |
 | **开会静音救急（老板键）** | 日常工作流 | `mute_all_tabs` → `minimize_window` | 静音当前窗口全部标签并最小化窗口 |
 | **外文页面对照阅读** | 阅读与视听 | `duplicate_tab_to_new_window` → `wait_for_navigation` → `translate_page` | 新窗口复制标签并打开翻译对照阅读 |
 | **双链笔记摘录卡片** | 日常工作流 | `copy_text` → `read_later` | 划选段落与来源排版写入剪贴板并加入阅读清单 |

@@ -44,9 +44,6 @@
   "tmpl_snapshot": {
     "message": "截图存档"
   },
-  "tmpl_readAloud": {
-    "message": "朗读选中内容"
-  },
   "tmpl_wrapUp": {
     "message": "收工模式"
   },
@@ -1169,9 +1166,6 @@
   "tmpl_gallery_empty_reset": {
     "message": "重置搜索"
   },
-  "tmpl_aiSummarize": {
-    "message": "AI 智能页面速读"
-  },
   "tmpl_aiExplain": {
     "message": "AI 划词深度解析"
   },
@@ -1193,12 +1187,6 @@
   "tmpl_privacyWipe": {
     "message": "隐私数据极速抹除"
   },
-  "tmpl_copyMarkdown": {
-    "message": "Markdown 引用链接复制"
-  },
-  "tmpl_sidePanelCompanion": {
-    "message": "侧边栏效率助手"
-  },
   "tmpl_focusMode_desc": {
     "message": "一键静音所有标签页、切换深色保护眼睛并进入全屏专注"
   },
@@ -1208,11 +1196,8 @@
   "tmpl_safeCloseOthers_desc": {
     "message": "弹窗安全二次确认，防止误触关闭其他所有标签页造成数据丢失"
   },
-  "tmpl_aiSummarize_desc": {
-    "message": "使用端侧 Gemini Nano AI 提取网页核心摘要，并在侧边栏中整理展示"
-  },
   "tmpl_aiExplain_desc": {
-    "message": "选中网页段落，呼叫端侧 AI 进行逐段答疑解析并在侧边栏记录"
+    "message": "选中网页段落，呼叫端侧 AI 进行深度答疑解析并自动复制到剪贴板"
   },
   "tmpl_aiTranslate_desc": {
     "message": "通过端侧 AI 将划选文本翻译为目标语言，并调用系统语音引擎朗读"
@@ -1229,23 +1214,14 @@
   "tmpl_cinemaMode_desc": {
     "message": "确保页面视频处于播放状态，再切入全屏获得无干扰的观影体验"
   },
-  "tmpl_readAloud_desc": {
-    "message": "调用浏览器原生语音合成引擎朗读当前高亮选中的文章段落"
-  },
   "tmpl_privacyWipe_desc": {
     "message": "经弹窗确认后，清除全部站点的 Cookie 与完整下载记录 —— 不限于当前站点"
-  },
-  "tmpl_copyMarkdown_desc": {
-    "message": "快速提取当前网页标题与网址，按 Markdown 标准格式格式化拷贝到剪贴板"
   },
   "tmpl_snapshot_desc": {
     "message": "截取可见区域图像，同时将页面添加至书签栏备忘"
   },
   "tmpl_wrapUp_desc": {
-    "message": "保存书签防丢失，静音所有声音并最小化窗口准备下班"
-  },
-  "tmpl_sidePanelCompanion_desc": {
-    "message": "一键呼出 Hotkey Chain 侧边栏伴侣，随时执行快捷链与管理配置"
+    "message": "将当前窗口全部标签页保存为书签防丢失，静音所有声音并最小化窗口准备下班"
   },
   "tmpl_privacyWipe_ask": {
     "message": "这会清除【全部站点】的 Cookie 与下载记录，不只是当前站点。确定继续吗？"
@@ -1669,12 +1645,6 @@
   },
   "tmpl_archivePageAndReveal_desc": {
     "message": "把当前页面连同图片样式打包成一个 .mhtml 单文件存档，并立刻打开下载目录"
-  },
-  "tmpl_focusKeepAwake": {
-    "message": "专注 30 秒防休眠"
-  },
-  "tmpl_focusKeepAwake_desc": {
-    "message": "开启防休眠并计时 30 秒，到点自动关闭防休眠（开关动作自带通知）；适合调试或短时专注"
   },
   "actionName_mute_other_tabs": {
     "message": "静音其它标签页"

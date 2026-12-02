@@ -44,9 +44,6 @@
   "tmpl_snapshot": {
     "message": "Anlık görüntü ve kaydet"
   },
-  "tmpl_readAloud": {
-    "message": "Sesli oku"
-  },
   "tmpl_wrapUp": {
     "message": "Toparlama modu"
   },
@@ -1169,9 +1166,6 @@
   "tmpl_gallery_empty_reset": {
     "message": "Aramayı Sıfırla"
   },
-  "tmpl_aiSummarize": {
-    "message": "Yapay Zeka Akıllı Sayfa Özeti"
-  },
   "tmpl_aiExplain": {
     "message": "Yapay Zeka ile Seçilen Metni Açıklama"
   },
@@ -1193,12 +1187,6 @@
   "tmpl_privacyWipe": {
     "message": "Gizlilik Hızlı Temizleme"
   },
-  "tmpl_copyMarkdown": {
-    "message": "Markdown Bağlantısı Olarak Kopyala"
-  },
-  "tmpl_sidePanelCompanion": {
-    "message": "Yan Panel Yardımcısı"
-  },
   "tmpl_focusMode_desc": {
     "message": "Tüm sekmeleri sessize alın, koyu moda geçin ve tam ekran odaklanmaya başlayın"
   },
@@ -1208,11 +1196,8 @@
   "tmpl_safeCloseOthers_desc": {
     "message": "Veri kaybını önlemek için diğer sekmeleri kapatmadan önce onay penceresi gösterin"
   },
-  "tmpl_aiSummarize_desc": {
-    "message": "Cihaz içi Gemini Nano Yapay Zekası ile sayfa özetini çıkarın ve yan panelde görüntüleyin"
-  },
   "tmpl_aiExplain_desc": {
-    "message": "Metni seçin, anında yapay zeka açıklaması alın ve yan panele kaydedin"
+    "message": "Herhangi bir metni seçin; cihaz içi yapay zeka ile açıklansın ve otomatik olarak panoya kopyalansın"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Seçilen metni yapay zeka ile çevirin ve sesli okuma motoruyla dinleyin"
@@ -1229,23 +1214,14 @@
   "tmpl_cinemaMode_desc": {
     "message": "Sayfadaki videonun oynatıldığından emin olur, ardından kesintisiz izlemek için tam ekrana geçer"
   },
-  "tmpl_readAloud_desc": {
-    "message": "Vurgulanan metni sesli okumak için tarayıcının yerel konuşma sentezleyicisini kullanın"
-  },
   "tmpl_privacyWipe_desc": {
     "message": "Onay ister, ardından TÜM çerezleri ve TÜM indirme geçmişini siler — yalnızca geçerli site değil, tüm siteler"
-  },
-  "tmpl_copyMarkdown_desc": {
-    "message": "Mevcut sayfa başlığını ve URL'sini standart Markdown biçiminde panoya kopyalayın"
   },
   "tmpl_snapshot_desc": {
     "message": "Görünür alanın ekran görüntüsünü alın ve sayfayı yer işaretlerine ekleyin"
   },
   "tmpl_wrapUp_desc": {
-    "message": "Yer işaretini kaydedin, sesi kapatın ve günü bitirirken pencereyi simge durumuna küçültün"
-  },
-  "tmpl_sidePanelCompanion_desc": {
-    "message": "Sayfanızın yanında zincirleri çalıştırmak için Hotkey Chain yan panelini açın"
+    "message": "Mevcut penceredeki tüm sekmeleri yer imlerine ekleyin, tüm sesi kapatın ve işi bitirirken pencereyi küçültün"
   },
   "tmpl_privacyWipe_ask": {
     "message": "Bu işlem yalnızca bu sitenin değil, TÜM sitelerin çerezlerini ve indirme geçmişini siler. Devam edilsin mi?"
@@ -1669,12 +1645,6 @@
   },
   "tmpl_archivePageAndReveal_desc": {
     "message": "Sayfayı tek bir .mhtml dosyası olarak kaydeder ve indirme klasörünü açar"
-  },
-  "tmpl_focusKeepAwake": {
-    "message": "30 sn odak, uyku önleme"
-  },
-  "tmpl_focusKeepAwake_desc": {
-    "message": "Ekranı 30 saniye açık tutar, sonra kapatır (anahtar kendi durumunu bildirir); hata ayıklama veya kısa odak için"
   },
   "actionName_mute_other_tabs": {
     "message": "Diğer sekmeleri sessize al"

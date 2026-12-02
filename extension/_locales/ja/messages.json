@@ -44,9 +44,6 @@
   "tmpl_snapshot": {
     "message": "スナップショットと保存"
   },
-  "tmpl_readAloud": {
-    "message": "読み上げ"
-  },
   "tmpl_wrapUp": {
     "message": "作業終了モード"
   },
@@ -1169,9 +1166,6 @@
   "tmpl_gallery_empty_reset": {
     "message": "検索をリセット"
   },
-  "tmpl_aiSummarize": {
-    "message": "AI ページ要約アシスタント"
-  },
   "tmpl_aiExplain": {
     "message": "AI 選択テキスト解説"
   },
@@ -1193,12 +1187,6 @@
   "tmpl_privacyWipe": {
     "message": "プライバシー高速クリーン"
   },
-  "tmpl_copyMarkdown": {
-    "message": "Markdown リンクとしてコピー"
-  },
-  "tmpl_sidePanelCompanion": {
-    "message": "サイドパネルコンパニオン"
-  },
   "tmpl_focusMode_desc": {
     "message": "すべてのタブをミュートし、目に優しいダークモードに切り替えて全画面集中します"
   },
@@ -1208,11 +1196,8 @@
   "tmpl_safeCloseOthers_desc": {
     "message": "他のすべてのタブを閉じる前に確認ダイアログを表示して安全を確保します"
   },
-  "tmpl_aiSummarize_desc": {
-    "message": "オンデバイス Gemini Nano AI でウェブページの要約を抽出し、サイドパネルに表示します"
-  },
   "tmpl_aiExplain_desc": {
-    "message": "選択したテキストをオンデバイス AI が解説し、サイドパネルに知見を保存します"
+    "message": "選択したテキストをオンデバイス AI で解説し、結果をクリップボードに自動コピーします"
   },
   "tmpl_aiTranslate_desc": {
     "message": "選択テキストを AI で翻訳し、ブラウザの音声エンジンで読み上げます"
@@ -1229,23 +1214,14 @@
   "tmpl_cinemaMode_desc": {
     "message": "ページの動画が再生されていることを確認し、全画面に切り替えて邪魔のない視聴を実現します"
   },
-  "tmpl_readAloud_desc": {
-    "message": "ブラウザ標準の音声合成エンジンを使ってハイライトした文章を読み上げます"
-  },
   "tmpl_privacyWipe_desc": {
     "message": "確認後、すべてのサイトの Cookie とダウンロード履歴全体を消去します（現在のサイトだけではありません）"
-  },
-  "tmpl_copyMarkdown_desc": {
-    "message": "現在のページタイトルとURLをMarkdown形式でクリップボードにコピーします"
   },
   "tmpl_snapshot_desc": {
     "message": "表示領域のスクリーンショットを撮影し、同時にブックマークに追加します"
   },
   "tmpl_wrapUp_desc": {
-    "message": "ブックマークで保存し、音声をミュートしてウィンドウを最小化して業務を終了します"
-  },
-  "tmpl_sidePanelCompanion_desc": {
-    "message": "Hotkey Chain サイドパネルを開き、ページの横でチェーンを実行・管理できます"
+    "message": "現在のウィンドウの全タブをブックマークに保存し、全タブをミュートしてウィンドウを最小化します"
   },
   "tmpl_privacyWipe_ask": {
     "message": "これは【すべてのサイト】の Cookie とダウンロード履歴を消去します（現在のサイトだけではありません）。続行しますか？"
@@ -1669,12 +1645,6 @@
   },
   "tmpl_archivePageAndReveal_desc": {
     "message": "ページ全体を .mhtml の単一ファイルとして保存し、ダウンロードフォルダを表示"
-  },
-  "tmpl_focusKeepAwake": {
-    "message": "30 秒集中（スリープ防止）"
-  },
-  "tmpl_focusKeepAwake_desc": {
-    "message": "スリープ防止を 30 秒間オンにし、自動的にオフにします（切り替え自体が通知を出します）。デバッグや短時間の集中に"
   },
   "actionName_mute_other_tabs": {
     "message": "他のタブをミュート"

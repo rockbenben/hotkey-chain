@@ -1646,3 +1646,54 @@ test("编辑器高效增强与运行记录链路完整", () => {
   assert.ok(options.includes("async function duplicateAction("), "options.js 缺少复制步骤函数");
   assert.ok(options.includes("async function pickElementForAction("), "options.js 缺少点选元素函数");
 });
+
+test("options.js 与 shortcuts.js 模板列表、动作序列及关键顺序完全同步", () => {
+  const shortcuts = read("extension/shortcuts.js");
+  const atSrc = objectBlock(background, "ACTION_TYPES").replace("const ACTION_TYPES = ", "") + "};";
+  const tplStart = options.indexOf("const CHAIN_TEMPLATES = [");
+  assert.notEqual(tplStart, -1, "options.js 找不到 CHAIN_TEMPLATES");
+  const tplSrc = options.slice(tplStart, options.indexOf("\n];", tplStart) + 3);
+  const metaStart = shortcuts.indexOf("const CHAIN_TEMPLATES_METAS = [");
+  assert.notEqual(metaStart, -1, "shortcuts.js 找不到 CHAIN_TEMPLATES_METAS");
+  const metaSrc = shortcuts.slice(metaStart, shortcuts.indexOf("\n];", metaStart) + 3);
+
+  const ctx = vm.createContext({ console, t: (k, f) => f || k });
+  new vm.Script(
+    `globalThis.ACTION_TYPES = ${atSrc}\n${tplSrc.replace("const CHAIN_TEMPLATES = ", "globalThis.__TPL = ")}\n${metaSrc.replace("const CHAIN_TEMPLATES_METAS = ", "globalThis.__METAS = ")}`,
+  ).runInContext(ctx);
+
+  const TPL = ctx.__TPL;
+  const METAS = ctx.__METAS;
+  const validActions = new Set(Object.values(ctx.ACTION_TYPES));
+
+  assert.deepEqual(
+    TPL.map((tpl) => tpl.key),
+    METAS.map((m) => m.key),
+    "options.js 与 shortcuts.js 的模板 key 列表或顺序不一致",
+  );
+
+  for (let i = 0; i < TPL.length; i++) {
+    const tpl = TPL[i];
+    const meta = METAS[i];
+    const seqTpl = [...tpl.build(), ...(tpl.companion ? tpl.companion.build() : [])].map((a) => a.type);
+    const seqMeta = [...meta.build(), ...(meta.companion ? meta.companion.build() : [])].map((a) => a.type);
+    assert.deepEqual(seqMeta, seqTpl, `模板 ${tpl.key} 在 shortcuts.js 与 options.js 的动作序列不一致`);
+    assert.equal(meta.actionCount, meta.build().length, `模板 ${meta.key} 的 actionCount 与 build() 长度不一致`);
+    assert.equal(!!tpl.requiresAi, !!meta.requiresAi, `模板 ${tpl.key} 的 requiresAi 标记不一致`);
+    for (const act of seqTpl) {
+      assert.ok(validActions.has(act), `模板 ${tpl.key} 引用了不存在的动作类型: ${act}`);
+    }
+  }
+
+  const cleanWs = TPL.find((x) => x.key === "workflowCleanWorkspace")?.build() || [];
+  const discardIdx = cleanWs.findIndex((a) => a.type === "discard_other_tabs");
+  const moveIdx = cleanWs.findIndex((a) => a.type === "move_tab_to_new_window");
+  assert.ok(discardIdx !== -1 && moveIdx !== -1 && discardIdx < moveIdx, "workflowCleanWorkspace 必须先休眠原窗口其他标签再移入新窗口");
+
+  const aiResearch = TPL.find((x) => x.key === "workflowAiResearch")?.build() || [];
+  const aiIdx = aiResearch.findIndex((a) => a.type === "ai_summarize");
+  const linksIdx = aiResearch.findIndex((a) => a.type === "extract_all_links");
+  assert.ok(aiIdx !== -1 && linksIdx !== -1 && aiIdx < linksIdx, "workflowAiResearch 应先由 AI 总结正文再提取链接");
+  assert.equal(aiResearch[aiIdx]?.noCopy, true, "workflowAiResearch 的 ai_summarize 应设 noCopy: true");
+  assert.equal(aiResearch[linksIdx]?.noCopy, true, "workflowAiResearch 的 extract_all_links 应设 noCopy: true");
+});

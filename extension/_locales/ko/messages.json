@@ -44,9 +44,6 @@
   "tmpl_snapshot": {
     "message": "스냅샷 및 저장"
   },
-  "tmpl_readAloud": {
-    "message": "소리 내어 읽기"
-  },
   "tmpl_wrapUp": {
     "message": "마무리 모드"
   },
@@ -1169,9 +1166,6 @@
   "tmpl_gallery_empty_reset": {
     "message": "검색 초기화"
   },
-  "tmpl_aiSummarize": {
-    "message": "AI 스마트 페이지 요약"
-  },
   "tmpl_aiExplain": {
     "message": "AI 선택 텍스트 심층 설명"
   },
@@ -1193,12 +1187,6 @@
   "tmpl_privacyWipe": {
     "message": "개인정보 빠른 삭제"
   },
-  "tmpl_copyMarkdown": {
-    "message": "Markdown 링크로 복사"
-  },
-  "tmpl_sidePanelCompanion": {
-    "message": "사이드 패널 동반자"
-  },
   "tmpl_focusMode_desc": {
     "message": "모든 탭을 음소거하고 눈이 편안한 다크 모드로 전환하여 전체 화면 몰입을 시작합니다"
   },
@@ -1208,11 +1196,8 @@
   "tmpl_safeCloseOthers_desc": {
     "message": "다른 모든 탭을 닫기 전에 확인 메시지를 표시하여 작업 손실을 방지합니다"
   },
-  "tmpl_aiSummarize_desc": {
-    "message": "기기 내 Gemini Nano AI를 사용하여 페이지 핵심 요약을 추출하고 사이드 패널에 표시합니다"
-  },
   "tmpl_aiExplain_desc": {
-    "message": "선택한 텍스트를 기기 내 AI로 심층 분석하고 사이드 패널에 기록합니다"
+    "message": "선택한 텍스트를 온디바이스 AI로 심층 해설하고 클립보드에 자동 복사합니다"
   },
   "tmpl_aiTranslate_desc": {
     "message": "선택한 텍스트를 AI로 번역하고 음성 엔진을 통해 소리 내어 읽어줍니다"
@@ -1229,23 +1214,14 @@
   "tmpl_cinemaMode_desc": {
     "message": "페이지 동영상이 재생 중인지 확인한 뒤 전체 화면으로 전환해 방해 없는 시청을 제공합니다"
   },
-  "tmpl_readAloud_desc": {
-    "message": "브라우저 기본 음성 합성 엔진을 사용하여 강조 표시된 텍스트를 소리 내어 읽습니다"
-  },
   "tmpl_privacyWipe_desc": {
     "message": "확인 후 모든 사이트의 쿠키와 전체 다운로드 기록을 지웁니다 (현재 사이트만이 아닙니다)"
-  },
-  "tmpl_copyMarkdown_desc": {
-    "message": "현재 페이지 제목과 URL을 표준 Markdown 형식으로 클립보드에 복사합니다"
   },
   "tmpl_snapshot_desc": {
     "message": "현재 보이는 화면을 캡처하고 동시에 북마크에 추가하여 보관합니다"
   },
   "tmpl_wrapUp_desc": {
-    "message": "북마크를 저장하고 모든 소리를 음소거한 뒤 창을 최소화하여 업무를 마무리합니다"
-  },
-  "tmpl_sidePanelCompanion_desc": {
-    "message": "Hotkey Chain 사이드 패널을 열어 페이지 옆에서 체인을 실행하고 관리합니다"
+    "message": "현재 창의 모든 탭을 북마크로 저장하고, 모든 소리를 음소거한 뒤 창을 최소화합니다"
   },
   "tmpl_privacyWipe_ask": {
     "message": "이 작업은 현재 사이트뿐 아니라 【모든 사이트】의 쿠키와 다운로드 기록을 지웁니다. 계속할까요?"
@@ -1669,12 +1645,6 @@
   },
   "tmpl_archivePageAndReveal_desc": {
     "message": "페이지를 .mhtml 단일 파일로 저장한 뒤 다운로드 폴더를 엽니다"
-  },
-  "tmpl_focusKeepAwake": {
-    "message": "30초 집중(절전 방지)"
-  },
-  "tmpl_focusKeepAwake_desc": {
-    "message": "절전 방지를 30초간 켜고, 끝나면 자동으로 끕니다(전환 동작이 자체적으로 알림함). 디버깅이나 짧은 집중에 적합"
   },
   "actionName_mute_other_tabs": {
     "message": "다른 탭 음소거"

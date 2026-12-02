@@ -44,9 +44,6 @@
   "tmpl_snapshot": {
     "message": "Snapshot & save"
   },
-  "tmpl_readAloud": {
-    "message": "Read aloud"
-  },
   "tmpl_wrapUp": {
     "message": "Wrap-up mode"
   },
@@ -1169,9 +1166,6 @@
   "tmpl_gallery_empty_reset": {
     "message": "Reset Search"
   },
-  "tmpl_aiSummarize": {
-    "message": "AI Smart Page Summarizer"
-  },
   "tmpl_aiExplain": {
     "message": "AI Selection Deep Dive"
   },
@@ -1193,12 +1187,6 @@
   "tmpl_privacyWipe": {
     "message": "Privacy Quick Wipe"
   },
-  "tmpl_copyMarkdown": {
-    "message": "Copy as Markdown Link"
-  },
-  "tmpl_sidePanelCompanion": {
-    "message": "Side Panel Companion"
-  },
   "tmpl_focusMode_desc": {
     "message": "Mute all noisy tabs, switch to eye-friendly dark mode, and enter immersive fullscreen"
   },
@@ -1208,11 +1196,8 @@
   "tmpl_safeCloseOthers_desc": {
     "message": "Show a safety prompt before closing all other tabs to protect unsaved work"
   },
-  "tmpl_aiSummarize_desc": {
-    "message": "Extract core page summaries using on-device Gemini Nano AI and view them in the side panel"
-  },
   "tmpl_aiExplain_desc": {
-    "message": "Select any text to get instant AI explanations and save insights in the side panel"
+    "message": "Select any text to get an instant on-device AI explanation copied to your clipboard"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Translate selected text using on-device AI and read it aloud with speech engine"
@@ -1229,23 +1214,14 @@
   "tmpl_cinemaMode_desc": {
     "message": "Makes sure the page's video is playing, then switches to fullscreen for uninterrupted viewing"
   },
-  "tmpl_readAloud_desc": {
-    "message": "Use native browser speech synthesizer to read highlighted text aloud"
-  },
   "tmpl_privacyWipe_desc": {
     "message": "Asks for confirmation, then clears ALL cookies and the ENTIRE download history — every site, not just the current one"
-  },
-  "tmpl_copyMarkdown_desc": {
-    "message": "Format current page title and URL into standard Markdown syntax and copy to clipboard"
   },
   "tmpl_snapshot_desc": {
     "message": "Capture visible page area screenshot and bookmark current page for later reference"
   },
   "tmpl_wrapUp_desc": {
-    "message": "Bookmark current page, mute background audio, and minimize window when wrapping up"
-  },
-  "tmpl_sidePanelCompanion_desc": {
-    "message": "Launch the Hotkey Chain side panel workspace to run chains alongside your page"
+    "message": "Bookmark all tabs in the current window, mute all audio, and minimize the window when wrapping up"
   },
   "tmpl_privacyWipe_ask": {
     "message": "This clears cookies and download history for ALL sites, not just this one. Continue?"
@@ -1669,12 +1645,6 @@
   },
   "tmpl_archivePageAndReveal_desc": {
     "message": "Save the whole page as one .mhtml file, then reveal the download folder"
-  },
-  "tmpl_focusKeepAwake": {
-    "message": "30s focus keep-awake"
-  },
-  "tmpl_focusKeepAwake_desc": {
-    "message": "Turn on keep-awake for 30 seconds, then switch it off (the toggle reports its own state); good for debugging or a short focus burst"
   },
   "actionName_mute_other_tabs": {
     "message": "Mute other tabs"

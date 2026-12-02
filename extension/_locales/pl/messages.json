@@ -44,9 +44,6 @@
   "tmpl_snapshot": {
     "message": "Zrzut i zapis"
   },
-  "tmpl_readAloud": {
-    "message": "Czytaj na głos"
-  },
   "tmpl_wrapUp": {
     "message": "Tryb zakończenia"
   },
@@ -1169,9 +1166,6 @@
   "tmpl_gallery_empty_reset": {
     "message": "Zresetuj wyszukiwanie"
   },
-  "tmpl_aiSummarize": {
-    "message": "Inteligentne podsumowanie strony AI"
-  },
   "tmpl_aiExplain": {
     "message": "Szczegółowa analiza zaznaczenia AI"
   },
@@ -1193,12 +1187,6 @@
   "tmpl_privacyWipe": {
     "message": "Szybkie czyszczenie prywatności"
   },
-  "tmpl_copyMarkdown": {
-    "message": "Kopiuj jako link Markdown"
-  },
-  "tmpl_sidePanelCompanion": {
-    "message": "Pomocnik w panelu bocznym"
-  },
   "tmpl_focusMode_desc": {
     "message": "Wycisz wszystkie karty, włącz tryb ciemny i przejdź do pełnego ekranu"
   },
@@ -1208,11 +1196,8 @@
   "tmpl_safeCloseOthers_desc": {
     "message": "Wyświetl potwierdzenie przed zamknięciem wszystkich innych kart"
   },
-  "tmpl_aiSummarize_desc": {
-    "message": "Wyodrębnij podsumowanie strony za pomocą lokalnej AI Gemini Nano i wyświetl w panelu bocznym"
-  },
   "tmpl_aiExplain_desc": {
-    "message": "Zaznacz tekst, aby uzyskać natychmiastowe wyjaśnienie AI w panelu bocznym"
+    "message": "Zaznacz tekst, aby lokalna AI go wyjaśniła i automatycznie skopiowała wynik do schowka"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Przetłumacz zaznaczony tekst za pomocą AI i przeczytaj go na głos syntezatorem mowy"
@@ -1229,23 +1214,14 @@
   "tmpl_cinemaMode_desc": {
     "message": "Upewnia się, że wideo na stronie jest odtwarzane, a następnie przechodzi w pełny ekran dla niezakłóconego oglądania"
   },
-  "tmpl_readAloud_desc": {
-    "message": "Użyj wbudowanego syntezatora mowy przeglądarki do odczytania zaznaczonego tekstu"
-  },
   "tmpl_privacyWipe_desc": {
     "message": "Prosi o potwierdzenie, a następnie usuwa WSZYSTKIE pliki cookie i CAŁĄ historię pobierania — wszystkich witryn, nie tylko bieżącej"
-  },
-  "tmpl_copyMarkdown_desc": {
-    "message": "Sformatuj tytuł i URL bieżącej strony jako link Markdown i skopiuj do schowka"
   },
   "tmpl_snapshot_desc": {
     "message": "Zrób zrzut widocznego obszaru i dodaj stronę do zakładek"
   },
   "tmpl_wrapUp_desc": {
-    "message": "Dodaj do zakładek, wycisz dźwięk i zminimalizuj okno na koniec pracy"
-  },
-  "tmpl_sidePanelCompanion_desc": {
-    "message": "Otwórz panel boczny Hotkey Chain, aby uruchamiać łańcuchy obok przeglądanej strony"
+    "message": "Dodaj wszystkie karty z bieżącego okna do zakładek, wycisz dźwięk i zminimalizuj okno na koniec pracy"
   },
   "tmpl_privacyWipe_ask": {
     "message": "To usunie pliki cookie i historię pobierania WSZYSTKICH witryn, nie tylko tej. Kontynuować?"
@@ -1669,12 +1645,6 @@
   },
   "tmpl_archivePageAndReveal_desc": {
     "message": "Zapisuje całą stronę jako jeden plik .mhtml i otwiera folder pobierania"
-  },
-  "tmpl_focusKeepAwake": {
-    "message": "30 sekund skupienia bez uśpienia"
-  },
-  "tmpl_focusKeepAwake_desc": {
-    "message": "Utrzymuje ekran aktywny przez 30 s, potem wyłącza (przełącznik sam zgłasza stan); dobre do debugowania i krótkiej sesji"
   },
   "actionName_mute_other_tabs": {
     "message": "Wycisz pozostałe karty"

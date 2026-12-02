@@ -19,13 +19,13 @@ Key Features:
 - Workflow automation pipeline: orchestrate multi-chain execution (Chain A ➔ Chain B) with automatic success transitions, failure fallback routes, and context data piping ({output}, {{output}}, {prev.output}).
 - Everyday automation: tidy and group your tabs, reclaim memory from inactive ones, wait for a page to finish loading, or adjust per-site permissions — each is one action in a chain.
 - In-page tools: edit a page in place, pull out every link or image URL, copy the page's HTML, or capture a clean MHTML snapshot.
-- 28 ready-made templates, grouped by category and searchable by name, so you can start from a working chain instead of an empty one.
+- 36 ready-made templates, grouped by category and searchable by name, so you can start from a working chain instead of an empty one.
 - Inter-extension automation: call commands and send messages to other installed extensions.
 - Full privacy: 100% offline, local configuration storage, zero tracking, zero analytics, zero data collection.
 
 How to Use:
 1. Click the Hotkey Chain toolbar icon or press Ctrl+Shift+H to open Settings or run your default chain.
-2. Start from one of the 28 ready-made templates, or create a blank chain.
+2. Start from one of the 36 ready-made templates, or create a blank chain.
 3. Add actions to your chain in sequence with optional delays and parameters.
 4. Assign a keyboard shortcut or trigger rule, and run it whenever you browse.
 
@@ -172,6 +172,7 @@ https://github.com/rockbenben/hotkey-chain
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.7.1 | 2026-12-02 | Redesigned the settings and side panel, added recent run history and new editor controls, expanded to 111 actions and 36 templates, and moved runtime input, archive confirmations, and tab-list copying into private extension pages. Tab exports keep tabs open, archive cleanup closes only bookmarked tabs after confirmation, and saved copies of the original templates are upgraded automatically. | Draft |
 | 1.7.0 | 2026-10-27 | The Side Panel companion is now two tabs — **My Chains** and **Curated Templates** — with instant category filters, run and add buttons on each row, search that also matches descriptions and action names, and arrow-key navigation between rows; templates run straight from the gallery without adding them first; the toolbar icon's click behavior is configurable (side panel / run default chain / settings); Omnibox `hc <keyword>` searches and launches chains from the address bar; each chain can also fire **once** after a countdown in seconds, for one-shot timers such as a Pomodoro, on top of the existing repeating schedule; a `mute_other_tabs` action keeps background audio audible while silencing everything else in the window, bringing the library to 104 actions and 31 templates. Reliability: editing a chain in one surface no longer overwrites changes made in another; a failure inside a chained or branched sub-chain now rolls up into the parent's error count instead of the run reporting success; scheduled and countdown runs target the last real web page rather than whichever tab happens to be focused; stopped runs are reported as stopped; glassmorphism in-page execution HUD, responsive gallery cards, keyboard focus states and high-contrast styling across 18 languages. | Draft |
 | 1.6.0 | 2026-10-04 | Live step progress in the toolbar badge and an in-page HUD that names the action being executed — with a **Stop** button, so a long chain can be ended from the page; the settings page now follows the OS light/dark theme instead of staying white next to a dark side panel; shortcut badges show the shortcut Chrome actually registered instead of assuming the suggested key; on-device AI failures stop the chain and say why instead of silently building an empty card; trimmed redundant system notifications from the templates; the editor shows a save receipt and offers undo on delete/remove; destructive prompts moved from the browser's native dialog into the page, in one localised sentence; empty chains open the editor instead of running nothing; placeholders substituted wherever a message is read; the side panel mirrors for RTL too; every store screenshot re-shot. | Draft |
 | 1.4.0 | 2026-09-11 | Full Chrome open APIs expansion (Side Panel companion, Prompt API / built-in AI summarize/explain/translate, tab discard, collapse/expand tab groups, close other windows, cookie/download cleanup, design mode, link/image extractors, speech TTS, and MV3 async/await compliance). | Draft |

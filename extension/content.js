@@ -351,23 +351,6 @@ function handleBackgroundMessage(request, sender, sendResponse) {
         break;
       }
 
-      case "inject_css": {
-        const rawId = encodeURIComponent(request.styleId || "default");
-        const styleElId = `hotkey-chain-user-css-${rawId}`;
-        const existing = document.getElementById(styleElId);
-        if (existing) {
-          existing.remove();
-          showNotification(t("content_cssRemoved", "Custom CSS removed"));
-        } else {
-          const style = document.createElement("style");
-          style.id = styleElId;
-          style.textContent = String(request.css || "");
-          (document.head || document.documentElement).appendChild(style);
-          showNotification(t("content_cssApplied", "Custom CSS applied"));
-        }
-        break;
-      }
-
       case "chain_progress":
         showChainProgress(request);
         break;

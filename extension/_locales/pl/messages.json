@@ -1788,7 +1788,7 @@
     "message": "Kopiuj wszystkie karty jako Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "Zamyka duplikaty i eksportuje wszystkie karty okna jako listę Markdown"
+    "message": "Kopiuje unikalne adresy URL z bieżącego okna jako listę Markdown i pozostawia wszystkie karty otwarte."
   },
   "tmpl_promptMultiSearch": {
     "message": "Zapytanie i wyszukiwanie w wielu serwisach"

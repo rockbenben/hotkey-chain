@@ -6,16 +6,22 @@ const cancel = document.getElementById("promptCancel");
 const submit = document.getElementById("promptSubmit");
 const port = chrome.runtime.connect({ name: location.hash.slice(1) });
 
-port.onMessage.addListener(({ text, defaultValue, locale, title, cancel: cancelText, confirm }) => {
+port.onMessage.addListener(({ text, defaultValue, confirmation, locale, title, cancel: cancelText, confirm }) => {
   applyTextDirection(locale);
   document.title = title;
   label.textContent = text;
-  input.value = defaultValue;
+  label.htmlFor = confirmation ? "" : input.id;
+  input.classList.toggle("d-none", confirmation);
+  input.value = defaultValue ?? "";
   cancel.textContent = cancelText;
   submit.textContent = confirm;
   controls.disabled = false;
-  input.focus();
-  input.select();
+  if (confirmation) {
+    cancel.focus();
+  } else {
+    input.focus();
+    input.select();
+  }
 });
 
 function finish(confirmed) {

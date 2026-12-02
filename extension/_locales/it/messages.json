@@ -1788,7 +1788,7 @@
     "message": "Copia tutte le schede in Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "Chiude i duplicati ed esporta tutte le schede della finestra come elenco Markdown"
+    "message": "Copia un elenco Markdown degli URL univoci nella finestra corrente e lascia aperte tutte le schede."
   },
   "tmpl_promptMultiSearch": {
     "message": "Input e ricerca multi-sito"

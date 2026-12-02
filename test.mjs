@@ -1541,7 +1541,7 @@ test("跑起来的链要能在页面上叫停", () => {
   assert.match(content, /action: "cancelChainRun"/, "HUD 没有把停止发给后台");
   assert.match(background, /request\.action === "cancelChainRun"/, "后台不认停止消息");
   // 检查点必须落在动作循环里：循环外读一次标记等于没做
-  const loop = background.slice(background.indexOf("for (const action of chain.actions)"));
+  const loop = background.slice(background.indexOf("for (const action of actions)"));
   const beforeAction = loop.slice(0, loop.indexOf("await executeAction("));
   assert.ok((beforeAction.match(/checkCancelled\(\)/g) || []).length >= 2, "动作循环里少于两个停止检查点");
   // 最外层开始时不清标记，第二次运行一进去就是停止态
@@ -1619,12 +1619,13 @@ test("新增 DOM 自动化、交互输入与多标签导出动作三端一致且
     assert.ok(background.includes(`"${act}"`), `background.js 缺少 ${act}`);
     assert.ok(options.includes(`"${act}"`), `options.js 缺少 ${act}`);
   }
-  for (const domAct of ["click_element", "fill_input", "extract_selector", "inject_css", "pick_element"]) {
+  for (const domAct of ["click_element", "fill_input", "extract_selector", "pick_element"]) {
     assert.ok(content.includes(`"${domAct}"`), `content.js 缺少 ${domAct} 处理`);
   }
   const prompt = read("extension/prompt.js");
   const pickerFn = content.slice(content.indexOf("function startElementPickerOverlay("));
   assert.ok(!content.includes('"prompt_input"'), "运行时输入必须留在扩展页面");
+  assert.ok(!content.includes('case "inject_css"'), "CSS 应通过扩展 API 切换");
   assert.ok(!prompt.includes("innerHTML") && prompt.includes("textContent"), "运行时输入标签必须以纯文本赋值");
   assert.ok(!pickerFn.includes("innerHTML"), "startElementPickerOverlay 不得使用 innerHTML");
   assert.ok(pickerFn.includes("textContent"), "startElementPickerOverlay 应使用 textContent");
@@ -1725,7 +1726,7 @@ test("开箱默认链与 wait_for_navigation 不存在卡死、顺序错误或�
 
 test("页面盯盘去重播报与普通用户大白话文案一致", () => {
   const content = read("extension/content.js");
-  const extractBlk = content.slice(content.indexOf('case "extract_selector":'), content.indexOf('case "inject_css":'));
+  const extractBlk = content.slice(content.indexOf('case "extract_selector":'), content.indexOf('case "chain_progress":'));
   assert.match(extractBlk, /other\.contains\(el\)/, "extract_selector 应过滤祖先已命中的子节点，避免重叠选择器重复拼接正文");
 
   const watchBlk = options.slice(options.indexOf('key: "pageWatchMonitor"'), options.indexOf('key: "zenReaderCss"'));
@@ -1837,13 +1838,20 @@ test("调研模板只关闭已归档且地址未变的标签，书签失败时�
       },
     },
     sendToContent: async () => ({ success: true }),
-    askUserToConfirm: async () => {
+    askUserToConfirm: async () => { assert.fail("Archive confirmation must not use the website"); },
+    askUserForInput: async (_tab, _message, defaultValue) => {
+      assert.equal(defaultValue, undefined);
       confirmed++;
       tabs[5].url = "https://example.com/changed";
-      return true;
+      return { confirmed: true };
     },
   });
-  const chain = { name: "Archive", actions: ctx.buildTemplateActions("researchArchiveClean") };
+  const chain = { name: "Archive", actions: [
+    { type: "close_duplicate_tabs", delay: 0 },
+    { type: "bookmark_all_tabs", delay: 200 },
+    { type: "confirm", delay: 200, text: "Close other tabs?" },
+    { type: "close_other_tabs", delay: 100 },
+  ] };
   const run = () => ctx.executeChain("archive", { tabId: 1, chain });
   assert.equal((await run()).errorCount, 0);
   assert.deepEqual(saved, [tabs[0].url, tabs[2].url, tabs[4].url, "https://example.com/old"]);
@@ -1858,32 +1866,66 @@ test("调研模板只关闭已归档且地址未变的标签，书签失败时�
   assert.deepEqual(closed, []);
 });
 
-test("盯盘预设匹配独立的有货状态，跳过缺货用语", () => {
+test("盯盘预设保留状态上下文，识别跨行否定和有货用语", () => {
   const ctx = createChainTestContext();
   const { pattern } = ctx.buildTemplateActions("pageWatchMonitor").find((action) => action.type === "if_output_matches");
-  for (const text of ["Welcome\nIn stock!\nBuy now", " available ", "有货。", "有貨", "现货"]) {
+  for (const text of ["Welcome\nIn stock!\nBuy now", "Available", "Availability: In stock", "Currently in stock", "该商品有货", "有貨", "现货"]) {
     assert.equal(ctx.outputMatchesPattern(text, pattern), true, text);
   }
-  for (const text of ["Currently unavailable", "This item is not in stock", "暂时没有货", "暫時沒有貨", "Out of stock"]) {
+  for (const text of ["Currently unavailable", "This item is not in stock", "Not\nin stock", "Not currently\navailable", "Isn't in stock", "暂时没\n有货", "暫時沒有貨", "Out of stock", "Available soon"]) {
     assert.equal(ctx.outputMatchesPattern(text, pattern), false, text);
   }
 });
 
-test("复制标签页区分复制失败、成功和仅输出", async () => {
-  let reply = null;
-  let attempts = 0;
+
+test("复制在扩展页面完成，旧导出副本只对清单去重", async () => {
+  let writesAllowed = false;
+  let created = 0;
+  let offscreen = false;
+  const clipboardWrites = [];
+  const tabs = [
+    { ...chainTestTab, url: "http://example.com/", title: "Example" },
+    { id: 2, url: "http://example.com/", title: "Another copy" },
+    { id: 3, url: "https://example.org/", title: "Private tab" },
+  ];
   const ctx = createChainTestContext({
-    chrome: { tabs: { query: async () => [{ url: "https://example.com/", title: "Example" }] } },
-    sendToContent: async () => { attempts++; return reply; },
+    chrome: {
+      tabs: {
+        get: async () => tabs[0],
+        query: async () => tabs,
+        remove: async () => { assert.fail("Copy must not close tabs"); },
+      },
+      runtime: {
+        getURL: (path) => `chrome-extension://test/${path}`,
+        getContexts: async () => offscreen ? [{}] : [],
+        sendMessage: async ({ target, text }) => {
+          assert.equal(target, "extension-clipboard");
+          clipboardWrites.push(text);
+          return { success: writesAllowed };
+        },
+      },
+      offscreen: { createDocument: async () => { created++; offscreen = true; } },
+    },
+    sendToContent: async (_tabId, message) => {
+      assert.equal(message.action, "show_extension_notification");
+      assert.equal(message.text, undefined, "The tab list must not go to the website");
+    },
   });
-  const run = (options = {}) => ctx.executeAction(chainTestTab, { type: "copy_all_tabs", ...options });
-  assert.equal((await run()).error, "Copy failed");
-  reply = { success: false, error: "Clipboard denied" };
-  assert.equal((await run()).error, "Clipboard denied");
-  reply = { success: true };
-  assert.equal((await run()).output, "- [Example](https://example.com/)");
-  assert.equal((await run({ noCopy: true })).error, undefined);
-  assert.equal(attempts, 3);
+  vm.runInContext(backgroundBetween("let clipboardSetup;", "const pendingCssOperations"), ctx);
+  const chain = { name: "Old export", actions: [
+    { type: "close_duplicate_tabs", delay: 0 },
+    { type: "copy_all_tabs", delay: 200, format: "markdown" },
+  ] };
+  const run = () => ctx.executeChain("export", { tabId: tabs[0].id, chain });
+  assert.equal((await run()).errorCount, 1);
+  writesAllowed = true;
+  const expected = "- [Example](http://example.com/)\n- [Private tab](https://example.org/)";
+  assert.equal((await run()).errorCount, 0);
+  assert.deepEqual(clipboardWrites, [expected, expected]);
+  assert.equal(created, 1);
+  const outputOnly = await ctx.executeAction(tabs[0], { type: "copy_all_tabs", noCopy: true });
+  assert.match(outputOnly.output, /Another copy/);
+  assert.equal(clipboardWrites.length, 2);
 });
 
 test("清空运行历史等待已开始的写入，新记录不会带回旧历史", async () => {
@@ -1917,7 +1959,7 @@ test("清空运行历史等待已开始的写入，新记录不会带回旧历�
 test("同一链内的 CSS 样式标识互相独立，重排行为保持稳定", async () => {
   const ids = [];
   const ctx = createChainTestContext({
-    sendToContent: async (_tabId, message) => { ids.push(message.styleId); return { success: true }; },
+    toggleStepCss: async (_tabId, id) => { ids.push(id); return true; },
   });
   const first = { type: "inject_css", css: "p { color: red; }" };
   const second = { type: "inject_css", css: "p { font-size: 20px; }" };
@@ -1926,4 +1968,45 @@ test("同一链内的 CSS 样式标识互相独立，重排行为保持稳定", 
   assert.notEqual(ids[0], ids[1]);
   await run([second, first]);
   assert.deepEqual(ids.slice(2), [ids[1], ids[0]]);
+});
+
+test("旧盯盘默认规则和上一版调研确认自动升级，自定义匹配规则保留", () => {
+  const ctx = createChainTestContext();
+  const oldArchive = ctx.buildTemplateActions("researchArchiveClean");
+  delete oldArchive[1].privateConfirm;
+  const upgradedArchive = ctx.upgradeSavedTemplateActions(oldArchive, ctx.t);
+  assert.equal(upgradedArchive[1].privateConfirm, true);
+  assert.equal(upgradedArchive[1].text, oldArchive[1].text);
+
+  const watch = ctx.buildTemplateActions("pageWatchMonitor");
+  const upgraded = watch[3].pattern;
+  for (const pattern of vm.runInContext("LEGACY_PAGE_WATCH_PATTERNS", ctx)) {
+    watch[3].pattern = pattern;
+    assert.equal(ctx.upgradeSavedTemplateActions(watch, ctx.t)[3].pattern, upgraded);
+  }
+  watch[3].pattern = "my custom stock message";
+  assert.equal(ctx.upgradeSavedTemplateActions(watch, ctx.t), watch);
+});
+
+test("定时链经默认命令和编号命令调用时保留窗口焦点策略", async () => {
+  const prompts = [];
+  const config = {
+    defaultChain: "chain_1",
+    chains: { chain_1: { name: "Prompt", actions: [{ type: "prompt_input" }] } },
+  };
+  const ctx = createChainTestContext({
+    chrome: { runtime: { id: "test" }, tabs: { get: async () => chainTestTab } },
+    getConfig: async () => config,
+    askUserForInput: async (_tab, _text, _default, context) => {
+      prompts.push({ noFocus: context.noFocus, explicit: context.focusPrompt });
+      return { confirmed: true, value: "" };
+    },
+  });
+  vm.runInContext(backgroundBetween("async function executeChainByNumber(", "// Handle extension icon click"), ctx);
+  const chain = { name: "Scheduled", actions: [
+    { type: "execute_command", command: "_execute_action" },
+    { type: "execute_command", command: "execute_chain_1" },
+  ] };
+  await ctx.executeChain("scheduled", { tabId: chainTestTab.id, noFocus: true, focusPrompt: false, chain });
+  assert.deepEqual(prompts, [{ noFocus: true, explicit: false }, { noFocus: true, explicit: false }]);
 });

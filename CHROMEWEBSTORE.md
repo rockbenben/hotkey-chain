@@ -83,7 +83,8 @@ English
 | `contextMenus` | permissions | Adds the toolbar-icon and in-page right-click menus that let users run a chain on a page, selection, link, image, or media element. |
 | `bookmarks` | permissions | Powers "Bookmark page" and "Bookmark all tabs" (`chrome.bookmarks.create`). |
 | `management` | permissions | Lists installed extensions and powers the optional extension-control actions: enable/disable, uninstall (with the browser's own confirmation), reload a dev extension, launch a Chrome app, show extension info, and trigger another extension's commands. |
-| `clipboardWrite` | permissions | Powers "Copy URL/Title/Selection", "Copy as Markdown link", "Copy page HTML", and "Extract all links/images". |
+| `clipboardWrite` | permissions | Powers "Copy URL/Title/Selection", "Copy as Markdown link", "Copy page HTML", "Extract all links/images", and "Copy all tabs". |
+| `offscreen` | permissions | Copies the window's tab list in a private extension document so websites cannot access its contents. |
 | `clipboardRead` | permissions | Reads the clipboard only when a user-configured chain uses the {clipboard} template variable. |
 | `downloads` | permissions | Saves screenshots and MHTML page archives to the Downloads folder, and opens the downloads folder. |
 | `notifications` | permissions | Shows the "Show notification" action, AI summary results, and surfaces chain run execution feedback and error messages. |

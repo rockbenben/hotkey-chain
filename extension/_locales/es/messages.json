@@ -1788,7 +1788,7 @@
     "message": "Copiar todas las pestañas en Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "Cierra duplicadas y exporta todas las pestañas de la ventana como lista Markdown"
+    "message": "Copia una lista Markdown de las URL únicas de la ventana actual y mantiene todas las pestañas abiertas."
   },
   "tmpl_promptMultiSearch": {
     "message": "Diálogo y búsqueda multisitio"

@@ -1788,7 +1788,7 @@
     "message": "Salin Semua Tab sebagai Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "Tutup tab duplikat dan ekspor semua tab di jendela sebagai daftar Markdown"
+    "message": "Salin daftar Markdown berisi URL unik di jendela saat ini dan biarkan semua tab tetap terbuka."
   },
   "tmpl_promptMultiSearch": {
     "message": "Input & Pencarian Multi-Situs"

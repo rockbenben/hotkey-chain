@@ -1245,7 +1245,7 @@ const CHAIN_TEMPLATES = [
     icon: "bi-archive",
     build: () => [
       { type: ACTION_TYPES.BOOKMARK_ALL_TABS, delay: 0, archiveForClose: true },
-      { type: ACTION_TYPES.CONFIRM, delay: 200, text: t("tmpl_researchArchiveClean_confirm", "确定要关闭已存为书签的其他标签页吗？") },
+      { type: ACTION_TYPES.CONFIRM, delay: 200, privateConfirm: true, text: t("tmpl_researchArchiveClean_confirm", "确定要关闭已存为书签的其他标签页吗？") },
       { type: ACTION_TYPES.CLOSE_OTHER_TABS, delay: 100, onlyArchived: true },
     ],
   },
@@ -1269,12 +1269,9 @@ const CHAIN_TEMPLATES = [
     nameKey: "tmpl_exportAllTabsMarkdown",
     fallback: "复制全部标签页为 Markdown",
     descKey: "tmpl_exportAllTabsMarkdown_desc",
-    descFallback: "先关闭重复标签，再将当前窗口全部标签页按 Markdown 列表导出到剪贴板",
+    descFallback: "把当前窗口的标签页按网址去重，并以 Markdown 列表复制到剪贴板",
     icon: "bi-list-check",
-    build: () => [
-      { type: ACTION_TYPES.CLOSE_DUPLICATE_TABS, delay: 0 },
-      { type: ACTION_TYPES.COPY_ALL_TABS, delay: 200, format: "markdown" },
-    ],
+    build: () => [{ type: ACTION_TYPES.COPY_ALL_TABS, delay: 0, format: "markdown", deduplicate: true }],
   },
   {
     key: "promptMultiSearch",

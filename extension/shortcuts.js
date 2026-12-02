@@ -54,8 +54,11 @@ function chainDisplayNameWith(chain, chainKey, index, tFn) {
 
 // 跨上下文共用的 36 个精选模板元数据与动作构建器
 // 被 options 模板库、sidepanel 快捷模板页与 background omnibox / 试跑引擎共同使用
-// Match standalone stock statuses so negative phrases cannot trigger the preset.
-const PAGE_WATCH_DEFAULT_PATTERN = '/^[ \\t]*(?:available|in stock|有货|有貨|現貨|现货)[.!。！]?[ \\t]*$/im';
+// Allow status prefixes while rejecting negation across layout whitespace.
+const EN_STOCK_STATUS = String.raw`\b(?<!\b(?:not|never|no\s+(?:longer|items?|units?))\s+(?:(?:currently|now|yet)\s+)*)(?<!n['’]t\s+(?:(?:currently|now|yet)\s+)*)(?:in\s+stock|available)\b(?!\s+(?:soon|later|next|in\s+\d))`;
+const CJK_STOCK_STATUS = String.raw`(?<!(?:[没沒无無不未]|不再)(?:\s*有)?\s*)(?:有\s*[货貨]|[现現]\s*[货貨])(?!\s*(?:提醒|通知|[暂暫]缺))`;
+const PAGE_WATCH_DEFAULT_PATTERN = `/(?:${EN_STOCK_STATUS}|${CJK_STOCK_STATUS})/i`;
+const LEGACY_PAGE_WATCH_PATTERNS = new Set(["available, in stock, 有货", '/^[ \\t]*(?:available|in stock|有货|有貨|現貨|现货)[.!。！]?[ \\t]*$/im']);
 
 // Legacy actions receive deterministic IDs until the editor saves them.
 function ensureCssStepIds(actions) {
@@ -543,7 +546,7 @@ const CHAIN_TEMPLATES_METAS = [
     actionCount: 3,
     build: (tFn) => [
       { type: "bookmark_all_tabs", delay: 0, archiveForClose: true },
-      { type: "confirm", delay: 200, text: tFn ? tFn("tmpl_researchArchiveClean_confirm", "Close only the tabs that were bookmarked?") : "Close only the tabs that were bookmarked?" },
+      { type: "confirm", delay: 200, privateConfirm: true, text: tFn ? tFn("tmpl_researchArchiveClean_confirm", "Close only the tabs that were bookmarked?") : "Close only the tabs that were bookmarked?" },
       { type: "close_other_tabs", delay: 100, onlyArchived: true },
     ],
   },
@@ -568,13 +571,10 @@ const CHAIN_TEMPLATES_METAS = [
     nameKey: "tmpl_exportAllTabsMarkdown",
     fallback: "复制全部标签页为 Markdown",
     descKey: "tmpl_exportAllTabsMarkdown_desc",
-    descFallback: "先关闭重复标签，再将当前窗口全部标签页按 Markdown 列表导出到剪贴板",
+    descFallback: "Copy a Markdown list of unique URLs in the current window",
     icon: "bi-list-check",
-    actionCount: 2,
-    build: () => [
-      { type: "close_duplicate_tabs", delay: 0 },
-      { type: "copy_all_tabs", delay: 200, format: "markdown" },
-    ],
+    actionCount: 1,
+    build: () => [{ type: "copy_all_tabs", delay: 0, format: "markdown", deduplicate: true }],
   },
   {
     key: "promptMultiSearch",
@@ -626,6 +626,40 @@ const CHAIN_TEMPLATES_METAS = [
     ],
   },
 ];
+
+// Older saved presets have no template key. Match their shipped action signatures.
+function upgradeSavedTemplateActions(actions, tFn) {
+  if (!Array.isArray(actions)) return actions;
+  const sequence = actions.map((action) => action?.type).join(",");
+  const signature = actions.map((action) => String(action?.delay)).join(",");
+  if (sequence === "close_duplicate_tabs,bookmark_all_tabs,confirm,close_other_tabs" &&
+      signature === "0,200,200,100" && actions[0] && Object.keys(actions[0]).length === 2 &&
+      Object.keys(actions[1]).length === 2 && Object.keys(actions[3]).length === 2) {
+    const [, bookmark, confirmation, close] = actions;
+    return [
+      { ...bookmark, delay: 0, archiveForClose: true },
+      {
+        ...confirmation,
+        privateConfirm: true,
+        text: tFn("tmpl_researchArchiveClean_confirm", "Close only the other tabs that were bookmarked?"),
+      },
+      { ...close, onlyArchived: true },
+    ];
+  }
+  if (sequence === "bookmark_all_tabs,confirm,close_other_tabs" &&
+      actions[0].archiveForClose === true && actions[2].onlyArchived === true && !actions[1].privateConfirm) {
+    return [actions[0], { ...actions[1], privateConfirm: true }, actions[2]];
+  }
+  if (sequence === "close_duplicate_tabs,copy_all_tabs" && signature === "0,200" &&
+      Object.keys(actions[0]).length === 2 && actions[1].format === "markdown") {
+    return [{ ...actions[1], delay: 0, deduplicate: true }];
+  }
+  if (sequence === "reload_page,wait_for_navigation,extract_selector,if_output_matches,speak_text" &&
+      actions[2].noCopy === true && LEGACY_PAGE_WATCH_PATTERNS.has(actions[3].pattern)) {
+    return actions.map((action, index) => index === 3 ? { ...action, pattern: PAGE_WATCH_DEFAULT_PATTERN } : action);
+  }
+  return actions;
+}
 
 function findTemplateMeta(key) {
   return CHAIN_TEMPLATES_METAS.find((t) => t.key === key) || null;

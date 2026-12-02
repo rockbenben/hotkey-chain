@@ -1788,7 +1788,7 @@
     "message": "Tüm Sekmeleri Markdown Olarak Kopyala"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "Yinelenen sekmeleri kapatır ve penceredeki tüm sekmeleri Markdown listesi olarak kopyalar"
+    "message": "Mevcut penceredeki benzersiz URL’leri Markdown listesi olarak kopyalar ve tüm sekmeleri açık bırakır."
   },
   "tmpl_promptMultiSearch": {
     "message": "Girdi İste ve Çoklu Site Ara"

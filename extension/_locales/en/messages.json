@@ -1788,7 +1788,7 @@
     "message": "Copy All Tabs as Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "Close duplicate tabs and export all open tabs in the window as a Markdown list"
+    "message": "Copy a Markdown list of unique URLs in the current window and keep all tabs open."
   },
   "tmpl_promptMultiSearch": {
     "message": "Prompt & Multi-Site Search"

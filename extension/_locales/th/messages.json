@@ -1788,7 +1788,7 @@
     "message": "คัดลอกทุกแท็บเป็นรายการ Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "ปิดแท็บซ้ำและส่งออกทุกแท็บในหน้าต่างเป็นรายการ Markdown"
+    "message": "คัดลอกรายการ Markdown ของ URL ที่ไม่ซ้ำในหน้าต่างปัจจุบันโดยเปิดทุกแท็บไว้"
   },
   "tmpl_promptMultiSearch": {
     "message": "กรอกคำค้นหาหลายเว็บพร้อมกัน"

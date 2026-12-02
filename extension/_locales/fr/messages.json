@@ -1788,7 +1788,7 @@
     "message": "Copier tous les onglets en Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "Ferme les doublons et exporte tous les onglets de la fenêtre en liste Markdown"
+    "message": "Copie les URL uniques de la fenêtre active au format Markdown et garde tous les onglets ouverts."
   },
   "tmpl_promptMultiSearch": {
     "message": "Saisie et recherche multi-sites"

@@ -166,7 +166,7 @@
 - `open_url` - 打开指定网址（`url` 字段；`openIn` 字段可选 `new`/`current`，默认新标签页）
 - `click_element` - 按 CSS 选择器（或按钮可见文字备选）滚动并点击页面元素
 - `fill_input` - 向指定 CSS 选择器对应的输入框 / `contentEditable` 填充文本（支持模板变量，兼容 React/Vue 受控组件事件）
-- `inject_css` - 向当前网页注入或再次运行移除自定义 CSS 样式（按动作步骤切换开关）
+- `inject_css` - 向当前网页注入或再次运行移除自定义 CSS 样式（在每个页面按动作步骤切换）
 
 ### 标签管理
 
@@ -418,7 +418,7 @@
 | **网课 / 视频 1.5x 速看** | 阅读与视听 | `media_play` → `media_speed_up` → `media_speed_up` → `toggle_dark_mode` | 播放并加速至 1.5x，切换深色护眼 |
 | **调研清场与批量书签归档** | 标签与内存 | `bookmark_all_tabs` → `confirm` → `close_other_tabs` | 网页去重存入书签夹，确认后仅关闭已归档的其他标签页 |
 | **网页纯净导出 PDF** | 阅读与视听 | `zoom_reset` → `scroll_to_top` → `print_page` | 重置缩放回顶部并调起打印 / PDF |
-| **复制全部标签页为 Markdown** | 标签与内存 | `close_duplicate_tabs` → `copy_all_tabs` | 去重后将当前窗口全部标签导出为 Markdown 列表 |
+| **复制全部标签页为 Markdown** | 标签与内存 | `copy_all_tabs` | 将当前窗口的标签网址去重后导出为 Markdown 列表 |
 | **弹窗输入多站并行搜索** | 日常工作流 | `prompt_input` → `open_url` → `open_url` | 弹窗输入关键词，同时打开 Google 与 GitHub 搜索 |
 | **页面状态刷新盯盘播报** | 网页与开发 | `reload_page` → `wait_for_navigation` → `extract_selector` → `if_output_matches` → `speak_text` | 刷新提取指定区域，命中关键词后语音播报 |
 | **极简正文阅读样式（CSS 注入）** | 阅读与视听 | `inject_css` | 注入极简阅读样式（隐藏侧栏页脚），再次运行还原 |
@@ -442,6 +442,7 @@
 - `bookmarks` - 书签管理
 - `management` - 扩展管理
 - `clipboardWrite` - 剪贴板写入
+- `offscreen` - 在扩展文档内写入标签清单，清单不经过网页
 - `sessions` - 恢复最近关闭的标签页
 - `tabs` - 读取标签网址（去重/排序/分组/自动触发需要）
 - `tabGroups` - 标签分组

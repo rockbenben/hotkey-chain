@@ -1788,7 +1788,7 @@
     "message": "Copiar todas as guias em Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "Fecha guias duplicadas e exporta todas as guias da janela como lista Markdown"
+    "message": "Copia uma lista Markdown dos URLs únicos da janela atual e mantém todas as abas abertas."
   },
   "tmpl_promptMultiSearch": {
     "message": "Entrada e busca em múltiplos sites"

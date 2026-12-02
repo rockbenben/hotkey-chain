@@ -1788,7 +1788,7 @@
     "message": "Sao chép tất cả thẻ dạng Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "Đóng thẻ trùng rồi xuất toàn bộ thẻ trong cửa sổ thành danh sách Markdown"
+    "message": "Sao chép các URL duy nhất trong cửa sổ hiện tại thành danh sách Markdown và giữ nguyên các thẻ đang mở."
   },
   "tmpl_promptMultiSearch": {
     "message": "Nhập từ khóa & tìm đa trang"

@@ -1788,7 +1788,7 @@
     "message": "复制全部标签页为 Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "先关闭重复标签，再将当前窗口全部标签页按 Markdown 列表导出到剪贴板"
+    "message": "将当前窗口的标签网址去重后复制为 Markdown 列表，所有标签页保持打开。"
   },
   "tmpl_promptMultiSearch": {
     "message": "弹窗输入多站并行搜索"

@@ -776,6 +776,8 @@ async function executeChainByNumber(n, ctx = {}) {
   const config = await getConfig();
   const context = {
     tabId: ctx.tabId,
+    noFocus: ctx.noFocus,
+    focusPrompt: ctx.focusPrompt,
     callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
   };
   const literalKey = `chain_${n}`;
@@ -1076,9 +1078,10 @@ async function executeChain(chainKey, context = {}) {
     // Execute actions sequentially. Each action's delay is the wait applied
     // BEFORE that action runs (including the first one, if configured).
     // Cap at 30 s so crafted imports can't hang the service worker indefinitely.
-    ensureCssStepIds(chain.actions);
+    const actions = upgradeSavedTemplateActions(chain.actions, t);
+    ensureCssStepIds(actions);
     const archivedTabs = new Map();
-    totalSteps = chain.actions.length;
+    totalSteps = actions.length;
     const checkCancelled = () => {
       if (!chainCancelled) return false;
       console.log(`Chain ${chain.name} stopped by the user at step ${stepIndex}/${totalSteps}`);
@@ -1086,7 +1089,7 @@ async function executeChain(chainKey, context = {}) {
       cancelledRun = true;
       return true;
     };
-    for (const action of chain.actions) {
+    for (const action of actions) {
       if (checkCancelled()) break;
       stepIndex++;
       const delay = Math.min(Math.max(0, Number(action.delay) || 0), 30000);
@@ -1265,17 +1268,33 @@ async function askUserToConfirm(tabId, text) {
   }
 }
 
-async function askUserForInput(text, defaultValue, focused) {
+const pendingInputDialogs = new Map();
+
+async function askUserForInput(tab, text, defaultValue, ctx) {
   const page = chrome.runtime.getURL("prompt.html");
   const requestId = crypto.randomUUID();
   const cancelled = { confirmed: false, value: "" };
-  let finish;
-  const response = new Promise((resolve) => { finish = resolve; });
+  const interrupted = { ...cancelled, interrupted: true };
+  const previous = pendingInputDialogs.get(tab.id);
+  previous?.cancel();
+
+  let settled = false;
+  let resolveResponse;
+  let resolveClosed;
+  const response = new Promise((resolve) => { resolveResponse = resolve; });
+  const closed = new Promise((resolve) => { resolveClosed = resolve; });
+  const finish = (result) => {
+    if (settled) return;
+    settled = true;
+    resolveResponse(result);
+  };
+  const request = { cancel: () => finish(interrupted), closed };
+  pendingInputDialogs.set(tab.id, request);
+
   let popupId;
   let port;
-
   const onConnect = (candidate) => {
-    if (port || candidate.name !== requestId || candidate.sender?.id !== chrome.runtime.id ||
+    if (settled || port || candidate.name !== requestId || candidate.sender?.id !== chrome.runtime.id ||
         candidate.sender.url?.split("#")[0] !== page) return;
     port = candidate;
     port.onDisconnect.addListener(() => finish(cancelled));
@@ -1284,30 +1303,42 @@ async function askUserForInput(text, defaultValue, focused) {
         ? { confirmed: true, value: message.value }
         : cancelled);
     });
+    const confirmation = defaultValue === undefined;
     port.postMessage({
       text,
       defaultValue,
+      confirmation,
       locale: localeOverride === "auto" ? chrome.i18n.getUILanguage() : localeOverride,
-      title: t("actionName_prompt_input", "Enter text"),
+      title: confirmation ? t("actionName_confirm", "Confirm action") : t("actionName_prompt_input", "Enter text"),
       cancel: t("content_cancel", "Cancel"),
       confirm: t("content_continue", "Continue"),
     });
   };
-  const onRemoved = (windowId) => {
+  const onWindowRemoved = (windowId) => {
     if (windowId === popupId) {
       popupId = undefined;
       finish(cancelled);
     }
   };
+  const onTabRemoved = (tabId) => {
+    if (tabId === tab.id) finish(interrupted);
+  };
 
   chrome.runtime.onConnect.addListener(onConnect);
-  chrome.windows.onRemoved.addListener(onRemoved);
+  chrome.windows.onRemoved.addListener(onWindowRemoved);
+  chrome.tabs.onRemoved.addListener(onTabRemoved);
   const timeout = setTimeout(() => finish(cancelled), 5 * 60 * 1000);
   // MV3 needs activity while the user is deciding.
   const keepAlive = setInterval(async () => {
     try { await chrome.runtime.getPlatformInfo(); } catch (e) {}
   }, 20000);
   try {
+    await previous?.closed;
+    if (!settled && !await chrome.tabs.get(tab.id).catch(() => null)) finish(interrupted);
+    if (settled) return await response;
+    const focused = !ctx.noFocus && !!(ctx.focusPrompt ||
+      (tab.active && (await chrome.windows.get(tab.windowId)).focused));
+    if (settled) return await response;
     const popup = await chrome.windows.create({
       url: `${page}#${requestId}`,
       type: "popup",
@@ -1323,9 +1354,80 @@ async function askUserForInput(text, defaultValue, focused) {
     clearTimeout(timeout);
     clearInterval(keepAlive);
     chrome.runtime.onConnect.removeListener(onConnect);
-    chrome.windows.onRemoved.removeListener(onRemoved);
+    chrome.windows.onRemoved.removeListener(onWindowRemoved);
+    chrome.tabs.onRemoved.removeListener(onTabRemoved);
     port?.disconnect();
     if (popupId != null) await chrome.windows.remove(popupId).catch(() => {});
+    if (pendingInputDialogs.get(tab.id) === request) pendingInputDialogs.delete(tab.id);
+    resolveClosed();
+  }
+}
+
+let clipboardSetup;
+
+async function copyInExtension(text) {
+  const path = "clipboard.html";
+  if (!clipboardSetup) {
+    clipboardSetup = (async () => {
+      const documents = await chrome.runtime.getContexts({
+        contextTypes: ["OFFSCREEN_DOCUMENT"],
+        documentUrls: [chrome.runtime.getURL(path)],
+      });
+      if (!documents.length) {
+        await chrome.offscreen.createDocument({
+          url: path,
+          reasons: ["CLIPBOARD"],
+          justification: "Copy the user's tab list without exposing it to a website.",
+        });
+      }
+    })();
+  }
+  const setup = clipboardSetup;
+  try {
+    await setup;
+  } finally {
+    if (clipboardSetup === setup) clipboardSetup = undefined;
+  }
+  const result = await chrome.runtime.sendMessage({ target: "extension-clipboard", text });
+  if (!result?.success) throw new Error(t("content_copyFailed", "Copy failed"));
+}
+
+const pendingCssOperations = new Map();
+
+async function toggleStepCss(tabId, styleId, source) {
+  const previous = pendingCssOperations.get(tabId);
+  const operation = (async () => {
+    if (previous) await previous.catch(() => {});
+    // The isolated world retains state for this document, including across worker restarts.
+    const [current] = await chrome.scripting.executeScript({
+      target: { tabId, frameIds: [0] },
+      func: (id) => globalThis.hotkeyChainCssSteps?.get(id) ?? null,
+      args: [styleId],
+    });
+    if (!current?.documentId) throw new Error("No document to apply CSS to");
+    const target = { tabId, documentIds: [current.documentId] };
+    const applied = current.result == null;
+    // removeCSS matches source text, so equal rules in different steps need distinct input.
+    const css = applied ? `/* Hotkey Chain ${encodeURIComponent(styleId)} */\n${source}` : current.result;
+    const injection = { target, css, origin: "AUTHOR" };
+    if (applied) await chrome.scripting.insertCSS(injection);
+    else await chrome.scripting.removeCSS(injection);
+    await chrome.scripting.executeScript({
+      target,
+      func: (id, value) => {
+        globalThis.hotkeyChainCssSteps ||= new Map();
+        if (value === null) globalThis.hotkeyChainCssSteps.delete(id);
+        else globalThis.hotkeyChainCssSteps.set(id, value);
+      },
+      args: [styleId, applied ? css : null],
+    });
+    return applied;
+  })();
+  pendingCssOperations.set(tabId, operation);
+  try {
+    return await operation;
+  } finally {
+    if (pendingCssOperations.get(tabId) === operation) pendingCssOperations.delete(tabId);
   }
 }
 
@@ -2475,9 +2577,19 @@ async function executeAction(tab, action, ctx = {}) {
 
       case ACTION_TYPES.CONFIRM: {
         const message = await expandTemplate(action.text || t("confirm_defaultText", "Continue?"), tab, { ctx });
-        // No dialog possible (chrome:// page, Web Store, no content script) —
-        // stop rather than run the rest of the chain unconfirmed
-        if (!(await askUserToConfirm(tab.id, message))) {
+        let confirmed;
+        try {
+          if (action.privateConfirm) {
+            const response = await askUserForInput(tab, message, undefined, ctx);
+            if (response.interrupted) return { stop: true };
+            confirmed = response.confirmed;
+          } else {
+            confirmed = await askUserToConfirm(tab.id, message);
+          }
+        } catch (error) {
+          return { error, stop: true };
+        }
+        if (!confirmed) {
           if (action.elseChainKey) {
             await executeChain(action.elseChainKey, {
               tabId: ctx.tabId,
@@ -2646,6 +2758,8 @@ async function executeAction(tab, action, ctx = {}) {
                 if (defKey) {
                   await executeChain(defKey, {
                     tabId: ctx.tabId,
+                    noFocus: ctx.noFocus,
+                    focusPrompt: ctx.focusPrompt,
                     callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
                   });
                 }
@@ -3010,8 +3124,14 @@ async function executeAction(tab, action, ctx = {}) {
       case ACTION_TYPES.COPY_ALL_TABS: {
         const tabs = await chrome.tabs.query({ windowId: tab.windowId });
         const fmt = action.format || "markdown";
+        const urls = new Set();
         const lines = tabs
-          .filter((tb) => tb.url && !/^chrome-extension:\/\//i.test(tb.url))
+          .filter((tb) => {
+            if (!tb.url || /^chrome-extension:\/\//i.test(tb.url) ||
+                (action.deduplicate && urls.has(tb.url))) return false;
+            urls.add(tb.url);
+            return true;
+          })
           .map((tb) => {
             const title = (tb.title || tb.url).replace(/[\r\n\t]+/g, " ").trim();
             if (fmt === "urls") return tb.url;
@@ -3023,16 +3143,21 @@ async function executeAction(tab, action, ctx = {}) {
           return { output: "" };
         }
         if (!action.noCopy) {
-          const copied = await sendToContent(tab.id, { action: "copy_text", text });
-          if (!copied?.success) {
-            return { output: text, error: copied?.error || t("content_copyFailed", "Copy failed") };
+          try {
+            await copyInExtension(text);
+          } catch (error) {
+            return { output: text, error };
           }
+          await sendToContent(tab.id, {
+            action: "show_extension_notification",
+            message: t("content_textCopied", "Copied to clipboard"),
+          });
         }
         return { output: text };
       }
 
       case ACTION_TYPES.PROMPT_INPUT: {
-        if (ctx.focusPrompt) {
+        if (ctx.focusPrompt && !ctx.noFocus) {
           try {
             await chrome.tabs.update(tab.id, { active: true });
             await chrome.windows.update(tab.windowId, { focused: true });
@@ -3044,12 +3169,11 @@ async function executeAction(tab, action, ctx = {}) {
         const defaultVal = await expandTemplate(action.defaultValue || "", tab, { ctx });
         let res;
         try {
-          const focused = !!(ctx.focusPrompt ||
-            (!ctx.noFocus && tab.active && (await chrome.windows.get(tab.windowId)).focused));
-          res = await askUserForInput(promptText, defaultVal, focused);
+          res = await askUserForInput(tab, promptText, defaultVal, ctx);
         } catch (error) {
           return { error, stop: true };
         }
+        if (res.interrupted) return { stop: true };
         if (!res.confirmed) {
           if (action.elseChainKey) {
             const nested = await executeChain(action.elseChainKey, {
@@ -3126,14 +3250,12 @@ async function executeAction(tab, action, ctx = {}) {
       }
 
       case ACTION_TYPES.INJECT_CSS: {
-        const res = await sendToContent(tab.id, {
-          action: "inject_css",
-          css: action.css || "",
-          styleId: JSON.stringify([ctx.chainKey, action.cssStepId, action.styleId]),
+        const styleId = JSON.stringify([ctx.chainKey, action.cssStepId, action.styleId]);
+        const applied = await toggleStepCss(tab.id, styleId, action.css || "");
+        await sendToContent(tab.id, {
+          action: "show_extension_notification",
+          message: applied ? t("content_cssApplied", "Custom CSS applied") : t("content_cssRemoved", "Custom CSS removed"),
         });
-        if (!res || res.success === false) {
-          return { error: res?.error || "Inject CSS failed" };
-        }
         return {};
       }
 
@@ -3403,7 +3525,11 @@ ${t("label_homepage", "Homepage")}: ${extension.homepageUrl || t("label_none", "
 // Utility functions
 async function getConfig() {
   const result = await chrome.storage.local.get(["hotkeyChainConfig"]);
-  return result.hotkeyChainConfig || createDefaultConfig();
+  const config = result.hotkeyChainConfig || createDefaultConfig();
+  for (const chain of Object.values(config.chains || {})) {
+    if (Array.isArray(chain?.actions)) chain.actions = upgradeSavedTemplateActions(chain.actions, t);
+  }
+  return config;
 }
 
 function sleep(ms) {

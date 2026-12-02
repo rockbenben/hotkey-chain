@@ -1788,7 +1788,7 @@
     "message": "複製全部標籤頁為 Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "先關閉重複標籤，再將目前視窗全部標籤頁按 Markdown 清單匯出到剪貼簿"
+    "message": "將目前視窗的分頁網址去除重複後複製為 Markdown 清單，所有分頁保持開啟。"
   },
   "tmpl_promptMultiSearch": {
     "message": "彈窗輸入多站並行搜尋"

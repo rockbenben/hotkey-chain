@@ -122,7 +122,7 @@ Hotkey Chain includes 36 pre-configured, production-ready workflow templates acr
 - **Keep Only Audible Tab**: mutes every tab except audio sources and jumps to the active stream
 - **Close Other Tabs (confirm first)**: asks for confirmation before closing every other tab
 - **Research Archive & Clean**: bookmarks each unique web page in the window, then asks before closing the other archived tabs
-- **Export All Tabs as Markdown**: deduplicates and copies every open tab in the window as a Markdown list
+- **Export All Tabs as Markdown**: copies a Markdown list of unique URLs in the current window without closing tabs
 
 ### 📖 3. Deep Reading & Efficiency
 - **Pure Distraction-Free Reader**: blocks popups, disables images, and switches to dark mode
@@ -181,6 +181,7 @@ The install prompt asks for a lot, because an action can only be offered if the 
 | `browsingData` | *Clear browser cache* and *Clear this site's data*. |
 | `history` | *Remove page from history*. |
 | `clipboardRead` / `clipboardWrite` | The copy actions, and the `{clipboard}` variable. |
+| `offscreen` | Copies the tab list from an extension document so websites cannot read it. |
 | `pageCapture` | *Save page as MHTML*. |
 | `tabs` · `tabGroups` · `sessions` · `topSites` | Tab and window actions — sorting, grouping, reopening a closed tab, opening top work sites. |
 | `bookmarks` · `readingList` · `downloads` · `search` | Bookmark, reading-list, download-folder, and search-selection actions. |

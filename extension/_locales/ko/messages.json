@@ -1788,7 +1788,7 @@
     "message": "모든 탭 마크다운 목록으로 복사"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "중복 탭을 닫은 후 현재 창의 모든 탭을 마크다운 목록으로 복사합니다"
+    "message": "현재 창의 고유한 URL을 Markdown 목록으로 복사합니다. 모든 탭은 열린 상태로 유지됩니다."
   },
   "tmpl_promptMultiSearch": {
     "message": "키워드 입력 멀티 사이트 검색"

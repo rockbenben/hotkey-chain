@@ -1788,7 +1788,7 @@
     "message": "全タブを Markdown でコピー"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "重複タブを閉じてから、ウィンドウ内の全タブを Markdown リストとしてコピーします"
+    "message": "現在のウィンドウの URL を重複なしの Markdown リストとしてコピーします。タブは開いたままです。"
   },
   "tmpl_promptMultiSearch": {
     "message": "キーワード入力で複数サイト同時検索"

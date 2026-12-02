@@ -1788,7 +1788,7 @@
     "message": "Скопировать все вкладки в Markdown"
   },
   "tmpl_exportAllTabsMarkdown_desc": {
-    "message": "Закрывает дубликаты и копирует все вкладки окна в виде списка Markdown"
+    "message": "Копирует уникальные URL текущего окна списком Markdown и оставляет все вкладки открытыми."
   },
   "tmpl_promptMultiSearch": {
     "message": "Ввод запроса и поиск на нескольких сайтах"

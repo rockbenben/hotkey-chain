@@ -19,11 +19,11 @@
 // display order fall back to a slot. Getting this wrong shows a shortcut that
 // does nothing when pressed, so it has to agree with background.js
 // executeChainByNumber and live in one place.
-function hotkeyChainCommandName(chainKey, orderedKeys, config, hasSlot) {
+function hotkeyChainCommandName(chainKey, orderedKeys, config, hasSlot, positions) {
   if (chainKey === config.defaultChain) return "_execute_action";
   const literal = /^chain_(\d+)$/.exec(chainKey);
   if (literal && hasSlot(Number(literal[1]))) return `execute_chain_${literal[1]}`;
-  const idx = (orderedKeys || []).indexOf(chainKey);
+  const idx = positions?.get(chainKey) ?? (orderedKeys || []).indexOf(chainKey);
   const slot = idx + 1;
   // Only when chain_<slot> does not exist does execute_chain_<slot> mean "the
   // slot-th chain in display order".
@@ -50,6 +50,36 @@ function chainDisplayNameWith(chain, chainKey, index, tFn) {
   if (name) return name;
   const n = Number.isInteger(index) && index >= 0 ? index + 1 : 1;
   return tFn ? tFn("label_unnamedChain", "未命名动作链 $1", n) : `未命名动作链 ${n}`;
+}
+
+function createChainIndex(chains, order, t, actionLabel) {
+  const keys = order.filter(key => chains[key]);
+  const positions = new Map();
+  const names = new Map();
+  const searchFields = new Map();
+  const incoming = new Set();
+  const labels = new Map();
+  for (const [key, chain] of Object.entries(chains)) {
+    if (chain?.nextChainKey && chain.nextChainKey !== key) incoming.add(chain.nextChainKey);
+  }
+  order.forEach((key, i) => {
+    const chain = chains[key];
+    if (!chain || positions.has(key)) return;
+    positions.set(key, i);
+    const name = chainDisplayNameWith(chain, key, i, t);
+    names.set(key, name);
+    const terms = [name.toLowerCase(), String(chain.description || "").toLowerCase()];
+    for (const { type } of chain.actions || []) {
+      if (!labels.has(type)) labels.set(type, (actionLabel(type) || "").toLowerCase());
+      terms.push((type || "").toLowerCase(), labels.get(type));
+    }
+    searchFields.set(key, terms);
+  });
+  function search(query) {
+    const q = query.trim().toLowerCase();
+    return q ? keys.filter(key => searchFields.get(key).some(term => term.includes(q))) : keys;
+  }
+  return { keys, positions, names, incoming, search };
 }
 
 // 跨上下文共用的 36 个精选模板元数据与动作构建器

@@ -375,7 +375,7 @@ test("任何面向用户的界面都不得回退到显示 chainKey 编号", () =
   assert.ok(shortcuts.includes("function chainDisplayNameWith"), "shortcuts.js 缺少 chainDisplayNameWith");
   assert.ok(/importScripts\(["']shortcuts\.js["']\)/.test(bg), "service worker 必须 importScripts('shortcuts.js')");
   assert.ok(opt.includes("displayNameOf"), "options 缺少 displayNameOf");
-  assert.ok(read("extension/sidepanel.js").includes("chainDisplayNameWith"), "sidepanel 未使用共享函数");
+  assert.ok(read("extension/sidepanel.js").includes("createChainIndex"), "sidepanel 未使用共享函数");
   // 除了 shortcuts.js，其余文件都不该再定义这个函数
   for (const file of ["extension/background.js", "extension/options.js", "extension/sidepanel.js"]) {
     assert.equal(
@@ -2009,4 +2009,24 @@ test("定时链经默认命令和编号命令调用时保留窗口焦点策略",
   ] };
   await ctx.executeChain("scheduled", { tabId: chainTestTab.id, noFocus: true, focusPrompt: false, chain });
   assert.deepEqual(prompts, [{ noFocus: true, explicit: false }, { noFocus: true, explicit: false }]);
+});
+
+test("共享搜索索引保留顺序、未命名序号、独立字段和合法的多项命中", () => {
+  const ctx = vm.createContext({});
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+  const chains = {
+    a: { name: " Alpha ", description: "Beta", actions: [{ type: "copy_url" }], nextChainKey: "b" },
+    b: { actions: [], description: "复制", nextChainKey: "b" },
+    c: { name: "Alpha", actions: [], nextChainKey: "c" },
+  };
+  const index = ctx.createChainIndex(chains, ["c", "missing", "b", "a"],
+    (_, fallback, n) => fallback.replace("$1", n), () => "复制链接");
+  const search = q => Array.from(index.search(q));
+  assert.deepEqual(search("  ALPHA "), ["c", "a"]);
+  assert.deepEqual(search("复制"), ["b", "a"]);
+  assert.deepEqual(search("COPY_URL"), ["a"]);
+  assert.deepEqual(search("未命名动作链 3"), ["b"]);
+  assert.deepEqual(search("alphabeta"), []);
+  assert.deepEqual(search(""), ["c", "b", "a"]);
+  assert.deepEqual([...index.incoming], ["b"]);
 });

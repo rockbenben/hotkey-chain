@@ -1,0 +1,131 @@
+function createChainList(container, createItem, limit = Infinity) {
+  const cache = new Map();
+  return (keys, draggable) => {
+    const wanted = new Set();
+    for (const key of keys) {
+      const cached = cache.get(key);
+      const node = cached && !wanted.has(cached) ? cached : createItem(key);
+      cache.delete(key);
+      cache.set(key, node);
+      if (draggable !== undefined && node.draggable !== draggable) node.draggable = draggable;
+      wanted.add(node);
+    }
+    while (cache.size > Math.max(limit, keys.length)) cache.delete(cache.keys().next().value);
+    for (const child of [...container.children]) {
+      if (!wanted.has(child)) child.remove();
+    }
+    let cursor = container.firstElementChild;
+    for (const node of wanted) {
+      if (node === cursor) cursor = cursor.nextElementSibling;
+      else container.insertBefore(node, cursor);
+    }
+  };
+}
+
+function createChainGrid(grid) {
+  const maxUnwindowedCards = 18;
+  let keys = [];
+  let draggable;
+  let render;
+  let windowed = false;
+  let width = 0;
+  let columns = 1;
+  let gap = 0;
+  let first = 0;
+  let last = 0;
+  let heights = [];
+  let offsets = [0];
+
+  function padding(top, bottom) {
+    grid.style.paddingTop = top ? top + "px" : "";
+    grid.style.paddingBottom = bottom ? bottom + "px" : "";
+  }
+
+  function layout() {
+    if (!windowed || !grid.clientWidth) return;
+    if (width !== grid.clientWidth) {
+      width = grid.clientWidth;
+      const style = getComputedStyle(grid);
+      columns = style.gridTemplateColumns.split(" ").length;
+      gap = parseFloat(style.rowGap);
+      heights = [];
+      offsets = [0];
+      first = last = 0;
+    }
+    for (let row = first; row < last; row++) {
+      const height = grid.children[(row - first) * columns].offsetHeight;
+      if (height !== heights[row]) {
+        heights[row] = height;
+        offsets.length = Math.min(offsets.length, row + 1);
+      }
+    }
+    const rows = Math.ceil(keys.length / columns);
+    const top = -grid.getBoundingClientRect().top;
+    const estimatedRowHeight = heights[0] || 300;
+    for (let i = offsets.length - 1; i < rows; i++) offsets.push(offsets[i] + (heights[i] || estimatedRowHeight) + gap);
+    let start = 0;
+    let high = rows;
+    while (start + 1 < high) {
+      const mid = Math.floor((start + high) / 2);
+      if (offsets[mid] <= top) start = mid;
+      else high = mid;
+    }
+    let end = start + 1;
+    while (end < rows && offsets[end] < top + innerHeight) end++;
+    start = Math.max(0, start - 1);
+    end = Math.min(rows, end + 1);
+    if (start !== first || end !== last) {
+      first = start;
+      last = end;
+      render(keys.slice(first * columns, last * columns), draggable);
+    }
+    padding(offsets[first], offsets[rows] - offsets[last]);
+  }
+
+  // Sortable and keyboard traversal require real neighbors across the entire
+  // list. Preserve the screen position of the current row when expanding.
+  function expand() {
+    if (!windowed) return;
+    windowed = false;
+    observer.disconnect();
+    const anchor = grid.firstElementChild;
+    const before = anchor?.getBoundingClientRect().top;
+    padding(0, 0);
+    render(keys, draggable);
+    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+  }
+
+  const observer = new ResizeObserver(layout);
+  window.addEventListener("scroll", layout, { passive: true });
+  window.addEventListener("resize", layout);
+  window.addEventListener("beforeprint", expand);
+  grid.addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) expand();
+  });
+  grid.addEventListener("pointerdown", e => {
+    if (draggable && e.target.closest(".drag-handle")) expand();
+  }, true);
+  document.addEventListener("keydown", e => {
+    if (!windowed || !grid.clientWidth) return;
+    if (e.key === "Tab" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f")) expand();
+  }, true);
+
+  return (matches, canDrag, show) => {
+    if (matches.length && render === show && canDrag === draggable &&
+        matches.length === keys.length && matches.every((key, i) => key === keys[i])) return;
+    keys = matches;
+    draggable = canDrag;
+    render = show;
+    windowed = keys.length > maxUnwindowedCards;
+    grid.classList.toggle("windowed", windowed);
+    first = last = width = 0;
+    observer.disconnect();
+    if (windowed) {
+      observer.observe(grid);
+      layout();
+    } else {
+      padding(0, 0);
+      render(keys, draggable);
+    }
+  };
+}

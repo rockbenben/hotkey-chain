@@ -1536,40 +1536,14 @@ function setupEventListeners() {
 
   // Main workspace search filter + "/" shortcut
   const chainSearchInput = document.getElementById("chainSearchInput");
-  const clearChainSearchBtn = document.getElementById("clearChainSearchBtn");
-  const syncMainSearchUi = () => {
-    const hasQuery = mainSearchQuery.trim().length > 0;
-    clearChainSearchBtn?.classList.toggle("d-none", !hasQuery);
-    chainSearchInput?.closest(".workspace-search-box")?.classList.toggle("has-query", hasQuery);
-  };
-  if (chainSearchInput) {
-    chainSearchInput.addEventListener("input", (e) => {
-      mainSearchQuery = e.target.value;
-      syncMainSearchUi();
-      renderMainView();
-      initializeSortableDragDrop();
-    });
-    chainSearchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && chainSearchInput.value) {
-        e.preventDefault();
-        chainSearchInput.value = "";
-        mainSearchQuery = "";
-        syncMainSearchUi();
-        renderMainView();
-        initializeSortableDragDrop();
-      }
-    });
-  }
-  if (clearChainSearchBtn) {
-    clearChainSearchBtn.addEventListener("click", () => {
-      if (chainSearchInput) chainSearchInput.value = "";
-      mainSearchQuery = "";
-      syncMainSearchUi();
-      renderMainView();
-      initializeSortableDragDrop();
-      chainSearchInput?.focus();
-    });
-  }
+  chainSearchInput?.addEventListener("input", () => setMainSearch(chainSearchInput.value));
+  chainSearchInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && chainSearchInput.value) {
+      e.preventDefault();
+      setMainSearch("");
+    }
+  });
+  document.getElementById("clearChainSearchBtn")?.addEventListener("click", resetMainSearch);
   document.addEventListener("keydown", (e) => {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
     if (document.body.classList.contains("editing")) return;
@@ -2931,7 +2905,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
   // Never replace the list while a local write is still pending. Keep external
   // additions so the pending save includes them instead of overwriting them.
   if (saveConfigDirty || saveConfigInFlight) {
+    const previousSize = currentConfig.chainOrder?.length;
     mergeExternalAdditions(next);
+    if (previousSize !== currentConfig.chainOrder?.length) renderMainView();
     return;
   }
   if (JSON.stringify(next) === JSON.stringify(currentConfig)) return;
@@ -3026,45 +3002,54 @@ async function refreshCommandShortcuts() {
   }
 }
 
-// 一条链由哪个命令触发 —— 解析住在 shortcuts.js，和侧边栏共用一份，
-// 否则两处会各自漂移，而徽章指着一个并不存在的绑定。
-function commandNameForChain(chainKey, orderedKeys, config) {
-  return hotkeyChainCommandName(chainKey, orderedKeys, config, (n) => commandShortcuts.has(`execute_chain_${n}`));
+function setMainSearch(value) {
+  const input = document.getElementById("chainSearchInput");
+  const wasFiltering = !!mainSearchQuery.trim();
+  mainSearchQuery = value;
+  if (input.value !== value) input.value = value;
+  const filtering = !!value.trim();
+  document.getElementById("clearChainSearchBtn")?.classList.toggle("d-none", !filtering);
+  input.closest(".workspace-search-box")?.classList.toggle("has-query", filtering);
+  filterMainView();
+  if (filtering !== wasFiltering) initializeSortableDragDrop();
 }
 
-// Render main view with action chains
+function resetMainSearch() {
+  setMainSearch("");
+  document.getElementById("chainSearchInput").focus();
+}
+
+let mainIndex;
+let showCards;
+let updateGrid;
+
 function renderMainView() {
-  // Chains grid container
+  const order = currentConfig.chainOrder || Object.keys(currentConfig.chains);
+  mainIndex = createChainIndex(currentConfig.chains, order, t, type => ACTION_NAMES[type]?.());
+  const grid = document.getElementById("chains-container");
+  updateGrid ??= createChainGrid(grid);
+  showCards = createChainList(grid, createChainCard, 60);
+  filterMainView();
+}
+
+function filterMainView() {
   const chainsContainer = document.getElementById("chains-container");
   const mainCountEl = document.getElementById("mainChainCount");
   if (chainsContainer) {
-    chainsContainer.innerHTML = "";
-
-    // 按照保存的顺序或默认顺序渲染动作链
-    const chainOrder = currentConfig.chainOrder || Object.keys(currentConfig.chains);
-    const validKeys = chainOrder.filter((key) => currentConfig.chains[key]);
+    const validKeys = mainIndex.keys;
     const hasAny = validKeys.length > 0;
-    const query = (mainSearchQuery || "").trim().toLowerCase();
-    const visibleKeys = query
-      ? validKeys.filter((key) => {
-          const chain = currentConfig.chains[key];
-          const name = displayNameOf(key, chainOrder).toLowerCase();
-          const desc = String(chain.description || "").toLowerCase();
-          const actionMatch = (chain.actions || []).some((a) => {
-            const type = (a.type || "").toLowerCase();
-            const label = ((ACTION_NAMES[a.type] && ACTION_NAMES[a.type]()) || "").toLowerCase();
-            return type.includes(query) || label.includes(query);
-          });
-          return name.includes(query) || desc.includes(query) || actionMatch;
-        })
-      : validKeys;
+    const query = mainSearchQuery.trim();
+    const visibleKeys = mainIndex.search(query);
 
     if (mainCountEl) {
-      mainCountEl.textContent = query
+      const count = query
         ? `${visibleKeys.length} / ${validKeys.length}`
         : `${validKeys.length}`;
+      if (mainCountEl.textContent !== count) mainCountEl.textContent = count;
       mainCountEl.classList.toggle("d-none", !hasAny);
     }
+
+    updateGrid(visibleKeys, !query, showCards);
 
     // 一条链都没有时（删光了、或导入了一份空配置），原来是一片纯白，
     // 没有任何线索。空屏应该告诉人下一步做什么。
@@ -3114,138 +3099,128 @@ function renderMainView() {
           <button type="button" class="btn btn-outline-primary btn-sm" id="resetMainSearchBtn">${t("tmpl_gallery_empty_reset", "重置搜索")}</button>
         </div>
       `;
-      document.getElementById("resetMainSearchBtn")?.addEventListener("click", () => {
-        mainSearchQuery = "";
-        const input = document.getElementById("chainSearchInput");
-        if (input) input.value = "";
-        document.getElementById("clearChainSearchBtn")?.classList.add("d-none");
-        input?.closest(".workspace-search-box")?.classList.remove("has-query");
-        renderMainView();
-        initializeSortableDragDrop();
-        input?.focus();
-      });
-      return;
+      document.getElementById("resetMainSearchBtn").addEventListener("click", resetMainSearch);
     }
-
-    visibleKeys.forEach((chainKey) => {
-      const chain = currentConfig.chains[chainKey];
-      if (!chain) return; // 跳过不存在的动作链
-
-      const isDefault = chainKey === currentConfig.defaultChain;
-      const chainCard = document.createElement("div");
-      chainCard.className = `chain-card${isDefault ? " is-default" : ""}`;
-      chainCard.draggable = !query;
-      chainCard.dataset.chainKey = chainKey;
-      // 徽章按 **Chrome 实际登记的快捷键** 渲染，而不是「按槽位猜一个」。
-      // 用户在 chrome://extensions/shortcuts 里改过/清空过、或 Chrome 因冲突
-      // 没分配时，猜出来的值就是个按不出来的快捷键。
-      const cmdName = commandNameForChain(chainKey, chainOrder, currentConfig);
-      const realShortcut = cmdName ? commandShortcuts.get(cmdName) || "" : "";
-      let shortcutBadge = "";
-      if (realShortcut) {
-        shortcutBadge = `<span dir="ltr" class="cc-chip hotkey${isDefault ? " def-hotkey" : ""}" title="${t("shortcut_hint_click", "点击前往 Chrome 快捷键设置页面")}"><i class="bi bi-keyboard me-1" aria-hidden="true"></i>${t("shortcut_badge_withKey", "快捷键: {key}").replace("{key}", escapeHtmlAttr(realShortcut))}</span>`;
-      } else if (cmdName) {
-        // 有命令但没分配到快捷键 —— 明说，别显示一个假的
-        shortcutBadge = `<span dir="ltr" class="cc-chip hotkey hotkey-unset" title="${t("shortcut_hint_click", "点击前往 Chrome 快捷键设置页面")}"><i class="bi bi-keyboard me-1" aria-hidden="true"></i>${t("shortcut_badge_unset", "未设置快捷键")}</span>`;
-      } else {
-        shortcutBadge = `<span class="cc-chip hotkey-subtle" title="${t("shortcut_badge_omnibox", "在浏览器地址栏输入 hc + 空格 + 链名即可运行")}"><i class="bi bi-terminal me-1" aria-hidden="true"></i>${t("shortcut_badge_omniboxShort", "地址栏 hc")}</span>`;
-      }
-
-      const scheduleMin = Number(chain.scheduleMinutes) > 0 ? Number(chain.scheduleMinutes) : 0;
-      const countdownSec = Number(chain.countdownSeconds) > 0 ? Number(chain.countdownSeconds) : 0;
-      const hasAutoRun = !!(chain.autoRunPatterns && String(chain.autoRunPatterns).trim());
-      const triggerChips =
-        (scheduleMin ? `<span class="cc-chip" title="${t("info_schedule", "Schedule")}"><i class="bi bi-clock me-1"></i>${scheduleMin}m</span>` : "") +
-        (countdownSec ? `<span class="cc-chip" title="${t("info_countdown", "Countdown")}"><i class="bi bi-hourglass-split me-1"></i>${countdownSec}s</span>` : "") +
-        (hasAutoRun ? `<span class="cc-chip" title="${t("info_autoRun", "Auto-run")}"><i class="bi bi-lightning-charge"></i></span>` : "");
-
-      let workflowChips = "";
-      if (chain.nextChainKey && currentConfig.chains[chain.nextChainKey]) {
-        const nextName = displayNameOf(chain.nextChainKey, chainOrder);
-        const tooltip = t("workflow_chipTooltip", "工作流：执行完毕后自动流转至 $1", nextName);
-        workflowChips += `<span class="cc-chip workflow-chip" data-workflow-target="${chain.nextChainKey}" title="${escapeHtmlAttr(tooltip)}"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>➔ ${escapeHtmlAttr(nextName)}</span>`;
-      }
-      const hasIncoming = Object.entries(currentConfig.chains).some(([k, c]) => k !== chainKey && c.nextChainKey === chainKey);
-      if (hasIncoming) {
-        workflowChips += `<span class="cc-chip workflow-incoming" title="${t("workflow_incomingTooltip", "工作流下游节点：由其他动作链触发")}"><i class="bi bi-arrow-down-left-circle me-1" aria-hidden="true"></i>Workflow</span>`;
-      }
-
-      const hasAi = (chain.actions || []).some((a) =>
-        a.type === ACTION_TYPES.AI_SUMMARIZE ||
-        a.type === ACTION_TYPES.AI_EXPLAIN ||
-        a.type === ACTION_TYPES.AI_TRANSLATE
-      );
-      const aiChip = hasAi
-        ? `<span class="cc-chip ai-chip" title="${t("badge_requiresAi", "需浏览器内置 AI")}"><i class="bi bi-cpu me-1" aria-hidden="true"></i>${t("badge_requiresAi", "需浏览器内置 AI")}</span>`
-        : "";
-
-      chainCard.innerHTML = `
-        <div class="chain-card-header">
-          <span class="drag-handle" title="">⋮⋮</span>
-          <div class="cc-titlewrap">
-            <h6 class="chain-title" dir="ltr" title="${escapeHtmlAttr(chain.name)}">${escapeHtmlAttr(chain.name)}</h6>
-            <div class="chain-meta">
-              <span class="chain-actions-count">${formatActionCount(chain.actions.length)}</span>
-              ${aiChip}
-              ${shortcutBadge}
-              ${workflowChips}
-              ${isDefault ? `<span class="cc-chip def"><i class="bi bi-star-fill me-1"></i>${t("tooltip_defaultChain", "Default")}</span>` : ""}
-              ${triggerChips}
-            </div>
-          </div>
-          ${
-            !isDefault
-              ? `<button class="set-default-btn" data-chain-key="${chainKey}" title="${t("tooltip_setDefaultChain", "Set as default chain")}" aria-label="${t("tooltip_setDefaultChain", "Set as default chain")}"><i class="bi bi-star" aria-hidden="true"></i></button>`
-              : ""
-          }
-          <button class="pin-menu-btn${chain.pinToMenu ? " active" : ""}" data-chain-key="${chainKey}" title="${t("tooltip_pinToMenu", "Show in right-click menu")}" aria-label="${t("tooltip_pinToMenu", "Show in right-click menu")}" aria-pressed="${chain.pinToMenu ? "true" : "false"}"><i class="bi bi-pin-angle${chain.pinToMenu ? "-fill" : ""}" aria-hidden="true"></i></button>
-        </div>
-        <div class="chain-card-body">
-          <div class="chain-actions">
-            ${renderChainTimeline(chain.actions)}
-            ${
-              chain.actions.length > PREVIEW_ACTIONS
-                ? `<div class="chain-more">${t("actions_more", "+$1 more", chain.actions.length - PREVIEW_ACTIONS)}</div>`
-                : ""
-            }
-            ${chain.actions.length === 0 ? `<div class="chain-empty">${t("actions_none", "暂无动作")}</div>` : ""}
-          </div>
-          <div class="chain-card-actions">
-            ${
-              // 空链没什么可运行的，把「运行」换成让人往下走的入口
-              // 空链没什么可运行的，把「运行」换成让人往下走的入口。
-              // 别加 execute-btn：事件代理先认它，点了会变成「运行一条空链」。
-              chain.actions.length === 0
-                ? `<button class="btn btn-outline-primary btn-sm edit-chain-btn" data-chain-key="${chainKey}">
-                     <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>${t("card_addActions", "添加动作")}
-                   </button>`
-                : `<button class="btn btn-primary btn-sm execute-btn" data-chain-key="${chainKey}">
-                     <i class="bi bi-play-fill me-1" aria-hidden="true"></i>${t("card_exec", "运行")}
-                   </button>
-                   <button class="btn btn-outline-secondary btn-sm icon-btn edit-chain-btn" data-chain-key="${chainKey}" title="${t("card_edit", "编辑")}" aria-label="${t("card_edit", "编辑")}">
-                     <i class="bi bi-pencil" aria-hidden="true"></i>
-                   </button>`
-            }
-            <button class="btn btn-outline-secondary btn-sm icon-btn duplicate-chain-btn" data-chain-key="${chainKey}" title="${t("card_duplicate", "复制")}" aria-label="${t("card_duplicate", "复制")}">
-              <i class="bi bi-copy" aria-hidden="true"></i>
-            </button>
-            <button class="btn btn-outline-danger btn-sm icon-btn delete-chain-btn" data-chain-key="${chainKey}" title="${t("card_delete", "删除")}" aria-label="${t("card_delete", "删除")}">
-              <i class="bi bi-trash" aria-hidden="true"></i>
-            </button>
-          </div>
-        </div>
-      `;
-
-      chainCard.querySelectorAll(".cc-chip.hotkey").forEach((el) => {
-        el.addEventListener("click", (e) => {
-          e.stopPropagation();
-          chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
-        });
-      });
-
-      chainsContainer.appendChild(chainCard);
-    });
   }
+}
+
+function createChainCard(chainKey) {
+  const chain = currentConfig.chains[chainKey];
+
+  const isDefault = chainKey === currentConfig.defaultChain;
+  const chainCard = document.createElement("div");
+  chainCard.className = `chain-card${isDefault ? " is-default" : ""}`;
+  chainCard.dataset.chainKey = chainKey;
+  // 徽章按 **Chrome 实际登记的快捷键** 渲染，而不是「按槽位猜一个」。
+  // 用户在 chrome://extensions/shortcuts 里改过/清空过、或 Chrome 因冲突
+  // 没分配时，猜出来的值就是个按不出来的快捷键。
+  const cmdName = hotkeyChainCommandName(
+    chainKey, mainIndex.keys, currentConfig, n => commandShortcuts.has(`execute_chain_${n}`), mainIndex.positions
+  );
+  const realShortcut = cmdName ? commandShortcuts.get(cmdName) || "" : "";
+  let shortcutBadge = "";
+  if (realShortcut) {
+    shortcutBadge = `<span dir="ltr" class="cc-chip hotkey${isDefault ? " def-hotkey" : ""}" title="${t("shortcut_hint_click", "点击前往 Chrome 快捷键设置页面")}"><i class="bi bi-keyboard me-1" aria-hidden="true"></i>${t("shortcut_badge_withKey", "快捷键: {key}").replace("{key}", escapeHtmlAttr(realShortcut))}</span>`;
+  } else if (cmdName) {
+    // 有命令但没分配到快捷键 —— 明说，别显示一个假的
+    shortcutBadge = `<span dir="ltr" class="cc-chip hotkey hotkey-unset" title="${t("shortcut_hint_click", "点击前往 Chrome 快捷键设置页面")}"><i class="bi bi-keyboard me-1" aria-hidden="true"></i>${t("shortcut_badge_unset", "未设置快捷键")}</span>`;
+  } else {
+    shortcutBadge = `<span class="cc-chip hotkey-subtle" title="${t("shortcut_badge_omnibox", "在浏览器地址栏输入 hc + 空格 + 链名即可运行")}"><i class="bi bi-terminal me-1" aria-hidden="true"></i>${t("shortcut_badge_omniboxShort", "地址栏 hc")}</span>`;
+  }
+
+  const scheduleMin = Number(chain.scheduleMinutes) > 0 ? Number(chain.scheduleMinutes) : 0;
+  const countdownSec = Number(chain.countdownSeconds) > 0 ? Number(chain.countdownSeconds) : 0;
+  const hasAutoRun = !!(chain.autoRunPatterns && String(chain.autoRunPatterns).trim());
+  const triggerChips =
+    (scheduleMin ? `<span class="cc-chip" title="${t("info_schedule", "Schedule")}"><i class="bi bi-clock me-1"></i>${scheduleMin}m</span>` : "") +
+    (countdownSec ? `<span class="cc-chip" title="${t("info_countdown", "Countdown")}"><i class="bi bi-hourglass-split me-1"></i>${countdownSec}s</span>` : "") +
+    (hasAutoRun ? `<span class="cc-chip" title="${t("info_autoRun", "Auto-run")}"><i class="bi bi-lightning-charge"></i></span>` : "");
+
+  let workflowChips = "";
+  if (chain.nextChainKey && currentConfig.chains[chain.nextChainKey]) {
+    const nextName = mainIndex.names.get(chain.nextChainKey) ?? displayNameOf(chain.nextChainKey);
+    const tooltip = t("workflow_chipTooltip", "工作流：执行完毕后自动流转至 $1", nextName);
+    workflowChips += `<span class="cc-chip workflow-chip" data-workflow-target="${chain.nextChainKey}" title="${escapeHtmlAttr(tooltip)}"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>➔ ${escapeHtmlAttr(nextName)}</span>`;
+  }
+  const hasIncoming = mainIndex.incoming.has(chainKey);
+  if (hasIncoming) {
+    workflowChips += `<span class="cc-chip workflow-incoming" title="${t("workflow_incomingTooltip", "工作流下游节点：由其他动作链触发")}"><i class="bi bi-arrow-down-left-circle me-1" aria-hidden="true"></i>Workflow</span>`;
+  }
+
+  const hasAi = (chain.actions || []).some((a) =>
+    a.type === ACTION_TYPES.AI_SUMMARIZE ||
+    a.type === ACTION_TYPES.AI_EXPLAIN ||
+    a.type === ACTION_TYPES.AI_TRANSLATE
+  );
+  const aiChip = hasAi
+    ? `<span class="cc-chip ai-chip" title="${t("badge_requiresAi", "需浏览器内置 AI")}"><i class="bi bi-cpu me-1" aria-hidden="true"></i>${t("badge_requiresAi", "需浏览器内置 AI")}</span>`
+    : "";
+
+  chainCard.innerHTML = `
+    <div class="chain-card-header">
+      <span class="drag-handle" title="">⋮⋮</span>
+      <div class="cc-titlewrap">
+        <h6 class="chain-title" dir="ltr" title="${escapeHtmlAttr(chain.name)}">${escapeHtmlAttr(chain.name)}</h6>
+        <div class="chain-meta">
+          <span class="chain-actions-count">${formatActionCount(chain.actions.length)}</span>
+          ${aiChip}
+          ${shortcutBadge}
+          ${workflowChips}
+          ${isDefault ? `<span class="cc-chip def"><i class="bi bi-star-fill me-1"></i>${t("tooltip_defaultChain", "Default")}</span>` : ""}
+          ${triggerChips}
+        </div>
+      </div>
+      ${
+        !isDefault
+          ? `<button class="set-default-btn" data-chain-key="${chainKey}" title="${t("tooltip_setDefaultChain", "Set as default chain")}" aria-label="${t("tooltip_setDefaultChain", "Set as default chain")}"><i class="bi bi-star" aria-hidden="true"></i></button>`
+          : ""
+      }
+      <button class="pin-menu-btn${chain.pinToMenu ? " active" : ""}" data-chain-key="${chainKey}" title="${t("tooltip_pinToMenu", "Show in right-click menu")}" aria-label="${t("tooltip_pinToMenu", "Show in right-click menu")}" aria-pressed="${chain.pinToMenu ? "true" : "false"}"><i class="bi bi-pin-angle${chain.pinToMenu ? "-fill" : ""}" aria-hidden="true"></i></button>
+    </div>
+    <div class="chain-card-body">
+      <div class="chain-actions">
+        ${renderChainTimeline(chain.actions)}
+        ${
+          chain.actions.length > PREVIEW_ACTIONS
+            ? `<div class="chain-more">${t("actions_more", "+$1 more", chain.actions.length - PREVIEW_ACTIONS)}</div>`
+            : ""
+        }
+        ${chain.actions.length === 0 ? `<div class="chain-empty">${t("actions_none", "暂无动作")}</div>` : ""}
+      </div>
+      <div class="chain-card-actions">
+        ${
+          // 空链没什么可运行的，把「运行」换成让人往下走的入口
+          // 空链没什么可运行的，把「运行」换成让人往下走的入口。
+          // 别加 execute-btn：事件代理先认它，点了会变成「运行一条空链」。
+          chain.actions.length === 0
+            ? `<button class="btn btn-outline-primary btn-sm edit-chain-btn" data-chain-key="${chainKey}">
+                 <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>${t("card_addActions", "添加动作")}
+               </button>`
+            : `<button class="btn btn-primary btn-sm execute-btn" data-chain-key="${chainKey}">
+                 <i class="bi bi-play-fill me-1" aria-hidden="true"></i>${t("card_exec", "运行")}
+               </button>
+               <button class="btn btn-outline-secondary btn-sm icon-btn edit-chain-btn" data-chain-key="${chainKey}" title="${t("card_edit", "编辑")}" aria-label="${t("card_edit", "编辑")}">
+                 <i class="bi bi-pencil" aria-hidden="true"></i>
+               </button>`
+        }
+        <button class="btn btn-outline-secondary btn-sm icon-btn duplicate-chain-btn" data-chain-key="${chainKey}" title="${t("card_duplicate", "复制")}" aria-label="${t("card_duplicate", "复制")}">
+          <i class="bi bi-copy" aria-hidden="true"></i>
+        </button>
+        <button class="btn btn-outline-danger btn-sm icon-btn delete-chain-btn" data-chain-key="${chainKey}" title="${t("card_delete", "删除")}" aria-label="${t("card_delete", "删除")}">
+          <i class="bi bi-trash" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  `;
+
+  chainCard.querySelectorAll(".cc-chip.hotkey").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+    });
+  });
+
+  return chainCard;
 }
 
 // Render chain edit interface
@@ -5446,7 +5421,7 @@ function initializeSortableDragDrop() {
       const existing = window.Sortable && Sortable.get(chainsGrid);
       if (existing) existing.destroy();
     } else {
-      createSortable(chainsGrid, () => updateChainOrderFromSort());
+      createSortable(chainsGrid, updateChainOrderFromSort);
     }
   }
 
@@ -5457,22 +5432,22 @@ function initializeSortableDragDrop() {
 }
 
 // 更新动作链顺序（主页面网格）
-async function updateChainOrderFromSort() {
-  const chainCards = document.querySelectorAll("#chains-container .chain-card");
-
-  // 提取新的顺序，并兜底保留未展示的键
-  const newOrder = [];
-  chainCards.forEach((card) => {
-    const chainKey = card.dataset.chainKey;
-    if (chainKey) newOrder.push(chainKey);
-  });
-  const previousOrder = currentConfig.chainOrder || Object.keys(currentConfig.chains || {});
-  previousOrder.forEach((k) => {
-    if (!newOrder.includes(k) && currentConfig.chains[k]) newOrder.push(k);
-  });
-
-  // 保存新的顺序
-  currentConfig.chainOrder = newOrder;
+async function updateChainOrderFromSort({ oldIndex, newIndex, item }) {
+  if (mainSearchQuery.trim() || oldIndex === newIndex) return;
+  const order = [...mainIndex.keys];
+  const staleDrag = !item.isConnected || order[oldIndex] !== item.dataset.chainKey;
+  if (staleDrag || !Number.isInteger(newIndex) || newIndex < 0 || newIndex >= order.length) {
+    renderMainView();
+    return;
+  }
+  const [moved] = order.splice(oldIndex, 1);
+  order.splice(newIndex, 0, moved);
+  const present = new Set(order);
+  for (const key of Object.keys(currentConfig.chains)) {
+    if (!present.has(key)) order.push(key);
+  }
+  currentConfig.chainOrder = order;
+  renderMainView();
   await saveConfig({ full: true });
 }
 

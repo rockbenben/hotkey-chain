@@ -1,6 +1,9 @@
 // Side Panel Controller for Hotkey Chain Extension
 
 let currentConfig = { chains: {}, chainOrder: [] };
+let chainIndex = null;
+let showChainRows;
+let storedOrderPositions = new Map();
 let localeOverrideMap = null;
 
 let commandShortcuts = new Map();
@@ -30,9 +33,10 @@ async function refreshCommandShortcuts() {
 function shortcutForChain(chainKey) {
   const name = hotkeyChainCommandName(
     chainKey,
-    currentConfig.chainOrder || Object.keys(currentConfig.chains || {}),
+    currentConfig.chainOrder,
     currentConfig,
-    (n) => commandShortcuts.has(`execute_chain_${n}`)
+    (n) => commandShortcuts.has(`execute_chain_${n}`),
+    storedOrderPositions
   );
   return name ? commandShortcuts.get(name) || "" : "";
 }
@@ -50,6 +54,7 @@ async function loadLocaleMessages() {
   } catch (e) {
     localeOverrideMap = null;
   }
+  chainIndex = null;
 }
 
 // 与 options.js / background.js 同一契约：带 $1 的句子要把替换值传进来，
@@ -110,6 +115,12 @@ async function loadChains() {
     const config = await chrome.runtime.sendMessage({ action: "getConfig" });
     if (config && config.chains) {
       currentConfig = config;
+      chainIndex = null;
+      const order = config.chainOrder || Object.keys(config.chains);
+      storedOrderPositions = new Map();
+      order.forEach((key, i) => {
+        if (!storedOrderPositions.has(key)) storedOrderPositions.set(key, i);
+      });
     }
     await refreshCommandShortcuts();
     renderCurrentView();
@@ -121,8 +132,9 @@ async function loadChains() {
 function getOrderedKeys() {
   const order = currentConfig.chainOrder || [];
   const keys = Object.keys(currentConfig.chains || {});
-  const inOrder = order.filter((k) => keys.includes(k));
-  const remaining = keys.filter((k) => !inOrder.includes(k));
+  const inOrder = order.filter((k) => Object.hasOwn(currentConfig.chains, k));
+  const ordered = new Set(inOrder);
+  const remaining = keys.filter((k) => !ordered.has(k));
   return [...inOrder, ...remaining];
 }
 
@@ -152,25 +164,21 @@ function renderTemplateCategories() {
   });
 }
 
+function actionLabel(type) {
+  return t(`actionName_${type}`, type);
+}
+
 function renderChains() {
   const chainsList = document.getElementById("chainsList");
   const emptyState = document.getElementById("emptyState");
   const chainCountEl = document.getElementById("chainCount");
-  const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
-
-  const allKeys = getOrderedKeys();
-  const matchingKeys = allKeys.filter((k) => {
-    const chain = currentConfig.chains[k];
-    if (!chain) return false;
-    if (!query) return true;
-    const nameMatch = chainDisplayNameWith(chain, k, allKeys.indexOf(k), t).toLowerCase().includes(query);
-    const descMatch = String(chain.description || "").toLowerCase().includes(query);
-    const actionMatch = (chain.actions || []).some((a) => {
-      if ((a.type || "").toLowerCase().includes(query)) return true;
-      return t(`actionName_${a.type}`, a.type).toLowerCase().includes(query);
-    });
-    return nameMatch || descMatch || actionMatch;
-  });
+  const query = document.getElementById("searchInput")?.value || "";
+  if (!chainIndex) {
+    chainIndex = createChainIndex(currentConfig.chains, getOrderedKeys(), t, actionLabel);
+    showChainRows = createChainList(chainsList, createChainRow);
+  }
+  const allKeys = chainIndex.keys;
+  const matchingKeys = chainIndex.search(query);
 
   if (chainCountEl) {
     chainCountEl.textContent = `${allKeys.length} ${t("sidepanel_chainsSuffix", "chains")}`;
@@ -183,80 +191,80 @@ function renderChains() {
   }
 
   emptyState.classList.add("d-none");
-  chainsList.innerHTML = "";
+  showChainRows(matchingKeys);
+}
 
-  matchingKeys.forEach((key) => {
-    const chain = currentConfig.chains[key];
-    const item = document.createElement("div");
-    item.className = "chain-item";
-    item.dataset.chainKey = key;
+function createChainRow(key) {
+  const chain = currentConfig.chains[key];
+  const item = document.createElement("div");
+  item.className = "chain-item";
+  item.dataset.chainKey = key;
 
-    const actionCount = (chain.actions || []).length;
-    const shortcutText = shortcutForChain(key) || "";
-    const hasAi = (chain.actions || []).some((a) =>
-      a.type === "ai_summarize" || a.type === "ai_explain" || a.type === "ai_translate"
-    );
-    const aiBadge = hasAi
-      ? `<span class="chain-badge ai-chip" title="${escapeHtml(t("badge_requiresAi", "需浏览器内置 AI"))}"><i class="bi bi-cpu me-1" aria-hidden="true"></i>AI</span>`
-      : "";
+  const actionCount = (chain.actions || []).length;
+  const shortcutText = shortcutForChain(key) || "";
+  const hasAi = (chain.actions || []).some((a) =>
+    a.type === "ai_summarize" || a.type === "ai_explain" || a.type === "ai_translate"
+  );
+  const aiBadge = hasAi
+    ? `<span class="chain-badge ai-chip" title="${escapeHtml(t("badge_requiresAi", "需浏览器内置 AI"))}"><i class="bi bi-cpu me-1" aria-hidden="true"></i>AI</span>`
+    : "";
 
-    const scheduleBadge = Number(chain.scheduleMinutes) > 0
-      ? `<span class="chain-badge" title="⏰ ${chain.scheduleMinutes}m"><i class="bi bi-clock me-1"></i>${chain.scheduleMinutes}m</span>`
-      : "";
-    const countdownBadge = Number(chain.countdownSeconds) > 0
-      ? `<span class="chain-badge" title="⏳ ${chain.countdownSeconds}s"><i class="bi bi-stopwatch me-1"></i>${chain.countdownSeconds}s</span>`
-      : "";
-    const autoRunBadge = chain.autoRunPatterns
-      ? `<span class="chain-badge" title="⚡ URL"><i class="bi bi-lightning-charge"></i></span>`
-      : "";
+  const scheduleBadge = Number(chain.scheduleMinutes) > 0
+    ? `<span class="chain-badge" title="⏰ ${chain.scheduleMinutes}m"><i class="bi bi-clock me-1"></i>${chain.scheduleMinutes}m</span>`
+    : "";
+  const countdownBadge = Number(chain.countdownSeconds) > 0
+    ? `<span class="chain-badge" title="⏳ ${chain.countdownSeconds}s"><i class="bi bi-stopwatch me-1"></i>${chain.countdownSeconds}s</span>`
+    : "";
+  const autoRunBadge = chain.autoRunPatterns
+    ? `<span class="chain-badge" title="⚡ URL"><i class="bi bi-lightning-charge"></i></span>`
+    : "";
 
-    const firstType = (chain.actions || [])[0]?.type;
-    const cat = sidepanelCategoryOf(firstType);
-    const chainName = chainDisplayNameWith(chain, key, allKeys.indexOf(key), t);
-    const description = String(chain.description || "").trim();
-    const actionLabels = (chain.actions || []).map((a) => t(`actionName_${a.type}`, a.type));
-    const stepSummary = actionLabels.join(" · ");
-    // Default chains carry no description. A bare "3 个动作" hides what will run;
-    // the first steps (with a full-length tooltip) let a new user judge before clicking.
-    const shownSteps = actionLabels.slice(0, 3).join(" · ") + (actionLabels.length > 3 ? ` +${actionLabels.length - 3}` : "");
-    const metaText = description || shownSteps || `${actionCount} ${t("sidepanel_actionsSuffix", "actions")}`;
-    const fullText = description || stepSummary || metaText;
-    item.innerHTML = `
-      <div class="chain-info">
-        <div class="chain-title-row">
-          <span class="chain-cat-dot" data-cat="${escapeHtml(cat)}" aria-hidden="true"></span>
-          <span class="chain-name" title="${escapeHtml(chainName)}">${escapeHtml(chainName)}</span>
-          ${aiBadge}
-          ${shortcutText ? `<kbd class="chain-kbd" dir="ltr">${escapeHtml(shortcutText)}</kbd>` : ""}
-          ${scheduleBadge}
-          ${countdownBadge}
-          ${autoRunBadge}
-        </div>
-        <div class="chain-desc" title="${escapeHtml(fullText)}">${escapeHtml(metaText)}</div>
+  const firstType = (chain.actions || [])[0]?.type;
+  const cat = sidepanelCategoryOf(firstType);
+  const chainName = chainIndex.names.get(key);
+  const description = String(chain.description || "").trim();
+  const actionLabels = (chain.actions || []).map((a) => actionLabel(a.type));
+  const stepSummary = actionLabels.join(" · ");
+  // Default chains carry no description. A bare "3 个动作" hides what will run;
+  // the first steps (with a full-length tooltip) let a new user judge before clicking.
+  const shownSteps = actionLabels.slice(0, 3).join(" · ") + (actionLabels.length > 3 ? ` +${actionLabels.length - 3}` : "");
+  const metaText = description || shownSteps || `${actionCount} ${t("sidepanel_actionsSuffix", "actions")}`;
+  const fullText = description || stepSummary || metaText;
+  item.innerHTML = `
+    <div class="chain-info">
+      <div class="chain-title-row">
+        <span class="chain-cat-dot" data-cat="${escapeHtml(cat)}" aria-hidden="true"></span>
+        <span class="chain-name" title="${escapeHtml(chainName)}">${escapeHtml(chainName)}</span>
+        ${aiBadge}
+        ${shortcutText ? `<kbd class="chain-kbd" dir="ltr">${escapeHtml(shortcutText)}</kbd>` : ""}
+        ${scheduleBadge}
+        ${countdownBadge}
+        ${autoRunBadge}
       </div>
-      <div class="chain-actions-btns">
-        <button type="button" class="btn-edit-chain" data-chain-key="${escapeHtml(key)}" title="${escapeHtml(t("sidepanel_editChain", "编辑动作链"))}" aria-label="${escapeHtml(t("sidepanel_editChain", "编辑动作链"))}">
-          <i class="bi bi-pencil" aria-hidden="true"></i>
-        </button>
-        <button type="button" class="btn-run" data-chain-key="${escapeHtml(key)}" aria-label="${t("sidepanel_runChain", "Run")}">
-          <i class="bi bi-play-fill" aria-hidden="true"></i>
-          <span>${t("sidepanel_runChain", "Run")}</span>
-        </button>
-      </div>
-    `;
+      <div class="chain-desc" title="${escapeHtml(fullText)}">${escapeHtml(metaText)}</div>
+    </div>
+    <div class="chain-actions-btns">
+      <button type="button" class="btn-edit-chain" data-chain-key="${escapeHtml(key)}" title="${escapeHtml(t("sidepanel_editChain", "编辑动作链"))}" aria-label="${escapeHtml(t("sidepanel_editChain", "编辑动作链"))}">
+        <i class="bi bi-pencil" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="btn-run" data-chain-key="${escapeHtml(key)}" aria-label="${t("sidepanel_runChain", "Run")}">
+        <i class="bi bi-play-fill" aria-hidden="true"></i>
+        <span>${t("sidepanel_runChain", "Run")}</span>
+      </button>
+    </div>
+  `;
 
-    item.querySelector(".btn-edit-chain").addEventListener("click", (e) => {
-      e.stopPropagation();
-      openOptions(key);
-    });
-
-    item.querySelector(".btn-run").addEventListener("click", async (e) => {
-      e.stopPropagation();
-      await runChain(key, chainName);
-    });
-
-    chainsList.appendChild(item);
+  item.querySelector(".btn-edit-chain").addEventListener("click", (e) => {
+    e.stopPropagation();
+    openOptions(key);
   });
+
+  item.querySelector(".btn-run").addEventListener("click", async (e) => {
+    e.stopPropagation();
+    await runChain(key, chainName);
+  });
+
+  return item;
 }
 
 function renderTemplates() {

@@ -445,6 +445,10 @@ body.editing .app-header {
   margin-top: 1.15rem;
 }
 
+/* New rows must be readable immediately while scrolling. */
+.chains-grid.windowed { overflow-anchor: none; }
+.chains-grid.windowed .chain-card { animation: none; }
+
 .chains-empty {
   grid-column: 1 / -1;
   text-align: center;

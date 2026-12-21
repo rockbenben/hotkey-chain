@@ -348,7 +348,7 @@
 
 ### 默认快捷键
 
-- `Ctrl+Shift+H` - 执行默认动作链（保留命令 `_execute_action`：按键时触发 `action.onClicked`，与点击图标同路径）
+- `Ctrl+Shift+H` - 执行默认动作链（命令 `execute_default_chain`，独立于点击图标的行为；旧工作流里的 `_execute_action` 仍可运行）
 - `Ctrl+Shift+1` - 执行动作链 1
 - `Ctrl+Shift+2` - 执行动作链 2  
 - `Ctrl+Shift+3` - 执行动作链 3

@@ -758,11 +758,9 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 });
 
 // Handle command events (hotkeys)
-chrome.commands.onCommand.addListener(async (command) => {
-
-  if (command === "_execute_action") {
-    // Execute default chain
-    await executeDefaultChain();
+chrome.commands.onCommand.addListener(async (command, tab) => {
+  if (command === "execute_default_chain") {
+    await executeDefaultChain(tab?.id != null ? { tabId: tab.id } : {});
   } else if (command.startsWith("execute_chain_")) {
     // Execute specific chain
     const chainNumber = parseInt(command.split("_")[2], 10);
@@ -841,7 +839,7 @@ chrome.action.onClicked.addListener(async (tab) => {
 });
 
 // Execute default chain
-async function executeDefaultChain() {
+async function executeDefaultChain(context = {}) {
   const config = await getConfig();
   let chainKey = config.defaultChain;
   // Fall back to the first available chain if the default was deleted
@@ -849,7 +847,7 @@ async function executeDefaultChain() {
     chainKey = getOrderedChainKeys(config)[0];
   }
   if (chainKey) {
-    await executeChain(chainKey);
+    await executeChain(chainKey, context);
   } else {
     console.warn("No chains configured");
   }
@@ -3228,7 +3226,8 @@ async function executeAction(tab, action, ctx = {}) {
             // 如果是本扩展的命令，直接执行
             if (action.extensionId === chrome.runtime.id || !action.extensionId) {
               const cfg = await runWait(getConfig());
-              if (action.command === "_execute_action") {
+              // Keep the old token for saved workflows/imports, not for keyboard dispatch.
+              if (action.command === "execute_default_chain" || action.command === "_execute_action") {
                 const child = cfg.chains[cfg.defaultChain] ? cfg.defaultChain : getOrderedChainKeys(cfg)[0];
                 return await runNestedChain(child, ctx, false);
               }
@@ -4393,12 +4392,12 @@ async function buildOwnCommands() {
   const allCommands = await chrome.commands.getAll();
   const config = await getConfig();
   const ordered = getOrderedChainKeys(config);
-  return allCommands.map((cmd) => {
+  return allCommands.filter((cmd) => cmd.name !== "_execute_action").map((cmd) => {
     const name = cmd.name || "";
     let label = cmd.description || name; // primary text shown in the dropdown
     let detail = label; // secondary text (the slot / shortcut hint)
-    if (name === "_execute_action") {
-      label = t("cmd_execute_action", label);
+    if (name === "execute_default_chain") {
+      label = t("menu_executeDefault", label);
       detail = label;
     } else {
       const m = name.match(/^execute_chain_(\d+)/);

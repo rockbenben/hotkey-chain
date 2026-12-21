@@ -64,13 +64,15 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 | **Schedule & Countdown** | Run a chain every N minutes in the background or trigger once after an exact N-second countdown (`chrome.alarms`) |
 | **URL & SPA auto-run** | Run a chain automatically when a page loads or when single-page app routes change (GitHub, YouTube, Next.js) matching your URL patterns |
 
+After updating from an older build, if Ctrl+Shift+H is unassigned, bind it to **Run default action chain** (not **Activate the extension**) in the browser's extension shortcuts.
+
 ## 🎬 Actions
 
 111+ actions across ten groups. The extension lists every one of them, in your language, under **Available actions** on the options page — this table outlines the core capabilities:
 
 | Group | Features & Key Configurations |
 | --- | --- |
-| **Execute command** | Fire a registered extension command: your own `_execute_action` or `execute_chain_N`, or another extension's command by id + name |
+| **Execute command** | Fire a registered extension command: your own `execute_default_chain` or `execute_chain_N`, or another extension's command by id + name |
 | **Page** | Scroll, reload, back/forward, fullscreen, dark mode, design mode (in-place editing), toggle site JavaScript/images/popups, page translation (**configurable target language**), print, open a URL |
 | **Tabs** | Close duplicates, sort by URL, group by domain, collapse/expand groups, mute, discard active/other tabs to free memory, reopen closed, open top workstation sites, move and switch |
 | **Windows** | New window, close other windows, minimize, maximize, incognito, side panel companion, move/duplicate tab to its own window |

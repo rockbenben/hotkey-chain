@@ -173,7 +173,8 @@ function findSuggestedTemplates(metas, tabContext = {}, query = "", tFn = null, 
 }
 
 function hotkeyChainCommandName(chainKey, orderedKeys, config, hasSlot, positions) {
-  if (chainKey === config.defaultChain && normalizeActionClickBehavior(config?.actionClickBehavior) === "defaultChain") return "_execute_action";
+  const defaultKey = config.chains[config.defaultChain] ? config.defaultChain : orderedKeys?.[0];
+  if (chainKey === defaultKey) return "execute_default_chain";
   const literal = /^chain_(\d+)$/.exec(chainKey);
   if (literal && hasSlot(Number(literal[1]))) return `execute_chain_${literal[1]}`;
   const idx = positions?.get(chainKey) ?? (orderedKeys || []).indexOf(chainKey);

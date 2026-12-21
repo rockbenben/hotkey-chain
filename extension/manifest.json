@@ -64,11 +64,11 @@
     }
   ],
   "commands": {
-    "_execute_action": {
+    "execute_default_chain": {
       "suggested_key": {
         "default": "Ctrl+Shift+H"
       },
-      "description": "__MSG_cmd_execute_action__"
+      "description": "__MSG_menu_executeDefault__"
     },
     "execute_chain_1": {
       "suggested_key": {

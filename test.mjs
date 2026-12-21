@@ -1018,7 +1018,7 @@ test("快捷键徽章显示 Chrome 实际登记的值，不按槽位猜", () => 
   // 它现在住在 shortcuts.js：设置页和侧边栏都要显示同一件事，两处各写一份必然漂移。
   const sharedSrc = read("extension/shortcuts.js");
   assert.ok(sharedSrc.includes("function hotkeyChainCommandName("), "缺少链到命令的解析");
-  assert.ok(sharedSrc.includes('return "_execute_action"'), "默认链应绑定 _execute_action");
+  assert.ok(sharedSrc.includes('return "execute_default_chain"'), "默认链应绑定独立命令");
   assert.ok(sharedSrc.includes("!config.chains[`chain_${slot}`]"), "槽位回退条件与 background 不一致");
   for (const page of ["extension/options.js", "extension/sidepanel.js"]) {
     assert.ok(read(page).includes("hotkeyChainCommandName"), `${page} 没有复用共享的链→命令解析`);
@@ -2866,11 +2866,12 @@ test("定时链经默认命令和编号命令调用时保留窗口焦点策略",
   });
   vm.runInContext(backgroundBetween("async function executeChainByNumber(", "// Handle extension icon click"), ctx);
   const chain = { name: "Scheduled", actions: [
+    { type: "execute_command", command: "execute_default_chain" },
     { type: "execute_command", command: "_execute_action" },
     { type: "execute_command", command: "execute_chain_1" },
   ] };
   await ctx.executeChain("scheduled", { tabId: chainTestTab.id, noFocus: true, focusPrompt: false, chain });
-  assert.deepEqual(prompts, [{ noFocus: true, explicit: false }, { noFocus: true, explicit: false }]);
+  assert.deepEqual(prompts, Array.from({length: 3}, () => ({ noFocus: true, explicit: false })));
 });
 
 test("共享搜索索引保留顺序、未命名序号、独立字段和合法的多项命中", () => {
@@ -2909,10 +2910,29 @@ test("动作点击行为规范化与默认链 1 号槽位快捷键解耦", () =>
 
   for (const mode of ["popup", "sidePanel", "options"]) {
     const cfg = { actionClickBehavior: mode, defaultChain: "chain_1", chains };
-    assert.equal(ctx.hotkeyChainCommandName("chain_1", order, cfg, hasSlot), "execute_chain_1");
+    assert.equal(ctx.hotkeyChainCommandName("chain_1", order, cfg, hasSlot), "execute_default_chain");
+    assert.equal(ctx.hotkeyChainCommandName("chain_2", order, cfg, hasSlot), "execute_chain_2");
   }
   const defaultChainCfg = { actionClickBehavior: "defaultChain", defaultChain: "chain_1", chains };
-  assert.equal(ctx.hotkeyChainCommandName("chain_1", order, defaultChainCfg, hasSlot), "_execute_action");
+  assert.equal(ctx.hotkeyChainCommandName("chain_1", order, defaultChainCfg, hasSlot), "execute_default_chain");
+});
+
+test("Ctrl+Shift+H routes to the default chain instead of the toolbar action", async () => {
+  const { commands } = JSON.parse(read("extension/manifest.json"));
+  assert.equal(commands.execute_default_chain.suggested_key.default, "Ctrl+Shift+H");
+  assert.equal(commands._execute_action, undefined);
+  let listener;
+  const runs = [];
+  const ctx = vm.createContext({
+    chrome: { commands: { onCommand: { addListener: fn => { listener = fn; } } } },
+    executeDefaultChain: async context => runs.push(["default", context.tabId]),
+    executeChainByNumber: async number => runs.push(["number", number]),
+  });
+  vm.runInContext(backgroundBetween("// Handle command events (hotkeys)", "// Resolve \"chain N\""), ctx);
+  await listener("execute_default_chain", { id: 12 });
+  await listener("execute_chain_2");
+  await listener("_execute_action");
+  assert.deepEqual(runs, [["default", 12], ["number", 2]]);
 });
 
 test("rankChainsForContext 按页面上下文与最近使用优先级排序", () => {

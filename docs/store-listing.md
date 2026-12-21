@@ -46,9 +46,9 @@
 
 **七种触发方式**
 
-- **快捷键** —— `Ctrl+Shift+H` 跑默认链，`Ctrl+Shift+1/2/3` 跑第 1–3 条；其余链可在浏览器的快捷键设置里自行绑定
+- **快捷键** —— `Ctrl+Shift+H` 跑默认链，`Ctrl+Shift+1/2/3` 跑第 1–3 条；第 4–9 个快捷键槽位可在浏览器设置中自行绑定
 - **侧边栏伴侣** —— 在侧边栏一键查找并运行动作链，边浏览网页边随手执行
-- **工具栏图标** —— 点图标跑默认链，右键出链菜单
+- **工具栏图标** —— 默认打开快捷启动器，可搜索并运行动作链；右键打开链菜单
 - **地址栏** —— 输入 `hc` + 空格 + 链名，边打边找
 - **右键菜单** —— 在页面、选中文字、链接、图片或音视频上直接运行
 - **定时** —— 每 N 分钟自动跑一次，适合「整理标签页」这类维护性工作
@@ -92,9 +92,9 @@ A chain is a list of actions that run in order, with an optional wait between st
 
 **Seven ways to trigger a chain**
 
-- **Hotkey** — `Ctrl+Shift+H` runs the default chain, `Ctrl+Shift+1/2/3` run chains 1–3; bind the rest yourself in the browser's shortcut settings
+- **Hotkey** — `Ctrl+Shift+H` runs the default chain, `Ctrl+Shift+1/2/3` run chains 1–3; assign slots 4–9 in the browser's shortcut settings
 - **Side panel companion** — browse any webpage while searching and triggering chains with one click in the side panel
-- **Toolbar icon** — click to run the default chain, right-click for a menu of your chains
+- **Toolbar icon** — opens the quick launcher by default to search and run chains; right-click for the chain menu
 - **Address bar** — type `hc` + space + a chain name and pick it as you type
 - **Right-click** — run a chain from a page, a text selection, a link, an image, or media
 - **Schedule** — every N minutes, for housekeeping like tidying tabs
@@ -112,7 +112,7 @@ Add workflow pipeline orchestration (sequential chain execution with fallback fa
 
 **Ready to use**
 
-28 ready-made templates ship in categories — AI, tabs and memory, reading and media, web tools, privacy, daily workflow — and the gallery can be filtered by category or searched by name. Export the whole configuration as JSON to back it up or move machines, or export a single chain to share.
+36 ready-made templates ship in categories — AI, tabs and memory, reading and media, web tools, privacy, daily workflow — and the gallery can be filtered by category or searched by name. Export the whole configuration as JSON to back it up or move machines, or export a single chain to share.
 
 **18 interface languages**, following the browser by default and overridable in the options page. Arabic switches the layout right-to-left automatically.
 

@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - Varsayılan eylemi çalıştırmak için tıklayın"
   },
   "cmd_execute_action": {
-    "message": "Varsayılan eylem zincirini çalıştır"
+    "message": "Hızlı başlatıcıyı veya simge eylemini aç"
   },
   "cmd_execute_chain_1": {
     "message": "Eylem zinciri 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "Adres çubuğu: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "Hızlı başlatıcı (açılır pencere)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "Bu site"
+  },
+  "sidepanel_badge_selection": {
+    "message": "Seçili metin"
+  },
+  "sidepanel_badge_media": {
+    "message": "Medya"
+  },
+  "sidepanel_badge_recent": {
+    "message": "Son kullanılan"
+  },
+  "sidepanel_quickHint": {
+    "message": "Çalıştırmak için satıra tıklayın veya 1-9'a basın"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "Önerilen şablonlar"
   }
 }

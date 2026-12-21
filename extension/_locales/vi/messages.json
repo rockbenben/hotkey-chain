@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - Nhấp để thực thi hành động mặc định"
   },
   "cmd_execute_action": {
-    "message": "Thực thi chuỗi hành động mặc định"
+    "message": "Mở trình chạy nhanh hoặc thao tác biểu tượng"
   },
   "cmd_execute_chain_1": {
     "message": "Chuỗi hành động 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "Thanh địa chỉ: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "Trình chạy nhanh (popup)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "Trang này"
+  },
+  "sidepanel_badge_selection": {
+    "message": "Văn bản chọn"
+  },
+  "sidepanel_badge_media": {
+    "message": "Đa phương tiện"
+  },
+  "sidepanel_badge_recent": {
+    "message": "Gần đây"
+  },
+  "sidepanel_quickHint": {
+    "message": "Nhấp dòng hoặc nhấn 1-9 để chạy"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "Mẫu đề xuất"
   }
 }

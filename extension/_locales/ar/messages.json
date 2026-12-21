@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - انقر لتنفيذ الإجراء الافتراضي"
   },
   "cmd_execute_action": {
-    "message": "تنفيذ سلسلة الإجراءات الافتراضية"
+    "message": "فتح المشغّل السريع أو إجراء الأيقونة"
   },
   "cmd_execute_chain_1": {
     "message": "سلسلة الإجراءات 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "شريط العنوان: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "المشغّل السريع (نافذة منبثقة)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "هذا الموقع"
+  },
+  "sidepanel_badge_selection": {
+    "message": "نص محدد"
+  },
+  "sidepanel_badge_media": {
+    "message": "وسائط"
+  },
+  "sidepanel_badge_recent": {
+    "message": "مؤخرًا"
+  },
+  "sidepanel_quickHint": {
+    "message": "انقر على الصف أو اضغط 1-9 للتشغيل"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "قوالب مقترحة"
   }
 }

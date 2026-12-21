@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - Clicca per eseguire l'azione predefinita"
   },
   "cmd_execute_action": {
-    "message": "Esegui la catena di azioni predefinita"
+    "message": "Apri avvio rapido o azione dell'icona"
   },
   "cmd_execute_chain_1": {
     "message": "Catena di azioni 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "Barra URL: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "Avvio rapido (popup)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "Questo sito"
+  },
+  "sidepanel_badge_selection": {
+    "message": "Selezione"
+  },
+  "sidepanel_badge_media": {
+    "message": "Media"
+  },
+  "sidepanel_badge_recent": {
+    "message": "Recente"
+  },
+  "sidepanel_quickHint": {
+    "message": "Fai clic su una riga o premi 1-9"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "Modelli consigliati"
   }
 }

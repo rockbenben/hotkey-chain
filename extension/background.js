@@ -204,12 +204,14 @@ const BROWSER_PAGES = {
 // Build default configuration (with i18n names)
 function createDefaultConfig() {
   return {
+    actionClickBehavior: "popup",
     defaultChain: "chain_1",
     chainOrder: ["chain_1", "chain_2", "chain_3", "chain_4", "chain_5", "chain_6", "chain_7", "chain_8"],
     chains: {
       // 1. 阅读模式：回到顶部 → 放大 → 全屏（高频经典款）
       chain_1: {
         name: t("defaultChain_reading", "Reading mode"),
+        pinToMenu: true,
         actions: [
           { type: ACTION_TYPES.SCROLL_TO_TOP, delay: 0 },
           { type: ACTION_TYPES.ZOOM_IN, delay: 200 },
@@ -219,6 +221,7 @@ function createDefaultConfig() {
       // 2. 整理标签页：去重 → 按网址排序 → 按域名分组（批量标签管理）
       chain_2: {
         name: t("defaultChain_tidyTabs", "Tidy tabs"),
+        pinToMenu: true,
         actions: [
           { type: ACTION_TYPES.CLOSE_DUPLICATE_TABS, delay: 0 },
           { type: ACTION_TYPES.SORT_TABS_BY_URL, delay: 200 },
@@ -245,6 +248,7 @@ function createDefaultConfig() {
       // 5. 纯净无扰阅读：拦截弹窗 → 禁用图片 → 切换深色模式（沉浸纯文本）
       chain_5: {
         name: t("defaultChain_pureReader", "Pure distraction-free reader"),
+        pinToMenu: true,
         actions: [
           { type: ACTION_TYPES.TOGGLE_SITE_POPUPS, delay: 0 },
           { type: ACTION_TYPES.TOGGLE_SITE_IMAGES, delay: 100 },
@@ -254,6 +258,7 @@ function createDefaultConfig() {
       // 6. 复制为 Markdown 链接：方便粘贴到笔记 / 文档（高频分享款）
       chain_6: {
         name: t("defaultChain_copyMarkdown", "Copy as Markdown"),
+        pinToMenu: true,
         actions: [{ type: ACTION_TYPES.COPY_AS_MARKDOWN, delay: 0 }],
       },
       // 7. 前端极速重置：清站点存储 → 清浏览器缓存 → 强制硬刷新（高频开发款）
@@ -441,6 +446,7 @@ chrome.runtime.onInstalled.addListener(async () => {
     }
   }
   await loadLocaleOverrideCache();
+  await syncActionPopup();
   await buildContextMenus();
   await syncScheduleAlarms();
   await reapplyKeepAwake();
@@ -448,6 +454,7 @@ chrome.runtime.onInstalled.addListener(async () => {
 
 chrome.runtime.onStartup.addListener(async () => {
   await loadLocaleOverrideCache();
+  await syncActionPopup();
   await buildContextMenus();
   await syncScheduleAlarms();
   await reapplyKeepAwake();
@@ -463,6 +470,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
       }
       // Keep menus and schedules in sync with chain edits
       if (changes.hotkeyChainConfig) {
+        await syncActionPopup();
         await buildContextMenus();
         await syncScheduleAlarms();
       }
@@ -654,7 +662,12 @@ if (chrome.omnibox) {
     try {
       const config = await getConfig();
       const query = text.trim().toLowerCase();
-      const ordered = getOrderedChainKeys(config);
+      const { hotkeyChainRunHistory } = await chrome.storage.local.get(["hotkeyChainRunHistory"]).catch(() => ({}));
+      const activeTab = await getActiveTab().catch(() => null);
+      const rawOrdered = getOrderedChainKeys(config);
+      const ordered = typeof rankChainsForContext === "function"
+        ? rankChainsForContext(rawOrdered, config.chains, { url: activeTab?.url || "" }, Array.isArray(hotkeyChainRunHistory) ? hotkeyChainRunHistory : []).orderedKeys
+        : rawOrdered;
       const chainSuggestions = ordered
         .map((key, i) => ({ key, name: chainDisplayName(config.chains[key], key, i) }))
         .filter(({ name }) => !query || name.toLowerCase().includes(query))
@@ -778,11 +791,45 @@ function chainKeyByNumber(config, n) {
   return key;
 }
 
+async function syncActionPopup(configArg = null) {
+  if (!chrome.action?.setPopup) return;
+  try {
+    const config = configArg || await getConfig();
+    const behavior = typeof normalizeActionClickBehavior === "function"
+      ? normalizeActionClickBehavior(config.actionClickBehavior)
+      : (config.actionClickBehavior || "popup");
+    await chrome.action.setPopup({ popup: behavior === "popup" ? "sidepanel.html?mode=popup" : "" });
+  } catch (e) {
+    console.warn("Failed to sync action popup:", e);
+  }
+}
+
+void syncActionPopup();
+
 // Handle extension icon click
 chrome.action.onClicked.addListener(async (tab) => {
   const config = await getConfig();
-  const behavior = config.actionClickBehavior || "sidePanel";
-  if (behavior === "sidePanel") {
+  const behavior = typeof normalizeActionClickBehavior === "function"
+    ? normalizeActionClickBehavior(config.actionClickBehavior)
+    : (config.actionClickBehavior || "popup");
+  if (behavior === "popup") {
+    if (chrome.action?.openPopup) {
+      try {
+        await chrome.action.openPopup();
+        return;
+      } catch (e) {
+        console.warn("Failed to open popup:", e);
+      }
+    }
+    if (chrome.sidePanel?.open && tab?.windowId) {
+      try {
+        await chrome.sidePanel.open({ windowId: tab.windowId });
+        return;
+      } catch (e) {
+        console.warn("Failed to open sidePanel:", e);
+      }
+    }
+  } else if (behavior === "sidePanel") {
     if (chrome.sidePanel?.open && tab?.windowId) {
       try {
         await chrome.sidePanel.open({ windowId: tab.windowId });
@@ -878,6 +925,16 @@ chrome.windows.onFocusChanged.addListener(async (windowId) => {
 // real page, with a fallback (after a service-worker restart) to any active
 // normal tab. Returns {} to keep the existing active-tab behaviour when none.
 async function resolveUserRunContext(fromWindowId) {
+  if (fromWindowId != null) {
+    try {
+      const [activeInWindow] = await chrome.tabs.query({ active: true, windowId: fromWindowId });
+      if (activeInWindow?.id != null && activeInWindow.url && /^https?:/i.test(activeInWindow.url)) {
+        return { tabId: activeInWindow.id };
+      }
+    } catch (e) {
+      // fall through to remembered / cross-window fallbacks
+    }
+  }
   if (lastUserTabId == null && chrome.storage?.session) {
     try {
       const data = await chrome.storage.session.get("lastUserTabId");
@@ -1054,6 +1111,61 @@ function getActionSpec(action) {
 
 function actionNeedsTab(action) {
   return getActionSpec(action).scope !== "none";
+}
+
+const BROWSER_LEVEL_ACTIONS = new Set([
+  "open_top_sites",
+  "new_tab",
+  "reopen_closed_tab",
+  "open_browser_page",
+  "open_options_page",
+  "open_shortcuts_page",
+  "open_action_popup",
+  "clear_browsing_cache",
+  "clear_cookies",
+  "clear_downloads_history",
+  "prompt_input",
+  "goto_audible_tab",
+]);
+
+const WINDOW_NEEDS_WEB_TAB = new Set(["capture_screenshot"]);
+
+function actionNeedsWebTab(action) {
+  if (!action?.type) return false;
+  if (action.type === ACTION_TYPES.RUN_CHAIN) return false;
+  if (BROWSER_LEVEL_ACTIONS.has(action.type)) return false;
+  if (action.type === ACTION_TYPES.OPEN_URL) {
+    const url = String(action.url || "");
+    return action.openIn === "current" || url.includes("{selection}") || url.includes("{url}") || url.includes("{title}");
+  }
+  if (action.type === ACTION_TYPES.SHOW_NOTIFICATION || action.type === ACTION_TYPES.SPEAK_TEXT) {
+    return /\{(selection|url|title)\}/.test(String(action.text || ""));
+  }
+  if (action.type === ACTION_TYPES.OPEN_INCOGNITO_WINDOW) {
+    return Boolean(action.openCurrentUrl);
+  }
+  const spec = getActionSpec(action);
+  if (spec.scope === "none") return false;
+  if (spec.scope === "window") return WINDOW_NEEDS_WEB_TAB.has(action.type);
+  if (spec.scope === "allTabs") return false;
+  return true;
+}
+
+function chainNeedsWebTab(chain, allChains = {}, seen = new Set()) {
+  if (!chain || !Array.isArray(chain.actions)) return true;
+  for (const action of chain.actions) {
+    if (action?.type === ACTION_TYPES.RUN_CHAIN && action.chainKey && allChains[action.chainKey] && !seen.has(action.chainKey)) {
+      seen.add(action.chainKey);
+      if (chainNeedsWebTab(allChains[action.chainKey], allChains, seen)) return true;
+    } else if (actionNeedsWebTab(action)) {
+      return true;
+    }
+  }
+  if (chain.nextChainKey && allChains[chain.nextChainKey] && !seen.has(chain.nextChainKey)) {
+    seen.add(chain.nextChainKey);
+    if (chainNeedsWebTab(allChains[chain.nextChainKey], allChains, seen)) return true;
+  }
+  return false;
 }
 
 function actionMode(type) {
@@ -1757,29 +1869,7 @@ function outputMatchesPattern(text, patternString) {
   });
 }
 
-// --- URL pattern matching (supports * wildcards or plain substrings) ---
-
-function escapeRegex(s) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function urlMatchesPattern(url, pattern) {
-  const p = (pattern || "").trim();
-  if (!p) return false;
-  if (!p.includes("*")) return url.includes(p);
-  // Collapse runs of '*' before building the regex: split("*").join(".*") would
-  // otherwise turn consecutive stars into adjacent ".*.*" and cause catastrophic
-  // backtracking (a hang of the service worker) on long non-matching URLs.
-  const re = new RegExp("^" + p.replace(/\*+/g, "*").split("*").map(escapeRegex).join(".*") + "$", "i");
-  return re.test(url);
-}
-
-// patternsString: comma- or newline-separated patterns
-function urlMatchesAny(url, patternsString) {
-  return String(patternsString || "")
-    .split(/[\n,]/)
-    .some((p) => urlMatchesPattern(url || "", p));
-}
+// --- URL pattern matching (defined in shortcuts.js) ---
 
 // --- Template variables: {url} {title} {selection} {clipboard} {date} {time} {output} {prev.output} ---
 
@@ -3879,12 +3969,49 @@ ${t("label_homepage", "Homepage")}: ${extension.homepageUrl || t("label_none", "
   }
 }
 
+async function getActiveTabContext(windowId) {
+  const empty = { url: "", hasSelection: false, hasMedia: false };
+  try {
+    const query = windowId != null
+      ? { active: true, windowId }
+      : { active: true, lastFocusedWindow: true };
+    const [tab] = await chrome.tabs.query(query);
+    if (!tab || !tab.url) return empty;
+    const base = { url: tab.url, hasSelection: false, hasMedia: false };
+    if (!/^https?:/i.test(tab.url) || !chrome.scripting?.executeScript || tab.id == null) {
+      return base;
+    }
+    const probe = async () => {
+      const results = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: () => ({
+          hasSelection: Boolean(String(window.getSelection?.() || "").trim()),
+          hasMedia: Boolean(document.querySelector("video, audio")),
+        }),
+      });
+      const val = results?.[0]?.result;
+      return val ? { url: tab.url, hasSelection: Boolean(val.hasSelection), hasMedia: Boolean(val.hasMedia) } : base;
+    };
+    return await Promise.race([
+      probe().catch(() => base),
+      (async () => {
+        await sleep(150);
+        return base;
+      })(),
+    ]);
+  } catch (e) {
+    return empty;
+  }
+}
+
 // Utility functions
 async function getConfig() {
   const result = await chrome.storage.local.get(["hotkeyChainConfig"]);
   const config = result.hotkeyChainConfig || createDefaultConfig();
   for (const chain of Object.values(config.chains || {})) {
-    if (Array.isArray(chain?.actions)) chain.actions = upgradeSavedTemplateActions(chain.actions, t);
+    if (typeof upgradeSavedTemplateActions === "function" && Array.isArray(chain?.actions)) {
+      chain.actions = upgradeSavedTemplateActions(chain.actions, t);
+    }
   }
   return config;
 }
@@ -4005,10 +4132,22 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         const windowId = request.windowId != null ? request.windowId : (sender && sender.tab ? sender.tab.windowId : undefined);
         const ctx = await resolveUserRunContext(windowId);
         if (request.chain) ctx.chain = request.chain;
+        const cfg = request.chain ? null : await getConfig();
+        const targetChain = request.chain || cfg?.chains?.[request.chainKey];
         // An extension page asking for a run with no web page to run on must not
         // fall back onto itself: measured, 放大 left the settings tab zoomed.
-        if (request.expectWebTab && ctx.tabId == null) {
+        // Pure browser-level chains (tabs, windows, open_top_sites, etc.) are allowed.
+        if (request.expectWebTab && ctx.tabId == null && (!targetChain || chainNeedsWebTab(targetChain, cfg?.chains))) {
           sendResponse({ success: false, reason: "noWebTab" });
+          return;
+        }
+        if (request.fireAndForget) {
+          if (!targetChain) {
+            sendResponse({ success: false, error: `Chain ${request.chainKey} not found` });
+            return;
+          }
+          void executeChain(request.chainKey, { ...ctx, focusPrompt: true });
+          sendResponse({ success: true, started: true, tabId: ctx && ctx.tabId != null ? ctx.tabId : null });
           return;
         }
         const run = await executeChain(request.chainKey, { ...ctx, focusPrompt: true });
@@ -4033,8 +4172,19 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       try {
         const windowId = request.windowId != null ? request.windowId : (sender && sender.tab ? sender.tab.windowId : undefined);
         const ctx = await resolveUserRunContext(windowId);
-        if (request.expectWebTab && ctx.tabId == null) {
+        const meta = typeof findTemplateMeta === "function" ? findTemplateMeta(request.templateKey) : null;
+        const tplActions = meta && typeof buildTemplateActions === "function" ? buildTemplateActions(request.templateKey, t) : null;
+        if (request.expectWebTab && ctx.tabId == null && (!tplActions || chainNeedsWebTab({ actions: tplActions }))) {
           sendResponse({ success: false, reason: "noWebTab" });
+          return;
+        }
+        if (request.fireAndForget) {
+          if (!meta) {
+            sendResponse({ success: false, error: `Template ${request.templateKey} not found` });
+            return;
+          }
+          void executeTemplate(request.templateKey, { ...ctx, focusPrompt: true });
+          sendResponse({ success: true, started: true, tabId: ctx && ctx.tabId != null ? ctx.tabId : null });
           return;
         }
         const result = await executeTemplate(request.templateKey, { ...ctx, focusPrompt: true });
@@ -4148,6 +4298,16 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         sendResponse({ history: Array.isArray(hotkeyChainRunHistory) ? hotkeyChainRunHistory : [] });
       } catch (e) {
         sendResponse({ history: [] });
+      }
+    })();
+    return true;
+  } else if (request.action === "getActiveTabContext") {
+    (async () => {
+      try {
+        const windowId = request.windowId != null ? request.windowId : sender?.tab?.windowId;
+        sendResponse(await getActiveTabContext(windowId));
+      } catch (e) {
+        sendResponse({ url: "", hasSelection: false, hasMedia: false });
       }
     })();
     return true;

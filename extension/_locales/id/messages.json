@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - Klik untuk menjalankan tindakan default"
   },
   "cmd_execute_action": {
-    "message": "Jalankan rangkaian tindakan default"
+    "message": "Buka peluncur cepat atau aksi ikon"
   },
   "cmd_execute_chain_1": {
     "message": "Rangkaian tindakan 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "Bilah URL: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "Peluncur cepat (popup)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "Situs ini"
+  },
+  "sidepanel_badge_selection": {
+    "message": "Teks dipilih"
+  },
+  "sidepanel_badge_media": {
+    "message": "Media"
+  },
+  "sidepanel_badge_recent": {
+    "message": "Terbaru"
+  },
+  "sidepanel_quickHint": {
+    "message": "Klik baris atau tekan 1-9 untuk menjalankan"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "Templat disarankan"
   }
 }

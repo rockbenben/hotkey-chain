@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - Click to execute default action"
   },
   "cmd_execute_action": {
-    "message": "Execute default action chain"
+    "message": "Open quick launcher or toolbar action"
   },
   "cmd_execute_chain_1": {
     "message": "Action chain 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "URL bar: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "Quick launcher (popup)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "This site"
+  },
+  "sidepanel_badge_selection": {
+    "message": "Selection"
+  },
+  "sidepanel_badge_media": {
+    "message": "Media"
+  },
+  "sidepanel_badge_recent": {
+    "message": "Recent"
+  },
+  "sidepanel_quickHint": {
+    "message": "Click a row or press 1-9 to run"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "Suggested templates"
   }
 }

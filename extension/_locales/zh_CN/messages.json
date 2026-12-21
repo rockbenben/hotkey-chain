@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - 点击执行默认动作链"
   },
   "cmd_execute_action": {
-    "message": "执行默认动作链"
+    "message": "打开快捷选择器或扩展图标动作"
   },
   "cmd_execute_chain_1": {
     "message": "动作链 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "地址栏 hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "打开快捷选择器"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "当前网站"
+  },
+  "sidepanel_badge_selection": {
+    "message": "已选文字"
+  },
+  "sidepanel_badge_media": {
+    "message": "当前媒体"
+  },
+  "sidepanel_badge_recent": {
+    "message": "最近用过"
+  },
+  "sidepanel_quickHint": {
+    "message": "点整行或按 1-9 直接运行"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "推荐模板"
   }
 }

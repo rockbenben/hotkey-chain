@@ -19,8 +19,161 @@
 // display order fall back to a slot. Getting this wrong shows a shortcut that
 // does nothing when pressed, so it has to agree with background.js
 // executeChainByNumber and live in one place.
+const DEFAULT_ACTION_CLICK_BEHAVIOR = "popup";
+const ACTION_CLICK_BEHAVIORS = new Set(["popup", "sidePanel", "defaultChain", "options"]);
+
+function normalizeActionClickBehavior(value) {
+  return ACTION_CLICK_BEHAVIORS.has(value) ? value : DEFAULT_ACTION_CLICK_BEHAVIOR;
+}
+
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function urlMatchesPattern(url, pattern) {
+  const p = (pattern || "").trim();
+  if (!p) return false;
+  if (!p.includes("*")) return url.includes(p);
+  // Collapse runs of '*' before building the regex to avoid catastrophic backtracking.
+  const re = new RegExp("^" + p.replace(/\*+/g, "*").split("*").map(escapeRegex).join(".*") + "$", "i");
+  return re.test(url);
+}
+
+// patternsString: comma- or newline-separated patterns
+function urlMatchesAny(url, patternsString) {
+  return String(patternsString || "")
+    .split(/[\n,]/)
+    .some((p) => urlMatchesPattern(url || "", p));
+}
+
+const SELECTION_CONTEXT_ACTIONS = new Set([
+  "copy_selected_text",
+  "search_selection",
+  "speak_selection",
+  "if_has_selection",
+  "ai_summarize",
+  "ai_explain",
+  "ai_translate",
+]);
+
+const MEDIA_CONTEXT_ACTIONS = new Set([
+  "media_play",
+  "media_play_pause",
+  "media_speed_up",
+  "media_speed_down",
+  "media_speed_reset",
+]);
+
+function chainUsesSelection(chain) {
+  return (chain?.actions || []).some(
+    (action) =>
+      SELECTION_CONTEXT_ACTIONS.has(action?.type) ||
+      (typeof action?.text === "string" && action.text.includes("{selection}")) ||
+      (typeof action?.url === "string" && action.url.includes("{selection}"))
+  );
+}
+
+function chainUsesMedia(chain) {
+  return (chain?.actions || []).some((action) => MEDIA_CONTEXT_ACTIONS.has(action?.type));
+}
+
+function chainMatchesUrl(chain, url) {
+  if (!url) return false;
+  if (chain?.autoRunPatterns && urlMatchesAny(url, chain.autoRunPatterns)) return true;
+  return (chain?.actions || []).some(
+    (action) => action?.type === "if_url_matches" && action.pattern && urlMatchesAny(url, action.pattern)
+  );
+}
+
+// Rank chains by active page context and recent execution history.
+// Buckets: 0 url, 1 selection, 2 media, 3 recent, 4 remaining.
+function rankChainsForContext(orderedKeys, chains, tabContext = {}, runHistory = []) {
+  const keys = (orderedKeys || []).filter((key) => chains && chains[key]);
+  const url = String(tabContext?.url || "");
+  const hasSelection = Boolean(tabContext?.hasSelection);
+  const hasMedia = Boolean(tabContext?.hasMedia);
+
+  const recentTs = new Map();
+  if (Array.isArray(runHistory)) {
+    const len = runHistory.length;
+    for (let i = 0; i < len; i++) {
+      const entry = runHistory[i];
+      const key = entry?.chainKey;
+      if (!key || typeof key !== "string" || key.startsWith("template:") || !chains[key]) continue;
+      const ts = Number(entry.ts) || (len - i);
+      const prev = recentTs.get(key);
+      if (prev === undefined || ts > prev) recentTs.set(key, ts);
+    }
+  }
+
+  const reasons = new Map();
+  const entries = keys.map((key, index) => {
+    const chain = chains[key];
+    let bucket = 4;
+    let reason = null;
+    if (url && chainMatchesUrl(chain, url)) {
+      bucket = 0;
+      reason = "url";
+    } else if (hasSelection && chainUsesSelection(chain)) {
+      bucket = 1;
+      reason = "selection";
+    } else if (hasMedia && chainUsesMedia(chain)) {
+      bucket = 2;
+      reason = "media";
+    } else if (recentTs.has(key)) {
+      bucket = 3;
+      reason = "recent";
+    }
+    if (reason) reasons.set(key, reason);
+    return { key, bucket, ts: recentTs.get(key) || 0, index };
+  });
+
+  entries.sort((a, b) => a.bucket - b.bucket || b.ts - a.ts || a.index - b.index);
+  return { orderedKeys: entries.map((e) => e.key), reasons };
+}
+
+function findSuggestedTemplates(metas, tabContext = {}, query = "", tFn = null, rankedReasons = null) {
+  const list = Array.isArray(metas) ? metas : [];
+  const q = String(query || "").trim().toLowerCase();
+  const labelOf = (key, fallback) => (tFn ? tFn(key, fallback) : fallback);
+
+  if (q) {
+    const matches = list
+      .filter((tpl) => {
+        const name = labelOf(tpl.nameKey, tpl.fallback).toLowerCase();
+        const desc = labelOf(tpl.descKey, tpl.descFallback).toLowerCase();
+        return name.includes(q) || desc.includes(q) || String(tpl.key || "").toLowerCase().includes(q);
+      })
+      .slice(0, 4);
+    return { templates: matches, mode: matches.length ? "search" : "none" };
+  }
+
+  const coveredReasons = new Set(rankedReasons ? rankedReasons.values() : []);
+  const wantedKeys = [];
+  if (tabContext?.hasMedia && !coveredReasons.has("media")) {
+    wantedKeys.push("courseSpeedRead", "cinema");
+  }
+  if (tabContext?.hasSelection && !coveredReasons.has("selection")) {
+    wantedKeys.push("noteClipper", "selectionSearch");
+  }
+  if (!wantedKeys.length) return { templates: [], mode: "none" };
+
+  const seen = new Set();
+  const templates = [];
+  for (const key of wantedKeys) {
+    if (seen.has(key)) continue;
+    const meta = list.find((tpl) => tpl.key === key && !tpl.requiresAi);
+    if (meta) {
+      seen.add(key);
+      templates.push(meta);
+    }
+    if (templates.length >= 2) break;
+  }
+  return { templates, mode: templates.length ? "context" : "none" };
+}
+
 function hotkeyChainCommandName(chainKey, orderedKeys, config, hasSlot, positions) {
-  if (chainKey === config.defaultChain) return "_execute_action";
+  if (chainKey === config.defaultChain && normalizeActionClickBehavior(config?.actionClickBehavior) === "defaultChain") return "_execute_action";
   const literal = /^chain_(\d+)$/.exec(chainKey);
   if (literal && hasSlot(Number(literal[1]))) return `execute_chain_${literal[1]}`;
   const idx = positions?.get(chainKey) ?? (orderedKeys || []).indexOf(chainKey);

@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - คลิกเพื่อเรียกใช้การกระทำเริ่มต้น"
   },
   "cmd_execute_action": {
-    "message": "เรียกใช้ห่วงโซ่การกระทำเริ่มต้น"
+    "message": "เปิดตัวเปิดด่วนหรือการทำงานของไอคอน"
   },
   "cmd_execute_chain_1": {
     "message": "ห่วงโซ่การกระทำ 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "ช่องที่อยู่: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "ตัวเปิดด่วน (ป๊อปอัป)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "เว็บนี้"
+  },
+  "sidepanel_badge_selection": {
+    "message": "ข้อความที่เลือก"
+  },
+  "sidepanel_badge_media": {
+    "message": "สื่อ"
+  },
+  "sidepanel_badge_recent": {
+    "message": "ล่าสุด"
+  },
+  "sidepanel_quickHint": {
+    "message": "คลิกแถวหรือกด 1-9 เพื่อรัน"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "เทมเพลตแนะนำ"
   }
 }

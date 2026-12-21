@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - Klicken, um Standardaktion auszuführen"
   },
   "cmd_execute_action": {
-    "message": "Standard-Aktionskette ausführen"
+    "message": "Schnellstarter oder Symbolleisten-Aktion öffnen"
   },
   "cmd_execute_chain_1": {
     "message": "Aktionskette 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "Adressleiste: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "Schnellstarter (Popup)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "Diese Seite"
+  },
+  "sidepanel_badge_selection": {
+    "message": "Auswahl"
+  },
+  "sidepanel_badge_media": {
+    "message": "Medien"
+  },
+  "sidepanel_badge_recent": {
+    "message": "Zuletzt"
+  },
+  "sidepanel_quickHint": {
+    "message": "Zeile klicken oder 1-9 drücken"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "Empfohlene Vorlagen"
   }
 }

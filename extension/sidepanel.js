@@ -1,15 +1,28 @@
 // Side Panel Controller for Hotkey Chain Extension
 
+const isPopupMode = new URLSearchParams(window.location.search).get("mode") === "popup";
+
 let currentConfig = { chains: {}, chainOrder: [] };
 let chainIndex = null;
 let showChainRows;
 let storedOrderPositions = new Map();
 let localeOverrideMap = null;
+let runHistory = [];
+let activeTabContext = { url: "", hasSelection: false, hasMedia: false };
+let rankedReasons = new Map();
+let rankedOrder = [];
 
 let commandShortcuts = new Map();
 let panelLocale = "auto";
 let currentTab = "chains"; // "chains" | "templates"
 let currentTemplateCategory = "all";
+
+const REASON_LABELS = {
+  url: ["sidepanel_badge_thisSite", "This site"],
+  selection: ["sidepanel_badge_selection", "Selection"],
+  media: ["sidepanel_badge_media", "Media"],
+  recent: ["sidepanel_badge_recent", "Recent"],
+};
 
 const TEMPLATE_CATEGORIES = [
   { id: "all", nameKey: "sidepanel_filterAll", fallback: "全部" },
@@ -110,6 +123,44 @@ function sidepanelCategoryOf(actionType) {
   return "advanced";
 }
 
+async function loadRunHistory() {
+  try {
+    const { hotkeyChainRunHistory } = await chrome.storage.local.get(["hotkeyChainRunHistory"]);
+    runHistory = Array.isArray(hotkeyChainRunHistory) ? hotkeyChainRunHistory : [];
+  } catch (e) {
+    runHistory = [];
+  }
+  chainIndex = null;
+}
+
+async function refreshActiveTabContext() {
+  try {
+    const win = await chrome.windows.getCurrent();
+    const ctx = await chrome.runtime.sendMessage({
+      action: "getActiveTabContext",
+      windowId: win && win.id,
+    });
+    if (ctx && typeof ctx === "object") {
+      const next = {
+        url: String(ctx.url || ""),
+        hasSelection: Boolean(ctx.hasSelection),
+        hasMedia: Boolean(ctx.hasMedia),
+      };
+      const changed =
+        next.url !== activeTabContext.url ||
+        next.hasSelection !== activeTabContext.hasSelection ||
+        next.hasMedia !== activeTabContext.hasMedia;
+      activeTabContext = next;
+      if (changed) {
+        chainIndex = null;
+        if (currentTab === "chains") renderChains();
+      }
+    }
+  } catch (e) {
+    // Keep existing context on transient errors.
+  }
+}
+
 async function loadChains() {
   try {
     const config = await chrome.runtime.sendMessage({ action: "getConfig" });
@@ -169,12 +220,22 @@ function actionLabel(type) {
 }
 
 function renderChains() {
+  const main = document.querySelector(".sidepanel-main");
   const chainsList = document.getElementById("chainsList");
+  const suggestedSection = document.getElementById("suggestedTemplatesSection");
+  const suggestedList = document.getElementById("suggestedTemplatesList");
   const emptyState = document.getElementById("emptyState");
   const chainCountEl = document.getElementById("chainCount");
   const query = document.getElementById("searchInput")?.value || "";
+  const trimmed = query.trim();
   if (!chainIndex) {
-    chainIndex = createChainIndex(currentConfig.chains, getOrderedKeys(), t, actionLabel);
+    const rawOrder = getOrderedKeys();
+    const ranked = typeof rankChainsForContext === "function"
+      ? rankChainsForContext(rawOrder, currentConfig.chains, activeTabContext, runHistory)
+      : { orderedKeys: rawOrder, reasons: new Map() };
+    rankedOrder = ranked.orderedKeys;
+    rankedReasons = ranked.reasons;
+    chainIndex = createChainIndex(currentConfig.chains, rankedOrder, t, actionLabel);
     showChainRows = createChainList(chainsList, createChainRow);
   }
   const allKeys = chainIndex.keys;
@@ -184,14 +245,78 @@ function renderChains() {
     chainCountEl.textContent = `${allKeys.length} ${t("sidepanel_chainsSuffix", "chains")}`;
   }
 
+  // Context suggestions float above chains when browsing; search matches appear below.
+  const allMetas = typeof CHAIN_TEMPLATES_METAS !== "undefined" ? CHAIN_TEMPLATES_METAS : [];
+  let suggested = { templates: [], mode: "none" };
+  if (typeof findSuggestedTemplates === "function") {
+    suggested = findSuggestedTemplates(allMetas, activeTabContext, query, t, rankedReasons);
+  }
+  if (suggested.mode === "search" && matchingKeys.length > 0) {
+    const matchedNames = new Set(matchingKeys.map((k) => (chainIndex.names.get(k) || "").trim().toLowerCase()));
+    const deduped = suggested.templates.filter((tpl) => !matchedNames.has(t(tpl.nameKey, tpl.fallback).trim().toLowerCase()));
+    suggested = { templates: deduped, mode: deduped.length ? "search" : "none" };
+  }
+
+  const contextOffset = suggested.mode === "context" ? suggested.templates.length : 0;
+  if (suggestedSection && suggestedList) {
+    suggestedList.innerHTML = "";
+    if (suggested.templates.length > 0) {
+      if (main && suggested.mode === "context") {
+        main.insertBefore(suggestedSection, chainsList);
+      } else if (chainsList) {
+        chainsList.after(suggestedSection);
+      }
+      suggested.templates.forEach((tpl, idx) => {
+        const indexNumber = !trimmed && idx < 9 ? idx + 1 : null;
+        suggestedList.appendChild(createTemplateRow(tpl, indexNumber));
+      });
+      suggestedSection.classList.remove("d-none");
+    } else {
+      suggestedSection.classList.add("d-none");
+    }
+  }
+
   if (matchingKeys.length === 0) {
     chainsList.innerHTML = "";
-    showEmptyState(allKeys.length === 0);
+    if (suggested.templates.length > 0) {
+      emptyState.classList.add("d-none");
+    } else {
+      showEmptyState(allKeys.length === 0);
+    }
     return;
   }
 
   emptyState.classList.add("d-none");
   showChainRows(matchingKeys);
+
+  // Sync dynamic index keycaps and context/recency badges on reused row nodes.
+  [...chainsList.children].forEach((row, idx) => {
+    const key = row.dataset.chainKey;
+    row.dataset.chainName = chainIndex.names.get(key) || "";
+    const globalIdx = contextOffset + idx;
+    const idxKbd = row.querySelector(".chain-index-kbd");
+    if (idxKbd) {
+      if (!trimmed && globalIdx < 9) {
+        idxKbd.textContent = String(globalIdx + 1);
+        idxKbd.classList.remove("d-none");
+      } else {
+        idxKbd.textContent = "";
+        idxKbd.classList.add("d-none");
+      }
+    }
+    const reasonEl = row.querySelector(".reason-chip");
+    if (reasonEl) {
+      const reason = !trimmed ? rankedReasons.get(key) : null;
+      const spec = reason ? REASON_LABELS[reason] : null;
+      if (spec) {
+        reasonEl.textContent = t(spec[0], spec[1]);
+        reasonEl.classList.remove("d-none");
+      } else {
+        reasonEl.textContent = "";
+        reasonEl.classList.add("d-none");
+      }
+    }
+  });
 }
 
 function createChainRow(key) {
@@ -222,6 +347,7 @@ function createChainRow(key) {
   const firstType = (chain.actions || [])[0]?.type;
   const cat = sidepanelCategoryOf(firstType);
   const chainName = chainIndex.names.get(key);
+  item.dataset.chainName = chainName;
   const description = String(chain.description || "").trim();
   const actionLabels = (chain.actions || []).map((a) => actionLabel(a.type));
   const stepSummary = actionLabels.join(" · ");
@@ -233,8 +359,10 @@ function createChainRow(key) {
   item.innerHTML = `
     <div class="chain-info">
       <div class="chain-title-row">
+        <kbd class="chain-index-kbd d-none" aria-hidden="true"></kbd>
         <span class="chain-cat-dot" data-cat="${escapeHtml(cat)}" aria-hidden="true"></span>
         <span class="chain-name" title="${escapeHtml(chainName)}">${escapeHtml(chainName)}</span>
+        <span class="reason-chip d-none"></span>
         ${aiBadge}
         ${shortcutText ? `<kbd class="chain-kbd" dir="ltr">${escapeHtml(shortcutText)}</kbd>` : ""}
         ${scheduleBadge}
@@ -254,6 +382,11 @@ function createChainRow(key) {
     </div>
   `;
 
+  item.addEventListener("click", async (e) => {
+    if (e.target.closest("button")) return;
+    await runChain(item.dataset.chainKey, item.dataset.chainName);
+  });
+
   item.querySelector(".btn-edit-chain").addEventListener("click", (e) => {
     e.stopPropagation();
     openOptions(key);
@@ -261,7 +394,62 @@ function createChainRow(key) {
 
   item.querySelector(".btn-run").addEventListener("click", async (e) => {
     e.stopPropagation();
-    await runChain(key, chainName);
+    await runChain(item.dataset.chainKey, item.dataset.chainName);
+  });
+
+  return item;
+}
+
+function createTemplateRow(tpl, indexNumber = null) {
+  const item = document.createElement("div");
+  item.className = "chain-item template-item";
+  item.dataset.templateKey = tpl.key;
+
+  const tplName = t(tpl.nameKey, tpl.fallback);
+  const tplDesc = t(tpl.descKey, tpl.descFallback);
+  const catLabel = t(`tmpl_cat_${tpl.category}`, tpl.category);
+  const aiBadge = tpl.requiresAi
+    ? `<span class="chain-badge ai-chip" title="${escapeHtml(t("badge_requiresAi", "需浏览器内置 AI"))}"><i class="bi bi-cpu me-1" aria-hidden="true"></i>AI</span>`
+    : "";
+  const indexKbd = indexNumber != null
+    ? `<kbd class="chain-index-kbd" aria-hidden="true">${indexNumber}</kbd>`
+    : "";
+
+  item.innerHTML = `
+    <div class="chain-info">
+      <div class="chain-title-row">
+        ${indexKbd}
+        <i class="bi ${escapeHtml(tpl.icon || "bi-stars")} me-1" aria-hidden="true"></i>
+        <span class="chain-name" title="${escapeHtml(tplName)}">${escapeHtml(tplName)}</span>
+        ${aiBadge}
+        <span class="chain-badge">${escapeHtml(catLabel)}</span>
+      </div>
+      <div class="chain-desc" title="${escapeHtml(tplDesc)}">${escapeHtml(tplDesc)}</div>
+    </div>
+    <div class="chain-actions-btns">
+      <button type="button" class="btn-add-template" data-template-key="${escapeHtml(tpl.key)}" title="${escapeHtml(t("sidepanel_addTemplate", "添加到动作链"))}" aria-label="${escapeHtml(t("sidepanel_addTemplate", "添加到动作链"))}">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="btn-run" data-template-key="${escapeHtml(tpl.key)}" aria-label="${t("sidepanel_runChain", "Run")}">
+        <i class="bi bi-play-fill" aria-hidden="true"></i>
+        <span>${t("sidepanel_runChain", "Run")}</span>
+      </button>
+    </div>
+  `;
+
+  item.addEventListener("click", async (e) => {
+    if (e.target.closest("button")) return;
+    await runTemplate(tpl.key, tplName);
+  });
+
+  item.querySelector(".btn-add-template").addEventListener("click", async (e) => {
+    e.stopPropagation();
+    await addTemplate(tpl.key);
+  });
+
+  item.querySelector(".btn-run").addEventListener("click", async (e) => {
+    e.stopPropagation();
+    await runTemplate(tpl.key, tplName);
   });
 
   return item;
@@ -295,50 +483,8 @@ function renderTemplates() {
   emptyState.classList.add("d-none");
   templatesList.innerHTML = "";
 
-  filtered.forEach((tpl) => {
-    const item = document.createElement("div");
-    item.className = "chain-item template-item";
-    item.dataset.templateKey = tpl.key;
-
-    const tplName = t(tpl.nameKey, tpl.fallback);
-    const tplDesc = t(tpl.descKey, tpl.descFallback);
-    const catLabel = t(`tmpl_cat_${tpl.category}`, tpl.category);
-    const aiBadge = tpl.requiresAi
-      ? `<span class="chain-badge ai-chip" title="${escapeHtml(t("badge_requiresAi", "需浏览器内置 AI"))}"><i class="bi bi-cpu me-1" aria-hidden="true"></i>AI</span>`
-      : "";
-
-    item.innerHTML = `
-      <div class="chain-info">
-        <div class="chain-title-row">
-          <i class="bi ${escapeHtml(tpl.icon || "bi-stars")} me-1" aria-hidden="true"></i>
-          <span class="chain-name" title="${escapeHtml(tplName)}">${escapeHtml(tplName)}</span>
-          ${aiBadge}
-          <span class="chain-badge">${escapeHtml(catLabel)}</span>
-        </div>
-        <div class="chain-desc" title="${escapeHtml(tplDesc)}">${escapeHtml(tplDesc)}</div>
-      </div>
-      <div class="chain-actions-btns">
-        <button type="button" class="btn-add-template" data-template-key="${escapeHtml(tpl.key)}" title="${escapeHtml(t("sidepanel_addTemplate", "添加到动作链"))}" aria-label="${escapeHtml(t("sidepanel_addTemplate", "添加到动作链"))}">
-          <i class="bi bi-plus-lg" aria-hidden="true"></i>
-        </button>
-        <button type="button" class="btn-run" data-template-key="${escapeHtml(tpl.key)}" aria-label="${t("sidepanel_runChain", "Run")}">
-          <i class="bi bi-play-fill" aria-hidden="true"></i>
-          <span>${t("sidepanel_runChain", "Run")}</span>
-        </button>
-      </div>
-    `;
-
-    item.querySelector(".btn-add-template").addEventListener("click", async (e) => {
-      e.stopPropagation();
-      await addTemplate(tpl.key);
-    });
-
-    item.querySelector(".btn-run").addEventListener("click", async (e) => {
-      e.stopPropagation();
-      await runTemplate(tpl.key, tplName);
-    });
-
-    templatesList.appendChild(item);
+  filtered.forEach((tpl, idx) => {
+    templatesList.appendChild(createTemplateRow(tpl, !query && idx < 9 ? idx + 1 : null));
   });
 }
 
@@ -421,7 +567,12 @@ async function runChain(chainKey, chainName) {
       chainKey,
       windowId: win && win.id,
       expectWebTab: true,
+      fireAndForget: isPopupMode,
     });
+    if (isPopupMode && (response?.started || response?.success)) {
+      window.close();
+      return;
+    }
     if (response && response.reason === "noWebTab") {
       showToast(t("toast_noWebTarget", "没有可作用的网页：请先打开一个网页标签页再运行"), true);
     } else if (response?.hadErrors) {
@@ -447,14 +598,21 @@ async function runTemplate(templateKey, templateName) {
   const btn = document.querySelector(`[data-template-key="${templateKey}"] .btn-run`);
   if (btn) btn.classList.add("is-running");
   try {
-    showToast(t("toast_templateTesting", "正在试跑模板：$1...", templateName));
+    if (!isPopupMode) {
+      showToast(t("toast_templateTesting", "正在试跑模板：$1...", templateName));
+    }
     const win = await chrome.windows.getCurrent();
     const response = await chrome.runtime.sendMessage({
       action: "executeTemplate",
       templateKey,
       windowId: win && win.id,
       expectWebTab: true,
+      fireAndForget: isPopupMode,
     });
+    if (isPopupMode && (response?.started || response?.success)) {
+      window.close();
+      return;
+    }
     if (response && response.reason === "noWebTab") {
       showToast(t("toast_noWebTarget", "没有可作用的网页：请先打开一个网页标签页再运行"), true);
     } else if (response?.hadErrors) {
@@ -494,12 +652,19 @@ async function addTemplate(templateKey) {
   }
 }
 
+function getVisibleRows() {
+  return [...document.querySelectorAll(".sidepanel-main .chain-item")].filter(
+    (row) => !row.closest(".d-none")
+  );
+}
+
 function switchTab(tab) {
   currentTab = tab;
   const tabChainsBtn = document.getElementById("tabMyChains");
   const tabTplsBtn = document.getElementById("tabTemplates");
   const chainsList = document.getElementById("chainsList");
   const tplsList = document.getElementById("templatesList");
+  const suggestedSection = document.getElementById("suggestedTemplatesSection");
   const catFilters = document.getElementById("sidepanelCategories");
   const searchInput = document.getElementById("searchInput");
   const searchLabel = document.querySelector('label[for="searchInput"]');
@@ -521,25 +686,66 @@ function switchTab(tab) {
     tabChainsBtn?.setAttribute("aria-selected", "false");
     tplsList?.classList.remove("d-none");
     chainsList?.classList.add("d-none");
+    suggestedSection?.classList.add("d-none");
     catFilters?.classList.remove("d-none");
     renderTemplateCategories();
     if (searchInput) searchInput.setAttribute("placeholder", t("sidepanel_searchTemplatesPlaceholder", "Search templates or actions..."));
     if (searchLabel) searchLabel.textContent = t("sidepanel_searchTemplatesPlaceholder", "Search templates or actions...");
   }
   renderCurrentView();
+  searchInput?.focus();
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
   await loadLocaleMessages();
   applyTextDirection(panelLocale);
   applyI18n();
+  await loadRunHistory();
   await loadChains();
 
   const searchInput = document.getElementById("searchInput");
   const clearBtn = document.getElementById("clearSearchBtn");
+  searchInput?.focus();
+  void refreshActiveTabContext();
 
-  // Rows execute only through their explicit buttons, but keyboard users should
-  // still move between rows with the arrow keys.
+  const dockBtn = document.getElementById("dockSidePanelBtn");
+  if (dockBtn && isPopupMode && chrome.sidePanel?.open) {
+    dockBtn.classList.remove("d-none");
+    dockBtn.addEventListener("click", async () => {
+      try {
+        const win = await chrome.windows.getCurrent();
+        if (win?.id != null) {
+          await chrome.sidePanel.open({ windowId: win.id });
+          window.close();
+        }
+      } catch (e) {
+        console.warn("Failed to dock side panel:", e);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!/^[1-9]$/.test(e.key)) return;
+    if ((searchInput?.value || "").trim().length > 0) return;
+    const active = document.activeElement;
+    if (
+      active &&
+      active !== searchInput &&
+      (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable)
+    ) {
+      return;
+    }
+    const rows = getVisibleRows();
+    const target = rows[Number(e.key) - 1];
+    const runBtn = target?.querySelector(".btn-run");
+    if (runBtn) {
+      e.preventDefault();
+      runBtn.click();
+    }
+  });
+
+  // Rows execute on click outside action buttons; arrow keys move focus between row controls.
   const bindListKeyboardNavigation = (listId) => {
     const list = document.getElementById(listId);
     if (!list) return;
@@ -553,7 +759,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
       e.preventDefault();
-      const items = [...list.querySelectorAll(".chain-item")];
+      const items = getVisibleRows();
       const index = items.indexOf(item);
       const next = items[index + (e.key === "ArrowDown" ? 1 : -1)];
       if (!next) {
@@ -569,6 +775,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   };
   bindListKeyboardNavigation("chainsList");
+  bindListKeyboardNavigation("suggestedTemplatesList");
   bindListKeyboardNavigation("templatesList");
 
   searchInput?.addEventListener("input", () => {
@@ -583,18 +790,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   searchInput?.addEventListener("keydown", async (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      // Execute the first item in current view
-      const firstRunBtn = document.querySelector(
-        currentTab === "chains" ? "#chainsList .chain-item .btn-run" : "#templatesList .chain-item .btn-run"
-      );
+      // Execute the first visible item in the active view.
+      const firstRunBtn = getVisibleRows()[0]?.querySelector(".btn-run");
       if (firstRunBtn) firstRunBtn.click();
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
-      // Cards are not focusable anymore (only their buttons are); move keyboard
-      // focus to the first explicit action instead of a non-focusable row.
-      const firstRunBtn = document.querySelector(
-        currentTab === "chains" ? "#chainsList .chain-item .btn-run" : "#templatesList .chain-item .btn-run"
-      );
+      const firstRunBtn = getVisibleRows()[0]?.querySelector(".btn-run");
       firstRunBtn?.focus();
     } else if (e.key === "Escape") {
       if (searchInput.value) {
@@ -606,7 +807,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   clearBtn?.addEventListener("click", () => {
-    if (searchInput) searchInput.value = "";
+    if (searchInput) {
+      searchInput.value = "";
+      searchInput.focus();
+    }
     clearBtn.classList.add("d-none");
     renderCurrentView();
   });
@@ -632,8 +836,23 @@ document.addEventListener("DOMContentLoaded", async () => {
           if (changes.hotkeyChainConfig) {
             await loadChains();
           }
+          if (changes.hotkeyChainRunHistory) {
+            await loadRunHistory();
+            if (currentTab === "chains") renderChains();
+          }
         } catch (e) {}
       })();
     }
   });
+
+  if (!isPopupMode) {
+    chrome.tabs?.onActivated?.addListener(() => {
+      void refreshActiveTabContext();
+    });
+    chrome.tabs?.onUpdated?.addListener((_tabId, changeInfo, tab) => {
+      if (tab?.active && (changeInfo.status === "complete" || changeInfo.url)) {
+        void refreshActiveTabContext();
+      }
+    });
+  }
 });

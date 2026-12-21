@@ -2892,3 +2892,188 @@ test("共享搜索索引保留顺序、未命名序号、独立字段和合法�
   assert.deepEqual(search(""), ["c", "b", "a"]);
   assert.deepEqual([...index.incoming], ["b"]);
 });
+
+test("动作点击行为规范化与默认链 1 号槽位快捷键解耦", () => {
+  const ctx = vm.createContext({});
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+
+  assert.equal(ctx.normalizeActionClickBehavior(undefined), "popup");
+  assert.equal(ctx.normalizeActionClickBehavior("invalid"), "popup");
+  for (const mode of ["popup", "sidePanel", "defaultChain", "options"]) {
+    assert.equal(ctx.normalizeActionClickBehavior(mode), mode);
+  }
+
+  const hasSlot = (n) => n >= 1 && n <= 9;
+  const order = ["chain_1", "chain_2", "chain_3"];
+  const chains = { chain_1: { name: "A" }, chain_2: { name: "B" }, chain_3: { name: "C" } };
+
+  for (const mode of ["popup", "sidePanel", "options"]) {
+    const cfg = { actionClickBehavior: mode, defaultChain: "chain_1", chains };
+    assert.equal(ctx.hotkeyChainCommandName("chain_1", order, cfg, hasSlot), "execute_chain_1");
+  }
+  const defaultChainCfg = { actionClickBehavior: "defaultChain", defaultChain: "chain_1", chains };
+  assert.equal(ctx.hotkeyChainCommandName("chain_1", order, defaultChainCfg, hasSlot), "_execute_action");
+});
+
+test("rankChainsForContext 按页面上下文与最近使用优先级排序", () => {
+  const ctx = vm.createContext({});
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+
+  const chains = {
+    plain1: { name: "Plain 1", actions: [{ type: "scroll_to_top" }] },
+    plain2: { name: "Plain 2", actions: [{ type: "copy_url" }] },
+    recentOld: { name: "Recent Old", actions: [{ type: "copy_title" }] },
+    recentNew: { name: "Recent New", actions: [{ type: "reload_page" }] },
+    media: { name: "Media", actions: [{ type: "media_speed_up" }] },
+    selAction: { name: "Sel Action", actions: [{ type: "ai_explain" }] },
+    selVar: { name: "Sel Var", actions: [{ type: "copy_text", text: "> {selection}" }] },
+    urlAuto: { name: "URL Auto", autoRunPatterns: "*github.com*", actions: [{ type: "copy_url" }] },
+    urlCond: { name: "URL Cond", actions: [{ type: "if_url_matches", pattern: "github.com/rockbenben" }] },
+  };
+  const order = Object.keys(chains);
+  const history = [
+    { chainKey: "template:aiExplain", ts: 9999 },
+    { chainKey: "missing", ts: 9998 },
+    { chainKey: "recentOld", ts: 100 },
+    { chainKey: "recentNew", ts: 200 },
+    { chainKey: "recentOld", ts: 50 },
+  ];
+
+  const ranked = ctx.rankChainsForContext(
+    order,
+    chains,
+    { url: "https://github.com/rockbenben/hotkey-chain", hasSelection: true, hasMedia: true },
+    history
+  );
+  assert.deepEqual(Array.from(ranked.orderedKeys), [
+    "urlAuto",
+    "urlCond",
+    "selAction",
+    "selVar",
+    "media",
+    "recentNew",
+    "recentOld",
+    "plain1",
+    "plain2",
+  ]);
+  assert.equal(ranked.reasons.get("urlAuto"), "url");
+  assert.equal(ranked.reasons.get("urlCond"), "url");
+  assert.equal(ranked.reasons.get("selAction"), "selection");
+  assert.equal(ranked.reasons.get("selVar"), "selection");
+  assert.equal(ranked.reasons.get("media"), "media");
+  assert.equal(ranked.reasons.get("recentNew"), "recent");
+  assert.equal(ranked.reasons.get("recentOld"), "recent");
+  assert.equal(ranked.reasons.has("plain1"), false);
+  assert.equal(ranked.reasons.has("plain2"), false);
+
+  const plainRanked = ctx.rankChainsForContext(order, chains, {}, []);
+  assert.deepEqual(Array.from(plainRanked.orderedKeys), order);
+  assert.equal(plainRanked.reasons.size, 0);
+});
+
+test("快捷选择器弹窗、默认固定右键菜单与智能推荐接线完整", () => {
+  const manifest = JSON.parse(read("extension/manifest.json"));
+  assert.equal(manifest.action?.default_popup, "sidepanel.html?mode=popup");
+
+  const defaultCfg = background.slice(background.indexOf("function createDefaultConfig("), background.indexOf("let configWriteQueue"));
+  assert.ok(defaultCfg.includes('actionClickBehavior: "popup"'), "createDefaultConfig 应默认使用 popup");
+  assert.ok((defaultCfg.match(/pinToMenu:\s*true/g) || []).length >= 3, "默认链至少应有 3 条默认固定到右键菜单");
+
+  assert.ok(background.includes("async function syncActionPopup("), "缺少 syncActionPopup");
+  assert.ok(background.includes("chrome.action.setPopup"), "缺少 chrome.action.setPopup 动态切换");
+  assert.ok(background.includes("async function getActiveTabContext("), "缺少 getActiveTabContext");
+  assert.ok(background.includes('request.action === "getActiveTabContext"'), "onMessage 缺少 getActiveTabContext");
+  assert.ok(background.includes("request.fireAndForget"), "executeChain/executeTemplate 缺少 fireAndForget");
+  assert.ok(background.includes("rankChainsForContext("), "omnibox 应复用 rankChainsForContext");
+
+  const sp = read("extension/sidepanel.js");
+  assert.ok(sp.includes("searchInput?.focus()"), "打开面板时应自动聚焦搜索框");
+  assert.ok(sp.includes("dockSidePanelBtn"), "缺少弹窗切回侧边栏按钮逻辑");
+  assert.ok(sp.includes("window.close()"), "弹窗触发运行后应自动关闭");
+  assert.ok(sp.includes("/^[1-9]$/"), "缺少 1-9 数字键直达逻辑");
+  assert.ok(read("extension/sidepanel.html").includes('id="dockSidePanelBtn"'), "sidepanel.html 缺少 dockSidePanelBtn");
+  assert.ok(read("extension/options.html").includes('value="popup"'), "options.html 缺少 popup 图标点击选项");
+});
+
+test("ai_summarize 响应划选上下文，findSuggestedTemplates 联动搜索与上下文", () => {
+  const ctx = vm.createContext({});
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+
+  const chains = {
+    sum: { name: "AI Sum", actions: [{ type: "ai_summarize" }] },
+    plain: { name: "Plain", actions: [{ type: "scroll_to_top" }] },
+  };
+  const ranked = ctx.rankChainsForContext(["plain", "sum"], chains, { hasSelection: true }, []);
+  assert.equal(ranked.orderedKeys[0], "sum");
+  assert.equal(ranked.reasons.get("sum"), "selection");
+
+  const metas = vm.runInContext("CHAIN_TEMPLATES_METAS", ctx);
+  const searchRes = ctx.findSuggestedTemplates(metas, {}, "pdf", (_k, f) => f, ranked.reasons);
+  assert.equal(searchRes.mode, "search");
+  assert.ok(searchRes.templates.some((tpl) => tpl.key === "cleanPdfPrint"));
+
+  // Selection already covered by user chain -> do not duplicate selection templates; media not covered -> suggest media templates.
+  const ctxRes = ctx.findSuggestedTemplates(metas, { hasSelection: true, hasMedia: true }, "", (_k, f) => f, ranked.reasons);
+  assert.equal(ctxRes.mode, "context");
+  assert.ok(ctxRes.templates.length > 0 && ctxRes.templates.length <= 2);
+  assert.ok(ctxRes.templates.every((tpl) => tpl.category === "reading"));
+
+  // When nothing is covered and both signals exist, cap at 2 non-AI templates.
+  const bothRes = ctx.findSuggestedTemplates(metas, { hasSelection: true, hasMedia: true }, "", (_k, f) => f, new Map());
+  assert.equal(bothRes.templates.length, 2);
+  assert.ok(bothRes.templates.every((tpl) => !tpl.requiresAi));
+});
+
+test("chainNeedsWebTab 放行纯浏览器链并拦截依赖网页的链", () => {
+  const ctx = createChainTestContext();
+  const chains = {
+    reading: { actions: [{ type: "scroll_to_top" }, { type: "zoom_in" }] },
+    tidy: { actions: [{ type: "close_duplicate_tabs" }, { type: "sort_tabs_by_url" }, { type: "group_tabs_by_domain" }] },
+    workstation: {
+      actions: [
+        { type: "open_top_sites", count: 5 },
+        { type: "run_chain", chainKey: "tidy" },
+        { type: "show_notification", text: "Ready" },
+      ],
+    },
+    workstationNeedsPage: {
+      actions: [
+        { type: "open_top_sites", count: 5 },
+        { type: "run_chain", chainKey: "reading" },
+      ],
+    },
+    copyMd: { actions: [{ type: "copy_as_markdown" }] },
+    openUrlWithSel: { actions: [{ type: "open_url", url: "https://example.com/?q={selection}", openIn: "new" }] },
+    openFixedUrl: { actions: [{ type: "open_url", url: "https://example.com/", openIn: "new" }] },
+    copyTabs: { actions: [{ type: "copy_all_tabs", format: "markdown" }] },
+  };
+  assert.equal(ctx.chainNeedsWebTab(chains.reading, chains), true);
+  assert.equal(ctx.chainNeedsWebTab(chains.tidy, chains), false);
+  assert.equal(ctx.chainNeedsWebTab(chains.workstation, chains), false);
+  assert.equal(ctx.chainNeedsWebTab(chains.workstationNeedsPage, chains), true);
+  assert.equal(ctx.chainNeedsWebTab(chains.copyMd, chains), true);
+  assert.equal(ctx.chainNeedsWebTab(chains.openUrlWithSel, chains), true);
+  assert.equal(ctx.chainNeedsWebTab(chains.openFixedUrl, chains), false);
+  assert.equal(ctx.chainNeedsWebTab(chains.copyTabs, chains), false);
+});
+
+test("resolveUserRunContext 优先选择来源窗口的活动网页标签", async () => {
+  const ctx = vm.createContext({
+    chrome: {
+      storage: { session: { get: async () => ({ lastUserTabId: 101 }) } },
+      tabs: {
+        get: async (id) => (id === 101 ? { id: 101, windowId: 1, url: "https://win-a.example/" } : null),
+        query: async (q) => {
+          if (q.active && q.windowId === 2) return [{ id: 202, windowId: 2, url: "https://win-b.example/" }];
+          return [{ id: 101, windowId: 1, url: "https://win-a.example/" }];
+        },
+      },
+    },
+    lastUserTabId: 101,
+  });
+  vm.runInContext(backgroundBetween("async function resolveUserRunContext(", "// --- Run-state badge feedback"), ctx);
+  const picked = await ctx.resolveUserRunContext(2);
+  assert.equal(picked.tabId, 202);
+  const fallback = await ctx.resolveUserRunContext(undefined);
+  assert.equal(fallback.tabId, 101);
+});

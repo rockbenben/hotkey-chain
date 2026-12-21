@@ -195,7 +195,7 @@
     "message": "Hotkey Chain — нажмите для выполнения действия по умолчанию"
   },
   "cmd_execute_action": {
-    "message": "Выполнить цепочку действий по умолчанию"
+    "message": "Открыть быстрый запуск или действие значка"
   },
   "cmd_execute_chain_1": {
     "message": "Цепочка действий 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "Строка URL: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "Быстрый запуск (меню)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "Этот сайт"
+  },
+  "sidepanel_badge_selection": {
+    "message": "Выделение"
+  },
+  "sidepanel_badge_media": {
+    "message": "Медиа"
+  },
+  "sidepanel_badge_recent": {
+    "message": "Недавнее"
+  },
+  "sidepanel_quickHint": {
+    "message": "Нажмите строку или клавишу 1-9"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "Рекомендуемые шаблоны"
   }
 }

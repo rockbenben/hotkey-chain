@@ -1398,10 +1398,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const actionClickSelect = document.getElementById("actionClickSelect");
   if (actionClickSelect) {
-    actionClickSelect.value = currentConfig.actionClickBehavior || "sidePanel";
+    actionClickSelect.value = normalizeActionClickBehavior(currentConfig.actionClickBehavior);
     actionClickSelect.addEventListener("change", async (e) => {
-      currentConfig.actionClickBehavior = e.target.value;
+      currentConfig.actionClickBehavior = normalizeActionClickBehavior(e.target.value);
       await saveConfig();
+      renderMainView();
     });
   }
 
@@ -2752,7 +2753,7 @@ async function loadConfig() {
     }
     const actionClickSelect = document.getElementById("actionClickSelect");
     if (actionClickSelect) {
-      actionClickSelect.value = currentConfig.actionClickBehavior || "sidePanel";
+      actionClickSelect.value = normalizeActionClickBehavior(currentConfig.actionClickBehavior);
     }
   } catch (error) {
     console.error("Failed to load config:", error);
@@ -2932,7 +2933,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (!currentConfig.chainOrder) currentConfig.chainOrder = Object.keys(currentConfig.chains);
   knownChainKeys = new Set(Object.keys(currentConfig.chains || {}));
   const clickSelect = document.getElementById("actionClickSelect");
-  if (clickSelect) clickSelect.value = currentConfig.actionClickBehavior || "sidePanel";
+  if (clickSelect) clickSelect.value = normalizeActionClickBehavior(currentConfig.actionClickBehavior);
   renderMainView();
   setTimeout(() => initializeSortableDragDrop(), 100);
 });

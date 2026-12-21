@@ -38,6 +38,7 @@
   "omnibox": { "keyword": "hc" },
   "action": {
     "default_title": "__MSG_action_defaultTitle__",
+    "default_popup": "sidepanel.html?mode=popup",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

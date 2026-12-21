@@ -195,7 +195,7 @@
     "message": "Hotkey Chain － 點擊以執行預設動作"
   },
   "cmd_execute_action": {
-    "message": "執行預設動作鏈"
+    "message": "開啟快捷選擇器或擴充功能圖示動作"
   },
   "cmd_execute_chain_1": {
     "message": "動作鏈 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "網址列 hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "開啟快捷選擇器"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "目前網站"
+  },
+  "sidepanel_badge_selection": {
+    "message": "已選文字"
+  },
+  "sidepanel_badge_media": {
+    "message": "目前媒體"
+  },
+  "sidepanel_badge_recent": {
+    "message": "最近使用"
+  },
+  "sidepanel_quickHint": {
+    "message": "點整列或按 1-9 直接執行"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "推薦範本"
   }
 }

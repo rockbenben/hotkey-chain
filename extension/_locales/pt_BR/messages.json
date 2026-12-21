@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - Clique para executar a ação padrão"
   },
   "cmd_execute_action": {
-    "message": "Executar cadeia de ações padrão"
+    "message": "Abrir lançador rápido ou ação do ícone"
   },
   "cmd_execute_chain_1": {
     "message": "Cadeia de ações 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "Barra URL: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "Lançador rápido (popup)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "Este site"
+  },
+  "sidepanel_badge_selection": {
+    "message": "Seleção"
+  },
+  "sidepanel_badge_media": {
+    "message": "Mídia"
+  },
+  "sidepanel_badge_recent": {
+    "message": "Recente"
+  },
+  "sidepanel_quickHint": {
+    "message": "Clique na linha ou pressione 1-9"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "Modelos sugeridos"
   }
 }

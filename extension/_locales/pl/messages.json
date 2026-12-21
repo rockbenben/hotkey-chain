@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - Kliknij, aby wykonać domyślną akcję"
   },
   "cmd_execute_action": {
-    "message": "Wykonaj domyślny łańcuch akcji"
+    "message": "Otwórz szybki wybór lub akcję ikony"
   },
   "cmd_execute_chain_1": {
     "message": "Łańcuch akcji 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "Pasek URL: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "Szybki wybór (okno)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "Ta strona"
+  },
+  "sidepanel_badge_selection": {
+    "message": "Zaznaczenie"
+  },
+  "sidepanel_badge_media": {
+    "message": "Media"
+  },
+  "sidepanel_badge_recent": {
+    "message": "Ostatnie"
+  },
+  "sidepanel_quickHint": {
+    "message": "Kliknij wiersz lub naciśnij 1-9"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "Polecane szablony"
   }
 }

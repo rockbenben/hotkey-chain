@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - 클릭하여 기본 동작 실행"
   },
   "cmd_execute_action": {
-    "message": "기본 동작 체인 실행"
+    "message": "빠른 실행기 또는 도구 모음 작업 실행"
   },
   "cmd_execute_chain_1": {
     "message": "동작 체인 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "주소창 hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "빠른 실행기 (팝업)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "현재 사이트"
+  },
+  "sidepanel_badge_selection": {
+    "message": "선택 텍스트"
+  },
+  "sidepanel_badge_media": {
+    "message": "미디어"
+  },
+  "sidepanel_badge_recent": {
+    "message": "최근 사용"
+  },
+  "sidepanel_quickHint": {
+    "message": "행을 클릭하거나 1-9 키로 실행"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "추천 템플릿"
   }
 }

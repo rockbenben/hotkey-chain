@@ -17,9 +17,14 @@
             <img src="icons/icon32.png" alt="" width="20" height="20" class="brand-mark" aria-hidden="true" />
             <h1 class="h6 mb-0 fw-bold text-truncate" data-i18n="sidepanel_title">Hotkey Chain</h1>
           </div>
-          <button id="openOptionsBtn" class="btn btn-sm btn-icon" data-i18n-title="sidepanel_openSettings" data-i18n-aria="sidepanel_openSettings" title="Settings" aria-label="Settings">
-            <i class="bi bi-sliders2" aria-hidden="true"></i>
-          </button>
+          <div class="d-flex align-items-center gap-1">
+            <button id="dockSidePanelBtn" type="button" class="btn btn-sm btn-icon d-none" data-i18n-title="toolbar_sidePanel" data-i18n-aria="toolbar_sidePanel" title="Open side panel" aria-label="Open side panel">
+              <i class="bi bi-layout-sidebar-reverse" aria-hidden="true"></i>
+            </button>
+            <button id="openOptionsBtn" class="btn btn-sm btn-icon" data-i18n-title="sidepanel_openSettings" data-i18n-aria="sidepanel_openSettings" title="Settings" aria-label="Settings">
+              <i class="bi bi-sliders2" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
         <div class="search-box">
           <label class="visually-hidden" for="searchInput" data-i18n="sidepanel_searchPlaceholder">Search chains…</label>
@@ -44,6 +49,12 @@
         <div id="chainsList" class="chains-list">
           <!-- Populated by JavaScript -->
         </div>
+        <section id="suggestedTemplatesSection" class="suggested-templates d-none" data-i18n-aria="sidepanel_suggestedTemplates" aria-label="Suggested templates">
+          <div id="suggestedTemplatesTitle" class="suggested-templates-title" data-i18n="sidepanel_suggestedTemplates">推荐模板</div>
+          <div id="suggestedTemplatesList" class="templates-list">
+            <!-- Populated by JavaScript -->
+          </div>
+        </section>
         <div id="templatesList" class="templates-list d-none">
           <!-- Populated by JavaScript -->
         </div>
@@ -63,6 +74,7 @@
           <span id="chainCount">0 chains</span>
           <button id="addChainLink" class="btn btn-link btn-sm p-0 text-decoration-none" data-i18n="sidepanel_manageChains">+ Manage Chains</button>
         </div>
+        <div id="quickHint" class="quick-hint" data-i18n="sidepanel_quickHint">点整行或按 1-9 直接运行</div>
       </footer>
     </div>
     <script src="direction.js"></script>

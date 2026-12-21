@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - Cliquez pour exécuter l'action par défaut"
   },
   "cmd_execute_action": {
-    "message": "Exécuter la chaîne d'actions par défaut"
+    "message": "Ouvrir le lanceur rapide ou l'action d'icône"
   },
   "cmd_execute_chain_1": {
     "message": "Chaîne d'actions 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "Barre URL : hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "Lanceur rapide (menu)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "Ce site"
+  },
+  "sidepanel_badge_selection": {
+    "message": "Sélection"
+  },
+  "sidepanel_badge_media": {
+    "message": "Média"
+  },
+  "sidepanel_badge_recent": {
+    "message": "Récent"
+  },
+  "sidepanel_quickHint": {
+    "message": "Cliquez une ligne ou appuyez sur 1-9"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "Modèles suggérés"
   }
 }

@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - クリックでデフォルトアクションを実行"
   },
   "cmd_execute_action": {
-    "message": "デフォルトのアクションチェーンを実行"
+    "message": "クイックランチャーまたはツールバー操作を実行"
   },
   "cmd_execute_chain_1": {
     "message": "アクションチェーン 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "アドレス欄 hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "クイックランチャー（ポップアップ）"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "このサイト"
+  },
+  "sidepanel_badge_selection": {
+    "message": "選択中"
+  },
+  "sidepanel_badge_media": {
+    "message": "メディア"
+  },
+  "sidepanel_badge_recent": {
+    "message": "最近"
+  },
+  "sidepanel_quickHint": {
+    "message": "行をクリック、または 1-9 で実行"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "おすすめテンプレート"
   }
 }

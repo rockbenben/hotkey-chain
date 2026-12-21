@@ -195,7 +195,7 @@
     "message": "Hotkey Chain - डिफ़ॉल्ट क्रिया चलाने के लिए क्लिक करें"
   },
   "cmd_execute_action": {
-    "message": "डिफ़ॉल्ट क्रिया चेन निष्पादित करें"
+    "message": "त्वरित लॉन्चर या टूलबार क्रिया खोलें"
   },
   "cmd_execute_chain_1": {
     "message": "क्रिया चेन 1"
@@ -1951,5 +1951,26 @@
   },
   "shortcut_badge_omniboxShort": {
     "message": "एड्रेस बार: hc"
+  },
+  "settings_actionClick_popup": {
+    "message": "त्वरित लॉन्चर (पॉपअप)"
+  },
+  "sidepanel_badge_thisSite": {
+    "message": "यह साइट"
+  },
+  "sidepanel_badge_selection": {
+    "message": "चयनित"
+  },
+  "sidepanel_badge_media": {
+    "message": "मीडिया"
+  },
+  "sidepanel_badge_recent": {
+    "message": "हालिया"
+  },
+  "sidepanel_quickHint": {
+    "message": "चलाने के लिए पंक्ति दबाएं या 1-9 प्रेस करें"
+  },
+  "sidepanel_suggestedTemplates": {
+    "message": "सुझाए गए टेम्पलेट"
   }
 }

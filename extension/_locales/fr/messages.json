@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "Démarrage…"
   },
+  "progress_waitingClose": {
+    "message": "En attente de confirmation du navigateur…"
+  },
+  "progress_waitingPage": {
+    "message": "En attente de réponse de la page…"
+  },
+  "history_stepDetails": {
+    "message": "Détails des étapes"
+  },
+  "actions_continueOnError": {
+    "message": "Continuer en cas d'erreur"
+  },
   "progress_done": {
     "message": "Terminé"
   },

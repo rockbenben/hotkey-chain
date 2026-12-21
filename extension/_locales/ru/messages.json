@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "Запуск…"
   },
+  "progress_waitingClose": {
+    "message": "Ожидание подтверждения браузера…"
+  },
+  "progress_waitingPage": {
+    "message": "Ожидание ответа страницы…"
+  },
+  "history_stepDetails": {
+    "message": "Детали шагов"
+  },
+  "actions_continueOnError": {
+    "message": "Продолжать при ошибке"
+  },
   "progress_done": {
     "message": "Готово"
   },

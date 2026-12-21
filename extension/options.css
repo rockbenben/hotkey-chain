@@ -1292,6 +1292,12 @@ optgroup { font-weight: 700; color: var(--ink-2); }
   color: var(--ink);
 }
 
+.action-row .step-util-btn.active {
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  border-color: var(--brand-soft);
+}
+
 .action-row .step-util-btn:disabled {
   opacity: 0.3;
   cursor: not-allowed;
@@ -1412,6 +1418,74 @@ optgroup { font-weight: 700; color: var(--ink-2); }
   font-size: 0.74rem;
   color: var(--danger);
   margin-top: 4px;
+  word-break: break-word;
+}
+
+.run-history-trace {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--ink-2);
+}
+
+.run-history-trace summary {
+  cursor: pointer;
+  color: var(--ink-3);
+  user-select: none;
+}
+
+.run-history-trace summary:hover {
+  color: var(--ink);
+}
+
+.run-trace-list {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.run-trace-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.run-trace-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.run-trace-status {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.run-trace-status.is-ok { color: #0F6B3F; background: #E4F6EC; }
+.run-trace-status.is-error { color: #9F1239; background: var(--danger-soft); }
+.run-trace-status.is-continued,
+.run-trace-status.is-cancelled,
+.run-trace-status.is-stopped { color: #92400E; background: #FEF3C7; }
+
+.run-trace-dur {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.run-trace-err {
+  flex: 1 0 100%;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--danger);
   word-break: break-word;
 }
 
@@ -2166,3 +2240,9 @@ html[data-bs-theme="dark"] .var-chip { background: var(--card); border-color: va
 html[data-bs-theme="dark"] .var-chip:hover { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-ink); }
 html[data-bs-theme="dark"] .action-row .step-util-btn { color: var(--ink-3); background: transparent; border-color: transparent; }
 html[data-bs-theme="dark"] .action-row .step-util-btn:hover:not(:disabled) { background: var(--bg-tint); border-color: var(--line-3); color: var(--ink); }
+html[data-bs-theme="dark"] .action-row .step-util-btn.active { color: var(--brand-ink); background: var(--brand-soft); border-color: var(--brand-soft); }
+html[data-bs-theme="dark"] .run-trace-status.is-ok { color: #6EE7A8; background: #14301F; }
+html[data-bs-theme="dark"] .run-trace-status.is-error { color: #FF9C9C; background: #3A1D28; }
+html[data-bs-theme="dark"] .run-trace-status.is-continued,
+html[data-bs-theme="dark"] .run-trace-status.is-cancelled,
+html[data-bs-theme="dark"] .run-trace-status.is-stopped { color: #FFD77A; background: #3A2F14; }

@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "Đang bắt đầu…"
   },
+  "progress_waitingClose": {
+    "message": "Đang chờ trình duyệt xác nhận…"
+  },
+  "progress_waitingPage": {
+    "message": "Đang chờ trang phản hồi…"
+  },
+  "history_stepDetails": {
+    "message": "Chi tiết bước"
+  },
+  "actions_continueOnError": {
+    "message": "Tiếp tục khi lỗi"
+  },
   "progress_done": {
     "message": "Xong"
   },

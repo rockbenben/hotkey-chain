@@ -786,14 +786,14 @@ test("执行链会报分步进度（徽章 + 页面 HUD）", () => {
 
   // 进度必须在动作执行**之前**上报：AI 总结、等待导航这类动作本身可能耗好几秒，
   // 报在之后的话用户看到的永远是上一步。
-  const loopIdx = background.indexOf("for (const action of chain.actions) {");
+  const loopIdx = background.indexOf("for (const action of actions) {");
   const stepIdx = background.indexOf('phase: "step"');
-  const execIdx = background.indexOf("const result = await executeAction(tab, action, actionCtx);");
-  assert.ok(loopIdx < stepIdx && stepIdx < execIdx, `进度上报位置不对：loop=${loopIdx} step=${stepIdx} exec=${execIdx}`);
+  const execIdx = background.indexOf("result = await executeAction(tab, action, actionCtx);");
+  assert.ok(loopIdx !== -1 && loopIdx < stepIdx && stepIdx < execIdx, `进度上报位置不对：loop=${loopIdx} step=${stepIdx} exec=${execIdx}`);
 
-  // 嵌套链（run_chain）不该覆盖外层进度
-  assert.ok(background.includes("if (activeChainRuns !== 1) return;"), "嵌套链会覆盖外层徽章");
-  assert.ok(background.includes("const isOutermost = activeChainRuns === 1;"), "缺少最外层判定");
+  // 嵌套链（run_chain）与后台自动运行链不该覆盖前台进度
+  assert.ok(background.includes("if (!isVisible) return;"), "嵌套链或后台链会覆盖前台徽章");
+  assert.ok(background.includes("const isOutermost = callStack.length === 0 && run.foreground && !foregroundRun;"), "缺少前台最外层判定");
 
   // 进度用 tabs.sendMessage 直连：sendToContent 在失败时会注入整个 content.js，
   // 只为显示一个进度条不值得那个副作用。
@@ -1051,12 +1051,6 @@ test("AI 失败时必须中止，不能让下游拼出「有壳没内容」的�
     assert.equal(notifyThenBreak, false, `${name} 仍有「提示后静默 break」的路径`);
   }
 
-  // 结果处理必须「先计错误再判 stop」，否则 {error, stop} 这种结果
-  // 会因为 stop 先 break 而不计入错误数 —— 链结束时既不报错也不走 fallback。
-  const errIdx = background.indexOf("if (result && result.error) errorCount++;");
-  const stopIdx = background.indexOf("if (result && result.stop) {");
-  assert.ok(errIdx !== -1 && stopIdx !== -1, "找不到结果处理分支");
-  assert.ok(errIdx < stopIdx, "应先计错误再判 stop，否则 {error, stop} 不会被计入失败");
 });
 
 test("语言解析能报出「是哪一级决定的」", () => {
@@ -1260,7 +1254,7 @@ test("options.html 与 options.js 包含端侧 AI 状态检测与提醒机制", 
 
 test("background.js 包含端侧 Prompt API 委托与异常兜底", () => {
   const bg = read("extension/background.js");
-  assert.ok(bg.includes("queryPromptAI(prompt, systemPrompt = \"\", tabId = null)"), "queryPromptAI 必须支持 tabId 参数传递");
+  assert.ok(bg.includes("queryPromptAI(prompt, systemPrompt = \"\", tabId = null, signal = null)"), "queryPromptAI 必须支持 tabId 与 signal 参数传递");
   assert.ok(bg.includes("chrome.scripting.executeScript"), "queryPromptAI 必须在 SW 无 AI 时委托 tabId 执行");
   assert.ok(bg.includes("msg_noTopSites"), "open_top_sites 必须包含空历史记录兜底提示");
   assert.ok(bg.includes("showSystemNotification(msg,"), "toggleContentSetting 必须包含系统通知兜底");
@@ -1539,15 +1533,7 @@ test("跑起来的链要能在页面上叫停", () => {
   // HUD 容器屏蔽点击的话，「停止」就是一块看得见的死字
   assert.match(content, /pointer-events: auto/, "HUD 仍然屏蔽指针事件");
   assert.match(content, /action: "cancelChainRun"/, "HUD 没有把停止发给后台");
-  assert.match(background, /request\.action === "cancelChainRun"/, "后台不认停止消息");
-  // 检查点必须落在动作循环里：循环外读一次标记等于没做
-  const loop = background.slice(background.indexOf("for (const action of actions)"));
-  const beforeAction = loop.slice(0, loop.indexOf("await executeAction("));
-  assert.ok((beforeAction.match(/checkCancelled\(\)/g) || []).length >= 2, "动作循环里少于两个停止检查点");
-  // 最外层开始时不清标记，第二次运行一进去就是停止态
-  assert.match(background, /callStack\.length === 0\) chainCancelled = false/, "没有在最外层运行前清停止标记");
-  // 用户主动叫停不算出错，不该接着跑备用链
-  assert.match(background, /chain\.fallbackChainKey && !cancelledRun/, "停止之后仍会跑备用链");
+  assert.match(background, /request\.action === "cancelChainRun"\) \{\s*stopChain\(\)/, "停止消息没有接入执行器");
   // finally 里要读 cancelledRun：声明若落在 try 内，收尾时直接 ReferenceError
   const fn = background.slice(background.indexOf("async function executeChain("), background.indexOf("async function sendToContent("));
   const decl = fn.indexOf("let cancelledRun");
@@ -1578,9 +1564,9 @@ test("整份保存要保留外部新增链并串行化", () => {
 test("子链失败必须累计到父链", () => {
   assert.match(background, /case ACTION_TYPES\.RUN_CHAIN:/, "缺少运行另一条链的分支");
   const runChain = background.slice(background.indexOf("case ACTION_TYPES.RUN_CHAIN:"), background.indexOf("case ACTION_TYPES.MOVE_TAB_LEFT:"));
-  assert.match(runChain, /nestedErrors/, "run_chain 没有把子链错误带回父链");
+  assert.match(runChain, /runNestedChain\(action\.chainKey/, "run_chain 没有交给执行器运行子链");
   const executeChain = background.slice(background.indexOf("async function executeChain("), background.indexOf("async function sendToContent("));
-  assert.match(executeChain, /if \(result && result\.nestedErrors\) errorCount \+= result\.nestedErrors/, "父链没有累加 run_chain 错误");
+  assert.match(executeChain, /if \(result\?\.nestedErrors\) errorCount \+= result\.nestedErrors/, "父链没有累加 run_chain 错误");
   assert.match(executeChain, /const nested = await executeChain\(chain\.nextChainKey/, "nextChain 结果被丢弃");
   assert.match(executeChain, /if \(nested\?\.errorCount\) errorCount \+= nested\.errorCount/, "nextChain 错误没有累计");
 });
@@ -1753,6 +1739,11 @@ const chainTestTab = { id: 1, windowId: 1 };
 function createChainTestContext(overrides = {}) {
   const ctx = vm.createContext({
     console,
+    AbortController,
+    setTimeout,
+    clearTimeout,
+    setInterval,
+    clearInterval,
     chrome: { tabs: { get: async () => chainTestTab } },
     getConfig: async () => ({ chains: {} }),
     badgeChainStarted: async () => { ctx.activeChainRuns++; },
@@ -1761,7 +1752,7 @@ function createChainTestContext(overrides = {}) {
     sendProgress: async () => {},
     actionDisplayName: (type) => type,
     appendRunHistory: async () => {},
-    chainSleep: async () => {},
+    sleep: async () => {},
     chainDisplayNameWith: (chain) => chain.name,
     showSystemNotification: async () => {},
     t: (_key, fallback) => fallback,
@@ -1774,14 +1765,865 @@ function createChainTestContext(overrides = {}) {
   vm.runInContext(read("extension/shortcuts.js"), ctx);
   vm.runInContext([
     objectBlock(background, "ACTION_TYPES") + "};",
-    "let chainCancelled = false;",
-    backgroundBetween("async function executeChain(", "// Send a message to the page"),
+    backgroundBetween("const STOP = Symbol", "// Send a message to the page"),
     backgroundBetween("function outputMatchesPattern(", "// --- URL pattern matching"),
     backgroundBetween("async function expandTemplate(", "// Read clipboard"),
-    backgroundBetween("async function executeAction(", "// Execute command for other extensions"),
+    backgroundBetween("async function removeTabs(", "// Execute command for other extensions"),
   ].join("\n"), ctx);
   return ctx;
 }
+
+test("严格顺序执行且 delay 在上一步完成后才开始计时", async () => {
+  const events = [];
+  let releaseZoom;
+  const ctx = createChainTestContext({
+    sleep: async (ms) => { events.push(`delay:${ms}`); },
+    chrome: {
+      tabs: {
+        get: async () => chainTestTab,
+        getZoom: async () => 1,
+        setZoom: async (_, value) => {
+          events.push(`zoom:${Math.round(value * 100)}`);
+          await new Promise((resolve) => { releaseZoom = resolve; });
+        },
+        update: async () => events.push("mute"),
+      },
+    },
+  });
+  const actions = [
+    { type: "zoom_in" },
+    { type: "mute_tab", delay: 200 },
+  ];
+  const running = ctx.executeChain("seq", { tabId: 1, chain: { name: "Seq", actions } });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(events, ["zoom:110"]);
+  releaseZoom();
+  const result = await running;
+  assert.equal(result.errorCount, 0);
+  assert.deepEqual(events, ["zoom:110", "delay:200", "mute"]);
+});
+
+test("默认单步和失败动作如实上报状态，不吞掉错误也不显示 sent", async () => {
+  const history = [];
+  const ctx = createChainTestContext({
+    sendToContent: async (_tabId, msg) => {
+      if (msg.action === "copy_as_markdown") return { success: true, output: "[t](u)" };
+      return { success: false, error: "Element not found" };
+    },
+    appendRunHistory: async (entry) => history.push(entry),
+  });
+  const ok = await ctx.executeChain("md", { tabId: 1, chain: { name: "MD", actions: [{ type: "copy_as_markdown" }] } });
+  assert.equal(ok.errorCount, 0);
+  assert.equal(history[0].status, "success");
+
+  const fail = await ctx.executeChain("bad", {
+    tabId: 1,
+    chain: { name: "Bad", actions: [{ type: "click_element", selector: "#missing" }] },
+  });
+  assert.equal(fail.errorCount, 1);
+  assert.equal(history[1].status, "error");
+  assert.equal(history[1].failedStep, 1);
+  assert.equal(history[1].failedAction, "click_element");
+  assert.equal(history[1].lastError, "Element not found");
+
+  const copyFail = await ctx.executeChain("copybad", {
+    tabId: 1,
+    chain: { name: "CopyBad", actions: [{ type: "copy_text", text: "hi" }] },
+  });
+  assert.equal(copyFail.errorCount, 1);
+  assert.equal(history[2].status, "error");
+});
+
+test("continueOnError 允许失败步骤继续执行且不计入 errorCount", async () => {
+  const events = [];
+  const ctx = createChainTestContext({
+    chrome: { tabs: { get: async () => chainTestTab, reload: async () => events.push("reload") } },
+    sendToContent: async () => ({ success: false, error: "Element not found" }),
+    appendRunHistory: async (entry) => events.push(entry.status),
+  });
+  const chain = {
+    name: "BestEffort",
+    actions: [
+      { type: "click_element", selector: "#optional", continueOnError: true },
+      { type: "reload_page" },
+    ],
+  };
+  const run = await ctx.executeChain("best", { tabId: 1, chain });
+  assert.equal(run.errorCount, 0);
+  assert.equal(run.stoppedEarly, false);
+  assert.deepEqual(events, ["reload", "success"]);
+});
+
+test("停止在步骤间隙触发时也不会执行后续步骤", async () => {
+  const events = [];
+  let ctx;
+  ctx = createChainTestContext({
+    chrome: {
+      tabs: {
+        get: async () => chainTestTab,
+        reload: async () => events.push("reload"),
+      },
+      tts: {
+        stop: () => {
+          events.push("stop");
+          ctx.stopChain();
+        },
+      },
+    },
+  });
+  const chain = { name: "RaceStop", actions: [{ type: "stop_speaking" }, { type: "reload_page" }] };
+  const run = await ctx.executeChain("race", { tabId: 1, chain });
+  assert.equal(run.cancelled, true);
+  assert.equal(run.errorCount, 0);
+  assert.deepEqual(events, ["stop"]);
+});
+
+test("停止时立刻关闭输入弹窗并注销监听器", async () => {
+  const listeners = { connect: 0, winRemoved: 0, tabRemoved: 0 };
+  const removedWindows = [];
+  const ctx = createChainTestContext({
+    crypto: { randomUUID: () => "req-1" },
+    localeOverride: "auto",
+    chrome: {
+      runtime: {
+        getURL: (p) => `chrome-extension://test/${p}`,
+        onConnect: { addListener: () => listeners.connect++, removeListener: () => listeners.connect-- },
+      },
+      windows: {
+        onRemoved: { addListener: () => listeners.winRemoved++, removeListener: () => listeners.winRemoved-- },
+        get: async () => ({ id: 9, focused: true }),
+        create: async () => ({ id: 99 }),
+        remove: async (id) => { removedWindows.push(id); },
+      },
+      tabs: {
+        onRemoved: { addListener: () => listeners.tabRemoved++, removeListener: () => listeners.tabRemoved-- },
+        get: async () => ({ ...chainTestTab, active: true }),
+      },
+    },
+  });
+  vm.runInContext(backgroundBetween("const pendingInputDialogs =", "let clipboardSetup;"), ctx);
+  const controller = new AbortController();
+  const pending = ctx.askUserForInput({ ...chainTestTab, active: true }, "Enter?", "x", { signal: controller.signal });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(listeners.connect, 1);
+  assert.equal(listeners.winRemoved, 1);
+  assert.equal(listeners.tabRemoved, 1);
+  controller.abort();
+  await assert.rejects(() => pending, (err) => err === vm.runInContext("STOP", ctx));
+  assert.deepEqual(removedWindows, [99]);
+  assert.equal(listeners.connect, 0);
+  assert.equal(listeners.winRemoved, 0);
+  assert.equal(listeners.tabRemoved, 0);
+});
+
+test("停止时 wait_for_navigation 立即注销 tabs 监听器", async () => {
+  const listeners = { updated: 0, removed: 0 };
+  const ctx = createChainTestContext({
+    chrome: {
+      tabs: {
+        get: async () => ({ ...chainTestTab, status: "loading" }),
+        onUpdated: { addListener: () => listeners.updated++, removeListener: () => listeners.updated-- },
+        onRemoved: { addListener: () => listeners.removed++, removeListener: () => listeners.removed-- },
+      },
+    },
+  });
+  const running = ctx.executeChain("nav", {
+    tabId: 1,
+    chain: { name: "Nav", actions: [{ type: "wait_for_navigation", timeoutMs: 30000 }] },
+  });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(listeners.updated, 1);
+  assert.equal(listeners.removed, 1);
+  ctx.stopChain();
+  const run = await running;
+  assert.equal(run.cancelled, true);
+  assert.equal(listeners.updated, 0);
+  assert.equal(listeners.removed, 0);
+});
+
+test("前台 RPC 默认不硬超时并提示等待页面响应，后台超时不重复注入", async () => {
+  // 1) Foreground default: no RPC hard timeout, shows slow-step HUD hint, finishes when page replies
+  let injectCalls = 0;
+  let resolveMsg;
+  const hints = [];
+  const ctxFg = vm.createContext({
+    console,
+    AbortController,
+    setTimeout: (fn, ms) => setTimeout(fn, ms === 2500 ? 15 : ms === 10000 ? 5000 : ms / 100),
+    clearTimeout,
+    setInterval,
+    clearInterval,
+    getConfig: async () => ({ chains: {} }),
+    badgeChainStarted: async () => {},
+    badgeChainFinished: async () => {},
+    badgeChainStep: async () => {},
+    sendProgress: async (_, payload) => { if (payload.actionName) hints.push(payload.actionName); },
+    actionDisplayName: (type) => type,
+    appendRunHistory: async () => {},
+    sleep: async () => {},
+    chainDisplayNameWith: (chain) => chain.name,
+    showSystemNotification: async () => {},
+    t: (_key, fallback) => fallback,
+    askUserForInput: async () => ({ confirmed: false }),
+    MAX_CHAIN_DEPTH: 20,
+    chrome: {
+      tabs: {
+        get: async () => chainTestTab,
+        sendMessage: () => new Promise((resolve) => { resolveMsg = resolve; }),
+      },
+      scripting: { executeScript: async () => { injectCalls++; } },
+    },
+  });
+  vm.runInContext(read("extension/shortcuts.js"), ctxFg);
+  vm.runInContext([
+    objectBlock(background, "ACTION_TYPES") + "};",
+    backgroundBetween("const STOP = Symbol", "// Send a message to the page"),
+    backgroundBetween("async function sendToContent(", "const pendingInputDialogs ="),
+    backgroundBetween("function outputMatchesPattern(", "// --- URL pattern matching"),
+    backgroundBetween("async function expandTemplate(", "// Read clipboard"),
+    backgroundBetween("async function removeTabs(", "// Execute command for other extensions"),
+  ].join("\n"), ctxFg);
+
+  const fgRun = ctxFg.executeChain("fg-slow", {
+    tabId: 1,
+    chain: { name: "FGSlow", actions: [{ type: "scroll_to_top" }] },
+  });
+  await new Promise((resolve) => setTimeout(resolve, 45));
+  assert.ok(hints.some((h) => h.includes("Waiting for page response")));
+  resolveMsg({ success: true });
+  assert.equal((await fgRun).errorCount, 0);
+  assert.equal(injectCalls, 0);
+
+  // 2) Background explicit timeout: hung sendToContent rejects without re-injecting content.js
+  await assert.rejects(
+    () => ctxFg.sendToContent(1, { action: "scroll_to_top" }, { timeoutMs: 20 }),
+    /Timed out/,
+  );
+  assert.equal(injectCalls, 0);
+
+  const bgRun = await ctxFg.executeChain("bg-hang", {
+    tabId: 1,
+    background: true,
+    chain: { name: "BGHang", actions: [{ type: "scroll_to_top" }] },
+  });
+  assert.equal(bgRun.errorCount, 1);
+  assert.equal(injectCalls, 0);
+});
+
+test("callExtension 后台超时不回退 executeScript 二次发送", async () => {
+  let injectCalls = 0;
+  let sendCalls = 0;
+  const ctx = createChainTestContext({
+    setTimeout: (fn, ms) => setTimeout(fn, ms === 8000 ? 20 : ms / 100),
+    chrome: {
+      tabs: { get: async () => chainTestTab },
+      runtime: {
+        sendMessage: () => {
+          sendCalls++;
+          return new Promise(() => {});
+        },
+      },
+      scripting: { executeScript: async () => { injectCalls++; } },
+    },
+  });
+  const res = await ctx.executeChain("ext-bg", {
+    tabId: 1,
+    background: true,
+    chain: { name: "ExtBG", actions: [{ type: "call_extension", extensionId: "other", message: "ping" }] },
+  });
+  assert.equal(res.errorCount, 1);
+  assert.equal(sendCalls, 1);
+  assert.equal(injectCalls, 0);
+});
+
+test("前台关闭超时比后台更长，且 activeTabCreationOps 仅在建标签操作期间计数", async () => {
+  // 1) Foreground close survives past BACKGROUND_CLOSE_TIMEOUT_MS (10s scaled to 10ms) and finishes on onRemoved
+  let onTabRemovedFg;
+  const ctxFg = createChainTestContext({
+    setTimeout: (fn, ms) => setTimeout(fn, ms / 1000),
+    chrome: {
+      tabs: {
+        get: async () => chainTestTab,
+        remove: () => new Promise(() => {}),
+        query: async () => [chainTestTab],
+        onRemoved: {
+          addListener: (fn) => { onTabRemovedFg = fn; },
+          removeListener: () => { onTabRemovedFg = null; },
+        },
+      },
+    },
+  });
+  const fgClose = ctxFg.executeChain("fg-close", {
+    tabId: 1,
+    chain: { name: "FGClose", actions: [{ type: "close_tab" }] },
+  });
+  await new Promise((resolve) => setTimeout(resolve, 18));
+  assert.equal(typeof onTabRemovedFg, "function");
+  onTabRemovedFg(1);
+  assert.equal((await fgClose).errorCount, 0);
+
+  // Background close times out at BACKGROUND_CLOSE_TIMEOUT_MS (10s scaled to 10ms)
+  const bgClose = await ctxFg.executeChain("bg-close", {
+    tabId: 1,
+    background: true,
+    chain: { name: "BGClose", actions: [{ type: "close_tab" }] },
+  });
+  assert.equal(bgClose.errorCount, 1);
+
+  // 2) activeTabCreationOps is 0 during non-creating actions and 1 during tab creation
+  let opsDuringZoom = -1;
+  let opsDuringCreate = -1;
+  const ctxOps = createChainTestContext({
+    chrome: {
+      tabs: {
+        get: async () => chainTestTab,
+        setZoom: async () => { opsDuringZoom = vm.runInContext("activeTabCreationOps", ctxOps); },
+        create: async () => { opsDuringCreate = vm.runInContext("activeTabCreationOps", ctxOps); },
+      },
+    },
+  });
+  await ctxOps.executeChain("ops", {
+    tabId: 1,
+    chain: { name: "Ops", actions: [{ type: "zoom_reset" }, { type: "new_tab" }] },
+  });
+  assert.equal(opsDuringZoom, 0);
+  assert.equal(opsDuringCreate, 1);
+  assert.equal(vm.runInContext("activeTabCreationOps", ctxOps), 0);
+});
+
+test("关闭标签与窗口在收到 onRemoved 时提前完成，等待超 1.5s 更新 HUD，超时按真实状态校验", async () => {
+  // 1) onRemoved early completion even if remove() never settles
+  let onTabRemoved;
+  const hints = [];
+  const ctx1 = createChainTestContext({
+    setTimeout: (fn, ms) => setTimeout(fn, ms / 100),
+    chrome: {
+      tabs: {
+        get: async () => chainTestTab,
+        remove: () => new Promise(() => {}),
+        onRemoved: {
+          addListener: (fn) => { onTabRemoved = fn; },
+          removeListener: () => { onTabRemoved = null; },
+        },
+      },
+    },
+    sendProgress: async (_, payload) => { hints.push(payload.actionName); },
+  });
+  const closeRun = ctx1.executeChain("close", { tabId: 1, chain: { name: "Close", actions: [{ type: "close_tab" }] } });
+  await new Promise((resolve) => setTimeout(resolve, 25));
+  assert.ok(hints.some((h) => h && h.includes("Waiting for browser confirmation")));
+  onTabRemoved(1);
+  const res1 = await closeRun;
+  assert.equal(res1.errorCount, 0);
+  assert.equal(onTabRemoved, null);
+
+  // 2) close_window unconfirmed timeout throws UnconfirmedClose and stops parent + fallback
+  let fallbackRan = false;
+  const ctx2 = createChainTestContext({
+    setTimeout: (fn, ms) => setTimeout(fn, ms === 1500 ? 500 : ms / 1000),
+    chrome: {
+      tabs: { get: async () => chainTestTab },
+      windows: {
+        remove: () => new Promise(() => {}),
+        getAll: async () => [{ id: 1 }],
+      },
+    },
+    getConfig: async () => ({ chains: { backup: { name: "Backup", actions: [{ type: "stop_speaking" }] } } }),
+  });
+  ctx2.chrome.tts = { stop: () => { fallbackRan = true; } };
+  const res2 = await ctx2.executeChain("winclose", {
+    tabId: 1,
+    chain: { name: "WinClose", actions: [{ type: "close_window" }], fallbackChainKey: "backup" },
+  });
+  assert.equal(res2.errorCount, 1);
+  assert.equal(fallbackRan, false);
+});
+
+test("后台自动触发链不劫持前台 HUD、徽章与停止按钮", async () => {
+  const badgeSteps = [];
+  const hudSteps = [];
+  let releaseBg;
+  let releaseFg;
+  const ctx = createChainTestContext({
+    badgeChainStep: async (cur, total, label) => {
+      badgeSteps.push([cur, total, label]);
+    },
+    sendProgress: async (_, payload) => {
+      if (payload.phase === "step") hudSteps.push(payload.chainName);
+    },
+    chrome: {
+      tabs: {
+        get: async () => chainTestTab,
+        reload: async () => { await new Promise((resolve) => { releaseBg = resolve; }); },
+        setZoom: async () => { await new Promise((resolve) => { releaseFg = resolve; }); },
+      },
+    },
+  });
+  const bgRun = ctx.executeChain("bg", {
+    tabId: 1,
+    background: true,
+    chain: { name: "BG", actions: [{ type: "reload_page" }] },
+  });
+  await new Promise((resolve) => setImmediate(resolve));
+  const fgRun = ctx.executeChain("fg", {
+    tabId: 1,
+    chain: { name: "FG", actions: [{ type: "zoom_reset" }] },
+  });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(hudSteps, ["FG"]);
+  assert.equal(badgeSteps.length, 1);
+  ctx.stopChain();
+  const fgResult = await fgRun;
+  assert.equal(fgResult.cancelled, true);
+  releaseBg();
+  const bgResult = await bgRun;
+  assert.equal(bgResult.cancelled, false);
+  assert.equal(bgResult.errorCount, 0);
+});
+
+test("reload_extension 在有界等待内先落盘历史，存储卡死也不阻塞重载", async () => {
+  const events = [];
+  const ctx = createChainTestContext({
+    setTimeout: (fn, ms) => setTimeout(fn, ms / 100),
+    chrome: {
+      runtime: { reload: () => events.push("reload") },
+    },
+    appendRunHistory: (_entry, reload) => {
+      events.push(["history", reload]);
+      return new Promise(() => {});
+    },
+  });
+  const run = await ctx.executeChain("rel", {
+    tabId: 1,
+    chain: { name: "Reload", actions: [{ type: "reload_extension" }] },
+  });
+  assert.equal(run.errorCount, 0);
+  assert.deepEqual(events, [["history", true], "reload"]);
+});
+
+test("停止后扩展消息迟到的失败不会再向网页注入重试", async () => {
+  let fail, retries = 0;
+  const ctx = createChainTestContext({
+    chrome: {
+      tabs: { get: async () => chainTestTab },
+      runtime: { sendMessage: () => new Promise((_, reject) => { fail = reject; }) },
+      scripting: { executeScript: async () => retries++ },
+    },
+  });
+  const actions = [{ type: "call_extension", extensionId: "other", message: "test" }, { type: "reload_page" }];
+  const running = ctx.executeChain("test", { tabId: 1, chain: { name: "stop", actions } });
+  await new Promise((resolve) => setImmediate(resolve));
+  ctx.stopChain();
+  assert.ok((await running).cancelled);
+  fail(new Error("late"));
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(retries, 0);
+});
+
+test("content.js 异步触发 window.print 并等待剪贴板写入后再响应", () => {
+  const content = read("extension/content.js");
+  const printBlock = content.slice(content.indexOf('case "print_page":'), content.indexOf('case "toggle_design_mode":'));
+  assert.match(printBlock, /setTimeout\(\(\) => window\.print\(\), 0\)/);
+  const copyMdBlock = content.slice(content.indexOf('case "copy_as_markdown":'), content.indexOf('case "copy_selected_text":'));
+  assert.match(copyMdBlock, /return sendCopyResponse\(/);
+  assert.equal(content.includes("progress_sent"), false);
+});
+
+test("切换标签完成后才解析下一步要关闭的标签", async () => {
+  let active = 1;
+  const closed = [];
+  const ctx = createChainTestContext({
+    getActiveTab: async () => ({ id: active, windowId: 1 }),
+    chrome: { tabs: {
+      get: async (id) => ({ id, windowId: 1 }),
+      query: async () => [{ id: 1, index: 0 }, { id: 2, index: 1 }],
+      update: async (id) => { active = id; },
+      remove: async (ids) => closed.push(...ids),
+    } },
+  });
+  const chain = { name: "Switch", actions: [{ type: "next_tab" }, { type: "close_tab" }] };
+  await ctx.executeChain("test", { noFocus: true, chain });
+  assert.deepEqual(closed, [2]);
+});
+
+test("ACTION_SPECS 完整覆盖所有动作且字段合法", () => {
+  const ctx = createChainTestContext();
+  const validScopes = new Set(["none", "tab", "window", "allTabs"]);
+  const validBoundaries = new Set(["browser-api", "page-rpc", "interactive", "close"]);
+  const validMenus = new Set(["page", "selection", "media"]);
+  const validChanges = new Set(["none", "switch", "create", "close"]);
+  for (const type of actionValues(background)) {
+    const spec = ctx.getActionSpec({ type });
+    assert.ok(validScopes.has(spec.scope), `${type} invalid scope: ${spec.scope}`);
+    assert.ok(validBoundaries.has(spec.boundary), `${type} invalid boundary: ${spec.boundary}`);
+    assert.ok(validMenus.has(spec.menuContext), `${type} invalid menuContext: ${spec.menuContext}`);
+    assert.ok(validChanges.has(spec.targetChange), `${type} invalid targetChange: ${spec.targetChange}`);
+    assert.equal(typeof spec.idempotent, "boolean", `${type} idempotent must be boolean`);
+  }
+  assert.equal(ctx.getActionSpec({ type: "open_url", openIn: "current" }).targetChange, "none");
+  assert.equal(ctx.getActionSpec({ type: "execute_command" }).scope, "none");
+  assert.equal(ctx.getActionSpec({ type: "execute_command", extensionId: "other" }).scope, "tab");
+});
+
+test("run.currentTabId 锁定运行目标，避免中途切换窗口劫持后续步骤", async () => {
+  let focused = 1;
+  const targets = [];
+  const ctx = createChainTestContext({
+    getActiveTab: async () => ({ id: focused, windowId: 1 }),
+    sendToContent: async (tabId) => {
+      targets.push(tabId);
+      focused = 99;
+      return { success: true };
+    },
+    chrome: {
+      tabs: {
+        get: async (id) => ({ id, windowId: 1 }),
+        create: async () => ({ id: 2, windowId: 1 }),
+        remove: async () => {},
+      },
+      windows: { update: async () => {} },
+    },
+  });
+  await ctx.executeChain("pin", {
+    noFocus: true,
+    chain: { name: "Pin", actions: [{ type: "scroll_to_top" }, { type: "scroll_to_bottom" }] },
+  });
+  assert.deepEqual(targets, [1, 1]);
+
+  targets.length = 0;
+  focused = 1;
+  await ctx.executeChain("create", {
+    noFocus: true,
+    chain: { name: "Create", actions: [{ type: "new_tab" }, { type: "scroll_to_top" }] },
+  });
+  assert.deepEqual(targets, [2]);
+
+  targets.length = 0;
+  focused = 5;
+  await ctx.executeChain("close", {
+    noFocus: true,
+    chain: { name: "Close", actions: [{ type: "close_tab" }, { type: "scroll_to_top" }] },
+  });
+  assert.deepEqual(targets, [5]);
+});
+
+test("运行历史记录步骤明细，options.js 渲染明细与 continueOnError 开关", async () => {
+  const history = [];
+  const ctx = createChainTestContext({
+    sendToContent: async (_tabId, msg) => {
+      if (msg.selector === "#opt") return { success: false, error: "optional missing" };
+      if (msg.selector === "#req") return { success: false, error: "required missing" };
+      return { success: true };
+    },
+    appendRunHistory: async (entry) => history.push(entry),
+  });
+  const chain = {
+    name: "Trace",
+    actions: [
+      { type: "scroll_to_top" },
+      { type: "click_element", selector: "#opt", continueOnError: true },
+      { type: "click_element", selector: "#req" },
+    ],
+  };
+  await ctx.executeChain("trace", { tabId: 1, chain });
+  assert.equal(history.length, 1);
+  assert.equal(history[0].failedStep, 3);
+  assert.equal(history[0].failedAction, "click_element");
+  assert.deepEqual(
+    Array.from(history[0].steps, (s) => [s.index, s.type, s.status]),
+    [
+      [1, "scroll_to_top", "ok"],
+      [2, "click_element", "continued"],
+      [3, "click_element", "error"],
+    ],
+  );
+  assert.equal(history[0].steps[1].error, "optional missing");
+  assert.equal(history[0].steps[2].error, "required missing");
+
+  const opts = read("extension/options.js");
+  assert.ok(opts.includes("run-history-trace"), "options.js 应渲染步骤明细折叠面板");
+  assert.ok(opts.includes("continue-on-error-btn"), "options.js 应提供 continueOnError 开关按钮");
+  assert.ok(opts.includes("history_stepDetails"), "options.js 应使用 history_stepDetails 文案");
+  assert.ok(opts.includes("actions_continueOnError"), "options.js 应使用 actions_continueOnError 文案");
+});
+
+test("慢步骤提示仅在 page-rpc 边界触发，纯浏览器 API 不误报等待页面响应", async () => {
+  const hints = [];
+  let releaseReload;
+  let releaseScroll;
+  const ctx = createChainTestContext({
+    setTimeout: (fn, ms) => setTimeout(fn, ms === 2500 ? 15 : ms === 10000 ? 5000 : ms / 100),
+    sendProgress: async (_, payload) => { if (payload.actionName) hints.push(payload.actionName); },
+    sendToContent: async () => new Promise((resolve) => { releaseScroll = resolve; }),
+    chrome: {
+      tabs: {
+        get: async () => chainTestTab,
+        reload: () => new Promise((resolve) => { releaseReload = resolve; }),
+      },
+    },
+  });
+  const running = ctx.executeChain("boundary", {
+    tabId: 1,
+    chain: { name: "Boundary", actions: [{ type: "reload_page" }, { type: "scroll_to_top" }] },
+  });
+  await new Promise((resolve) => setTimeout(resolve, 35));
+  assert.equal(hints.some((h) => h.includes("Waiting for page response")), false);
+  releaseReload();
+  await new Promise((resolve) => setTimeout(resolve, 35));
+  assert.equal(hints.some((h) => h.includes("Waiting for page response")), true);
+  releaseScroll({ success: true });
+  await running;
+});
+
+test("提取结果交给 AI，AI 失败时计入错误并运行备用链", async () => {
+  let finish;
+  const events = [];
+  const ctx = createChainTestContext({
+    chrome: { tabs: { get: async () => chainTestTab, reload: async () => events.push("backup") } },
+    getConfig: async () => ({ chains: { backup: { name: "Backup", actions: [{ type: "reload_page" }] } } }),
+    sendToContent: () => new Promise(resolve => { finish = resolve; }),
+    getSelectionText: async () => "",
+    resolveAiOutputLanguage: () => "English",
+    localeOverride: "auto",
+    wrapAiContent: text => text,
+    buildAiSystemPrompt: () => "",
+    queryPromptAI: async prompt => { events.push(prompt.includes("source text")); return null; },
+  });
+  const chain = { name: "AI", fallbackChainKey: "backup", actions: [
+    { type: "extract_selector", selector: "p" }, { type: "ai_summarize" }, { type: "reload_page" },
+  ] };
+  const running = ctx.executeChain("test", { tabId: 1, chain });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(events, []);
+  finish({ success: true, output: "source text" });
+  const result = await running;
+  assert.equal(result.errorCount, 1);
+  assert.equal(result.stoppedEarly, true);
+  assert.deepEqual(events, [true, "backup"]);
+});
+
+test("慢动作等 Chrome 返回后继续，不因耗时触发失败", async () => {
+  const calls = [];
+  const ctx = createChainTestContext({
+    setTimeout: (fn, ms) => setTimeout(fn, ms / 1000),
+    chrome: { tabs: {
+      get: async () => chainTestTab,
+      getZoom: async () => 1,
+      setZoom: async () => {
+        await new Promise(resolve => setTimeout(resolve, 50));
+        calls.push("zoom");
+      },
+      reload: async () => calls.push("reload"),
+    } },
+  });
+  const chain = { name: "Slow", actions: [{ type: "zoom_in" }, { type: "reload_page" }] };
+  const run = await ctx.executeChain("test", { tabId: 1, chain });
+  assert.equal(run.errorCount, 0);
+  assert.deepEqual(calls, ["zoom", "reload"]);
+});
+
+test("停止能结束无响应的动作和子链，不会执行下一步", { timeout: 1500 }, async () => {
+  for (const type of ["zoom_in", "click_element", "run_chain"]) {
+    const history = [], phases = [];
+    const pending = () => new Promise(() => {});
+    let reloaded = false;
+    const ctx = createChainTestContext({
+      setTimeout: (fn, ms) => setTimeout(fn, ms / 1000),
+      chrome: { tabs: {
+        get: async () => chainTestTab,
+        getZoom: async () => 1,
+        setZoom: pending,
+        reload: async () => { reloaded = true; },
+      } },
+      getConfig: async () => ({ chains: { child: { name: "Child", actions: [{ type: "zoom_in" }] } } }),
+      sendToContent: pending,
+      sendProgress: async (_, payload) => { phases.push(payload.phase); },
+      appendRunHistory: async (entry) => { history.push(entry); },
+    });
+    const chain = { name: type, actions: [{ type, selector: "#ok", chainKey: "child" }, { type: "reload_page" }] };
+    const running = ctx.executeChain("test", { tabId: 1, chain });
+    await new Promise(resolve => setImmediate(resolve));
+    ctx.stopChain();
+    const run = await running;
+    assert.equal(run.errorCount, 0);
+    assert.equal(run.cancelled, true);
+    assert.equal(run.stoppedEarly, true);
+    assert.equal(reloaded, false);
+    assert.deepEqual(phases, ["step", "end"]);
+    assert.equal(history.length, 1);
+    assert.equal(history[0].status, "cancelled");
+    assert.equal(ctx.activeChainRuns, 0);
+  }
+});
+
+test("延迟中停止不会触发备用链，也不影响下一次运行", { timeout: 1000 }, async () => {
+  let reloads = 0;
+  const backup = { name: "Backup", actions: [{ type: "reload_page" }] };
+  const ctx = createChainTestContext({
+    sleep: () => new Promise(() => {}),
+    getConfig: async () => ({ chains: { backup } }),
+    chrome: { tabs: { get: async () => chainTestTab, reload: async () => { reloads++; } } },
+  });
+  const chain = { name: "Wait", actions: [{ type: "reload_page", delay: 500 }], fallbackChainKey: "backup" };
+  const running = ctx.executeChain("test", { tabId: 1, chain });
+  await new Promise(resolve => setImmediate(resolve));
+  ctx.stopChain();
+  assert.equal((await running).cancelled, true);
+  assert.equal(reloads, 0);
+  assert.equal((await ctx.executeChain("backup", { tabId: 1 })).cancelled, false);
+  assert.equal(reloads, 1);
+});
+
+test("停止后迟到的标签查询结果不能触发关闭", { timeout: 1000 }, async () => {
+  let finishQuery;
+  const removed = [];
+  const ctx = createChainTestContext({
+    setTimeout: (fn, ms) => setTimeout(fn, ms / 1000),
+    chrome: { tabs: {
+      get: async () => chainTestTab,
+      query: () => new Promise(resolve => { finishQuery = resolve; }),
+      remove: async ids => { removed.push(...ids); },
+    } },
+  });
+  const chain = { name: "Close", actions: [{ type: "close_left_tabs" }] };
+  const running = ctx.executeChain("close", { tabId: 1, chain });
+  await new Promise(resolve => setImmediate(resolve));
+  ctx.stopChain();
+  const run = await running;
+  assert.equal(run.cancelled, true);
+  finishQuery([{ id: 2, index: 0 }, { ...chainTestTab, index: 1 }]);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(removed, []);
+});
+
+test("子链未能确认关闭结果时不执行父链后续动作或备用链", async () => {
+  const reload = { type: "reload_page" };
+  let reloads = 0;
+  const ctx = createChainTestContext({
+    setTimeout: setImmediate,
+    clearTimeout: clearImmediate,
+    chrome: { tabs: {
+      get: async () => chainTestTab,
+      query: async () => [chainTestTab],
+      remove: () => new Promise(() => {}),
+      reload: async () => { reloads++; },
+    } },
+    getConfig: async () => ({ chains: {
+      child: { name: "Child", actions: [{ type: "close_tab" }], fallbackChainKey: "backup" },
+      backup: { name: "Backup", actions: [reload] },
+    } }),
+  });
+  const chain = { name: "Parent", actions: [{ type: "run_chain", chainKey: "child" }, reload] };
+  const run = await ctx.executeChain("test", { tabId: 1, chain });
+  assert.equal(run.errorCount, 1);
+  assert.equal(reloads, 0);
+});
+
+test("进度消息和徽章无响应也能执行并写入历史", { timeout: 1000 }, async () => {
+  const events = [];
+  const pending = () => new Promise(() => {});
+  const ctx = createChainTestContext({
+    chrome: { tabs: { get: async () => chainTestTab, reload: async () => events.push("reload") } },
+    badgeChainStep: pending,
+    sendProgress: (_, payload) => { events.push(payload.phase); return pending(); },
+    appendRunHistory: async entry => events.push(entry.status),
+  });
+  const chain = { name: "Reload", actions: [{ type: "reload_page" }] };
+  const run = await ctx.executeChain("test", { tabId: 1, chain });
+  assert.equal(run.errorCount, 0);
+  assert.deepEqual(events, ["step", "reload", "end", "success"]);
+});
+
+test("子链等待用户输入后正常完成", { timeout: 1500 }, async () => {
+  const child = { name: "Child", actions: [{ type: "prompt_input" }] };
+  const history = [];
+  const ctx = createChainTestContext({
+    setTimeout: (fn, ms) => setTimeout(fn, ms / 1000),
+    getConfig: async () => ({ chains: { child } }),
+    askUserForInput: () => new Promise(resolve => {
+      setTimeout(() => resolve({ confirmed: true, value: "ok" }), 50);
+    }),
+    appendRunHistory: async entry => history.push(entry.status),
+  });
+  const chain = { name: "Parent", actions: [{ type: "run_chain", chainKey: "child" }] };
+  const run = await ctx.executeChain("test", { tabId: 1, chain });
+  assert.equal(run.errorCount, 0);
+  assert.deepEqual(history, ["success"]);
+});
+
+test("动作链切换标签页时清除上一个页面的进度", async () => {
+  const events = [];
+  const ctx = createChainTestContext({
+    getActiveTab: async () => ({ id: 1, windowId: 1 }),
+    chrome: {
+      tabs: {
+        get: async (id) => ({ id, windowId: 1 }),
+        query: async () => [{ id: 1, index: 0 }, { id: 2, index: 1 }],
+        update: async () => {},
+      },
+    },
+    sendProgress: async (tabId, payload) => events.push([tabId, payload.phase]),
+  });
+  const chain = { name: "Switch", actions: [{ type: "next_tab" }, { type: "scroll_to_bottom" }] };
+  await ctx.executeChain("test", { noFocus: true, chain });
+  assert.deepEqual(events, [[1, "step"], [1, "clear"], [2, "step"], [2, "end"]]);
+});
+
+test("等待不为进度查标签，静音和移动只读取一次当前状态，优先输出不读选区", async () => {
+  const events = [];
+  let reads = 0;
+  const ctx = createChainTestContext({
+    chrome: {
+      tabs: {
+        get: async () => ({ ...chainTestTab, index: ++reads, mutedInfo: { muted: true } }),
+        update: async (_, { muted }) => events.push(muted),
+        move: async (_, { index }) => events.push(index),
+      },
+      tts: { stop() {}, speak: text => events.push(text) },
+      search: { query: async ({ text }) => events.push(text) },
+    },
+    getSelectionText: async () => events.push("selection"),
+  });
+  const actions = ["wait", "mute_tab", "move_tab_left", "move_tab_right", "speak_selection", "search_selection"]
+    .map(type => ({ type, preferOutput: true }));
+  await ctx.executeChain("test", { tabId: 1, chain: { name: "reads", actions }, lastOutput: "title" });
+  assert.equal(reads, 5);
+  assert.deepEqual(events, [false, 1, 4, "title", "title"]);
+});
+
+test("关闭左侧标签页未收到回调时核对结果并结束进度", { timeout: 2000 }, async () => {
+  for (const blocked of [true, false]) {
+    const current = { ...chainTestTab, index: 3 };
+    const tabs = [{ id: 2, index: 0, pinned: true }, { id: 3, index: 1 }, { id: 4, index: 2 }, current];
+    const calls = [], phases = [], history = [];
+    let continued = false;
+    const ctx = createChainTestContext({
+      setTimeout: (fn, ms) => setTimeout(fn, ms / 1000),
+      chrome: { tabs: {
+        get: async () => current,
+        query: async () => tabs,
+        remove: (ids) => {
+          calls.push([...ids]);
+          tabs.splice(1, blocked ? 1 : 2);
+          return new Promise(() => {});
+        },
+        reload: async () => { continued = true; },
+      } },
+      sendProgress: async (_, payload) => { phases.push(payload.phase); },
+      appendRunHistory: async (entry) => { history.push(entry.status); },
+    });
+    const chain = { name: "Close", actions: [{ type: "close_left_tabs" }, { type: "reload_page" }] };
+    const run = await ctx.executeChain("close", { tabId: current.id, chain });
+    assert.deepEqual(calls, [[3, 4]]);
+    assert.equal(continued, !blocked);
+    assert.equal(run.errorCount, blocked ? 1 : 0);
+    assert.deepEqual(history, [blocked ? "error" : "success"]);
+    assert.equal(phases[0], "step");
+    assert.equal(phases.at(-1), "end");
+    if (blocked) assert.equal(continued, false);
+    assert.equal(ctx.activeChainRuns, 0);
+  }
+});
 
 test("并发运行各自记入历史，输入和匹配分支失败计入父链", async () => {
   const chains = { child: { name: "Child", actions: [{ type: "click_element", selector: "#missing" }] } };
@@ -1926,6 +2768,26 @@ test("复制在扩展页面完成，旧导出副本只对清单去重", async ()
   const outputOnly = await ctx.executeAction(tabs[0], { type: "copy_all_tabs", noCopy: true });
   assert.match(outputOnly.output, /Another copy/);
   assert.equal(clipboardWrites.length, 2);
+});
+
+test("重载记录直接交给 Chrome，新后台只合并一次并保留最新 20 条", async () => {
+  const data = { hotkeyChainRunHistory: Array.from({ length: 20 }, (_, i) => i + 1) };
+  const startWorker = async () => {
+    const ctx = vm.createContext({ console, chrome: { storage: { local: {
+      get: async () => ({ ...data }),
+      set: async values => { Object.assign(data, values); },
+    } } } });
+    vm.runInContext(backgroundBetween("let runHistoryWriteQueue", "function outputMatchesPattern"), ctx);
+    await vm.runInContext("runHistoryWriteQueue", ctx);
+    return ctx;
+  };
+  const ctx = await startWorker();
+  void ctx.appendRunHistory("reload", true);
+  assert.equal(data.hotkeyChainReloadEntry, "reload");
+  await startWorker();
+  await startWorker();
+  assert.equal(data.hotkeyChainReloadEntry, null);
+  assert.deepEqual([...data.hotkeyChainRunHistory], ["reload", ...Array.from({ length: 19 }, (_, i) => i + 1)]);
 });
 
 test("清空运行历史等待已开始的写入，新记录不会带回旧历史", async () => {

@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "시작 중…"
   },
+  "progress_waitingClose": {
+    "message": "브라우저 확인을 기다리는 중…"
+  },
+  "progress_waitingPage": {
+    "message": "페이지 응답을 기다리는 중…"
+  },
+  "history_stepDetails": {
+    "message": "단계 상세"
+  },
+  "actions_continueOnError": {
+    "message": "오류 시 계속"
+  },
   "progress_done": {
     "message": "완료"
   },

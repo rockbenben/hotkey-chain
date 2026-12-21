@@ -85,6 +85,19 @@ function handleBackgroundMessage(request, sender, sendResponse) {
     return true;
   }
 
+  const sendCopyResponse = (text, successMsgKey, successFallback) => {
+    (async () => {
+      const success = await copyToClipboard(text);
+      if (success) {
+        showNotification(t(successMsgKey, successFallback));
+        sendResponse({ success: true, output: text });
+      } else {
+        sendResponse({ success: false, output: text, error: t("content_copyFailed", "Copy failed") });
+      }
+    })();
+    return true;
+  };
+
   if (action === "pick_element") {
     (async () => {
       try {
@@ -118,32 +131,21 @@ function handleBackgroundMessage(request, sender, sendResponse) {
         break;
 
       case "copy_url":
-        actionOutput = window.location.href;
-        copyToClipboard(actionOutput);
-        showNotification(t("content_urlCopied", "URL copied to clipboard"));
-        break;
+        return sendCopyResponse(window.location.href, "content_urlCopied", "URL copied to clipboard");
 
       case "copy_title":
-        actionOutput = document.title;
-        copyToClipboard(actionOutput);
-        showNotification(t("content_titleCopied", "Title copied to clipboard"));
-        break;
+        return sendCopyResponse(document.title, "content_titleCopied", "Title copied to clipboard");
 
       case "copy_as_markdown":
-        actionOutput = `[${document.title}](${window.location.href})`;
-        copyToClipboard(actionOutput);
-        showNotification(t("content_markdownCopied", "Markdown link copied to clipboard"));
-        break;
+        return sendCopyResponse(`[${document.title}](${window.location.href})`, "content_markdownCopied", "Markdown link copied to clipboard");
 
       case "copy_selected_text": {
         const selection = String(window.getSelection()).trim();
-        actionOutput = selection;
         if (selection) {
-          copyToClipboard(selection);
-          showNotification(t("content_selectionCopied", "Selection copied to clipboard"));
-        } else {
-          showNotification(t("content_noSelection", "No text selected"), true);
+          return sendCopyResponse(selection, "content_selectionCopied", "Selection copied to clipboard");
         }
+        showNotification(t("content_noSelection", "No text selected"), true);
+        actionOutput = "";
         break;
       }
 
@@ -200,7 +202,7 @@ function handleBackgroundMessage(request, sender, sendResponse) {
         break;
 
       case "print_page":
-        window.print();
+        setTimeout(() => window.print(), 0);
         break;
 
       case "toggle_design_mode": {
@@ -212,10 +214,7 @@ function handleBackgroundMessage(request, sender, sendResponse) {
 
       case "copy_page_html": {
         const html = document.documentElement ? document.documentElement.outerHTML : "";
-        actionOutput = html;
-        copyToClipboard(html);
-        showNotification(t("content_pageHtmlCopied", "Page HTML copied to clipboard"));
-        break;
+        return sendCopyResponse(html, "content_pageHtmlCopied", "Page HTML copied to clipboard");
       }
 
       case "extract_all_links": {
@@ -231,8 +230,7 @@ function handleBackgroundMessage(request, sender, sendResponse) {
           // noCopy：只要输出、不要剪贴板。模板里常把多个提取结果合并后再复制，
           // 这里先复制一次既多余，又会让「已复制」的提示变成误导。
           if (!request.noCopy) {
-            copyToClipboard(actionOutput);
-            showNotification(t("content_linksExtracted", "Links copied to clipboard"));
+            return sendCopyResponse(actionOutput, "content_linksExtracted", "Links copied to clipboard");
           }
         } else {
           showNotification(t("content_noLinksFound", "No links found on page"), true);
@@ -247,8 +245,7 @@ function handleBackgroundMessage(request, sender, sendResponse) {
         actionOutput = imgs.join("\n");
         if (imgs.length) {
           if (!request.noCopy) {
-            copyToClipboard(actionOutput);
-            showNotification(t("content_imagesExtracted", "Image URLs copied to clipboard"));
+            return sendCopyResponse(actionOutput, "content_imagesExtracted", "Image URLs copied to clipboard");
           }
         } else {
           showNotification(t("content_noImagesFound", "No images found on page"), true);
@@ -345,8 +342,7 @@ function handleBackgroundMessage(request, sender, sendResponse) {
           return;
         }
         if (!request.noCopy) {
-          copyToClipboard(actionOutput);
-          showNotification(t("content_textCopied", "Copied to clipboard"));
+          return sendCopyResponse(actionOutput, "content_textCopied", "Copied to clipboard");
         }
         break;
       }
@@ -498,8 +494,11 @@ function toggleFullscreen() {
 // 右下角又是客服球 / cookie 条的地盘。
 const CHAIN_PROGRESS_ID = "hotkey-chain-progress";
 let chainProgressTimer = null;
+let chainHeartbeatTimer = null;
 
 function removeChainProgress() {
+  clearTimeout(chainHeartbeatTimer);
+  chainHeartbeatTimer = null;
   clearTimeout(chainProgressTimer);
   chainProgressTimer = null;
   const el = document.getElementById(CHAIN_PROGRESS_ID);
@@ -594,6 +593,12 @@ function showChainProgress(payload) {
     hadErrors = false,
     cancelled = false,
   } = payload || {};
+
+  if (phase === "clear") return removeChainProgress();
+  if (phase === "alive" && chainHeartbeatTimer === null) return;
+  clearTimeout(chainHeartbeatTimer);
+  chainHeartbeatTimer = phase === "end" ? null : setTimeout(removeChainProgress, 25000);
+  if (phase === "alive") return;
 
   // 结束：先切到结果态，停一下再淡出，否则最后一步一闪而过
   if (phase === "end") {

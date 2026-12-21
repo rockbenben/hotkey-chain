@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "Memulai…"
   },
+  "progress_waitingClose": {
+    "message": "Menunggu konfirmasi browser…"
+  },
+  "progress_waitingPage": {
+    "message": "Menunggu respons halaman…"
+  },
+  "history_stepDetails": {
+    "message": "Detail langkah"
+  },
+  "actions_continueOnError": {
+    "message": "Lanjutkan saat gagal"
+  },
   "progress_done": {
     "message": "Selesai"
   },

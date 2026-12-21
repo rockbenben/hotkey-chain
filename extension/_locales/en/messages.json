@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "Starting…"
   },
+  "progress_waitingClose": {
+    "message": "Waiting for browser confirmation…"
+  },
+  "progress_waitingPage": {
+    "message": "Waiting for page response…"
+  },
+  "history_stepDetails": {
+    "message": "Step details"
+  },
+  "actions_continueOnError": {
+    "message": "Continue on error"
+  },
   "progress_done": {
     "message": "Done"
   },

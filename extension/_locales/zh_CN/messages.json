@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "准备中…"
   },
+  "progress_waitingClose": {
+    "message": "等待浏览器关闭确认…"
+  },
+  "progress_waitingPage": {
+    "message": "等待页面响应…"
+  },
+  "history_stepDetails": {
+    "message": "步骤明细"
+  },
+  "actions_continueOnError": {
+    "message": "出错时继续下一步"
+  },
   "progress_done": {
     "message": "已完成"
   },

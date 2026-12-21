@@ -383,13 +383,8 @@ async function buildContextMenus() {
   const GROUPS = MENU_CONTEXT_GROUPS;
   const chainContextKey = (chain) => {
     const acts = chain.actions || [];
-    const has = (t) => acts.some((a) => a.type === t);
-    if (has(ACTION_TYPES.SPEAK_SELECTION) || has(ACTION_TYPES.COPY_SELECTED_TEXT) || has(ACTION_TYPES.SEARCH_SELECTION)) {
-      return "selection";
-    }
-    if (has(ACTION_TYPES.EXTRACT_ALL_IMAGES) || has(ACTION_TYPES.MEDIA_PLAY) || has(ACTION_TYPES.MEDIA_PLAY_PAUSE)) {
-      return "media";
-    }
+    if (acts.some((a) => getActionSpec(a).menuContext === "selection")) return "selection";
+    if (acts.some((a) => getActionSpec(a).menuContext === "media")) return "media";
     return "page";
   };
 
@@ -547,7 +542,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     // page happens to be active when the alarm fires. noFocus still applies.
     const ctx = await resolveUserRunContext();
     if (ctx.tabId == null) return;
-    await executeChain(alarm.name.slice("chain:".length), { noFocus: true, tabId: ctx.tabId });
+    await executeChain(alarm.name.slice("chain:".length), { noFocus: true, background: true, tabId: ctx.tabId });
   } else if (alarm.name.startsWith("countdown:")) {
     // One-shot countdown. Fired by a `when` alarm (no period), so it runs exactly
     // once and Chrome drops it afterwards — unlike the periodic chain: alarms.
@@ -557,12 +552,12 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     try {
       const ctx = await resolveUserRunContext();
       if (ctx.tabId == null) {
-        await showSystemNotification(
+        void showSystemNotification(
           t("toast_noWebTarget", "没有可作用的网页：请先打开一个网页标签页再运行"),
           t("extName", "Hotkey Chain"),
         );
       } else {
-        await executeChain(key, { noFocus: true, tabId: ctx.tabId });
+        await executeChain(key, { noFocus: true, background: true, tabId: ctx.tabId });
       }
     } finally {
       // The chain may deliberately re-arm a new countdown while running.
@@ -594,7 +589,7 @@ const AUTO_RUN_COOLDOWN_MS = 10000;
 // cooldown above never catches it). A later user-initiated reload still runs.
 const chainCreatedTabs = new Set();
 chrome.tabs.onCreated.addListener((tab) => {
-  if (activeChainRuns > 0 && tab.id != null) chainCreatedTabs.add(tab.id);
+  if (activeTabCreationOps > 0 && tab.id != null) chainCreatedTabs.add(tab.id);
 });
 
 chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
@@ -611,7 +606,7 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
       const last = autoRunLastAt.get(mapKey) || 0;
       if (Date.now() - last < AUTO_RUN_COOLDOWN_MS) continue;
       autoRunLastAt.set(mapKey, Date.now());
-      await executeChain(chainKey, { tabId });
+      await executeChain(chainKey, { tabId, background: true });
     }
   } catch (e) {
     console.warn("Auto-run check failed:", e);
@@ -633,7 +628,7 @@ if (chrome.webNavigation?.onHistoryStateUpdated) {
         const last = autoRunLastAt.get(mapKey) || 0;
         if (Date.now() - last < AUTO_RUN_COOLDOWN_MS) continue;
         autoRunLastAt.set(mapKey, Date.now());
-        await executeChain(chainKey, { tabId });
+        await executeChain(chainKey, { tabId, background: true });
       }
     } catch (e) {
       console.warn("SPA Auto-run check failed:", e);
@@ -770,28 +765,17 @@ chrome.commands.onCommand.addListener(async (command) => {
 // Resolve "chain N" to an actual chain: prefer the literal key (chain_1..),
 // otherwise fall back to the N-th chain in display order so hotkeys keep
 // working after the original chains are deleted or replaced.
-// ctx (when called from a running chain's execute_command action) carries the
-// caller's chainKey/callStack so executeChain's loop guard still applies.
-async function executeChainByNumber(n, ctx = {}) {
-  const config = await getConfig();
-  const context = {
-    tabId: ctx.tabId,
-    noFocus: ctx.noFocus,
-    focusPrompt: ctx.focusPrompt,
-    callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
-  };
+async function executeChainByNumber(n) {
+  const key = chainKeyByNumber(await getConfig(), n);
+  if (key) await executeChain(key);
+}
+
+function chainKeyByNumber(config, n) {
   const literalKey = `chain_${n}`;
-  if (config.chains[literalKey]) {
-    await executeChain(literalKey, context);
-    return;
-  }
-  const ordered = getOrderedChainKeys(config);
-  const fallbackKey = ordered[n - 1];
-  if (fallbackKey) {
-    await executeChain(fallbackKey, context);
-  } else {
-    console.warn(`No chain bound to slot ${n}`);
-  }
+  if (config.chains[literalKey]) return literalKey;
+  const key = getOrderedChainKeys(config)[n - 1];
+  if (!key) console.warn(`No chain bound to slot ${n}`);
+  return key;
 }
 
 // Handle extension icon click
@@ -936,36 +920,34 @@ async function resolveUserRunContext(fromWindowId) {
 
 let activeChainRuns = 0;
 
-// 用户可以叫停正在跑的链（页面 HUD 上的「停止」按钮）。检查点在动作循环里，
-// 所以粒度是「下一个动作开始之前」——正在执行的那一步会跑完它自己。
-let chainCancelled = false;
-
-async function badgeChainStarted() {
+async function badgeChainStarted(isVisible = true) {
   activeChainRuns++;
+  if (!isVisible) return;
   try {
-    await chrome.action.setBadgeBackgroundColor({ color: "#1a73e8" });
-    await chrome.action.setBadgeText({ text: "▶" });
+    chrome.action.setBadgeBackgroundColor({ color: "#1a73e8" }).catch(() => {});
+    chrome.action.setBadgeText({ text: "▶" }).catch(() => {});
   } catch (e) {
     // badge is cosmetic
   }
 }
 
-async function badgeChainFinished(hadErrors) {
+async function badgeChainFinished(hadErrors, isVisible = true) {
   activeChainRuns = Math.max(0, activeChainRuns - 1);
+  if (!isVisible) return;
   try {
     if (hadErrors) {
-      await chrome.action.setBadgeBackgroundColor({ color: "#dc3545" });
-      await chrome.action.setBadgeText({ text: "!" });
+      chrome.action.setBadgeBackgroundColor({ color: "#dc3545" }).catch(() => {});
+      chrome.action.setBadgeText({ text: "!" }).catch(() => {});
       setTimeout(() => {
-        if (activeChainRuns === 0) {
+        if (!foregroundRun) {
           chrome.action.setBadgeText({ text: "" }).catch(() => {});
           chrome.action.setTitle({ title: t("action_defaultTitle", "Hotkey Chain") }).catch(() => {});
         }
       }, 3000);
-    } else if (activeChainRuns === 0) {
-      await chrome.action.setBadgeText({ text: "" });
+    } else {
+      chrome.action.setBadgeText({ text: "" }).catch(() => {});
       // 恢复默认悬停提示，否则上一次的动作名会一直留在图标上
-      await chrome.action.setTitle({ title: t("action_defaultTitle", "Hotkey Chain") });
+      chrome.action.setTitle({ title: t("action_defaultTitle", "Hotkey Chain") }).catch(() => {});
     }
   } catch (e) {
     // badge is cosmetic
@@ -975,15 +957,13 @@ async function badgeChainFinished(hadErrors) {
 // 分步进度。原来徽章只显示「▶ 在跑」——用户知道有事发生，但不知道到哪一步、
 // 还有几步，长链尤其难判断是卡住了还是快好了。现在徽章显示 current/total。
 async function badgeChainStep(current, total, actionLabel) {
-  // 嵌套链（run_chain）只让最外层更新，否则内层会把外层的进度覆盖掉
-  if (activeChainRuns !== 1) return;
   try {
-    await chrome.action.setBadgeBackgroundColor({ color: "#1a73e8" });
-    await chrome.action.setBadgeText({ text: total > 0 ? `${current}/${total}` : "" });
+    chrome.action.setBadgeBackgroundColor({ color: "#1a73e8" }).catch(() => {});
+    chrome.action.setBadgeText({ text: total > 0 ? `${current}/${total}` : "" }).catch(() => {});
     // 徽章文本只够放几个字符，塞不下动作名 —— 所以动作名放悬停提示。
     // 链跑在别的标签页、页面 HUD 不在视野里时，悬停图标就是唯一线索。
     if (actionLabel) {
-      await chrome.action.setTitle({ title: `${actionLabel} · ${current}/${total}` });
+      chrome.action.setTitle({ title: `${actionLabel} · ${current}/${total}` }).catch(() => {});
     }
   } catch (e) {
     // badge is cosmetic
@@ -1007,10 +987,124 @@ async function sendProgress(tabId, payload) {
   }
 }
 
+const STOP = Symbol("stop");
+class UnconfirmedClose extends Error {}
+const BACKGROUND_RPC_TIMEOUT_MS = 8000;
+const SLOW_STEP_HINT_MS = 2500;
+const CLOSE_HINT_MS = 1500;
+const FOREGROUND_CLOSE_TIMEOUT_MS = 30000;
+const BACKGROUND_CLOSE_TIMEOUT_MS = 10000;
+const RELOAD_HISTORY_FLUSH_MS = 500;
+
+let activeTabCreationOps = 0;
+async function trackTabCreation(start) {
+  activeTabCreationOps++;
+  try {
+    return await start();
+  } finally {
+    activeTabCreationOps = Math.max(0, activeTabCreationOps - 1);
+  }
+}
+
+const DEFAULT_ACTION_SPEC = Object.freeze({
+  scope: "tab",
+  boundary: "browser-api",
+  idempotent: false,
+  targetChange: "none",
+  menuContext: "page",
+});
+
+const ACTION_SPECS = new Map();
+function registerActionSpec(types, patch) {
+  for (const type of types.split(/\s+/)) {
+    if (!type) continue;
+    const prev = ACTION_SPECS.get(type) || DEFAULT_ACTION_SPEC;
+    ACTION_SPECS.set(type, Object.freeze({ ...prev, ...patch }));
+  }
+}
+
+// Seed every action with the default spec, then declare deviations once.
+for (const type of Object.values(ACTION_TYPES)) {
+  ACTION_SPECS.set(type, DEFAULT_ACTION_SPEC);
+}
+registerActionSpec("wait stop_speaking toggle_keep_awake show_downloads_folder if_output_matches run_chain reload_extension", { scope: "none" });
+registerActionSpec("new_window minimize_window maximize_window close_window close_other_windows open_incognito_window open_side_panel capture_screenshot", { scope: "window" });
+registerActionSpec("close_other_tabs close_tabs_right close_left_tabs close_duplicate_tabs sort_tabs_by_url group_tabs_by_domain ungroup_all_tabs mute_all_tabs mute_other_tabs unmute_all_tabs reload_all_tabs discard_other_tabs bookmark_all_tabs copy_all_tabs collapse_all_groups expand_all_groups", { scope: "allTabs" });
+registerActionSpec("confirm prompt_input wait_for_navigation wait ai_summarize ai_explain ai_translate", { boundary: "interactive" });
+registerActionSpec("close_tab close_other_tabs close_tabs_right close_left_tabs close_duplicate_tabs close_window close_other_windows", { boundary: "close" });
+registerActionSpec("scroll_to_top scroll_to_bottom scroll_page_up scroll_page_down toggle_dark_mode toggle_design_mode media_play_pause media_play media_speed_up media_speed_down media_speed_reset toggle_fullscreen print_page copy_url copy_title copy_as_markdown copy_selected_text copy_page_html copy_text extract_all_links extract_all_images extract_selector click_element fill_input inject_css if_has_selection search_selection speak_selection call_extension", { boundary: "page-rpc" });
+registerActionSpec("scroll_to_top scroll_to_bottom zoom_reset media_play media_speed_reset mute_all_tabs unmute_all_tabs stop_speaking collapse_all_groups expand_all_groups ungroup_all_tabs sort_tabs_by_url minimize_window maximize_window bookmark_page read_later", { idempotent: true });
+registerActionSpec("next_tab prev_tab goto_audible_tab", { targetChange: "switch" });
+registerActionSpec("new_tab new_window reopen_closed_tab duplicate_tab duplicate_tab_to_new_window open_url open_browser_page open_options_page open_shortcuts_page translate_page open_incognito_window search_selection", { targetChange: "create" });
+registerActionSpec("close_tab close_window", { targetChange: "close" });
+registerActionSpec("speak_selection copy_selected_text search_selection", { menuContext: "selection" });
+registerActionSpec("extract_all_images media_play media_play_pause", { menuContext: "media" });
+
+function getActionSpec(action) {
+  const spec = ACTION_SPECS.get(action?.type) || DEFAULT_ACTION_SPEC;
+  if (action?.type === ACTION_TYPES.EXECUTE_COMMAND &&
+      (!action.extensionId || action.extensionId === chrome.runtime?.id)) {
+    return { ...spec, scope: "none" };
+  }
+  if (action?.type === ACTION_TYPES.OPEN_URL && action.openIn === "current") {
+    return { ...spec, targetChange: "none" };
+  }
+  return spec;
+}
+
+function actionNeedsTab(action) {
+  return getActionSpec(action).scope !== "none";
+}
+
+function actionMode(type) {
+  return (ACTION_SPECS.get(type) || DEFAULT_ACTION_SPEC).boundary;
+}
+
+let foregroundRun = null;
+
+function stopChain() {
+  if (!foregroundRun) return false;
+  foregroundRun.controller.abort(STOP);
+  return true;
+}
+
+function checkAborted(signal) {
+  if (signal?.aborted) throw STOP;
+}
+
+async function awaitWithSignal(promise, signal, timeoutMs = 0, label = "") {
+  checkAborted(signal);
+  let timer = null;
+  let onAbort = null;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        if (signal) {
+          onAbort = () => reject(STOP);
+          signal.addEventListener("abort", onAbort, { once: true });
+        }
+        if (timeoutMs > 0) {
+          timer = setTimeout(() => {
+            const err = new Error(`Timed out waiting for ${label || "action"}`);
+            err.isTimeout = true;
+            reject(err);
+          }, timeoutMs);
+        }
+      }),
+    ]);
+  } finally {
+    if (timer !== null) clearTimeout(timer);
+    if (signal && onAbort) signal.removeEventListener("abort", onAbort);
+  }
+}
+
 // Execute specific chain.
 // context.tabId — pin every step to this tab (page context menu / auto-run)
 //   instead of following the focused tab; also prevents focus stealing.
 // context.callStack — chain keys above us, for run_chain loop/depth guards.
+// context.background — true for scheduled/auto-run chains that must not hijack
+//   the foreground badge, HUD, or Stop button.
 async function executeChain(chainKey, context = {}) {
   const callStack = context.callStack || [];
   if (callStack.includes(chainKey)) {
@@ -1021,16 +1115,28 @@ async function executeChain(chainKey, context = {}) {
     console.warn(`Chain call depth limit (${MAX_CHAIN_DEPTH}) reached at ${chainKey}`);
     return;
   }
-  // 最外层那次运行开始时清掉上一次的停止标记
-  if (callStack.length === 0) chainCancelled = false;
-
+  const run = context.run || {
+    controller: new AbortController(),
+    foreground: !context.background,
+    reload: false,
+    currentTabId: context.tabId ?? null,
+    pinned: context.tabId != null,
+    steps: [],
+  };
+  const signal = run.controller.signal;
   let errorCount = 0;
   let chain = null;
-  await badgeChainStarted();
-  // 只有最外层那次运行驱动分步徽章与页面 HUD，嵌套子链不该覆盖外层进度
-  const isOutermost = activeChainRuns === 1;
+  // 只有最外层的前台运行驱动分步徽章、页面 HUD 与停止按钮，
+  // 嵌套子链和后台自动触发链不会覆盖前台进度
+  const isOutermost = callStack.length === 0 && run.foreground && !foregroundRun;
+  if (isOutermost) foregroundRun = run;
+  void badgeChainStarted(isOutermost);
   // finally 里也要用，所以必须在 try 之外声明
-  let progressTabId = context.tabId || null;
+  let progressTabId = null;
+  const heartbeat = callStack.length === 0 ? setInterval(() => {
+    if (progressTabId && isOutermost) void sendProgress(progressTabId, { phase: "alive" });
+    else chrome.runtime.getPlatformInfo().catch(() => {});
+  }, 10000) : null;
   let cancelledRun = false;
   let stoppedEarly = false;
   let stepsDone = 0;
@@ -1038,36 +1144,62 @@ async function executeChain(chainKey, context = {}) {
   let stepIndex = 0;
   const runStartedAt = Date.now();
   let lastErrorMsg = "";
+  let failedStep = null;
+  let failedAction = null;
+  let currentActionType = null;
+  let currentActionLabel = "";
+  let stepStartedAt = 0;
+  let stepTabId = null;
+  let stepTraceRecorded = true;
+  const setCurrentTabId = (id) => {
+    run.currentTabId = id ?? null;
+    if (id == null && !context.background) run.pinned = false;
+  };
+  const recordStepTrace = (trace) => {
+    if (!Array.isArray(run.steps)) run.steps = [];
+    if (run.steps.length < 50) run.steps.push(trace);
+  };
   try {
-    const config = await getConfig();
-    chain = context.chain || (chainKey ? config.chains[chainKey] : null);
+    checkAborted(signal);
+    chain = context.chain;
+    if (!chain && chainKey) {
+      const config = await awaitWithSignal(getConfig(), signal, 0, "chain configuration");
+      chain = config.chains[chainKey];
+    }
 
     if (!chain) {
       console.error(`Chain ${chainKey} not found`);
       return;
     }
 
-
     const resolveTab = async () => {
-      if (context.tabId) {
-        return await chrome.tabs.get(context.tabId).catch(() => null);
+      if (run.currentTabId != null) {
+        const existing = await chrome.tabs.get(run.currentTabId).catch(() => null);
+        if (existing) return existing;
+        if (run.pinned) return null;
+        run.currentTabId = null;
       }
-      return await getActiveTab();
+      const active = await getActiveTab();
+      if (active?.id != null) run.currentTabId = active.id;
+      return active;
     };
 
     // Triggered on the focused tab: bring its window forward first.
     // Pinned-tab runs (auto-run on background tabs) and scheduled runs
     // (noFocus) must NOT steal focus.
-    if (!context.tabId && !context.noFocus) {
-      const activeTab = await getActiveTab();
+    if (callStack.length === 0 && !context.tabId && !context.noFocus) {
+      const activeTab = await awaitWithSignal(getActiveTab(), signal, 0, "active tab");
       if (!activeTab) {
         console.error("No active tab found");
         return;
       }
+      run.currentTabId = activeTab.id;
+      progressTabId = activeTab.id;
       try {
-        if (activeTab.windowId) await chrome.windows.update(activeTab.windowId, { focused: true });
-        await chrome.tabs.update(activeTab.id, { active: true });
+        if (activeTab.windowId) await awaitWithSignal(chrome.windows.update(activeTab.windowId, { focused: true }), signal, 0, "window focus");
+        await awaitWithSignal(chrome.tabs.update(activeTab.id, { active: true }), signal, 0, "tab focus");
       } catch (e) {
+        if (e === STOP) throw e;
         console.warn("Focus window/tab failed:", e);
       }
     }
@@ -1075,46 +1207,42 @@ async function executeChain(chainKey, context = {}) {
     context.variables = context.variables || {};
     context.lastOutput = context.lastOutput || "";
 
-    // Execute actions sequentially. Each action's delay is the wait applied
-    // BEFORE that action runs (including the first one, if configured).
-    // Cap at 30 s so crafted imports can't hang the service worker indefinitely.
     const actions = upgradeSavedTemplateActions(chain.actions, t);
     ensureCssStepIds(actions);
     const archivedTabs = new Map();
     totalSteps = actions.length;
-    const checkCancelled = () => {
-      if (!chainCancelled) return false;
-      console.log(`Chain ${chain.name} stopped by the user at step ${stepIndex}/${totalSteps}`);
-      stoppedEarly = true;
-      cancelledRun = true;
-      return true;
-    };
-    for (const action of actions) {
-      if (checkCancelled()) break;
-      stepIndex++;
-      const delay = Math.min(Math.max(0, Number(action.delay) || 0), 30000);
-      if (delay > 0) {
-        await chainSleep(delay);
-      }
-      // 等待期间用户可能按了停止：延迟越长，这个检查点越重要
-      if (checkCancelled()) break;
 
-      // Re-resolve the tab on every step so actions after
-      // close_tab / next_tab / new_tab target the right tab
-      const tab = await resolveTab();
-      if (!tab) {
+    for (const action of actions) {
+      checkAborted(signal);
+      stepIndex++;
+      // Cap at 30 s so crafted imports can't hang the service worker indefinitely.
+      const delay = Math.min(Math.max(0, Number(action.delay) || 0), 30000);
+      if (delay > 0) await awaitWithSignal(sleep(delay, signal), signal, 0, "delay");
+      checkAborted(signal);
+
+      const needsTab = actionNeedsTab(action);
+      const tab = needsTab ? await awaitWithSignal(resolveTab(), signal, 0, "target tab") : null;
+      if (needsTab && !tab) {
         console.warn(`Chain ${chain.name} stopped: no target tab`);
         stoppedEarly = true;
         break;
       }
-      progressTabId = tab.id;
+      if (isOutermost && progressTabId && tab && progressTabId !== tab.id) {
+        void sendProgress(progressTabId, { phase: "clear" });
+      }
+      progressTabId = tab?.id ?? progressTabId ?? context.tabId;
 
       // 进度要在动作执行**之前**报，否则用户看到的是「上一步」，
       // 而 AI 总结、等待导航这类动作本身可能耗好几秒，正好是最需要反馈的时候。
+      const stepLabel = actionDisplayName(action.type);
+      currentActionType = action.type;
+      currentActionLabel = stepLabel;
+      stepStartedAt = Date.now();
+      stepTabId = tab?.id ?? null;
+      stepTraceRecorded = false;
       if (isOutermost) {
-        const stepLabel = actionDisplayName(action.type);
-        await badgeChainStep(stepIndex, totalSteps, stepLabel);
-        await sendProgress(tab.id, {
+        void badgeChainStep(stepIndex, totalSteps, stepLabel);
+        void sendProgress(progressTabId, {
           phase: "step",
           chainName: chain.name || "",
           index: stepIndex,
@@ -1124,47 +1252,119 @@ async function executeChain(chainKey, context = {}) {
         });
       }
 
+      const currentStepIndex = stepIndex;
+      const onWaitingClose = isOutermost ? () => {
+        if (signal.aborted || !progressTabId) return;
+        void sendProgress(progressTabId, {
+          phase: "step",
+          chainName: chain.name || "",
+          index: currentStepIndex,
+          total: totalSteps,
+          actionType: action.type,
+          actionName: t("progress_waitingClose", "Waiting for browser confirmation…"),
+        });
+      } : null;
+
+      const rpcTimeout = run.foreground ? 0 : BACKGROUND_RPC_TIMEOUT_MS;
+      const closeTimeoutMs = run.foreground ? FOREGROUND_CLOSE_TIMEOUT_MS : BACKGROUND_CLOSE_TIMEOUT_MS;
+
       const actionCtx = {
+        run,
+        signal,
         chainKey,
         callStack,
         tabId: context.tabId,
         focusPrompt: context.focusPrompt,
         noFocus: context.noFocus,
+        background: context.background,
         archivedTabs,
         variables: context.variables,
         lastOutput: context.lastOutput,
+        onWaitingClose,
+        setCurrentTabId,
+        rpcTimeout,
+        closeTimeoutMs,
       };
 
-      const result = await executeAction(tab, action, actionCtx);
+      let slowHintTimer = null;
+      let result;
+      if (isOutermost && getActionSpec(action).boundary === "page-rpc") {
+        slowHintTimer = setTimeout(() => {
+          if (signal.aborted || !progressTabId) return;
+          void sendProgress(progressTabId, {
+            phase: "step",
+            chainName: chain.name || "",
+            index: currentStepIndex,
+            total: totalSteps,
+            actionType: action.type,
+            actionName: t("progress_waitingPage", "Waiting for page response…"),
+          });
+        }, SLOW_STEP_HINT_MS);
+      }
+      try {
+        result = await executeAction(tab, action, actionCtx);
+      } finally {
+        if (slowHintTimer !== null) clearTimeout(slowHintTimer);
+      }
+      checkAborted(signal);
       stepsDone = stepIndex;
-      if (result && result.output !== undefined) {
+
+      if (result?.output !== undefined) {
         context.lastOutput = result.output;
         context.variables.output = result.output;
-        if (action.outputVar) {
-          context.variables[action.outputVar] = result.output;
+        if (action.outputVar) context.variables[action.outputVar] = result.output;
+      }
+      const errText = result?.error ? String(result.error.message || result.error) : "";
+      const stepStatus = result?.error
+        ? (action.continueOnError && !(result.error instanceof UnconfirmedClose) ? "continued" : "error")
+        : (result?.stop ? "stopped" : "ok");
+      if (callStack.length === 0) {
+        const trace = {
+          index: stepIndex,
+          type: action.type,
+          name: stepLabel,
+          status: stepStatus,
+          durationMs: Math.max(0, Date.now() - stepStartedAt),
+          tabId: stepTabId,
+        };
+        if (errText) trace.error = errText;
+        recordStepTrace(trace);
+        stepTraceRecorded = true;
+      }
+      if (result?.error instanceof UnconfirmedClose) throw result.error;
+      if (result?.error) {
+        if (action.continueOnError) {
+          console.warn(`Continuing after error in step ${stepIndex} (${action.type}):`, result.error);
+        } else {
+          errorCount++;
+          lastErrorMsg = errText;
+          if (failedStep === null) {
+            failedStep = stepIndex;
+            failedAction = action.type;
+          }
         }
       }
-      // 先计错误再判 stop：一个动作可以同时「失败」和「要求中止」。
-      // 原来 stop 先 break，导致这类结果不会被计入错误数，
-      // 链结束时既不报错、也不触发 fallbackChainKey，看起来像正常完成。
-      if (result && result.nestedErrors) errorCount += result.nestedErrors;
-      if (result && result.error) errorCount++;
-      if (result && result.error) {
-        lastErrorMsg = typeof result.error === "string" ? result.error : String(result.error?.message || result.error);
+      if (result?.nestedErrors) errorCount += result.nestedErrors;
+      if (run.reload) {
+        stoppedEarly = stepIndex < totalSteps;
+        break;
       }
-      if (result && result.stop) {
+      if (result?.stop && !(result?.error && action.continueOnError)) {
         stoppedEarly = true;
         break;
       }
     }
 
     // Workflow Pipeline Continuation: execute next chained workflow stage
-    if (!stoppedEarly && errorCount === 0 && chain.nextChainKey) {
+    if (!run.reload && !stoppedEarly && errorCount === 0 && chain.nextChainKey) {
+      checkAborted(signal);
       const passData = chain.passOutput !== false;
       const nested = await executeChain(chain.nextChainKey, {
         tabId: context.tabId,
         noFocus: context.noFocus,
         focusPrompt: context.focusPrompt,
+        background: context.background,
+        run,
         callStack: [...callStack, chainKey],
         variables: passData ? { ...context.variables } : {},
         lastOutput: passData ? context.lastOutput : "",
@@ -1173,12 +1373,14 @@ async function executeChain(chainKey, context = {}) {
       // fallback stays reserved for the parent's own action failures; child
       // chains have their own fallback semantics.
       if (nested?.errorCount) errorCount += nested.errorCount;
-    } else if (errorCount > 0 && chain.fallbackChainKey && !cancelledRun) {
+    } else if (!run.reload && errorCount > 0 && chain.fallbackChainKey && !cancelledRun && !signal.aborted) {
       // Fallback branch upon error（用户主动停止不算出错，不该接着跑备用链）
       const nested = await executeChain(chain.fallbackChainKey, {
         tabId: context.tabId,
         noFocus: context.noFocus,
         focusPrompt: context.focusPrompt,
+        background: context.background,
+        run,
         callStack: [...callStack, chainKey],
         variables: { ...context.variables, errorCount },
         lastOutput: context.lastOutput,
@@ -1187,12 +1389,38 @@ async function executeChain(chainKey, context = {}) {
     }
 
   } catch (error) {
-    errorCount++;
-    console.error("Error executing chain:", error);
+    stoppedEarly = true;
+    if (callStack.length && (error === STOP || error instanceof UnconfirmedClose)) throw error;
+    if (callStack.length === 0 && !stepTraceRecorded && currentActionType) {
+      const trace = {
+        index: stepIndex,
+        type: currentActionType,
+        name: currentActionLabel,
+        status: error === STOP ? "cancelled" : "error",
+        durationMs: Math.max(0, Date.now() - stepStartedAt),
+        tabId: stepTabId,
+      };
+      if (error !== STOP) trace.error = String(error.message || error);
+      recordStepTrace(trace);
+      stepTraceRecorded = true;
+    }
+    if (error === STOP) {
+      cancelledRun = true;
+    } else {
+      errorCount++;
+      lastErrorMsg = error.message || String(error);
+      if (failedStep === null && stepIndex > 0) {
+        failedStep = stepIndex;
+        if (currentActionType) failedAction = currentActionType;
+      }
+      console.error("Error executing chain:", error);
+    }
   } finally {
-    await badgeChainFinished(errorCount > 0);
+    if (foregroundRun === run) foregroundRun = null;
+    clearInterval(heartbeat);
+    void badgeChainFinished(errorCount > 0, isOutermost);
     if (isOutermost && progressTabId) {
-      await sendProgress(progressTabId, {
+      void sendProgress(progressTabId, {
         phase: "end",
         chainName: chain?.name || "",
         // 叫停时报告真正跑完的步数：stepIndex 会指向被跳过的那一步，
@@ -1205,11 +1433,11 @@ async function executeChain(chainKey, context = {}) {
       });
     }
     if (errorCount > 0 && chain && isOutermost) {
-      await showSystemNotification(t("msg_chainErrors", `Chain ${chain.name}: ${errorCount} action(s) failed`, [chain.name, String(errorCount)]));
+      void showSystemNotification(t("msg_chainErrors", `Chain ${chain.name}: ${errorCount} action(s) failed`, [chain.name, String(errorCount)])).catch(() => {});
     }
     if (callStack.length === 0 && chain) {
       const doneSteps = cancelledRun || stoppedEarly ? stepsDone : totalSteps;
-      await appendRunHistory({
+      const entry = {
         ts: Date.now(),
         chainKey: chainKey || "",
         chainName: chainDisplayNameWith(chain, chainKey || "", 0, t),
@@ -1219,7 +1447,19 @@ async function executeChain(chainKey, context = {}) {
         durationMs: Math.max(0, Date.now() - runStartedAt),
         errorCount,
         lastError: lastErrorMsg,
-      });
+      };
+      if (failedStep !== null) entry.failedStep = failedStep;
+      if (failedAction !== null) entry.failedAction = failedAction;
+      if (Array.isArray(run.steps) && run.steps.length) entry.steps = run.steps.slice(0, 50);
+      if (run.reload) {
+        await Promise.race([
+          appendRunHistory(entry, true),
+          sleep(RELOAD_HISTORY_FLUSH_MS),
+        ]);
+        chrome.runtime.reload();
+      } else {
+        void appendRunHistory(entry, false);
+      }
     }
   }
   return { errorCount, cancelled: cancelledRun, stoppedEarly };
@@ -1228,14 +1468,24 @@ async function executeChain(chainKey, context = {}) {
 // Send a message to the page's content script. If the content script is not
 // there yet (page opened before install/update, or just reloaded), inject it
 // once and retry.
-async function sendToContent(tabId, message) {
+async function sendToContent(tabId, message, { signal, timeoutMs = 0 } = {}) {
+  checkAborted(signal);
   try {
-    return await chrome.tabs.sendMessage(tabId, message);
+    return await awaitWithSignal(chrome.tabs.sendMessage(tabId, message), signal, timeoutMs, message?.action || "page message");
   } catch (firstError) {
+    if (firstError === STOP || signal?.aborted) throw STOP;
+    if (firstError?.isTimeout) throw firstError;
     try {
-      await chrome.scripting.executeScript({ target: { tabId }, files: ["content.js"] });
-      return await chrome.tabs.sendMessage(tabId, message);
+      await awaitWithSignal(
+        chrome.scripting.executeScript({ target: { tabId }, files: ["content.js"] }),
+        signal,
+        timeoutMs,
+        "content script injection",
+      );
+      return await awaitWithSignal(chrome.tabs.sendMessage(tabId, message), signal, timeoutMs, message?.action || "page message");
     } catch (secondError) {
+      if (secondError === STOP || signal?.aborted) throw STOP;
+      if (secondError?.isTimeout) throw secondError;
       // chrome:// pages, the Web Store, etc. never allow injection
       console.warn(`Content script unavailable in tab ${tabId}:`, secondError);
       return null;
@@ -1243,34 +1493,16 @@ async function sendToContent(tabId, message) {
   }
 }
 
-// Ask the user in-page and wait for the answer (the confirm action).
-// The MV3 worker is suspended after 30 s of inactivity and an in-flight
-// sendMessage does not reliably reset that timer, so ping a trivial API
-// while the dialog is open — a user may take minutes to decide.
-async function askUserToConfirm(tabId, text) {
-  let answered = false;
-  (async () => {
-    while (!answered) {
-      await sleep(20000);
-      if (answered) break;
-      try {
-        await chrome.runtime.getPlatformInfo();
-      } catch (e) {
-        // keepalive ping only
-      }
-    }
-  })();
-  try {
-    const response = await sendToContent(tabId, { action: "confirm", text });
-    return !!(response && response.confirmed);
-  } finally {
-    answered = true;
-  }
+async function askUserToConfirm(tabId, text, signal) {
+  const response = await sendToContent(tabId, { action: "confirm", text }, { signal, timeoutMs: 0 });
+  return !!response?.confirmed;
 }
 
 const pendingInputDialogs = new Map();
 
 async function askUserForInput(tab, text, defaultValue, ctx) {
+  const signal = ctx?.signal;
+  checkAborted(signal);
   const page = chrome.runtime.getURL("prompt.html");
   const requestId = crypto.randomUUID();
   const cancelled = { confirmed: false, value: "" };
@@ -1323,44 +1555,51 @@ async function askUserForInput(tab, text, defaultValue, ctx) {
   const onTabRemoved = (tabId) => {
     if (tabId === tab.id) finish(interrupted);
   };
+  const onAbort = () => finish(interrupted);
 
   chrome.runtime.onConnect.addListener(onConnect);
   chrome.windows.onRemoved.addListener(onWindowRemoved);
   chrome.tabs.onRemoved.addListener(onTabRemoved);
+  if (signal) signal.addEventListener("abort", onAbort, { once: true });
   const timeout = setTimeout(() => finish(cancelled), 5 * 60 * 1000);
-  // MV3 needs activity while the user is deciding.
-  const keepAlive = setInterval(async () => {
-    try { await chrome.runtime.getPlatformInfo(); } catch (e) {}
-  }, 20000);
+  let result;
   try {
     await previous?.closed;
     if (!settled && !await chrome.tabs.get(tab.id).catch(() => null)) finish(interrupted);
-    if (settled) return await response;
-    const focused = !ctx.noFocus && !!(ctx.focusPrompt ||
-      (tab.active && (await chrome.windows.get(tab.windowId)).focused));
-    if (settled) return await response;
-    const popup = await chrome.windows.create({
-      url: `${page}#${requestId}`,
-      type: "popup",
-      width: 460,
-      height: 300,
-      focused,
-    });
-    popupId = popup?.id;
-    if (popupId == null) throw new Error("Could not open input window");
-    if (!await chrome.windows.get(popupId).catch(() => null)) finish(cancelled);
-    return await response;
+    if (settled) {
+      result = await response;
+    } else {
+      const focused = !ctx.noFocus && !!(ctx.focusPrompt ||
+        (tab.active && (await chrome.windows.get(tab.windowId)).focused));
+      if (settled) {
+        result = await response;
+      } else {
+        const popup = await chrome.windows.create({
+          url: `${page}#${requestId}`,
+          type: "popup",
+          width: 460,
+          height: 300,
+          focused,
+        });
+        popupId = popup?.id;
+        if (popupId == null) throw new Error("Could not open input window");
+        if (!await chrome.windows.get(popupId).catch(() => null)) finish(cancelled);
+        result = await response;
+      }
+    }
   } finally {
     clearTimeout(timeout);
-    clearInterval(keepAlive);
     chrome.runtime.onConnect.removeListener(onConnect);
     chrome.windows.onRemoved.removeListener(onWindowRemoved);
     chrome.tabs.onRemoved.removeListener(onTabRemoved);
+    if (signal) signal.removeEventListener("abort", onAbort);
     port?.disconnect();
     if (popupId != null) await chrome.windows.remove(popupId).catch(() => {});
     if (pendingInputDialogs.get(tab.id) === request) pendingInputDialogs.delete(tab.id);
     resolveClosed();
   }
+  if (signal?.aborted) throw STOP;
+  return result;
 }
 
 let clipboardSetup;
@@ -1443,7 +1682,7 @@ async function pickElementInTab(tabId) {
     }
   })();
   try {
-    const response = await sendToContent(tabId, { action: "pick_element" });
+    const response = await sendToContent(tabId, { action: "pick_element" }, { timeoutMs: 0 });
     if (!response) return { cancelled: true, selector: "" };
     return { cancelled: !!response.cancelled, selector: String(response.selector || "") };
   } finally {
@@ -1466,12 +1705,23 @@ async function withRunHistoryWrite(task) {
   }
 }
 
-async function appendRunHistory(entry) {
+async function appendRunHistory(entry, reload = false) {
   try {
+    // Reload can interrupt a read-modify-write. Hand Chrome a single write
+    // now and merge it into the list when the new worker starts.
+    if (reload) {
+      await chrome.storage.local.set({ hotkeyChainReloadEntry: entry });
+      return;
+    }
     await withRunHistoryWrite(async () => {
-      const { hotkeyChainRunHistory } = await chrome.storage.local.get(["hotkeyChainRunHistory"]);
+      const { hotkeyChainRunHistory, hotkeyChainReloadEntry } =
+        await chrome.storage.local.get(["hotkeyChainRunHistory", "hotkeyChainReloadEntry"]);
       const list = Array.isArray(hotkeyChainRunHistory) ? hotkeyChainRunHistory : [];
-      await chrome.storage.local.set({ hotkeyChainRunHistory: [entry, ...list].slice(0, 20) });
+      if (!entry && !hotkeyChainReloadEntry) return;
+      const history = [entry, hotkeyChainReloadEntry, ...list].filter(Boolean).slice(0, 20);
+      const update = { hotkeyChainRunHistory: history };
+      if (hotkeyChainReloadEntry) update.hotkeyChainReloadEntry = null;
+      await chrome.storage.local.set(update);
     });
   } catch (e) {
     console.warn("Failed to record run history:", e);
@@ -1479,8 +1729,10 @@ async function appendRunHistory(entry) {
 }
 
 function clearRunHistory() {
-  return withRunHistoryWrite(() => chrome.storage.local.set({ hotkeyChainRunHistory: [] }));
+  return withRunHistoryWrite(() => chrome.storage.local.set({ hotkeyChainRunHistory: [], hotkeyChainReloadEntry: null }));
 }
+
+void appendRunHistory();
 
 function outputMatchesPattern(text, patternString) {
   const raw = String(text ?? "");
@@ -1550,8 +1802,8 @@ async function expandTemplate(template, tab, { encode = false, ctx = {} } = {}) 
     values[k] = String(v ?? "");
   }
 
-  if (template.includes("selection}")) values.selection = (await getSelectionText(tab?.id)) || (variables.selection || "");
-  if (template.includes("clipboard}")) values.clipboard = await readClipboardText(tab?.id);
+  if (template.includes("selection}")) values.selection = (await getSelectionText(tab?.id, ctx.signal, ctx.rpcTimeout || 0)) || (variables.selection || "");
+  if (template.includes("clipboard}")) values.clipboard = await readClipboardText(tab?.id, ctx.signal, ctx.rpcTimeout || 0);
   const now = new Date();
   values.date = now.toISOString().slice(0, 10);
   values.time = now.toTimeString().slice(0, 8);
@@ -1573,9 +1825,9 @@ async function expandTemplate(template, tab, { encode = false, ctx = {} } = {}) 
 
 // Read clipboard text via the page (requires clipboardRead; fails silently
 // when the document is not focused)
-async function readClipboardText(tabId) {
+async function readClipboardText(tabId, signal, timeoutMs = 0) {
   try {
-    const results = await chrome.scripting.executeScript({
+    const results = await awaitWithSignal(chrome.scripting.executeScript({
       target: { tabId },
       func: async () => {
         try {
@@ -1584,9 +1836,10 @@ async function readClipboardText(tabId) {
           return "";
         }
       },
-    });
+    }), signal, timeoutMs, "read clipboard");
     return (results?.[0]?.result || "").trim();
   } catch (e) {
+    if (e === STOP || e?.isTimeout) throw e;
     console.warn("Cannot read clipboard:", e);
     return "";
   }
@@ -1604,14 +1857,15 @@ function arrayBufferToBase64(buffer) {
 }
 
 // Read the current text selection from a tab (empty string when none/unavailable)
-async function getSelectionText(tabId) {
+async function getSelectionText(tabId, signal, timeoutMs = 0) {
   try {
-    const results = await chrome.scripting.executeScript({
+    const results = await awaitWithSignal(chrome.scripting.executeScript({
       target: { tabId },
       func: () => String(window.getSelection()),
-    });
+    }), signal, timeoutMs, "read selection");
     return (results?.[0]?.result || "").trim();
   } catch (e) {
+    if (e === STOP || e?.isTimeout) throw e;
     console.warn("Cannot read selection:", e);
     return "";
   }
@@ -1780,8 +2034,9 @@ function wrapAiContent(text) {
 // probeAiContexts 探过，SW 里返回 "available"，所以第 1 步就是主路径，
 // 根本不需要注入页面。第 2 步保留为兜底（万一某些版本/环境下 SW 里没有）。
 // 教训：规范的 Exposed 标注不等于实现的现状，能实测就别只读规范。
-async function queryPromptAI(prompt, systemPrompt = "", tabId = null) {
+async function queryPromptAI(prompt, systemPrompt = "", tabId = null, signal = null) {
   try {
+    checkAborted(signal);
     // 系统提示只能通过 initialPrompts 里 role:"system" 传入。
     // 旧的 { systemPrompt } 选项在当前 API 中不存在，会被静默忽略。
     const createOptions = systemPrompt
@@ -1793,22 +2048,22 @@ async function queryPromptAI(prompt, systemPrompt = "", tabId = null) {
     if (lm) {
       try {
         const raw = lm.capabilities
-          ? (await lm.capabilities()).available
+          ? (await awaitWithSignal(lm.capabilities(), signal, 0, "AI capabilities")).available
           : lm.availability
-          ? await lm.availability()
+          ? await awaitWithSignal(lm.availability(), signal, 0, "AI availability")
           : "available";
         const state = normalizeAiAvailability(raw);
         if (state === "ready") {
-          const session = await lm.create(createOptions);
+          const session = await awaitWithSignal(lm.create(createOptions), signal, 0, "AI session");
           try {
-            return await session.prompt(prompt);
+            return await awaitWithSignal(session.prompt(prompt), signal, 0, "AI prompt");
           } finally {
             // 出错时也要销毁，否则会话连同模型上下文一起泄漏
             if (session.destroy) session.destroy();
           }
         }
         if (state === "downloadable" || state === "downloading") {
-          await showSystemNotification(
+          void showSystemNotification(
             t("ai_modelDownloading", "Chrome AI model is downloading on device, please retry shortly"),
             t("extName", "Hotkey Chain"),
           );
@@ -1816,6 +2071,7 @@ async function queryPromptAI(prompt, systemPrompt = "", tabId = null) {
         }
         // unavailable / unknown：交给页面上下文再确认一次
       } catch (swErr) {
+        if (swErr === STOP) throw swErr;
         console.warn("Service worker Prompt API execution failed, trying tab context:", swErr);
       }
     }
@@ -1834,9 +2090,10 @@ async function queryPromptAI(prompt, systemPrompt = "", tabId = null) {
     // 而覆盖了「隔离世界拿不到」这一整类可能。
     if (tabId) {
       for (const world of ["ISOLATED", "MAIN"]) {
+        checkAborted(signal);
         let res;
         try {
-          const results = await chrome.scripting.executeScript({
+          const results = await awaitWithSignal(chrome.scripting.executeScript({
             target: { tabId },
             world,
             func: async (p, opts) => {
@@ -1867,9 +2124,10 @@ async function queryPromptAI(prompt, systemPrompt = "", tabId = null) {
               }
             },
             args: [prompt, createOptions],
-          });
+          }), signal, 0, "AI prompt in tab");
           res = results?.[0]?.result;
         } catch (tabErr) {
+          if (tabErr === STOP) throw tabErr;
           console.warn(`Prompt API injection failed (${world}):`, tabErr);
           continue;
         }
@@ -1880,17 +2138,17 @@ async function queryPromptAI(prompt, systemPrompt = "", tabId = null) {
           // 可用性是浏览器/硬件属性，和世界无关 —— 这里直接给结论，不再换世界重试
           const state = normalizeAiAvailability(res.raw);
           if (state === "downloadable" || state === "downloading") {
-            await showSystemNotification(
+            void showSystemNotification(
               t("ai_modelDownloading", "Chrome AI model is downloading on device, please retry shortly"),
               t("extName", "Hotkey Chain"),
             );
           } else if (state === "unavailable") {
-            await showSystemNotification(
+            void showSystemNotification(
               t("ai_notSupported", "This browser cannot run Chrome's built-in AI (Gemini Nano)."),
               t("extName", "Hotkey Chain"),
             );
           } else {
-            await showSystemNotification(
+            void showSystemNotification(
               t("hint_aiRequirement", "Relies on Chrome's built-in Gemini Nano (Prompt API)."),
               t("extName", "Hotkey Chain"),
             );
@@ -1903,7 +2161,7 @@ async function queryPromptAI(prompt, systemPrompt = "", tabId = null) {
           // 上下文超限是「内容太长」，和「环境不支持」要给用户完全不同的行动建议。
           // 一律甩「依赖 Gemini Nano」会把人引到硬件上排查，而其实只要少选一点文字。
           const tooLong = res.name === "QuotaExceededError" || /quota|context window|too long|exceed/i.test(res.detail || "");
-          await showSystemNotification(
+          void showSystemNotification(
             tooLong
               ? t("ai_contentTooLong", "The content is too long for the on-device model. Select a shorter passage and try again.")
               : t("hint_aiRequirement", "Relies on Chrome's built-in Gemini Nano (Prompt API)."),
@@ -1916,14 +2174,15 @@ async function queryPromptAI(prompt, systemPrompt = "", tabId = null) {
     }
 
     // 3. 都没成：给出与现状一致的说明
-    await showSystemNotification(
+    void showSystemNotification(
       t("hint_aiRequirement", "Relies on Chrome's built-in Gemini Nano (Prompt API)."),
       t("extName", "Hotkey Chain"),
     );
     return null;
   } catch (err) {
+    if (err === STOP) throw err;
     console.error("Chrome Prompt API error:", err);
-    await showSystemNotification(String(err?.message || err), t("extName", "Hotkey Chain"));
+    void showSystemNotification(String(err?.message || err), t("extName", "Hotkey Chain"));
     return null;
   }
 }
@@ -2006,22 +2265,24 @@ async function probeAiContexts(tabId) {
   return out;
 }
 
-async function copyTextToClipboard(tabId, text) {
+async function copyTextToClipboard(tabId, text, signal, timeoutMs = 0) {
   try {
-    await sendToContent(tabId, { action: "copy_text", text });
+    await sendToContent(tabId, { action: "copy_text", text }, { signal, timeoutMs });
   } catch (e) {
+    if (e === STOP || e?.isTimeout) throw e;
     console.warn("copyTextToClipboard failed:", e);
   }
 }
 
-async function getPageText(tabId) {
+async function getPageText(tabId, signal, timeoutMs = 0) {
   try {
-    const results = await chrome.scripting.executeScript({
+    const results = await awaitWithSignal(chrome.scripting.executeScript({
       target: { tabId },
       func: () => (document.body?.innerText || "").slice(0, 8000),
-    });
+    }), signal, timeoutMs, "read page text");
     return (results?.[0]?.result || "").trim();
   } catch (e) {
+    if (e === STOP || e?.isTimeout) throw e;
     return "";
   }
 }
@@ -2053,6 +2314,11 @@ async function toggleContentSetting(settingObj, url, allowMsgKey, blockMsgKey, d
     });
   });
   const msg = next === "block" ? t(blockMsgKey, defaultBlockMsg) : t(allowMsgKey, defaultAllowMsg);
+  void notifyContentSetting(tabId, msg);
+  return { output: next };
+}
+
+async function notifyContentSetting(tabId, msg) {
   const notified = await sendToContent(tabId, {
     action: "show_extension_notification",
     message: msg,
@@ -2061,14 +2327,183 @@ async function toggleContentSetting(settingObj, url, allowMsgKey, blockMsgKey, d
   if (!notified) {
     await showSystemNotification(msg, t("extName", "Hotkey Chain"));
   }
-  return { output: next };
 }
 
-// Execute individual action.
-// Returns {} on success, { stop: true } when a condition action wants the
-// chain to halt, { error } when the action failed.
-async function executeAction(tab, action, ctx = {}) {
+async function removeTabs(ids, ctx = {}) {
+  if (!ids.length) return {};
+  checkAborted(ctx.signal);
+  const command = chrome.tabs.remove(ids);
+  return confirmTabsClosed(ids, command, ctx);
+}
+
+async function confirmTabsClosed(ids, command, ctx = {}) {
+  // Dismissing a beforeunload prompt can leave tabs.remove pending. Track
+  // onRemoved for early completion and verify original IDs on timeout without
+  // asking Chrome to close them again.
+  const signal = ctx.signal;
+  const targets = new Set(ids);
+  const remaining = new Set(ids);
+  let hintTimer = null;
+  let timeoutTimer = null;
+  let onAbort = null;
+  let onRemoved = null;
   try {
+    const outcome = await Promise.race([
+      (async () => { await command; return "done"; })(),
+      new Promise((resolve, reject) => {
+        if (chrome.tabs?.onRemoved?.addListener) {
+          onRemoved = (tabId) => {
+            remaining.delete(tabId);
+            if (remaining.size === 0) resolve("removed");
+          };
+          chrome.tabs.onRemoved.addListener(onRemoved);
+        }
+        if (ctx.onWaitingClose) {
+          hintTimer = setTimeout(() => {
+            if (!signal?.aborted) ctx.onWaitingClose();
+          }, CLOSE_HINT_MS);
+        }
+        const closeTimeoutMs = ctx.closeTimeoutMs ?? BACKGROUND_CLOSE_TIMEOUT_MS;
+        timeoutTimer = setTimeout(() => resolve("timeout"), closeTimeoutMs);
+        if (signal) {
+          onAbort = () => reject(STOP);
+          signal.addEventListener("abort", onAbort, { once: true });
+        }
+      }),
+    ]);
+    checkAborted(signal);
+    if (outcome === "timeout") {
+      const tabs = await awaitWithSignal(chrome.tabs.query({}).catch(() => null), signal, 0, "verify closed tabs");
+      if (!tabs || tabs.some((tab) => targets.has(tab.id))) {
+        throw new UnconfirmedClose("Could not confirm that the selected tabs closed");
+      }
+    }
+    return {};
+  } finally {
+    if (hintTimer !== null) clearTimeout(hintTimer);
+    if (timeoutTimer !== null) clearTimeout(timeoutTimer);
+    if (onRemoved && chrome.tabs?.onRemoved?.removeListener) {
+      chrome.tabs.onRemoved.removeListener(onRemoved);
+    }
+    if (signal && onAbort) signal.removeEventListener("abort", onAbort);
+  }
+}
+
+async function removeWindows(ids, ctx = {}) {
+  if (!ids.length) return {};
+  checkAborted(ctx.signal);
+  const command = Promise.all(ids.map((id) => chrome.windows.remove(id)));
+  return confirmWindowsClosed(ids, command, ctx);
+}
+
+async function confirmWindowsClosed(ids, command, ctx = {}) {
+  const signal = ctx.signal;
+  const targets = new Set(ids);
+  const remaining = new Set(ids);
+  let hintTimer = null;
+  let timeoutTimer = null;
+  let onAbort = null;
+  let onRemoved = null;
+  try {
+    const outcome = await Promise.race([
+      (async () => { await command; return "done"; })(),
+      new Promise((resolve, reject) => {
+        if (chrome.windows?.onRemoved?.addListener) {
+          onRemoved = (windowId) => {
+            remaining.delete(windowId);
+            if (remaining.size === 0) resolve("removed");
+          };
+          chrome.windows.onRemoved.addListener(onRemoved);
+        }
+        if (ctx.onWaitingClose) {
+          hintTimer = setTimeout(() => {
+            if (!signal?.aborted) ctx.onWaitingClose();
+          }, CLOSE_HINT_MS);
+        }
+        const closeTimeoutMs = ctx.closeTimeoutMs ?? BACKGROUND_CLOSE_TIMEOUT_MS;
+        timeoutTimer = setTimeout(() => resolve("timeout"), closeTimeoutMs);
+        if (signal) {
+          onAbort = () => reject(STOP);
+          signal.addEventListener("abort", onAbort, { once: true });
+        }
+      }),
+    ]);
+    checkAborted(signal);
+    if (outcome === "timeout") {
+      const windows = await awaitWithSignal(chrome.windows.getAll().catch(() => null), signal, 0, "verify closed windows");
+      if (!windows || windows.some((win) => targets.has(win.id))) {
+        throw new UnconfirmedClose("Could not confirm that the selected windows closed");
+      }
+    }
+    return {};
+  } finally {
+    if (hintTimer !== null) clearTimeout(hintTimer);
+    if (timeoutTimer !== null) clearTimeout(timeoutTimer);
+    if (onRemoved && chrome.windows?.onRemoved?.removeListener) {
+      chrome.windows.onRemoved.removeListener(onRemoved);
+    }
+    if (signal && onAbort) signal.removeEventListener("abort", onAbort);
+  }
+}
+
+async function callExtension(tab, action, signal, timeoutMs = 0) {
+  try {
+    await awaitWithSignal(
+      chrome.runtime.sendMessage(action.extensionId, action.message),
+      signal,
+      timeoutMs,
+      "extension message",
+    );
+  } catch (error) {
+    if (error === STOP || signal?.aborted) throw STOP;
+    if (error?.isTimeout) throw error;
+    console.warn("Extension call failed:", error);
+    // 如果直接调用失败，尝试通过content script调用
+    await awaitWithSignal(chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: (extensionId, message) => {
+        try {
+          chrome.runtime.sendMessage(extensionId, message);
+        } catch (e) {
+          console.warn("Content script extension call failed:", e);
+        }
+      },
+      args: [action.extensionId, action.message],
+    }), signal, timeoutMs, "content script extension call");
+  }
+}
+
+async function pageInteraction(tabId, message, signal, timeoutMs = 0) {
+  const response = await awaitWithSignal(sendToContent(tabId, message, { signal, timeoutMs }), signal, 0, message?.action);
+  if (!response || response.success === false) {
+    throw new Error(response?.error || (message.action === "click_element" ? "Click element failed" : "Fill input failed"));
+  }
+  return response;
+}
+
+async function runNestedChain(chainKey, ctx, passData = true) {
+  if (!chainKey) return {};
+  const shouldPass = passData !== false;
+  const nested = await executeChain(chainKey, {
+    run: ctx.run,
+    tabId: ctx.tabId,
+    focusPrompt: ctx.focusPrompt,
+    noFocus: ctx.noFocus,
+    background: ctx.background,
+    callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
+    variables: shouldPass ? { ...ctx.variables } : {},
+    lastOutput: shouldPass ? ctx.lastOutput : "",
+  });
+  return { nestedErrors: nested?.errorCount || 0 };
+}
+
+async function executeAction(tab, action, ctx = {}) {
+  const signal = ctx.signal;
+  const runWait = (promise, timeoutMs = 0, label = action.type) =>
+    awaitWithSignal(promise, signal, timeoutMs, label);
+  const rpcTimeout = actionMode(action.type) === "interactive" ? 0 : (ctx.rpcTimeout || 0);
+  try {
+    checkAborted(signal);
     switch (action.type) {
       case ACTION_TYPES.SCROLL_TO_TOP:
       case ACTION_TYPES.SCROLL_TO_BOTTOM:
@@ -2084,7 +2519,7 @@ async function executeAction(tab, action, ctx = {}) {
       case ACTION_TYPES.FULLSCREEN:
       case ACTION_TYPES.PRINT_PAGE:
         // These actions need to be executed in content script
-        await sendToContent(tab.id, { action: action.type });
+        await sendToContent(tab.id, { action: action.type }, { signal, timeoutMs: rpcTimeout });
         break;
 
       case ACTION_TYPES.COPY_URL:
@@ -2092,8 +2527,11 @@ async function executeAction(tab, action, ctx = {}) {
       case ACTION_TYPES.COPY_AS_MARKDOWN:
       case ACTION_TYPES.COPY_SELECTED_TEXT:
       case ACTION_TYPES.COPY_PAGE_HTML: {
-        const resp = await sendToContent(tab.id, { action: action.type });
-        return { output: resp?.output || "" };
+        const response = await sendToContent(tab.id, { action: action.type }, { signal, timeoutMs: rpcTimeout });
+        if (!response || response.success === false) {
+          return { error: response?.error || "Copy failed" };
+        }
+        return { output: response.output || "" };
       }
 
       // 单独一组：这两个动作会顺手写剪贴板并弹提示，但模板里常常只要它们的**输出**
@@ -2101,73 +2539,84 @@ async function executeAction(tab, action, ctx = {}) {
       // 都是多余的，还会误导用户 —— 前一条提示说「已复制」，后一步又把内容覆盖了。
       case ACTION_TYPES.EXTRACT_ALL_LINKS:
       case ACTION_TYPES.EXTRACT_ALL_IMAGES: {
-        const resp = await sendToContent(tab.id, { action: action.type, noCopy: !!action.noCopy });
-        return { output: resp?.output || "" };
+        const response = await sendToContent(tab.id, { action: action.type, noCopy: !!action.noCopy }, { signal, timeoutMs: rpcTimeout });
+        if (!action.noCopy && (!response || response.success === false)) {
+          return { error: response?.error || "Extract failed" };
+        }
+        return { output: response?.output || "" };
       }
 
       case ACTION_TYPES.RELOAD_PAGE:
-        await chrome.tabs.reload(tab.id);
+        await runWait(chrome.tabs.reload(tab.id));
         break;
 
-      case ACTION_TYPES.CLOSE_TAB:
-        await chrome.tabs.remove(tab.id);
-        break;
+      case ACTION_TYPES.CLOSE_TAB: {
+        const res = await removeTabs([tab.id], ctx);
+        if (!res?.error) ctx.setCurrentTabId?.(null);
+        return res;
+      }
 
-      case ACTION_TYPES.NEW_TAB:
-        await chrome.tabs.create({});
-        break;
-
-      case ACTION_TYPES.NEW_WINDOW:
-        await chrome.windows.create({});
-        break;
-
-      case ACTION_TYPES.REOPEN_CLOSED_TAB:
-        // 恢复最近关闭的标签页/窗口（需要 sessions 权限）
-        await chrome.sessions.restore();
-        break;
-
-      case ACTION_TYPES.MUTE_TAB: {
-        const fresh = await chrome.tabs.get(tab.id);
-        await chrome.tabs.update(tab.id, { muted: !fresh.mutedInfo?.muted });
+      case ACTION_TYPES.NEW_TAB: {
+        const created = await runWait(trackTabCreation(() => chrome.tabs.create({})));
+        if (created?.id != null) ctx.setCurrentTabId?.(created.id);
         break;
       }
 
+      case ACTION_TYPES.NEW_WINDOW: {
+        const win = await runWait(trackTabCreation(() => chrome.windows.create({})));
+        if (win?.tabs?.[0]?.id != null) ctx.setCurrentTabId?.(win.tabs[0].id);
+        break;
+      }
+
+      case ACTION_TYPES.REOPEN_CLOSED_TAB: {
+        // 恢复最近关闭的标签页/窗口（需要 sessions 权限）
+        const restored = await runWait(trackTabCreation(() => chrome.sessions.restore()));
+        const restoredId = restored?.tab?.id ?? restored?.window?.tabs?.[0]?.id;
+        if (restoredId != null) ctx.setCurrentTabId?.(restoredId);
+        break;
+      }
+
+      case ACTION_TYPES.MUTE_TAB:
+        await runWait(chrome.tabs.update(tab.id, { muted: !tab.mutedInfo?.muted }));
+        break;
+
       case ACTION_TYPES.CLOSE_OTHER_TABS: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId });
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId }));
         const ids = tabs
           .filter((other) => other.id !== tab.id && !other.pinned &&
             (!action.onlyArchived || (other.url && !other.pendingUrl && ctx.archivedTabs?.get(other.id) === other.url)))
           .map((other) => other.id);
-        if (ids.length) await chrome.tabs.remove(ids);
-        break;
+        return await removeTabs(ids, ctx);
       }
 
       case ACTION_TYPES.CLOSE_TABS_RIGHT: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId });
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId }));
         const current = tabs.find((t) => t.id === tab.id);
         if (current) {
           const ids = tabs.filter((t) => t.index > current.index && !t.pinned).map((t) => t.id);
-          if (ids.length) await chrome.tabs.remove(ids);
+          return await removeTabs(ids, ctx);
         }
         break;
       }
 
-      case ACTION_TYPES.CLOSE_WINDOW:
-        await chrome.windows.remove(tab.windowId);
-        break;
+      case ACTION_TYPES.CLOSE_WINDOW: {
+        const res = await removeWindows([tab.windowId], ctx);
+        if (!res?.error) ctx.setCurrentTabId?.(null);
+        return res;
+      }
 
       case ACTION_TYPES.CLOSE_LEFT_TABS: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId });
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId }));
         const current = tabs.find((t) => t.id === tab.id);
         if (current) {
           const ids = tabs.filter((t) => t.index < current.index && !t.pinned).map((t) => t.id);
-          if (ids.length) await chrome.tabs.remove(ids);
+          return await removeTabs(ids, ctx);
         }
         break;
       }
 
       case ACTION_TYPES.CLOSE_DUPLICATE_TABS: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId });
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId }));
         const seenByUrl = new Map();
         const toClose = [];
         for (const tb of tabs) {
@@ -2185,8 +2634,9 @@ async function executeAction(tab, action, ctx = {}) {
           }
         }
         if (toClose.length) {
-          await chrome.tabs.remove(toClose);
-          await sendToContent(tab.id, {
+          const result = await removeTabs(toClose, ctx);
+          if (result.error) return result;
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("msg_duplicateTabsClosed", `Closed ${toClose.length} duplicate tab(s)`, [String(toClose.length)]),
             isError: false,
@@ -2196,7 +2646,7 @@ async function executeAction(tab, action, ctx = {}) {
       }
 
       case ACTION_TYPES.SORT_TABS_BY_URL: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId, pinned: false });
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId, pinned: false }));
         if (tabs.length > 1) {
           const sortKey = (tb) => {
             try {
@@ -2209,14 +2659,14 @@ async function executeAction(tab, action, ctx = {}) {
           const firstIndex = Math.min(...tabs.map((tb) => tb.index));
           const sorted = [...tabs].sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
           for (let i = 0; i < sorted.length; i++) {
-            await chrome.tabs.move(sorted[i].id, { index: firstIndex + i });
+            await runWait(chrome.tabs.move(sorted[i].id, { index: firstIndex + i }));
           }
         }
         break;
       }
 
       case ACTION_TYPES.GROUP_TABS_BY_DOMAIN: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId, pinned: false });
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId, pinned: false }));
         const byHost = {};
         for (const tb of tabs) {
           if (tb.groupId && tb.groupId !== -1) continue; // already grouped
@@ -2227,19 +2677,23 @@ async function executeAction(tab, action, ctx = {}) {
             // non-URL tabs (chrome://newtab etc.) stay ungrouped
           }
         }
+        const groups = [];
         for (const [host, ids] of Object.entries(byHost)) {
           if (ids.length >= 2) {
-            const groupId = await chrome.tabs.group({ tabIds: ids });
-            await chrome.tabGroups.update(groupId, { title: host });
+            const groupId = await runWait(chrome.tabs.group({ tabIds: ids }));
+            groups.push({ groupId, title: host });
           }
+        }
+        if (groups.length) {
+          await runWait(Promise.all(groups.map(({ groupId, title }) => chrome.tabGroups.update(groupId, { title }))));
         }
         break;
       }
 
       case ACTION_TYPES.UNGROUP_ALL_TABS: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId });
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId }));
         const grouped = tabs.filter((tb) => tb.groupId && tb.groupId !== -1).map((tb) => tb.id);
-        if (grouped.length) await chrome.tabs.ungroup(grouped);
+        if (grouped.length) await runWait(chrome.tabs.ungroup(grouped));
         break;
       }
 
@@ -2250,50 +2704,50 @@ async function executeAction(tab, action, ctx = {}) {
           // 静音除「正在出声」以外的标签。先取 audible 再改状态：反过来做，
           // 全部静音后 audible 就查不到了（正是 mute_all_tabs 做不到这件事的原因）。
           // 保护所有 audible 标签而不只是当前标签 —— 后台播放的音乐也该留着。
-          const audibleTabs = await chrome.tabs.query({ windowId: tab.windowId, audible: true });
+          const audibleTabs = await runWait(chrome.tabs.query({ windowId: tab.windowId, audible: true }));
           // 没有正在发声的标签时不做任何事。「静音其它」的前提是存在「那个」，
           // 没有的话全静音等于「静音所有」——那正是 mute_all_tabs 的语义，
           // 用户按的却是这个按钮，会把正在用的标签也一起静掉。
           if (audibleTabs.length === 0) break;
           const keepIds = new Set(audibleTabs.map((tb) => tb.id));
-          const tabs = await chrome.tabs.query({ windowId: tab.windowId });
-          await Promise.all(
-            tabs
-              .filter((tb) => !keepIds.has(tb.id))
-              .map((tb) => chrome.tabs.update(tb.id, { muted: true }).catch(() => {})),
-          );
+          const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId }));
+          const targets = tabs.filter((tb) => !keepIds.has(tb.id));
+          if (!targets.length) break;
+          await runWait(Promise.all(targets.map((tb) => chrome.tabs.update(tb.id, { muted: true }).catch(() => {}))));
           break;
         }
         const muted = action.type === ACTION_TYPES.MUTE_ALL_TABS;
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId });
-        await Promise.all(tabs.map((tb) => chrome.tabs.update(tb.id, { muted }).catch(() => {})));
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId }));
+        if (!tabs.length) break;
+        await runWait(Promise.all(tabs.map((tb) => chrome.tabs.update(tb.id, { muted }).catch(() => {}))));
         break;
       }
 
       case ACTION_TYPES.RELOAD_ALL_TABS: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId });
-        await Promise.all(tabs.map((tb) => chrome.tabs.reload(tb.id).catch(() => {})));
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId }));
+        if (!tabs.length) break;
+        await runWait(Promise.all(tabs.map((tb) => chrome.tabs.reload(tb.id).catch(() => {}))));
         break;
       }
 
       case ACTION_TYPES.MOVE_TAB_FIRST:
-        await chrome.tabs.move(tab.id, { index: 0 });
+        await runWait(chrome.tabs.move(tab.id, { index: 0 }));
         break;
 
       case ACTION_TYPES.MOVE_TAB_LAST:
-        await chrome.tabs.move(tab.id, { index: -1 });
+        await runWait(chrome.tabs.move(tab.id, { index: -1 }));
         break;
 
       case ACTION_TYPES.MOVE_TAB_TO_NEW_WINDOW:
-        await chrome.windows.create({ tabId: tab.id });
+        await runWait(chrome.windows.create({ tabId: tab.id }));
         break;
 
       case ACTION_TYPES.MINIMIZE_WINDOW:
-        await chrome.windows.update(tab.windowId, { state: "minimized" });
+        await runWait(chrome.windows.update(tab.windowId, { state: "minimized" }));
         break;
 
       case ACTION_TYPES.MAXIMIZE_WINDOW:
-        await chrome.windows.update(tab.windowId, { state: "maximized" });
+        await runWait(chrome.windows.update(tab.windowId, { state: "maximized" }));
         break;
 
       case ACTION_TYPES.OPEN_INCOGNITO_WINDOW: {
@@ -2302,9 +2756,11 @@ async function executeAction(tab, action, ctx = {}) {
         // 用户就只剩一个空白页，页面彻底丢了。
         const carryUrl = action.openCurrentUrl && /^https?:/i.test(tab.url || "") ? tab.url : undefined;
         try {
-          await chrome.windows.create(carryUrl ? { incognito: true, url: carryUrl } : { incognito: true });
+          const win = await runWait(trackTabCreation(() => chrome.windows.create(carryUrl ? { incognito: true, url: carryUrl } : { incognito: true })));
+          if (win?.tabs?.[0]?.id != null) ctx.setCurrentTabId?.(win.tabs[0].id);
         } catch (e) {
-          await sendToContent(tab.id, {
+          if (e === STOP) throw e;
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("error_incognitoNotAllowed", "Allow this extension in incognito mode first (chrome://extensions)"),
             isError: true,
@@ -2319,21 +2775,21 @@ async function executeAction(tab, action, ctx = {}) {
             ? action.targetLang.replace("_", "-")
             : (localeOverride && localeOverride !== "auto" ? localeOverride : chrome.i18n.getUILanguage()).replace("_", "-");
           const translateUrl = `https://translate.google.com/translate?sl=auto&tl=${encodeURIComponent(targetLang)}&u=${encodeURIComponent(tab.url)}`;
-          await chrome.tabs.create({ url: translateUrl });
+          const created = await runWait(trackTabCreation(() => chrome.tabs.create({ url: translateUrl })));
+          if (created?.id != null) ctx.setCurrentTabId?.(created.id);
         }
         break;
       }
 
       case ACTION_TYPES.SEARCH_SELECTION: {
-        const selection = await getSelectionText(tab.id);
-        const queryText = (action.preferOutput && ctx.lastOutput)
-          ? String(ctx.lastOutput)
-          : (selection || (ctx.lastOutput ? String(ctx.lastOutput) : ""));
+        const output = String(ctx.lastOutput || "");
+        const queryText = (action.preferOutput && output) || (await getSelectionText(tab.id, signal, rpcTimeout)) || output;
         if (queryText) {
           // Uses the user's default search engine
-          await chrome.search.query({ text: queryText.slice(0, 500), disposition: "NEW_TAB" });
+          await runWait(trackTabCreation(() => chrome.search.query({ text: queryText.slice(0, 500), disposition: "NEW_TAB" })));
+          if (!ctx.background) ctx.setCurrentTabId?.(null);
         } else {
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("content_noSelection", "No text selected"),
             isError: true,
@@ -2343,14 +2799,12 @@ async function executeAction(tab, action, ctx = {}) {
       }
 
       case ACTION_TYPES.SPEAK_SELECTION: {
-        const selection = await getSelectionText(tab.id);
-        const text = (action.preferOutput && ctx.lastOutput)
-          ? String(ctx.lastOutput)
-          : (selection || (ctx.lastOutput ? String(ctx.lastOutput) : ""));
+        const output = String(ctx.lastOutput || "");
+        const text = (action.preferOutput && output) || (await getSelectionText(tab.id, signal, rpcTimeout)) || output;
         if (!text) {
           // 动作名是「朗读选中文字」。没有选区时读页面标题会让用户以为
           // 自己选中的内容被读了，或者根本没听见却显示成功。
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("content_noSelection", "No text selected"),
             isError: true,
@@ -2374,37 +2828,39 @@ async function executeAction(tab, action, ctx = {}) {
         break;
 
       case ACTION_TYPES.CAPTURE_SCREENSHOT: {
-        const dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, { format: "png" });
+        const dataUrl = await runWait(chrome.tabs.captureVisibleTab(tab.windowId, { format: "png" }));
         const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-        await chrome.downloads.download({ url: dataUrl, filename: `hotkey-chain/screenshot-${stamp}.png` });
+        await runWait(chrome.downloads.download({ url: dataUrl, filename: `hotkey-chain/screenshot-${stamp}.png` }));
         break;
       }
 
       case ACTION_TYPES.SHOW_NOTIFICATION: {
         const notifText = action.text ? await expandTemplate(action.text, tab, { ctx }) : tab.title || "";
-        await showSystemNotification(notifText);
+        await runWait(showSystemNotification(notifText));
         return { output: notifText };
       }
 
-      case ACTION_TYPES.OPEN_BROWSER_PAGE:
-        await chrome.tabs.create({ url: BROWSER_PAGES[action.page] || BROWSER_PAGES.downloads });
+      case ACTION_TYPES.OPEN_BROWSER_PAGE: {
+        const created = await runWait(trackTabCreation(() => chrome.tabs.create({ url: BROWSER_PAGES[action.page] || BROWSER_PAGES.downloads })));
+        if (created?.id != null) ctx.setCurrentTabId?.(created.id);
         break;
+      }
 
       case ACTION_TYPES.DISCARD_OTHER_TABS: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId, active: false, discarded: false });
-        for (const tb of tabs) {
-          if (!tb.pinned) await chrome.tabs.discard(tb.id).catch(() => {});
-        }
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId, active: false, discarded: false }));
+        const targets = tabs.filter(tb => !tb.pinned);
+        if (targets.length) await runWait(Promise.all(targets.map(tb => chrome.tabs.discard(tb.id).catch(() => {}))));
         break;
       }
 
       case ACTION_TYPES.GOTO_AUDIBLE_TAB: {
-        const [audible] = await chrome.tabs.query({ audible: true });
+        const [audible] = await runWait(chrome.tabs.query({ audible: true }));
         if (audible) {
-          await chrome.windows.update(audible.windowId, { focused: true });
-          await chrome.tabs.update(audible.id, { active: true });
+          await runWait(chrome.windows.update(audible.windowId, { focused: true }));
+          await runWait(chrome.tabs.update(audible.id, { active: true }));
+          ctx.setCurrentTabId?.(audible.id);
         } else {
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("msg_noAudibleTab", "No audible tab"),
             isError: true,
@@ -2417,17 +2873,17 @@ async function executeAction(tab, action, ctx = {}) {
         const archive = action.archiveForClose ? ctx.archivedTabs : null;
         archive?.clear();
         try {
-          const tabs = await chrome.tabs.query({ windowId: tab.windowId });
+          const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId }));
           const savable = tabs.filter((tb) => /^https?:/i.test(tb.url || "") && (!archive || !tb.pendingUrl));
           if (savable.length === 0) return archive ? { stop: true } : {};
 
           const stamp = new Date().toISOString().slice(0, 16).replace("T", " ");
-          const folder = await chrome.bookmarks.create({ title: `Tabs ${stamp}` });
+          const folder = await runWait(chrome.bookmarks.create({ title: `Tabs ${stamp}` }));
           const savedUrls = new Set();
           let savedCount = 0;
           for (const tb of savable) {
             if (!archive || !savedUrls.has(tb.url)) {
-              await chrome.bookmarks.create({ parentId: folder.id, title: tb.title || tb.url, url: tb.url });
+              await runWait(chrome.bookmarks.create({ parentId: folder.id, title: tb.title || tb.url, url: tb.url }));
               savedCount++;
             }
             if (archive) {
@@ -2435,13 +2891,14 @@ async function executeAction(tab, action, ctx = {}) {
               archive.set(tb.id, tb.url);
             }
           }
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("msg_tabsBookmarked", `Bookmarked ${savedCount} tabs`, [String(savedCount)]),
             isError: false,
           });
         } catch (error) {
           archive?.clear();
+          if (error === STOP) throw error;
           return { error, stop: !!archive };
         }
         break;
@@ -2449,7 +2906,7 @@ async function executeAction(tab, action, ctx = {}) {
 
       case ACTION_TYPES.READ_LATER: {
         if (!chrome.readingList) {
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("msg_readingListUnsupported", "Reading list API not supported in this browser"),
             isError: true,
@@ -2457,28 +2914,27 @@ async function executeAction(tab, action, ctx = {}) {
           break;
         }
         if (tab.url && /^https?:/i.test(tab.url)) {
+          let duplicate = false;
           try {
-            await chrome.readingList.addEntry({ title: tab.title || tab.url, url: tab.url, hasBeenRead: false });
-            await sendToContent(tab.id, {
-              action: "show_extension_notification",
-              message: t("msg_readLaterAdded", "Added to reading list"),
-              isError: false,
-            });
+            await runWait(chrome.readingList.addEntry({ title: tab.title || tab.url, url: tab.url, hasBeenRead: false }));
           } catch (e) {
-            // duplicate entries throw
-            await sendToContent(tab.id, {
-              action: "show_extension_notification",
-              message: t("msg_readLaterExists", "Already in reading list"),
-              isError: false,
-            });
+            if (e === STOP) throw e;
+            duplicate = true;
           }
+          void sendToContent(tab.id, {
+            action: "show_extension_notification",
+            message: duplicate
+              ? t("msg_readLaterExists", "Already in reading list")
+              : t("msg_readLaterAdded", "Added to reading list"),
+            isError: false,
+          });
         }
         break;
       }
 
       case ACTION_TYPES.CLEAR_BROWSING_CACHE:
-        await chrome.browsingData.removeCache({});
-        await sendToContent(tab.id, {
+        await runWait(chrome.browsingData.removeCache({}));
+        void sendToContent(tab.id, {
           action: "show_extension_notification",
           message: t("msg_cacheCleared", "Browser cache cleared"),
           isError: false,
@@ -2488,11 +2944,11 @@ async function executeAction(tab, action, ctx = {}) {
       case ACTION_TYPES.CLEAR_SITE_DATA: {
         if (tab.url && /^https?:/i.test(tab.url)) {
           const origin = new URL(tab.url).origin;
-          await chrome.browsingData.remove(
+          await runWait(chrome.browsingData.remove(
             { origins: [origin] },
             { cacheStorage: true, cookies: true, fileSystems: true, indexedDB: true, localStorage: true, serviceWorkers: true, webSQL: true }
-          );
-          await sendToContent(tab.id, {
+          ));
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("msg_siteDataCleared", "Site data cleared"),
             isError: false,
@@ -2503,8 +2959,8 @@ async function executeAction(tab, action, ctx = {}) {
 
       case ACTION_TYPES.DELETE_URL_FROM_HISTORY:
         if (tab.url) {
-          await chrome.history.deleteUrl({ url: tab.url });
-          await sendToContent(tab.id, {
+          await runWait(chrome.history.deleteUrl({ url: tab.url }));
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("msg_historyDeleted", "Removed from history"),
             isError: false,
@@ -2513,16 +2969,11 @@ async function executeAction(tab, action, ctx = {}) {
         break;
 
       case ACTION_TYPES.TOGGLE_KEEP_AWAKE: {
-        const { keepAwake } = await chrome.storage.local.get(["keepAwake"]);
-        if (keepAwake) {
-          chrome.power.releaseKeepAwake();
-          await chrome.storage.local.set({ keepAwake: false });
-          await showSystemNotification(t("msg_keepAwakeOff", "Keep awake off"));
-        } else {
-          chrome.power.requestKeepAwake("display");
-          await chrome.storage.local.set({ keepAwake: true });
-          await showSystemNotification(t("msg_keepAwakeOn", "Keep awake on"));
-        }
+        const { keepAwake } = await runWait(chrome.storage.local.get(["keepAwake"]));
+        if (keepAwake) chrome.power.releaseKeepAwake();
+        else chrome.power.requestKeepAwake("display");
+        await runWait(chrome.storage.local.set({ keepAwake: !keepAwake }));
+        void showSystemNotification(keepAwake ? t("msg_keepAwakeOff", "Keep awake off") : t("msg_keepAwakeOn", "Keep awake on"));
         break;
       }
 
@@ -2531,46 +2982,26 @@ async function executeAction(tab, action, ctx = {}) {
         break;
 
       case ACTION_TYPES.SAVE_PAGE_MHTML: {
-        const blob = await chrome.pageCapture.saveAsMHTML({ tabId: tab.id });
-        const base64 = arrayBufferToBase64(await blob.arrayBuffer());
+        const blob = await runWait(chrome.pageCapture.saveAsMHTML({ tabId: tab.id }));
+        const base64 = arrayBufferToBase64(await runWait(blob.arrayBuffer()));
         const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-        await chrome.downloads.download({
+        await runWait(chrome.downloads.download({
           url: `data:multipart/related;base64,${base64}`,
           filename: `hotkey-chain/page-${stamp}.mhtml`,
-        });
+        }));
         break;
       }
 
       case ACTION_TYPES.IF_URL_MATCHES:
         if (!urlMatchesAny(tab.url || "", action.pattern)) {
-          if (action.elseChainKey) {
-            await executeChain(action.elseChainKey, {
-              tabId: ctx.tabId,
-              focusPrompt: ctx.focusPrompt,
-              noFocus: ctx.noFocus,
-              callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
-              variables: { ...(ctx.variables || {}) },
-              lastOutput: ctx.lastOutput,
-            });
-          }
-          return { stop: true };
+          return { stop: true, ...(await runNestedChain(action.elseChainKey, ctx)) };
         }
         break;
 
       case ACTION_TYPES.IF_HAS_SELECTION: {
-        const selection = await getSelectionText(tab.id);
+        const selection = await getSelectionText(tab.id, signal, rpcTimeout);
         if (!selection) {
-          if (action.elseChainKey) {
-            await executeChain(action.elseChainKey, {
-              tabId: ctx.tabId,
-              focusPrompt: ctx.focusPrompt,
-              noFocus: ctx.noFocus,
-              callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
-              variables: { ...(ctx.variables || {}) },
-              lastOutput: ctx.lastOutput,
-            });
-          }
-          return { stop: true };
+          return { stop: true, ...(await runNestedChain(action.elseChainKey, ctx)) };
         }
         return { output: selection };
       }
@@ -2584,71 +3015,47 @@ async function executeAction(tab, action, ctx = {}) {
             if (response.interrupted) return { stop: true };
             confirmed = response.confirmed;
           } else {
-            confirmed = await askUserToConfirm(tab.id, message);
+            confirmed = await askUserToConfirm(tab.id, message, signal);
           }
         } catch (error) {
+          if (error === STOP) throw error;
           return { error, stop: true };
         }
         if (!confirmed) {
-          if (action.elseChainKey) {
-            await executeChain(action.elseChainKey, {
-              tabId: ctx.tabId,
-              focusPrompt: ctx.focusPrompt,
-              noFocus: ctx.noFocus,
-              callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
-              variables: { ...(ctx.variables || {}) },
-              lastOutput: ctx.lastOutput,
-            });
-          }
-          return { stop: true };
+          return { stop: true, ...(await runNestedChain(action.elseChainKey, ctx)) };
         }
         return { output: message };
       }
 
       case ACTION_TYPES.COPY_TEXT: {
         const text = await expandTemplate(action.text || "{title}\n{url}", tab, { ctx });
-        await sendToContent(tab.id, {
-          action: "copy_text",
-          text,
-        });
+        const response = await sendToContent(tab.id, { action: "copy_text", text }, { signal, timeoutMs: rpcTimeout });
+        if (!response || response.success === false) {
+          return { error: response?.error || "Copy failed" };
+        }
         return { output: text };
       }
 
       case ACTION_TYPES.RUN_CHAIN:
-        if (action.chainKey) {
-          const passData = action.passOutput !== false;
-          const nested = await executeChain(action.chainKey, {
-            tabId: ctx.tabId,
-            focusPrompt: ctx.focusPrompt,
-            noFocus: ctx.noFocus,
-            callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
-            variables: passData ? { ...(ctx.variables || {}) } : {},
-            lastOutput: passData ? ctx.lastOutput : "",
-          });
-          return { nestedErrors: nested?.errorCount || 0 };
-        }
+        return await runNestedChain(action.chainKey, ctx, action.passOutput);
+
+      case ACTION_TYPES.MOVE_TAB_LEFT:
+        await runWait(chrome.tabs.move(tab.id, { index: Math.max(0, tab.index - 1) }));
         break;
 
-      case ACTION_TYPES.MOVE_TAB_LEFT: {
-        const current = await chrome.tabs.get(tab.id);
-        await chrome.tabs.move(tab.id, { index: Math.max(0, current.index - 1) });
+      case ACTION_TYPES.MOVE_TAB_RIGHT:
+        await runWait(chrome.tabs.move(tab.id, { index: tab.index + 1 }));
         break;
-      }
-
-      case ACTION_TYPES.MOVE_TAB_RIGHT: {
-        const current = await chrome.tabs.get(tab.id);
-        await chrome.tabs.move(tab.id, { index: current.index + 1 });
-        break;
-      }
 
       case ACTION_TYPES.NEXT_TAB:
       case ACTION_TYPES.PREV_TAB: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId });
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId }));
         if (tabs.length > 1) {
           const current = tabs.find((t) => t.id === tab.id) || tabs.find((t) => t.active);
           const offset = action.type === ACTION_TYPES.NEXT_TAB ? 1 : -1;
           const target = tabs[(current.index + offset + tabs.length) % tabs.length];
-          await chrome.tabs.update(target.id, { active: true });
+          await runWait(chrome.tabs.update(target.id, { active: true }));
+          ctx.setCurrentTabId?.(target.id);
         }
         break;
       }
@@ -2662,51 +3069,54 @@ async function executeAction(tab, action, ctx = {}) {
             url = "https://" + url;
           }
           if (action.openIn === "current") {
-            await chrome.tabs.update(tab.id, { url });
-          } else {
-            await chrome.tabs.create({ url });
+            await runWait(chrome.tabs.update(tab.id, { url }));
+            return { output: url };
           }
+          const created = await runWait(trackTabCreation(() => chrome.tabs.create({ url })));
+          if (created?.id != null) ctx.setCurrentTabId?.(created.id);
           return { output: url };
         }
         break;
 
-      case ACTION_TYPES.ZOOM_IN:
-        const currentZoomIn = await chrome.tabs.getZoom(tab.id);
-        await chrome.tabs.setZoom(tab.id, Math.min(currentZoomIn + 0.1, 3));
+      case ACTION_TYPES.ZOOM_IN: {
+        const currentZoomIn = await runWait(chrome.tabs.getZoom(tab.id));
+        await runWait(chrome.tabs.setZoom(tab.id, Math.min(currentZoomIn + 0.1, 3)));
         break;
+      }
 
-      case ACTION_TYPES.ZOOM_OUT:
-        const currentZoomOut = await chrome.tabs.getZoom(tab.id);
-        await chrome.tabs.setZoom(tab.id, Math.max(currentZoomOut - 0.1, 0.25));
+      case ACTION_TYPES.ZOOM_OUT: {
+        const currentZoomOut = await runWait(chrome.tabs.getZoom(tab.id));
+        await runWait(chrome.tabs.setZoom(tab.id, Math.max(currentZoomOut - 0.1, 0.25)));
         break;
+      }
 
       case ACTION_TYPES.ZOOM_RESET:
-        await chrome.tabs.setZoom(tab.id, 1);
+        await runWait(chrome.tabs.setZoom(tab.id, 1));
         break;
 
       case ACTION_TYPES.BACK:
-        await chrome.tabs.goBack(tab.id);
+        await runWait(chrome.tabs.goBack(tab.id));
         break;
 
       case ACTION_TYPES.FORWARD:
-        await chrome.tabs.goForward(tab.id);
+        await runWait(chrome.tabs.goForward(tab.id));
         break;
 
       case ACTION_TYPES.BOOKMARK: {
         // Skip duplicates so repeated runs don't pile up identical bookmarks
-        const existing = tab.url ? await chrome.bookmarks.search({ url: tab.url }) : [];
+        const existing = tab.url ? await runWait(chrome.bookmarks.search({ url: tab.url })) : [];
         if (existing.length > 0) {
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("content_bookmarkExists", "Already bookmarked"),
             isError: false,
           });
         } else {
-          await chrome.bookmarks.create({
+          await runWait(chrome.bookmarks.create({
             title: tab.title,
             url: tab.url,
-          });
-          await sendToContent(tab.id, {
+          }));
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("content_bookmarkAdded", "Page bookmarked"),
             isError: false,
@@ -2721,25 +3131,8 @@ async function executeAction(tab, action, ctx = {}) {
         break;
 
       case ACTION_TYPES.CALL_EXTENSION:
-        // 尝试调用其他扩展
         if (action.extensionId && action.message) {
-          try {
-            await chrome.runtime.sendMessage(action.extensionId, action.message);
-          } catch (error) {
-            console.warn("Extension call failed:", error);
-            // 如果直接调用失败，尝试通过content script调用
-            await chrome.scripting.executeScript({
-              target: { tabId: tab.id },
-              func: (extensionId, message) => {
-                try {
-                  chrome.runtime.sendMessage(extensionId, message);
-                } catch (e) {
-                  console.warn("Content script extension call failed:", e);
-                }
-              },
-              args: [action.extensionId, action.message],
-            });
-          }
+          await callExtension(tab, action, signal, rpcTimeout);
         }
         break;
 
@@ -2749,30 +3142,21 @@ async function executeAction(tab, action, ctx = {}) {
           try {
             // 如果是本扩展的命令，直接执行
             if (action.extensionId === chrome.runtime.id || !action.extensionId) {
+              const cfg = await runWait(getConfig());
               if (action.command === "_execute_action") {
-                // Run the default chain. The call stack is carried through so
-                // the same loop/depth guard as run_chain/execute_chain_N stops
-                // any recursion (this used to be skipped outright).
-                const cfg = await getConfig();
-                let defKey = cfg.defaultChain && cfg.chains[cfg.defaultChain] ? cfg.defaultChain : getOrderedChainKeys(cfg)[0];
-                if (defKey) {
-                  await executeChain(defKey, {
-                    tabId: ctx.tabId,
-                    noFocus: ctx.noFocus,
-                    focusPrompt: ctx.focusPrompt,
-                    callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
-                  });
-                }
-              } else if (action.command.startsWith("execute_chain_")) {
-                const chainNumber = parseInt(action.command.split("_")[2], 10);
-                await executeChainByNumber(chainNumber, ctx);
-              } else {
+                const child = cfg.chains[cfg.defaultChain] ? cfg.defaultChain : getOrderedChainKeys(cfg)[0];
+                return await runNestedChain(child, ctx, false);
+              }
+              if (action.command.startsWith("execute_chain_")) {
+                const n = parseInt(action.command.split("_")[2], 10);
+                return await runNestedChain(chainKeyByNumber(cfg, n), ctx, false);
               }
             } else {
               // 处理其他扩展的命令，传递按键序列
-              await executeExtensionCommand(action.extensionId, action.command, tab);
+              await runWait(executeExtensionCommand(action.extensionId, action.command, tab));
             }
           } catch (error) {
+            if (error === STOP) throw error;
             console.warn("Command execution failed:", error);
           }
         }
@@ -2780,32 +3164,30 @@ async function executeAction(tab, action, ctx = {}) {
 
       case ACTION_TYPES.CLEAR_CACHE:
         // 硬刷新当前标签页：绕过 HTTP 缓存重新加载，无需额外权限
-        await chrome.tabs.reload(tab.id, { bypassCache: true });
+        await runWait(chrome.tabs.reload(tab.id, { bypassCache: true }));
         break;
 
-      case ACTION_TYPES.DUPLICATE_TAB:
-        await chrome.tabs.duplicate(tab.id);
+      case ACTION_TYPES.DUPLICATE_TAB: {
+        const created = await runWait(trackTabCreation(() => chrome.tabs.duplicate(tab.id)));
+        if (created?.id != null) ctx.setCurrentTabId?.(created.id);
         break;
+      }
 
       case ACTION_TYPES.PIN_TAB:
-        await chrome.tabs.update(tab.id, { pinned: !tab.pinned });
+        await runWait(chrome.tabs.update(tab.id, { pinned: !tab.pinned }));
         break;
 
       case ACTION_TYPES.OPEN_SIDE_PANEL:
         if (chrome.sidePanel?.open && tab?.windowId) {
-          try {
-            await chrome.sidePanel.open({ windowId: tab.windowId });
-          } catch (e) {
-            console.warn("Failed to open sidePanel:", e);
-          }
+          await runWait(chrome.sidePanel.open({ windowId: tab.windowId }).catch(e => console.warn("Failed to open sidePanel:", e)));
         }
         break;
 
       case ACTION_TYPES.AI_SUMMARIZE: {
-        const sel = await getSelectionText(tab.id);
-        const text = sel || (ctx.lastOutput ? String(ctx.lastOutput) : (await getPageText(tab.id)));
+        const sel = await getSelectionText(tab.id, signal, rpcTimeout);
+        const text = sel || (ctx.lastOutput ? String(ctx.lastOutput) : (await getPageText(tab.id, signal, rpcTimeout)));
         if (!text) {
-          await showSystemNotification(t("ai_noTextToProcess", "No text selected or found on page"), t("extName", "Hotkey Chain"));
+          void showSystemNotification(t("ai_noTextToProcess", "No text selected or found on page"), t("extName", "Hotkey Chain"));
           return { error: "ai-no-text", stop: true };
         }
         const langName = resolveAiOutputLanguage(action.summaryLang, localeOverride);
@@ -2830,13 +3212,14 @@ async function executeAction(tab, action, ctx = {}) {
           `Summarize the content between the markers${formatInstruction}${langInstruction}:\n\n${wrapAiContent(text.slice(0, 4000))}`,
           buildAiSystemPrompt(langName),
           tab.id,
+          signal,
         );
         if (summary) {
           // noCopy：摘要还要被下游动作（如组装成知识卡片）加工时，不要在这里先抢一次
           // 剪贴板并弹「已复制」—— 那既会被下游结果覆盖，又把用户引向一份中间产物。
           if (!action.noCopy) {
-            await copyTextToClipboard(tab.id, summary);
-            await showSystemNotification(summary.slice(0, 150) + (summary.length > 150 ? "..." : ""), t("ai_summaryCopied", "AI Summary (Copied)"));
+            await copyTextToClipboard(tab.id, summary, signal, rpcTimeout);
+            void showSystemNotification(summary.slice(0, 150) + (summary.length > 150 ? "..." : ""), t("ai_summaryCopied", "AI Summary (Copied)"));
           }
           return { output: summary };
         }
@@ -2848,10 +3231,10 @@ async function executeAction(tab, action, ctx = {}) {
       }
 
       case ACTION_TYPES.AI_EXPLAIN: {
-        const sel = await getSelectionText(tab.id);
+        const sel = await getSelectionText(tab.id, signal, rpcTimeout);
         const text = sel || (ctx.lastOutput ? String(ctx.lastOutput) : "");
         if (!text) {
-          await showSystemNotification(t("ai_noSelection", "Please select text to explain"), t("extName", "Hotkey Chain"));
+          void showSystemNotification(t("ai_noSelection", "Please select text to explain"), t("extName", "Hotkey Chain"));
           return { error: "ai-no-text", stop: true };
         }
         const langName = resolveAiOutputLanguage(action.explainLang, localeOverride);
@@ -2876,10 +3259,11 @@ async function executeAction(tab, action, ctx = {}) {
           `Explain the term, concept, or code between the markers${styleInstruction}${langInstruction}:\n\n${wrapAiContent(text.slice(0, 3000))}`,
           buildAiSystemPrompt(langName),
           tab.id,
+          signal,
         );
         if (explanation) {
-          await copyTextToClipboard(tab.id, explanation);
-          await showSystemNotification(explanation.slice(0, 150) + (explanation.length > 150 ? "..." : ""), t("ai_explanationCopied", "AI Explanation (Copied)"));
+          await copyTextToClipboard(tab.id, explanation, signal, rpcTimeout);
+          void showSystemNotification(explanation.slice(0, 150) + (explanation.length > 150 ? "..." : ""), t("ai_explanationCopied", "AI Explanation (Copied)"));
           return { output: explanation };
         }
         // AI 没产出（不可用 / 模型下载中 / 内容超限）时**不能静默 break**：
@@ -2890,10 +3274,10 @@ async function executeAction(tab, action, ctx = {}) {
       }
 
       case ACTION_TYPES.AI_TRANSLATE: {
-        const sel = await getSelectionText(tab.id);
+        const sel = await getSelectionText(tab.id, signal, rpcTimeout);
         const text = sel || (ctx.lastOutput ? String(ctx.lastOutput) : "");
         if (!text) {
-          await showSystemNotification(t("ai_noSelection", "Please select text to translate"), t("extName", "Hotkey Chain"));
+          void showSystemNotification(t("ai_noSelection", "Please select text to translate"), t("extName", "Hotkey Chain"));
           return { error: "ai-no-text", stop: true };
         }
         // 翻译目标语言走同一套回退：显式设置 > 界面语言覆盖 > 浏览器界面语言。
@@ -2916,10 +3300,11 @@ async function executeAction(tab, action, ctx = {}) {
           `Translate the text between the markers into ${targetLangName}${styleInstruction}:\n\n${wrapAiContent(text.slice(0, 3000))}`,
           buildAiSystemPrompt(targetLangName),
           tab.id,
+          signal,
         );
         if (translation) {
-          await copyTextToClipboard(tab.id, translation);
-          await showSystemNotification(translation.slice(0, 150) + (translation.length > 150 ? "..." : ""), t("ai_translationCopied", "AI Translation (Copied)"));
+          await copyTextToClipboard(tab.id, translation, signal, rpcTimeout);
+          void showSystemNotification(translation.slice(0, 150) + (translation.length > 150 ? "..." : ""), t("ai_translationCopied", "AI Translation (Copied)"));
           return { output: translation };
         }
         // AI 没产出（不可用 / 模型下载中 / 内容超限）时**不能静默 break**：
@@ -2930,71 +3315,53 @@ async function executeAction(tab, action, ctx = {}) {
       }
 
       case ACTION_TYPES.DISCARD_CURRENT_TAB:
-        try {
-          await chrome.tabs.discard(tab.id);
-        } catch (e) {
-          console.warn("Discard current tab failed:", e);
-        }
+        await runWait(chrome.tabs.discard(tab.id).catch(e => console.warn("Discard current tab failed:", e)));
         break;
 
-      case ACTION_TYPES.DUPLICATE_TAB_TO_NEW_WINDOW:
-        await chrome.windows.create({ url: tab.url || undefined });
-        break;
-
-      case ACTION_TYPES.COLLAPSE_ALL_GROUPS: {
-        const groups = await chrome.tabGroups.query({ windowId: tab.windowId });
-        for (const g of groups) {
-          try {
-            await chrome.tabGroups.update(g.id, { collapsed: true });
-          } catch (e) {}
-        }
+      case ACTION_TYPES.DUPLICATE_TAB_TO_NEW_WINDOW: {
+        const win = await runWait(trackTabCreation(() => chrome.windows.create({ url: tab.url || undefined })));
+        if (win?.tabs?.[0]?.id != null) ctx.setCurrentTabId?.(win.tabs[0].id);
         break;
       }
 
+      case ACTION_TYPES.COLLAPSE_ALL_GROUPS:
       case ACTION_TYPES.EXPAND_ALL_GROUPS: {
-        const groups = await chrome.tabGroups.query({ windowId: tab.windowId });
-        for (const g of groups) {
-          try {
-            await chrome.tabGroups.update(g.id, { collapsed: false });
-          } catch (e) {}
-        }
+        const groups = await runWait(chrome.tabGroups.query({ windowId: tab.windowId }));
+        const collapsed = action.type === ACTION_TYPES.COLLAPSE_ALL_GROUPS;
+        if (groups.length) await runWait(Promise.all(groups.map(g => chrome.tabGroups.update(g.id, { collapsed }).catch(() => {}))));
         break;
       }
 
       case ACTION_TYPES.CLOSE_OTHER_WINDOWS: {
-        const allWindows = await chrome.windows.getAll();
-        const others = allWindows.filter((w) => w.id !== tab.windowId);
-        for (const w of others) {
-          try {
-            await chrome.windows.remove(w.id);
-          } catch (e) {}
-        }
+        const allWindows = await runWait(chrome.windows.getAll());
+        const others = allWindows.filter(w => w.id !== tab.windowId);
+        if (others.length) return await removeWindows(others.map(w => w.id), ctx);
         break;
       }
 
       case ACTION_TYPES.OPEN_OPTIONS_PAGE:
-        await chrome.runtime.openOptionsPage();
+        await runWait(trackTabCreation(() => chrome.runtime.openOptionsPage()));
         break;
 
-      case ACTION_TYPES.OPEN_SHORTCUTS_PAGE:
-        await chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+      case ACTION_TYPES.OPEN_SHORTCUTS_PAGE: {
+        const created = await runWait(trackTabCreation(() => chrome.tabs.create({ url: "chrome://extensions/shortcuts" })));
+        if (created?.id != null) ctx.setCurrentTabId?.(created.id);
         break;
+      }
 
       case ACTION_TYPES.RELOAD_EXTENSION:
-        chrome.runtime.reload();
-        break;
+        ctx.run.reload = true;
+        return {};
 
       case ACTION_TYPES.OPEN_ACTION_POPUP:
         if (chrome.action?.openPopup) {
-          try {
-            await chrome.action.openPopup();
-          } catch (e) {}
+          await runWait(chrome.action.openPopup().catch(() => {}));
         }
         break;
 
       case ACTION_TYPES.CLEAR_COOKIES:
-        await chrome.browsingData.removeCookies({ since: 0 });
-        await sendToContent(tab.id, {
+        await runWait(chrome.browsingData.removeCookies({ since: 0 }));
+        void sendToContent(tab.id, {
           action: "show_extension_notification",
           message: t("msg_cookiesCleared", "All cookies cleared"),
           isError: false,
@@ -3002,8 +3369,8 @@ async function executeAction(tab, action, ctx = {}) {
         break;
 
       case ACTION_TYPES.CLEAR_DOWNLOADS_HISTORY:
-        await chrome.browsingData.removeDownloads({ since: 0 });
-        await sendToContent(tab.id, {
+        await runWait(chrome.browsingData.removeDownloads({ since: 0 }));
+        void sendToContent(tab.id, {
           action: "show_extension_notification",
           message: t("msg_downloadsCleared", "Downloads history cleared"),
           isError: false,
@@ -3028,7 +3395,7 @@ async function executeAction(tab, action, ctx = {}) {
       }
 
       case ACTION_TYPES.TOGGLE_SITE_JAVASCRIPT:
-        return await toggleContentSetting(
+        return await runWait(toggleContentSetting(
           chrome.contentSettings?.javascript,
           tab.url,
           "msg_jsAllowed",
@@ -3036,10 +3403,10 @@ async function executeAction(tab, action, ctx = {}) {
           "JavaScript enabled for this site",
           "JavaScript disabled for this site",
           tab.id
-        );
+        ));
 
       case ACTION_TYPES.TOGGLE_SITE_IMAGES:
-        return await toggleContentSetting(
+        return await runWait(toggleContentSetting(
           chrome.contentSettings?.images,
           tab.url,
           "msg_imagesAllowed",
@@ -3047,10 +3414,10 @@ async function executeAction(tab, action, ctx = {}) {
           "Images enabled for this site",
           "Images disabled for this site",
           tab.id
-        );
+        ));
 
       case ACTION_TYPES.TOGGLE_SITE_POPUPS:
-        return await toggleContentSetting(
+        return await runWait(toggleContentSetting(
           chrome.contentSettings?.popups,
           tab.url,
           "msg_popupsAllowed",
@@ -3058,71 +3425,84 @@ async function executeAction(tab, action, ctx = {}) {
           "Popups allowed for this site",
           "Popups blocked for this site",
           tab.id
-        );
+        ));
 
       case ACTION_TYPES.OPEN_TOP_SITES: {
         if (!chrome.topSites?.get) {
           return { error: "chrome.topSites API is not available" };
         }
         const count = Math.max(1, Math.min(20, parseInt(action.count, 10) || 5));
-        const sites = await new Promise((resolve) => {
+        const sites = await runWait(new Promise((resolve) => {
           chrome.topSites.get((res) => resolve(res || []));
-        });
+        }));
         const toOpen = sites.slice(0, count);
         if (toOpen.length === 0) {
-          await showSystemNotification(t("msg_noTopSites", "No frequently visited sites found in browsing history"), t("extName", "Hotkey Chain"));
+          void showSystemNotification(t("msg_noTopSites", "No frequently visited sites found in browsing history"), t("extName", "Hotkey Chain"));
           return { output: "" };
         }
         for (const site of toOpen) {
           if (site.url) {
-            await chrome.tabs.create({ url: site.url, active: false });
+            await runWait(trackTabCreation(() => chrome.tabs.create({ url: site.url, active: false })));
           }
         }
-        await showSystemNotification(t("msg_topSitesOpened", "Opened $1 top sites in background tabs", [String(toOpen.length)]), t("extName", "Hotkey Chain"));
+        void showSystemNotification(t("msg_topSitesOpened", "Opened $1 top sites in background tabs", [String(toOpen.length)]), t("extName", "Hotkey Chain"));
         return { output: toOpen.map((s) => s.url).join("\n") };
       }
 
       case ACTION_TYPES.WAIT_FOR_NAVIGATION: {
+        checkAborted(signal);
         const timeoutMs = Math.max(500, Math.min(60000, parseInt(action.timeoutMs, 10) || 10000));
         const targetTabId = tab.id;
         let settled = false;
         let resolveWait;
-        const waitPromise = new Promise((resolve) => {
+        let rejectWait;
+        const waitPromise = new Promise((resolve, reject) => {
           resolveWait = resolve;
+          rejectWait = reject;
         });
         let timer = null;
-        const cleanup = () => {
-          if (timer) clearTimeout(timer);
-          chrome.tabs.onUpdated.removeListener(onUpdated);
-          chrome.tabs.onRemoved.removeListener(onRemoved);
-        };
-        const finish = () => {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          resolveWait();
-        };
         const onUpdated = (tid, changeInfo) => {
           if (tid === targetTabId && changeInfo.status === "complete") finish();
         };
         const onRemoved = (tid) => {
           if (tid === targetTabId) finish();
         };
-        timer = setTimeout(finish, timeoutMs);
-        chrome.tabs.onUpdated.addListener(onUpdated);
-        chrome.tabs.onRemoved.addListener(onRemoved);
+        const onAbort = () => {
+          if (settled) return;
+          settled = true;
+          rejectWait(STOP);
+        };
+        const cleanup = () => {
+          if (timer !== null) clearTimeout(timer);
+          chrome.tabs.onUpdated.removeListener(onUpdated);
+          chrome.tabs.onRemoved.removeListener(onRemoved);
+          if (signal) signal.removeEventListener("abort", onAbort);
+        };
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          resolveWait();
+        };
         try {
-          const cur = await chrome.tabs.get(targetTabId);
-          if (!cur || cur.status === "complete") finish();
-        } catch {
-          finish();
+          timer = setTimeout(finish, timeoutMs);
+          chrome.tabs.onUpdated.addListener(onUpdated);
+          chrome.tabs.onRemoved.addListener(onRemoved);
+          if (signal) signal.addEventListener("abort", onAbort, { once: true });
+          try {
+            const cur = await chrome.tabs.get(targetTabId);
+            if (!cur || cur.status === "complete") finish();
+          } catch {
+            finish();
+          }
+          await waitPromise;
+        } finally {
+          cleanup();
         }
-        await waitPromise;
         return {};
       }
 
       case ACTION_TYPES.COPY_ALL_TABS: {
-        const tabs = await chrome.tabs.query({ windowId: tab.windowId });
+        const tabs = await runWait(chrome.tabs.query({ windowId: tab.windowId }));
         const fmt = action.format || "markdown";
         const urls = new Set();
         const lines = tabs
@@ -3144,11 +3524,12 @@ async function executeAction(tab, action, ctx = {}) {
         }
         if (!action.noCopy) {
           try {
-            await copyInExtension(text);
+            await runWait(copyInExtension(text));
           } catch (error) {
+            if (error === STOP) throw error;
             return { output: text, error };
           }
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             message: t("content_textCopied", "Copied to clipboard"),
           });
@@ -3159,9 +3540,10 @@ async function executeAction(tab, action, ctx = {}) {
       case ACTION_TYPES.PROMPT_INPUT: {
         if (ctx.focusPrompt && !ctx.noFocus) {
           try {
-            await chrome.tabs.update(tab.id, { active: true });
-            await chrome.windows.update(tab.windowId, { focused: true });
+            await runWait(chrome.tabs.update(tab.id, { active: true }));
+            await runWait(chrome.windows.update(tab.windowId, { focused: true }));
           } catch (error) {
+            if (error === STOP) throw error;
             return { error, stop: true };
           }
         }
@@ -3171,22 +3553,12 @@ async function executeAction(tab, action, ctx = {}) {
         try {
           res = await askUserForInput(tab, promptText, defaultVal, ctx);
         } catch (error) {
+          if (error === STOP) throw error;
           return { error, stop: true };
         }
         if (res.interrupted) return { stop: true };
         if (!res.confirmed) {
-          if (action.elseChainKey) {
-            const nested = await executeChain(action.elseChainKey, {
-              tabId: ctx.tabId,
-              focusPrompt: ctx.focusPrompt,
-              noFocus: ctx.noFocus,
-              callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
-              variables: { ...(ctx.variables || {}) },
-              lastOutput: ctx.lastOutput,
-            });
-            return { stop: true, nestedErrors: nested?.errorCount || 0 };
-          }
-          return { stop: true };
+          return { stop: true, ...(await runNestedChain(action.elseChainKey, ctx)) };
         }
         return { output: res.value };
       }
@@ -3196,44 +3568,27 @@ async function executeAction(tab, action, ctx = {}) {
         const matched = outputMatchesPattern(currentOutput, action.pattern || "");
         const passed = action.negate ? !matched : matched;
         if (!passed) {
-          if (action.elseChainKey) {
-            const nested = await executeChain(action.elseChainKey, {
-              tabId: ctx.tabId,
-              focusPrompt: ctx.focusPrompt,
-              noFocus: ctx.noFocus,
-              callStack: [...(ctx.callStack || []), ctx.chainKey].filter(Boolean),
-              variables: { ...(ctx.variables || {}) },
-              lastOutput: ctx.lastOutput,
-            });
-            return { stop: true, nestedErrors: nested?.errorCount || 0 };
-          }
-          return { stop: true };
+          return { stop: true, ...(await runNestedChain(action.elseChainKey, ctx)) };
         }
         return {};
       }
 
       case ACTION_TYPES.CLICK_ELEMENT: {
-        const res = await sendToContent(tab.id, {
+        const response = await pageInteraction(tab.id, {
           action: "click_element",
           selector: action.selector || "",
           textMatch: action.textMatch || "",
-        });
-        if (!res || res.success === false) {
-          return { error: res?.error || "Click element failed" };
-        }
-        return { output: res.output || "" };
+        }, signal, rpcTimeout);
+        return { output: response?.output || "" };
       }
 
       case ACTION_TYPES.FILL_INPUT: {
         const text = await expandTemplate(action.text || "", tab, { ctx });
-        const res = await sendToContent(tab.id, {
+        await pageInteraction(tab.id, {
           action: "fill_input",
           selector: action.selector || "",
           text,
-        });
-        if (!res || res.success === false) {
-          return { error: res?.error || "Fill input failed" };
-        }
+        }, signal, rpcTimeout);
         return { output: text };
       }
 
@@ -3242,7 +3597,7 @@ async function executeAction(tab, action, ctx = {}) {
           action: "extract_selector",
           selector: action.selector || "",
           noCopy: !!action.noCopy,
-        });
+        }, { signal, timeoutMs: rpcTimeout });
         if (!res || res.success === false) {
           return { error: res?.error || "Extract selector failed" };
         }
@@ -3251,12 +3606,13 @@ async function executeAction(tab, action, ctx = {}) {
 
       case ACTION_TYPES.INJECT_CSS: {
         const styleId = JSON.stringify([ctx.chainKey, action.cssStepId, action.styleId]);
-        const applied = await toggleStepCss(tab.id, styleId, action.css || "");
-        await sendToContent(tab.id, {
+        const applied = await runWait(toggleStepCss(tab.id, styleId, action.css || ""));
+        void sendToContent(tab.id, {
           action: "show_extension_notification",
           message: applied ? t("content_cssApplied", "Custom CSS applied") : t("content_cssRemoved", "Custom CSS removed"),
+          isError: false,
         });
-        return {};
+        break;
       }
 
       default:
@@ -3265,6 +3621,7 @@ async function executeAction(tab, action, ctx = {}) {
 
     return {};
   } catch (error) {
+    if (error === STOP || error instanceof UnconfirmedClose) throw error;
     console.error(`Error executing action ${action.type}:`, error);
     return { error };
   }
@@ -3282,7 +3639,7 @@ async function executeExtensionCommand(extensionId, command, tab) {
           const newEnabled = !extension.enabled;
           await chrome.management.setEnabled(extensionId, newEnabled);
 
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             extensionName: extension.name,
             message: t("msg_extension_toggled", `${extension.name} ${newEnabled ? "enabled" : "disabled"}`, [
@@ -3293,7 +3650,7 @@ async function executeExtensionCommand(extensionId, command, tab) {
           });
         } catch (error) {
           console.error("Failed to toggle extension:", error);
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             extensionName: t("label_extension", "Extension"),
             message: t("error_toggle_extension_failed", "Failed to toggle extension"),
@@ -3308,7 +3665,7 @@ async function executeExtensionCommand(extensionId, command, tab) {
           const extension = await chrome.management.get(extensionId);
           await chrome.management.uninstall(extensionId, { showConfirmDialog: true });
 
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             extensionName: extension.name,
             message: t("msg_uninstall_requested", `${extension.name} uninstall requested`, [extension.name]),
@@ -3316,7 +3673,7 @@ async function executeExtensionCommand(extensionId, command, tab) {
           });
         } catch (error) {
           console.error("Failed to uninstall extension:", error);
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             extensionName: t("label_extension", "Extension"),
             message: t("error_uninstall_extension_failed", "Failed to uninstall extension"),
@@ -3330,9 +3687,9 @@ async function executeExtensionCommand(extensionId, command, tab) {
         try {
           const extension = await chrome.management.get(extensionId);
           if (extension.optionsUrl) {
-            await chrome.tabs.create({ url: extension.optionsUrl });
+            await trackTabCreation(() => chrome.tabs.create({ url: extension.optionsUrl }));
           } else {
-            await sendToContent(tab.id, {
+            void sendToContent(tab.id, {
               action: "show_extension_notification",
               extensionName: extension.name,
               message: t("msg_no_options_page", `${extension.name} has no options page`, [extension.name]),
@@ -3349,7 +3706,7 @@ async function executeExtensionCommand(extensionId, command, tab) {
         try {
           const extension = await chrome.management.get(extensionId);
           const detailsUrl = `chrome://extensions/?id=${extensionId}`;
-          await chrome.tabs.create({ url: detailsUrl });
+          await trackTabCreation(() => chrome.tabs.create({ url: detailsUrl }));
         } catch (error) {
           console.error("Failed to open extension details:", error);
         }
@@ -3378,7 +3735,7 @@ ${t("label_homepage", "Homepage")}: ${extension.homepageUrl || t("label_none", "
             console.error("Failed to send message to content script:", messageError);
             // 备用方案：显示简单通知
             try {
-              await sendToContent(tab.id, {
+              void sendToContent(tab.id, {
                 action: "show_extension_notification",
                 extensionName: extension.name,
                 message: t("msg_check_console_for_details", `${extension.name} details: check console`, [extension.name]),
@@ -3391,7 +3748,7 @@ ${t("label_homepage", "Homepage")}: ${extension.homepageUrl || t("label_none", "
         } catch (error) {
           console.error("Failed to get extension info:", error);
           try {
-            await sendToContent(tab.id, {
+            void sendToContent(tab.id, {
               action: "show_extension_notification",
               extensionName: t("label_error", "Error"),
               message: t("error_get_extension_info_failed", "Failed to get extension info"),
@@ -3408,9 +3765,9 @@ ${t("label_homepage", "Homepage")}: ${extension.homepageUrl || t("label_none", "
         try {
           const extension = await chrome.management.get(extensionId);
           if (extension.homepageUrl) {
-            await chrome.tabs.create({ url: extension.homepageUrl });
+            await trackTabCreation(() => chrome.tabs.create({ url: extension.homepageUrl }));
           } else {
-            await sendToContent(tab.id, {
+            void sendToContent(tab.id, {
               action: "show_extension_notification",
               extensionName: extension.name,
               message: t("msg_no_homepage", `${extension.name} has no homepage`, [extension.name]),
@@ -3432,14 +3789,14 @@ ${t("label_homepage", "Homepage")}: ${extension.homepageUrl || t("label_none", "
             await new Promise((resolve) => setTimeout(resolve, 500)); // 短暂延迟
             await chrome.management.setEnabled(extensionId, true);
 
-            await sendToContent(tab.id, {
+            void sendToContent(tab.id, {
               action: "show_extension_notification",
               extensionName: extension.name,
               message: t("msg_dev_extension_reloaded", `Dev extension ${extension.name} reloaded`, [extension.name]),
               isError: false,
             });
           } else {
-            await sendToContent(tab.id, {
+            void sendToContent(tab.id, {
               action: "show_extension_notification",
               extensionName: extension.name,
               message: t("msg_not_dev_extension", `${extension.name} is not a dev extension`, [extension.name]),
@@ -3457,14 +3814,14 @@ ${t("label_homepage", "Homepage")}: ${extension.homepageUrl || t("label_none", "
           const extension = await chrome.management.get(extensionId);
           if (extension.type === "packaged_app" || extension.type === "hosted_app") {
             await chrome.management.launchApp(extensionId);
-            await sendToContent(tab.id, {
+            void sendToContent(tab.id, {
               action: "show_extension_notification",
               extensionName: extension.name,
               message: t("msg_app_launched", `App ${extension.name} launched`, [extension.name]),
               isError: false,
             });
           } else {
-            await sendToContent(tab.id, {
+            void sendToContent(tab.id, {
               action: "show_extension_notification",
               extensionName: extension.name,
               message: t("msg_not_chrome_app", `${extension.name} is not a Chrome app`, [extension.name]),
@@ -3473,7 +3830,7 @@ ${t("label_homepage", "Homepage")}: ${extension.homepageUrl || t("label_none", "
           }
         } catch (error) {
           console.error("Failed to launch app:", error);
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             extensionName: t("label_app", "App"),
             message: t("error_launch_app_failed", "Failed to launch app"),
@@ -3487,7 +3844,7 @@ ${t("label_homepage", "Homepage")}: ${extension.homepageUrl || t("label_none", "
         try {
           const extension = await chrome.management.get(extensionId);
           const storeUrl = `https://chromewebstore.google.com/detail/${extensionId}`;
-          await chrome.tabs.create({ url: storeUrl });
+          await trackTabCreation(() => chrome.tabs.create({ url: storeUrl }));
         } catch (error) {
           console.error("Failed to open store page:", error);
         }
@@ -3496,7 +3853,7 @@ ${t("label_homepage", "Homepage")}: ${extension.homepageUrl || t("label_none", "
       default:
         // 未知命令
         try {
-          await sendToContent(tab.id, {
+          void sendToContent(tab.id, {
             action: "show_extension_notification",
             extensionName: t("label_command", "Command"),
             message: t("error_unknown_command", `Unknown command: ${command}`, [command]),
@@ -3510,7 +3867,7 @@ ${t("label_homepage", "Homepage")}: ${extension.homepageUrl || t("label_none", "
   } catch (error) {
     console.error("Failed to execute extension command:", error);
     try {
-      await sendToContent(tab.id, {
+      void sendToContent(tab.id, {
         action: "show_extension_notification",
         extensionName: t("label_error", "Error"),
         message: t("error_execute_command_failed", "Command execution failed"),
@@ -3532,31 +3889,22 @@ async function getConfig() {
   return config;
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function sleep(ms, signal) {
+  if (signal?.aborted) return Promise.reject(STOP);
+  return new Promise((resolve, reject) => {
+    let timer = null;
+    const onAbort = () => {
+      if (timer !== null) clearTimeout(timer);
+      reject(STOP);
+    };
+    timer = setTimeout(() => {
+      if (signal) signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    if (signal) signal.addEventListener("abort", onAbort, { once: true });
+  });
 }
 
-// Delay between chain actions. The MV3 service worker is suspended after 30s
-// without events or extension API calls, and a plain setTimeout does NOT
-// reset that idle timer — a 60s wait would silently kill the chain mid-run.
-// Chunk long waits and ping a trivial API between chunks to stay alive.
-async function chainSleep(ms) {
-  let remaining = Number(ms) || 0;
-  while (remaining > 0) {
-    const step = Math.min(remaining, 20000);
-    await sleep(step);
-    remaining -= step;
-    if (remaining > 0) {
-      try {
-        await chrome.runtime.getPlatformInfo();
-      } catch (e) {
-        // keepalive ping only
-      }
-    }
-  }
-}
-
-// Message handler for popup and options communication
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   // 只接受本扩展自己的页面和内容脚本。saveConfig / executeChain /
   // resetToDefaults 都能改配置或跑动作链，而它们此前没有任何来源校验 ——
@@ -3729,9 +4077,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     })();
     return true;
   } else if (request.action === "cancelChainRun") {
-    // 页面 HUD 的「停止」。同步置位、同步回复，不等异步：调用方（内容脚本）
-    // 发完就可能断开消息通道。
-    chainCancelled = true;
+    stopChain();
     sendResponse({ success: true, running: activeChainRuns > 0 });
   } else if (request.action === "resetToDefaults") {
     (async () => {

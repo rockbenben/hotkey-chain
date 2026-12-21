@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "Başlatılıyor…"
   },
+  "progress_waitingClose": {
+    "message": "Tarayıcı onayı bekleniyor…"
+  },
+  "progress_waitingPage": {
+    "message": "Sayfa yanıtı bekleniyor…"
+  },
+  "history_stepDetails": {
+    "message": "Adım ayrıntıları"
+  },
+  "actions_continueOnError": {
+    "message": "Hata durumunda devam et"
+  },
   "progress_done": {
     "message": "Bitti"
   },

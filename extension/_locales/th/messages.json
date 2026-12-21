@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "กำลังเริ่ม…"
   },
+  "progress_waitingClose": {
+    "message": "กำลังรอการยืนยันจากเบราว์เซอร์…"
+  },
+  "progress_waitingPage": {
+    "message": "กำลังรอการตอบสนองจากหน้าเว็บ…"
+  },
+  "history_stepDetails": {
+    "message": "รายละเอียดขั้นตอน"
+  },
+  "actions_continueOnError": {
+    "message": "ทำต่อเมื่อเกิดข้อผิดพลาด"
+  },
   "progress_done": {
     "message": "เสร็จแล้ว"
   },

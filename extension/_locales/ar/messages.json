@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "جارٍ البدء…"
   },
+  "progress_waitingClose": {
+    "message": "بانتظار تأكيد المتصفح…"
+  },
+  "progress_waitingPage": {
+    "message": "بانتظار استجابة الصفحة…"
+  },
+  "history_stepDetails": {
+    "message": "تفاصيل الخطوات"
+  },
+  "actions_continueOnError": {
+    "message": "المتابعة عند حدوث خطأ"
+  },
   "progress_done": {
     "message": "تم"
   },

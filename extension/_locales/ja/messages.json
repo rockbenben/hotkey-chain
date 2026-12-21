@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "開始中…"
   },
+  "progress_waitingClose": {
+    "message": "ブラウザの確認を待っています…"
+  },
+  "progress_waitingPage": {
+    "message": "ページの応答を待っています…"
+  },
+  "history_stepDetails": {
+    "message": "ステップ詳細"
+  },
+  "actions_continueOnError": {
+    "message": "エラー時に続行"
+  },
   "progress_done": {
     "message": "完了"
   },

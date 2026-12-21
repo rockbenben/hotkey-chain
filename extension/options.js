@@ -2031,6 +2031,22 @@ function setupEventListeners() {
       return;
     }
 
+    const continueBtn = e.target.closest(".continue-on-error-btn");
+    if (continueBtn) {
+      const ck = continueBtn.dataset.chainKey;
+      const idx = parseInt(continueBtn.dataset.actionIndex, 10);
+      const act = currentConfig.chains?.[ck]?.actions?.[idx];
+      if (act) {
+        if (act.continueOnError) delete act.continueOnError;
+        else act.continueOnError = true;
+        const on = !!act.continueOnError;
+        continueBtn.classList.toggle("active", on);
+        continueBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        saveConfig();
+      }
+      return;
+    }
+
     const varChip = e.target.closest(".var-chip");
     if (varChip) {
       const targetField = varChip.closest(".var-field-group")?.querySelector("input[type='text'], textarea");
@@ -3264,6 +3280,9 @@ function renderChainEdit(chainKey) {
                 <span class="input-group-text">${t("label_ms", "ms")}</span>
               </div>
               <div class="action-row-tools">
+                <button type="button" class="btn btn-outline-secondary btn-sm step-util-btn continue-on-error-btn${action.continueOnError ? " active" : ""}" data-chain-key="${chainKey}" data-action-index="${index}" aria-pressed="${action.continueOnError ? "true" : "false"}" title="${t("actions_continueOnError", "出错时继续下一步")}" aria-label="${t("actions_continueOnError", "出错时继续下一步")}">
+                  <i class="bi bi-shield-check" aria-hidden="true"></i>
+                </button>
                 <button type="button" class="btn btn-outline-secondary btn-sm step-util-btn move-action-up-btn" data-chain-key="${chainKey}" data-action-index="${index}" ${index === 0 ? "disabled" : ""} title="${t("actions_moveUp", "上移")}" aria-label="${t("actions_moveUp", "上移")}">
                   <i class="bi bi-arrow-up" aria-hidden="true"></i>
                 </button>
@@ -5053,6 +5072,26 @@ function renderRunHistory(history) {
       const stepsStr = `${entry.stepsDone ?? 0}/${entry.totalSteps ?? 0}`;
       const canRerun = !!(entry.chainKey && currentConfig.chains?.[entry.chainKey]);
       const statusClass = ["success", "error", "cancelled", "stopped"].includes(entry.status) ? `is-${entry.status}` : "is-success";
+      const errDisplay = entry.lastError
+        ? (entry.failedStep ? `#${entry.failedStep} · ${entry.lastError}` : entry.lastError)
+        : "";
+      const traceHtml = Array.isArray(entry.steps) && entry.steps.length > 0
+        ? `<details class="run-history-trace">
+             <summary>${escapeHtmlAttr(t("history_stepDetails", "步骤明细"))} (${entry.steps.length})</summary>
+             <div class="run-trace-list">
+               ${entry.steps.map((step) => {
+                 const stClass = ["ok", "error", "continued", "stopped", "cancelled"].includes(step.status) ? `is-${step.status}` : "is-ok";
+                 const stDur = t("label_msValue", "$1ms", String(step.durationMs || 0));
+                 return `<div class="run-trace-row">
+                   <span class="run-trace-name">#${escapeHtmlAttr(String(step.index ?? ""))} · ${escapeHtmlAttr(step.name || step.type || "")}</span>
+                   <span class="run-trace-status ${stClass}">${escapeHtmlAttr(step.status || "ok")}</span>
+                   <span class="run-trace-dur">${escapeHtmlAttr(stDur)}</span>
+                   ${step.error ? `<div class="run-trace-err">${escapeHtmlAttr(step.error)}</div>` : ""}
+                 </div>`;
+               }).join("")}
+             </div>
+           </details>`
+        : "";
       return `
         <div class="run-history-item">
           <div class="run-history-info">
@@ -5061,7 +5100,8 @@ function renderRunHistory(history) {
               <span class="run-status-pill ${statusClass}">${escapeHtmlAttr(statusLabel(entry.status))}</span>
             </div>
             <div class="run-history-meta">${escapeHtmlAttr(stepsStr)} · ${escapeHtmlAttr(durStr)} · ${escapeHtmlAttr(timeStr)}</div>
-            ${entry.lastError ? `<div class="run-history-err">${escapeHtmlAttr(entry.lastError)}</div>` : ""}
+            ${errDisplay ? `<div class="run-history-err">${escapeHtmlAttr(errDisplay)}</div>` : ""}
+            ${traceHtml}
           </div>
           ${
             canRerun

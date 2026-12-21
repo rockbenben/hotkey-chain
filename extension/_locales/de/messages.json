@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "Startet…"
   },
+  "progress_waitingClose": {
+    "message": "Warte auf Browser-Bestätigung…"
+  },
+  "progress_waitingPage": {
+    "message": "Warte auf Antwort der Seite…"
+  },
+  "history_stepDetails": {
+    "message": "Schrittdetails"
+  },
+  "actions_continueOnError": {
+    "message": "Bei Fehler fortfahren"
+  },
   "progress_done": {
     "message": "Fertig"
   },

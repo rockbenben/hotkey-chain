@@ -1559,6 +1559,18 @@
   "progress_starting": {
     "message": "शुरू हो रहा है…"
   },
+  "progress_waitingClose": {
+    "message": "ब्राउज़र पुष्टि की प्रतीक्षा है…"
+  },
+  "progress_waitingPage": {
+    "message": "पृष्ठ प्रतिक्रिया की प्रतीक्षा है…"
+  },
+  "history_stepDetails": {
+    "message": "चरण विवरण"
+  },
+  "actions_continueOnError": {
+    "message": "त्रुटि होने पर जारी रखें"
+  },
   "progress_done": {
     "message": "पूर्ण"
   },

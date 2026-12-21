@@ -47,7 +47,7 @@ function shortcutForChain(chainKey) {
     chainKey,
     chainIndex?.keys || getOrderedKeys(),
     currentConfig,
-    (n) => commandShortcuts.has(`execute_chain_${n}`),
+    commandShortcuts,
     storedOrderPositions
   );
   return name ? commandShortcuts.get(name) || "" : "";

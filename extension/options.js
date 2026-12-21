@@ -3172,7 +3172,7 @@ function createChainCard(chainKey) {
   // 用户在 chrome://extensions/shortcuts 里改过/清空过、或 Chrome 因冲突
   // 没分配时，猜出来的值就是个按不出来的快捷键。
   const cmdName = hotkeyChainCommandName(
-    chainKey, mainIndex.keys, currentConfig, n => commandShortcuts.has(`execute_chain_${n}`), mainIndex.positions
+    chainKey, mainIndex.keys, currentConfig, commandShortcuts, mainIndex.positions
   );
   const realShortcut = cmdName ? commandShortcuts.get(cmdName) || "" : "";
   let shortcutBadge = "";

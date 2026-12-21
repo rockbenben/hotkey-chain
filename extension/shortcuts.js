@@ -172,17 +172,22 @@ function findSuggestedTemplates(metas, tabContext = {}, query = "", tFn = null, 
   return { templates, mode: templates.length ? "context" : "none" };
 }
 
-function hotkeyChainCommandName(chainKey, orderedKeys, config, hasSlot, positions) {
+function hotkeyChainCommandName(chainKey, orderedKeys, config, shortcuts, positions) {
+  const defaultCommand = "execute_default_chain";
   const defaultKey = config.chains[config.defaultChain] ? config.defaultChain : orderedKeys?.[0];
-  if (chainKey === defaultKey) return "execute_default_chain";
+  const isDefault = chainKey === defaultKey;
+  if (isDefault && shortcuts.get(defaultCommand)) return defaultCommand;
+
+  // A default chain may also have a numbered command. Prefer an actual
+  // binding over the empty default command after upgrading or rebinding.
   const literal = /^chain_(\d+)$/.exec(chainKey);
-  if (literal && hasSlot(Number(literal[1]))) return `execute_chain_${literal[1]}`;
   const idx = positions?.get(chainKey) ?? (orderedKeys || []).indexOf(chainKey);
   const slot = idx + 1;
-  // Only when chain_<slot> does not exist does execute_chain_<slot> mean "the
-  // slot-th chain in display order".
-  if (idx >= 0 && hasSlot(slot) && !config.chains[`chain_${slot}`]) return `execute_chain_${slot}`;
-  return null;
+  const literalCommand = literal && `execute_chain_${literal[1]}`;
+  // The display-order slot is only a fallback when it has no literal owner.
+  const orderCommand = idx >= 0 && !config.chains[`chain_${slot}`] && `execute_chain_${slot}`;
+  const candidates = [literalCommand, orderCommand].filter(name => name && shortcuts.has(name));
+  return candidates.find(name => shortcuts.get(name)) || (isDefault ? defaultCommand : candidates[0] || null);
 }
 
 // 链的显示名 —— 右键菜单、侧边栏、设置页三处共用这一份。

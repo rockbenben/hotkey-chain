@@ -1018,7 +1018,7 @@ test("快捷键徽章显示 Chrome 实际登记的值，不按槽位猜", () => 
   // 它现在住在 shortcuts.js：设置页和侧边栏都要显示同一件事，两处各写一份必然漂移。
   const sharedSrc = read("extension/shortcuts.js");
   assert.ok(sharedSrc.includes("function hotkeyChainCommandName("), "缺少链到命令的解析");
-  assert.ok(sharedSrc.includes('return "execute_default_chain"'), "默认链应绑定独立命令");
+  assert.ok(sharedSrc.includes('const defaultCommand = "execute_default_chain"'), "默认链应绑定独立命令");
   assert.ok(sharedSrc.includes("!config.chains[`chain_${slot}`]"), "槽位回退条件与 background 不一致");
   for (const page of ["extension/options.js", "extension/sidepanel.js"]) {
     assert.ok(read(page).includes("hotkeyChainCommandName"), `${page} 没有复用共享的链→命令解析`);
@@ -2904,17 +2904,27 @@ test("动作点击行为规范化与默认链 1 号槽位快捷键解耦", () =>
     assert.equal(ctx.normalizeActionClickBehavior(mode), mode);
   }
 
-  const hasSlot = (n) => n >= 1 && n <= 9;
+  const shortcuts = new Map(Object.entries({ execute_default_chain: 'Ctrl+Shift+H', execute_chain_1: 'Ctrl+Shift+1', execute_chain_2: 'Ctrl+Shift+2' }));
   const order = ["chain_1", "chain_2", "chain_3"];
   const chains = { chain_1: { name: "A" }, chain_2: { name: "B" }, chain_3: { name: "C" } };
 
   for (const mode of ["popup", "sidePanel", "options"]) {
     const cfg = { actionClickBehavior: mode, defaultChain: "chain_1", chains };
-    assert.equal(ctx.hotkeyChainCommandName("chain_1", order, cfg, hasSlot), "execute_default_chain");
-    assert.equal(ctx.hotkeyChainCommandName("chain_2", order, cfg, hasSlot), "execute_chain_2");
+    assert.equal(ctx.hotkeyChainCommandName("chain_1", order, cfg, shortcuts), "execute_default_chain");
+    assert.equal(ctx.hotkeyChainCommandName("chain_2", order, cfg, shortcuts), "execute_chain_2");
   }
   const defaultChainCfg = { actionClickBehavior: "defaultChain", defaultChain: "chain_1", chains };
-  assert.equal(ctx.hotkeyChainCommandName("chain_1", order, defaultChainCfg, hasSlot), "execute_default_chain");
+  assert.equal(ctx.hotkeyChainCommandName("chain_1", order, defaultChainCfg, shortcuts), "execute_default_chain");
+  shortcuts.set("execute_default_chain", "");
+  assert.equal(ctx.hotkeyChainCommandName("chain_1", order, defaultChainCfg, shortcuts), "execute_chain_1");
+  shortcuts.set("execute_chain_1", "");
+  assert.equal(ctx.hotkeyChainCommandName("chain_1", order, defaultChainCfg, shortcuts), "execute_default_chain");
+  assert.equal(ctx.hotkeyChainCommandName("other", ["other", ...order], {...defaultChainCfg, chains: {...chains, other: {}}}, shortcuts), null);
+
+  // A reordered literal chain can also receive a vacant display-order slot.
+  const sparse = { defaultChain: "chain_1", chains: { chain_1: {}, custom: {} } };
+  assert.equal(ctx.hotkeyChainCommandName("chain_1", ["custom", "chain_1"], sparse, shortcuts), "execute_chain_2");
+  assert.equal(ctx.hotkeyChainCommandName("custom", ["custom", "chain_1"], sparse, shortcuts), null);
 });
 
 test("Ctrl+Shift+H routes to the default chain instead of the toolbar action", async () => {

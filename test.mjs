@@ -2984,9 +2984,16 @@ test("快捷选择器弹窗、默认固定右键菜单与智能推荐接线完�
   assert.ok(background.includes("async function getActiveTabContext("), "缺少 getActiveTabContext");
   assert.ok(background.includes('request.action === "getActiveTabContext"'), "onMessage 缺少 getActiveTabContext");
   assert.ok(background.includes("request.fireAndForget"), "executeChain/executeTemplate 缺少 fireAndForget");
-  assert.ok(background.includes("rankChainsForContext("), "omnibox 应复用 rankChainsForContext");
+  const omniboxBlock = background.slice(
+    background.indexOf("chrome.omnibox.onInputChanged.addListener"),
+    background.indexOf("chrome.omnibox.onInputEntered.addListener")
+  );
+  assert.ok(omniboxBlock.includes("const ordered = getOrderedChainKeys(config);"), "omnibox 应遵循手动 chainOrder");
+  assert.ok(!omniboxBlock.includes("rankChainsForContext("), "omnibox 不得覆盖手动 chainOrder");
 
   const sp = read("extension/sidepanel.js");
+  assert.ok(sp.includes("createChainIndex(currentConfig.chains, rawOrder, t, actionLabel)"), "sidepanel 应按手动 rawOrder 渲染动作链");
+  assert.ok(!sp.includes("ranked.orderedKeys"), "sidepanel 不得用 ranked.orderedKeys 覆盖手动顺序");
   assert.ok(sp.includes("searchInput?.focus()"), "打开面板时应自动聚焦搜索框");
   assert.ok(sp.includes("dockSidePanelBtn"), "缺少弹窗切回侧边栏按钮逻辑");
   assert.ok(sp.includes("window.close()"), "弹窗触发运行后应自动关闭");
@@ -3076,4 +3083,200 @@ test("resolveUserRunContext 优先选择来源窗口的活动网页标签", asyn
   assert.equal(picked.tabId, 202);
   const fallback = await ctx.resolveUserRunContext(undefined);
   assert.equal(fallback.tabId, 101);
+});
+
+test("sidepanel 保持手动 chainOrder 并保留上下文/最近徽章与归一化槽位", async () => {
+  const spSrc = read("extension/sidepanel.js");
+  const makeClassList = () => {
+    const set = new Set();
+    return {
+      add: (c) => set.add(c),
+      remove: (c) => set.delete(c),
+      contains: (c) => set.has(c),
+      toggle: (c, force) => {
+        const next = force === undefined ? !set.has(c) : Boolean(force);
+        if (next) set.add(c);
+        else set.delete(c);
+        return next;
+      },
+    };
+  };
+  const makeRow = (key) => {
+    const kbd = { textContent: "", classList: makeClassList() };
+    const reason = { textContent: "", classList: makeClassList() };
+    return {
+      dataset: { chainKey: key, chainName: "" },
+      querySelector: (sel) => (sel === ".chain-index-kbd" ? kbd : sel === ".reason-chip" ? reason : null),
+    };
+  };
+  const chainsList = { children: [], innerHTML: "", after: () => {} };
+  const suggestedSection = { classList: makeClassList() };
+  const suggestedList = { innerHTML: "", appendChild: () => {} };
+  const emptyState = { classList: makeClassList() };
+  const chainCountEl = { textContent: "" };
+  const elements = {
+    chainsList,
+    suggestedTemplatesSection: suggestedSection,
+    suggestedTemplatesList: suggestedList,
+    emptyState,
+    chainCount: chainCountEl,
+    searchInput: { value: "" },
+  };
+  const sentMessages = [];
+  const ctx = vm.createContext({
+    Map,
+    Set,
+    Array,
+    Object,
+    String,
+    Number,
+    Boolean,
+    console,
+    currentConfig: {
+      chains: {
+        first: { name: "First", actions: [{ type: "scroll_to_top" }] },
+        second: { name: "Second", actions: [{ type: "copy_title" }] },
+        third: { name: "Third", actions: [{ type: "media_speed_up" }] },
+        fourth: { name: "Fourth", actions: [{ type: "ai_explain" }] },
+        fifth: { name: "Fifth", autoRunPatterns: "github.com", actions: [{ type: "copy_url" }] },
+        sixth: { name: "Sixth", actions: [{ type: "reload_page" }] },
+      },
+      // Duplicate, stale, and missing ("sixth") entries
+      chainOrder: ["first", "stale", "first", "second", "third", "fourth", "fifth"],
+    },
+    chainIndex: null,
+    showChainRows: null,
+    storedOrderPositions: new Map(),
+    rankedReasons: new Map(),
+    commandShortcuts: new Map(Array.from({ length: 9 }, (_, i) => [`execute_chain_${i + 1}`, `Ctrl+Shift+${i + 1}`])),
+    runHistory: [{ chainKey: "second", ts: 99999 }],
+    activeTabContext: { url: "https://github.com/rockbenben/hotkey-chain", hasSelection: true, hasMedia: true },
+    REASON_LABELS: {
+      url: ["sidepanel_badge_thisSite", "This site"],
+      selection: ["sidepanel_badge_selection", "Selection"],
+      media: ["sidepanel_badge_media", "Media"],
+      recent: ["sidepanel_badge_recent", "Recent"],
+    },
+    t: (_k, fallback) => fallback || _k,
+    actionLabel: (type) => type,
+    document: {
+      querySelector: () => ({ insertBefore: () => {} }),
+      getElementById: (id) => elements[id] || null,
+    },
+    createChainRow: makeRow,
+    createChainList: (container, createItem) => (keys) => {
+      container.children = keys.map((k) => createItem(k));
+    },
+    createTemplateRow: () => ({}),
+    showEmptyState: () => {},
+    chrome: {
+      runtime: {
+        sendMessage: async (msg) => {
+          sentMessages.push(msg);
+          return ctx.currentConfig;
+        },
+      },
+      commands: {
+        getAll: async () => Array.from({ length: 9 }, (_, i) => ({ name: `execute_chain_${i + 1}`, shortcut: `Ctrl+Shift+${i + 1}` })),
+      },
+    },
+    renderCurrentView: () => ctx.renderChains(),
+  });
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+  const fnBetween = (start, end) => spSrc.slice(spSrc.indexOf(start), spSrc.indexOf(end));
+  vm.runInContext(fnBetween("async function refreshCommandShortcuts(", "async function loadLocaleMessages("), ctx);
+  vm.runInContext(fnBetween("async function loadChains(", "function renderCurrentView("), ctx);
+  vm.runInContext(fnBetween("function renderChains(", "function createChainRow("), ctx);
+
+  await ctx.loadChains();
+
+  const expectedOrder = ["first", "second", "third", "fourth", "fifth", "sixth"];
+  assert.deepEqual(Array.from(ctx.getOrderedKeys()), expectedOrder);
+  assert.equal(ctx.storedOrderPositions.get("second"), 1);
+  assert.equal(ctx.storedOrderPositions.get("sixth"), 5);
+  assert.equal(ctx.shortcutForChain("sixth"), "Ctrl+Shift+6");
+
+  // Even with url/selection/media/recent matches on later chains, rendered rows stay in manual chainOrder.
+  assert.deepEqual(Array.from(chainsList.children, (r) => r.dataset.chainKey), expectedOrder);
+  assert.deepEqual(Array.from(chainsList.children, (r) => r.querySelector(".chain-index-kbd").textContent), ["1", "2", "3", "4", "5", "6"]);
+  assert.equal(chainsList.children[0].querySelector(".reason-chip").classList.contains("d-none"), true);
+  assert.equal(chainsList.children[1].querySelector(".reason-chip").textContent, "Recent");
+  assert.equal(chainsList.children[2].querySelector(".reason-chip").textContent, "Media");
+  assert.equal(chainsList.children[3].querySelector(".reason-chip").textContent, "Selection");
+  assert.equal(chainsList.children[4].querySelector(".reason-chip").textContent, "This site");
+  assert.equal(chainsList.children[5].querySelector(".reason-chip").classList.contains("d-none"), true);
+});
+
+test("options 立即保存排序、归一化顺序并保留外部前置新增位置", async () => {
+  const optSrc = read("extension/options.js");
+  const sent = [];
+  const timers = [];
+  const cleared = [];
+  const ctx = vm.createContext({
+    Map,
+    Set,
+    Array,
+    Object,
+    JSON,
+    console,
+    editingChainId: null,
+    currentConfig: {
+      chains: {
+        a: { name: "A", actions: [] },
+        b: { name: "B", actions: [] },
+        c: { name: "C", actions: [] },
+      },
+      chainOrder: ["b", "stale", "b", "a"],
+    },
+    setTimeout: (fn, ms) => {
+      const id = timers.length + 1;
+      timers.push({ id, fn, ms });
+      return id;
+    },
+    clearTimeout: (id) => cleared.push(id),
+    setSaveStatus: () => {},
+    showMessage: () => {},
+    t: (_k, fallback) => fallback || _k,
+    chrome: {
+      runtime: {
+        sendMessage: async (msg) => {
+          sent.push(JSON.parse(JSON.stringify(msg)));
+          return { success: true };
+        },
+      },
+    },
+  });
+  vm.runInContext(optSrc.slice(optSrc.indexOf("function getOrderedKeys()"), optSrc.indexOf("function displayNameOf(")), ctx);
+  vm.runInContext(optSrc.slice(optSrc.indexOf("let saveConfigTimer ="), optSrc.indexOf("function readCountdownSeconds(")), ctx);
+
+  // Normalization drops stale/duplicate keys and appends missing keys.
+  assert.deepEqual(Array.from(ctx.getOrderedKeys()), ["b", "a", "c"]);
+
+  // Debounced edit queues a 400ms timer without sending immediately.
+  ctx.saveConfig();
+  assert.equal(sent.length, 0);
+  assert.equal(timers.length, 1);
+  assert.equal(timers[0].ms, 400);
+
+  // Immediate reorder cancels pending timer and flushes right away.
+  await ctx.saveConfig({ full: true, immediate: true });
+  assert.ok(cleared.includes(timers[0].id));
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].action, "saveConfig");
+  assert.deepEqual(sent[0].config.chainOrder, ["b", "stale", "b", "a"]);
+
+  // External additions prepended before existing chains keep their front position.
+  ctx.currentConfig.chainOrder = ["b", "a", "c"];
+  ctx.mergeExternalAdditions({
+    chains: {
+      extFront1: { name: "Front 1", actions: [] },
+      extFront2: { name: "Front 2", actions: [] },
+      a: { name: "A", actions: [] },
+      b: { name: "B", actions: [] },
+      c: { name: "C", actions: [] },
+      extBack: { name: "Back", actions: [] },
+    },
+    chainOrder: ["extFront1", "extFront2", "b", "a", "c", "extBack"],
+  });
+  assert.deepEqual(Array.from(ctx.currentConfig.chainOrder), ["extFront1", "extFront2", "b", "a", "c", "extBack"]);
 });

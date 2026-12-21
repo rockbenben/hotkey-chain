@@ -662,12 +662,7 @@ if (chrome.omnibox) {
     try {
       const config = await getConfig();
       const query = text.trim().toLowerCase();
-      const { hotkeyChainRunHistory } = await chrome.storage.local.get(["hotkeyChainRunHistory"]).catch(() => ({}));
-      const activeTab = await getActiveTab().catch(() => null);
-      const rawOrdered = getOrderedChainKeys(config);
-      const ordered = typeof rankChainsForContext === "function"
-        ? rankChainsForContext(rawOrdered, config.chains, { url: activeTab?.url || "" }, Array.isArray(hotkeyChainRunHistory) ? hotkeyChainRunHistory : []).orderedKeys
-        : rawOrdered;
+      const ordered = getOrderedChainKeys(config);
       const chainSuggestions = ordered
         .map((key, i) => ({ key, name: chainDisplayName(config.chains[key], key, i) }))
         .filter(({ name }) => !query || name.toLowerCase().includes(query))

@@ -10,7 +10,6 @@ let localeOverrideMap = null;
 let runHistory = [];
 let activeTabContext = { url: "", hasSelection: false, hasMedia: false };
 let rankedReasons = new Map();
-let rankedOrder = [];
 
 let commandShortcuts = new Map();
 let panelLocale = "auto";
@@ -46,7 +45,7 @@ async function refreshCommandShortcuts() {
 function shortcutForChain(chainKey) {
   const name = hotkeyChainCommandName(
     chainKey,
-    currentConfig.chainOrder,
+    chainIndex?.keys || getOrderedKeys(),
     currentConfig,
     (n) => commandShortcuts.has(`execute_chain_${n}`),
     storedOrderPositions
@@ -167,11 +166,8 @@ async function loadChains() {
     if (config && config.chains) {
       currentConfig = config;
       chainIndex = null;
-      const order = config.chainOrder || Object.keys(config.chains);
-      storedOrderPositions = new Map();
-      order.forEach((key, i) => {
-        if (!storedOrderPositions.has(key)) storedOrderPositions.set(key, i);
-      });
+      const order = getOrderedKeys();
+      storedOrderPositions = new Map(order.map((key, i) => [key, i]));
     }
     await refreshCommandShortcuts();
     renderCurrentView();
@@ -181,12 +177,12 @@ async function loadChains() {
 }
 
 function getOrderedKeys() {
-  const order = currentConfig.chainOrder || [];
-  const keys = Object.keys(currentConfig.chains || {});
-  const inOrder = order.filter((k) => Object.hasOwn(currentConfig.chains, k));
-  const ordered = new Set(inOrder);
+  const order = Array.isArray(currentConfig.chainOrder) ? currentConfig.chainOrder : [];
+  const chains = currentConfig.chains || {};
+  const keys = Object.keys(chains);
+  const ordered = new Set(order.filter((k) => Object.hasOwn(chains, k)));
   const remaining = keys.filter((k) => !ordered.has(k));
-  return [...inOrder, ...remaining];
+  return [...ordered, ...remaining];
 }
 
 function renderCurrentView() {
@@ -233,9 +229,8 @@ function renderChains() {
     const ranked = typeof rankChainsForContext === "function"
       ? rankChainsForContext(rawOrder, currentConfig.chains, activeTabContext, runHistory)
       : { orderedKeys: rawOrder, reasons: new Map() };
-    rankedOrder = ranked.orderedKeys;
     rankedReasons = ranked.reasons;
-    chainIndex = createChainIndex(currentConfig.chains, rankedOrder, t, actionLabel);
+    chainIndex = createChainIndex(currentConfig.chains, rawOrder, t, actionLabel);
     showChainRows = createChainList(chainsList, createChainRow);
   }
   const allKeys = chainIndex.keys;

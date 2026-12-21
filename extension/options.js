@@ -13,11 +13,28 @@ let mainSearchQuery = "";
 // service worker 也 importScripts 了同一份），这里只补上「序号从哪来」。
 // 链 key 是 chain_<时间戳>，直接亮出来用户认不出是哪条链；无名时给
 // 「未命名动作链 N」，N 是它在链列表里的序号。
+function getOrderedKeys() {
+  const chains = currentConfig.chains || {};
+  const order = Array.isArray(currentConfig.chainOrder) ? currentConfig.chainOrder : [];
+  const seen = new Set();
+  const keys = [];
+  for (const key of order) {
+    if (chains[key] && !seen.has(key)) {
+      seen.add(key);
+      keys.push(key);
+    }
+  }
+  for (const key of Object.keys(chains)) {
+    if (!seen.has(key)) keys.push(key);
+  }
+  return keys;
+}
+
 function displayNameOf(chainKey, orderedKeys) {
   // orderedKeys 没传就用配置里的显示顺序，保证序号稳定
   const order = orderedKeys && orderedKeys.length
     ? orderedKeys
-    : currentConfig.chainOrder || Object.keys(currentConfig.chains);
+    : getOrderedKeys();
   return chainDisplayNameWith(currentConfig.chains[chainKey], chainKey, order.indexOf(chainKey), t);
 }
 
@@ -1401,7 +1418,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     actionClickSelect.value = normalizeActionClickBehavior(currentConfig.actionClickBehavior);
     actionClickSelect.addEventListener("change", async (e) => {
       currentConfig.actionClickBehavior = normalizeActionClickBehavior(e.target.value);
-      await saveConfig();
+      await saveConfig({ full: true, immediate: true });
       renderMainView();
     });
   }
@@ -1930,7 +1947,7 @@ function setupEventListeners() {
         const chainKey = pinMenuBtn.dataset.chainKey;
         if (currentConfig.chains[chainKey]) {
           currentConfig.chains[chainKey].pinToMenu = !currentConfig.chains[chainKey].pinToMenu;
-          saveConfig();
+          saveConfig({ full: true, immediate: true });
           renderMainView();
         }
         return;
@@ -2552,6 +2569,7 @@ function showMainView() {
   }, 100);
 
   // 清除编辑状态
+  if (saveConfigDirty) void flushSaveConfig();
   editingChainId = null;
   document.body.classList.remove("editing");
 }
@@ -2637,7 +2655,7 @@ function editChain(chainKey) {
   if (chainAutoRunInput) chainAutoRunInput.value = chain.autoRunPatterns || "";
 
   // Populate workflow pipeline options
-  const otherChains = (currentConfig.chainOrder || Object.keys(currentConfig.chains)).filter((k) => currentConfig.chains[k] && k !== chainKey);
+  const otherChains = getOrderedKeys().filter((k) => k !== chainKey);
   const nextStepSelect = document.getElementById("chainNextStepSelect");
   if (nextStepSelect) {
     nextStepSelect.innerHTML = `<option value="">${t("workflow_noNextChain", "（无 - 执行完毕即终止）")}</option>` +
@@ -2800,20 +2818,42 @@ function saveConfig(options = {}) {
   }
   saveConfigDirty = true;
   clearTimeout(saveConfigTimer);
+  if (options.immediate) return flushSaveConfig();
   saveConfigTimer = setTimeout(flushSaveConfig, 400);
 }
 
 function mergeExternalAdditions(next) {
   if (!next?.chains || !currentConfig.chains) return;
-  for (const [key, chain] of Object.entries(next.chains)) {
+  const nextOrder = [];
+  const nextSeen = new Set();
+  for (const key of Array.isArray(next.chainOrder) ? next.chainOrder : []) {
+    if (next.chains[key] && !nextSeen.has(key)) {
+      nextSeen.add(key);
+      nextOrder.push(key);
+    }
+  }
+  for (const key of Object.keys(next.chains)) {
+    if (!nextSeen.has(key)) nextOrder.push(key);
+  }
+  const firstExistingIdx = nextOrder.findIndex((key) => currentConfig.chains[key]);
+  const prepended = [];
+  const appended = [];
+  for (let i = 0; i < nextOrder.length; i++) {
+    const key = nextOrder[i];
+    const chain = next.chains[key];
     if (!chain || typeof chain !== "object") continue;
     if (currentConfig.chains[key] || pendingDeletedChainKeys.has(key)) continue;
     // Only additions. Existing chains may have local edits or pending patches;
     // the storage listener already merges their background-owned countdown.
     currentConfig.chains[key] = JSON.parse(JSON.stringify(chain));
     knownChainKeys.add(key);
-    if (!Array.isArray(currentConfig.chainOrder)) currentConfig.chainOrder = [];
-    if (!currentConfig.chainOrder.includes(key)) currentConfig.chainOrder.push(key);
+    if (firstExistingIdx >= 0 && i < firstExistingIdx) prepended.push(key);
+    else appended.push(key);
+  }
+  if (!Array.isArray(currentConfig.chainOrder)) currentConfig.chainOrder = [];
+  if (prepended.length || appended.length) {
+    const existing = currentConfig.chainOrder.filter((key) => !prepended.includes(key) && !appended.includes(key));
+    currentConfig.chainOrder = [...prepended, ...existing, ...appended];
   }
 }
 
@@ -3041,7 +3081,7 @@ let showCards;
 let updateGrid;
 
 function renderMainView() {
-  const order = currentConfig.chainOrder || Object.keys(currentConfig.chains);
+  const order = getOrderedKeys();
   mainIndex = createChainIndex(currentConfig.chains, order, t, type => ACTION_NAMES[type]?.());
   const grid = document.getElementById("chains-container");
   updateGrid ??= createChainGrid(grid);
@@ -3546,7 +3586,7 @@ function generateActionSpecificControls(chainKey, index, action) {
       </div>
     `;
   } else if (action.type === ACTION_TYPES.CONFIRM) {
-    const otherChains = (currentConfig.chainOrder || Object.keys(currentConfig.chains)).filter((key) => currentConfig.chains[key] && key !== chainKey);
+    const otherChains = getOrderedKeys().filter((key) => key !== chainKey);
     return `
       <div class="mt-2">
         <div class="row g-2 mb-2">
@@ -3568,7 +3608,7 @@ function generateActionSpecificControls(chainKey, index, action) {
       </div>
     `;
   } else if (action.type === ACTION_TYPES.IF_URL_MATCHES) {
-    const otherChains = (currentConfig.chainOrder || Object.keys(currentConfig.chains)).filter((key) => currentConfig.chains[key] && key !== chainKey);
+    const otherChains = getOrderedKeys().filter((key) => key !== chainKey);
     return `
       <div class="mt-2">
         <div class="row g-2">
@@ -3589,7 +3629,7 @@ function generateActionSpecificControls(chainKey, index, action) {
       </div>
     `;
   } else if (action.type === ACTION_TYPES.IF_HAS_SELECTION) {
-    const otherChains = (currentConfig.chainOrder || Object.keys(currentConfig.chains)).filter((key) => currentConfig.chains[key] && key !== chainKey);
+    const otherChains = getOrderedKeys().filter((key) => key !== chainKey);
     return `
       <div class="mt-2">
         <div class="row g-2">
@@ -3607,7 +3647,7 @@ function generateActionSpecificControls(chainKey, index, action) {
       </div>
     `;
   } else if (action.type === ACTION_TYPES.RUN_CHAIN) {
-    const otherChains = (currentConfig.chainOrder || Object.keys(currentConfig.chains)).filter((key) => currentConfig.chains[key] && key !== chainKey);
+    const otherChains = getOrderedKeys().filter((key) => key !== chainKey);
     return `
       <div class="mt-2">
         <div class="row g-2 mb-2">
@@ -3662,7 +3702,7 @@ function generateActionSpecificControls(chainKey, index, action) {
       </div>
     `;
   } else if (action.type === ACTION_TYPES.PROMPT_INPUT) {
-    const otherChains = (currentConfig.chainOrder || Object.keys(currentConfig.chains)).filter((key) => currentConfig.chains[key] && key !== chainKey);
+    const otherChains = getOrderedKeys().filter((key) => key !== chainKey);
     return `
       <div class="mt-2">
         <div class="row g-2 mb-2">
@@ -3694,7 +3734,7 @@ function generateActionSpecificControls(chainKey, index, action) {
       </div>
     `;
   } else if (action.type === ACTION_TYPES.IF_OUTPUT_MATCHES) {
-    const otherChains = (currentConfig.chainOrder || Object.keys(currentConfig.chains)).filter((key) => currentConfig.chains[key] && key !== chainKey);
+    const otherChains = getOrderedKeys().filter((key) => key !== chainKey);
     return `
       <div class="mt-2">
         <div class="row g-2 mb-2">
@@ -4080,7 +4120,7 @@ async function executeChain(chainKey) {
 async function setDefaultChain(chainKey) {
   currentConfig.defaultChain = chainKey;
   syncDefaultCheckboxState();
-  await saveConfig({ full: true });
+  await saveConfig({ full: true, immediate: true });
   renderMainView();
   showMessage(t("toast_defaultSet", "默认链已设置"));
 }
@@ -4100,7 +4140,7 @@ async function addNewChain() {
     currentConfig.chainOrder = [chainKey, ...currentConfig.chainOrder];
   }
 
-  await saveConfig({ full: true });
+  await saveConfig({ full: true, immediate: true });
   renderMainView();
   showMessage(t("toast_newChainAdded", "新链已添加"));
 
@@ -4342,7 +4382,7 @@ async function addChainFromTemplate(templateKey, openEditor = false) {
     currentConfig.chainOrder = [...newKeys, ...currentConfig.chainOrder];
   }
 
-  await saveConfig({ full: true });
+  await saveConfig({ full: true, immediate: true });
   renderMainView();
 
   if (openEditor) {
@@ -4379,7 +4419,7 @@ async function duplicateChain(chainKey) {
     }
   }
 
-  await saveConfig({ full: true });
+  await saveConfig({ full: true, immediate: true });
   renderMainView();
   setTimeout(() => initializeSortableDragDrop(), 100);
   showMessage(t("toast_chainDuplicated", "动作链已复制"));
@@ -4443,7 +4483,7 @@ async function importSingleChain(chainData) {
   } else {
     currentConfig.chainOrder = [chainKey, ...currentConfig.chainOrder];
   }
-  await saveConfig({ full: true });
+  await saveConfig({ full: true, immediate: true });
   renderMainView();
   setTimeout(() => initializeSortableDragDrop(), 100);
   showMessage(t("toast_chainImported", "已导入动作链: $1", chainData.name));
@@ -4498,7 +4538,7 @@ async function importConfig(file) {
     }
 
     currentConfig = imported;
-    await saveConfig({ full: true, replaceAll: true });
+    await saveConfig({ full: true, replaceAll: true, immediate: true });
     renderMainView();
     setTimeout(() => initializeSortableDragDrop(), 100);
     showMessage(t("toast_configImported", "配置已导入"));
@@ -4584,7 +4624,7 @@ async function deleteChain(chainKey) {
     currentConfig.defaultChain = remainingChains[0];
   }
 
-  await saveConfig({ full: true });
+  await saveConfig({ full: true, immediate: true });
   renderMainView();
   // "删除" alone reads as a button label, not as news; and the default chain may
   // have just moved, which changes what Ctrl+Shift+H does.
@@ -4600,7 +4640,7 @@ async function deleteChain(chainKey) {
         if (removed.order) currentConfig.chainOrder = removed.order;
         currentConfig.defaultChain = removed.defaultChain;
         pendingDeletedChainKeys.delete(removed.key);
-        saveConfig({ full: true });
+        saveConfig({ full: true, immediate: true });
         renderMainView();
       },
     }
@@ -4982,7 +5022,7 @@ async function moveAction(chainKey, index, delta) {
   if (targetIdx < 0 || targetIdx >= actions.length) return;
   const [item] = actions.splice(index, 1);
   actions.splice(targetIdx, 0, item);
-  await saveConfig();
+  await saveConfig({ immediate: true });
   if (editingChainId === chainKey) {
     renderChainEdit(chainKey);
   }
@@ -5489,7 +5529,7 @@ async function updateChainOrderFromSort({ oldIndex, newIndex, item }) {
   }
   currentConfig.chainOrder = order;
   renderMainView();
-  await saveConfig({ full: true });
+  await saveConfig({ full: true, immediate: true });
 }
 
 // 更新动作顺序（配置页面）
@@ -5505,7 +5545,7 @@ async function updateActionOrderFromSort(chainKey) {
   });
 
   currentConfig.chains[chainKey].actions = newActions;
-  await saveConfig();
+  await saveConfig({ immediate: true });
 
   // 重新渲染编辑界面以更新索引
   if (editingChainId === chainKey) {

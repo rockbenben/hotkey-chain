@@ -31,9 +31,9 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 
 | Aspect | Supported |
 | --- | --- |
-| Browser | Chrome 116+, Edge 116+, and other Chromium browsers |
+| Browser | Chromium 120+ (including Chrome and Edge) |
 | Install | Chrome Web Store, or load `extension/` unpacked — no build step |
-| Features needing newer Chrome | *Add to reading list* needs 120+ (falls back with a notice); *Save page as MHTML* needs 116+; *Side Panel companion* needs 114+; *On-Device AI (`LanguageModel` / Prompt API)* ships with Chrome — no flag needed, but it needs desktop Chrome and a capable GPU/CPU (see [below](#-on-device-ai-requirements)) |
+| On-device AI | The Prompt API requires a supported desktop browser, hardware, and an available local model (see [requirements](#-on-device-ai-requirements)) |
 | Where chains run | Any `http(s)` page. Browser pages (`chrome://`, the Web Store) block extension scripts, so page actions are skipped there |
 | Data | Stays in your browser — no account, no sync, no server |
 
@@ -43,7 +43,7 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 - **Built-in On-Device AI (Prompt API)**: summarize, explain, and translate selection or page content locally via Gemini Nano with zero data leakage; fully configurable target language (English, Chinese, Japanese, French, German, etc.) and format styles (concise, detailed, bullet points, casual, formal); chain cards feature distinct **Needs Chrome's built-in AI** badge indicators
 - **System Speech Synthesis (TTS) & Pipeline**: native voice engine with adjustable speech rate (0.5x~2.0x), custom voice language, and direct consumption of upstream pipeline outputs
 - **Workflow Automation Pipeline**: orchestrate multi-chain execution (`Chain A ➔ Chain B`) with automatic success transitions, failure fallback routes, and seamless context data piping (`{output}` / `{{output}}`)
-- **Seven ways to trigger** a chain: hotkey, customizable toolbar icon click (open side panel / run default chain / open settings), side panel companion, right-click context menu, address bar (omnibox `hc`), scheduled timer & countdown, and URL & SPA auto-run
+- **Seven ways to trigger** a chain: hotkey, customizable toolbar icon click (quick launcher by default), side panel companion, right-click context menu, address bar (omnibox `hc`), scheduled timer & countdown, and URL & SPA auto-run
 - **Dedicated Side Panel companion**: browse any webpage while triggering, inspecting, and monitoring chains with live AI dependency badges side-by-side, plus a curated template showcase with instant test-run and one-click add
 - **Site permissions & content controls**: toggle per-site JavaScript, images, and popups on the fly; wait for page navigation and single-page app (SPA) loading completion
 - **Modern template gallery**: 36 categorized ready-to-run presets (AI knowledge card, workstation launch, dev reset pipeline, pure reader, focus sandbox, boss key, tab cleanup, …), with zero-configuration instant test-running, including two that ship as a chain *pair* to show off pipeline orchestration and conditional branching
@@ -57,7 +57,7 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 | Trigger | How |
 | --- | --- |
 | **Hotkey** | `Ctrl+Shift+H` runs the default chain; `Ctrl+Shift+1/2/3` run chains 1–3; chains 4–9 have bindable slots |
-| **Toolbar icon** | Configurable click action (open side panel, run default chain, or open settings); right-click for a menu of your chains |
+| **Toolbar icon** | Opens the quick launcher by default. Options can change the click action to open the side panel, run the default chain, or open Settings; right-click for chain shortcuts |
 | **Side panel** | Open the Hotkey Chain side panel companion with dual tabs for "My Chains" and "Templates", with instant search and one-click execution |
 | **In-page right-click** | Run a chain from the page, a text selection, a link, an image, or media |
 | **Address bar** | Type `hc` + space + keyword to find and run any chain or preset template (omnibox) |
@@ -210,7 +210,7 @@ Working on the extension — tests, packaging, releasing, brand assets — is in
 
 ## 🚀 Quick Start
 
-1. Click the 🔗 icon to run the default chain, or right-click it for the chain menu
+1. Click the 🔗 icon to open the quick launcher. Press Ctrl+Shift+H to run the default chain directly, or right-click the icon for chain shortcuts
 2. Open **Options** to manage chains — start from a template, or build your own
 3. In a chain: add actions, set per-step delays, drag to reorder, then bind a hotkey or trigger
 4. Hit **Test Run** to try it on the current tab

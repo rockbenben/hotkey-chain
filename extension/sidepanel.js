@@ -405,8 +405,10 @@ function createChainRow(key) {
       button.removeAttribute("aria-disabled");
     }
   });
-  item.querySelector(".btn-edit-chain").onclick = () =>
-    chrome.tabs.create({ url: `options.html?edit=${encodeURIComponent(key)}` });
+  item.querySelector(".btn-edit-chain").onclick = async () => {
+    await chrome.runtime.sendMessage({ action: "openEditChain", chainKey: key });
+    if (isPopupMode) window.close();
+  };
   return item;
 }
 
@@ -622,9 +624,16 @@ function switchTab(tab, focusSearch = true) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  document.getElementById("openOptionsBtn").onclick = () => chrome.runtime.openOptionsPage();
-  document.getElementById("brandHomeBtn").onclick = () => chrome.runtime.openOptionsPage();
-  document.getElementById("newChainBtn").onclick = () => chrome.runtime.sendMessage({ action: "openNewChain" });
+  const openManager = async () => {
+    await chrome.runtime.openOptionsPage();
+    if (isPopupMode) window.close();
+  };
+  document.getElementById("openOptionsBtn").onclick = openManager;
+  document.getElementById("brandHomeBtn").onclick = openManager;
+  document.getElementById("newChainBtn").onclick = async () => {
+    await chrome.runtime.sendMessage({ action: "openNewChain" });
+    if (isPopupMode) window.close();
+  };
   if (isPopupMode) {
     document.querySelector("#tabMyChains span").dataset.i18n = "sidepanel_filterAll";
     document.querySelector("#tabTemplates span").dataset.i18n = "quick_templates";

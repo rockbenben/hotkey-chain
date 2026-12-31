@@ -26,7 +26,7 @@ html.is-popup, html.is-popup body {
 html.is-popup[dir="rtl"] { direction: ltr; }
 html.is-popup[dir="rtl"] .sidepanel-container { direction: rtl; }
 .is-popup .sidepanel-header { padding: 12px 14px 10px; background: var(--card); }
-.is-popup .brand-mark { width: 25px; height: 25px; border-radius: 7px; }
+.is-popup .brand-mark { width: 24px; height: 24px; border-radius: 7px; }
 .is-popup .search-box input { height: 36px; border-radius: 10px; }
 .is-popup .nav-tab { flex: 1 1 auto; gap: 5px; padding: 6px 3px; }
 .is-popup .nav-tab i { margin: 0 !important; }
@@ -226,27 +226,51 @@ html.is-popup[data-bs-theme="dark"] .launch-icon[data-cat] {
 
 .sidepanel-header .min-w-0 { min-width: 0; }
 
+.sidepanel-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sidepanel-brand-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.sidepanel-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .brand-home-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   max-width: 100%;
   min-width: 0;
-  padding: 2px 4px;
-  margin-inline-start: -4px;
+  padding: 2px 6px 2px 0;
+  margin: 0;
   border: 0;
-  border-radius: 7px;
+  border-radius: 8px;
   background: transparent;
-  color: inherit;
+  color: var(--ink);
   font: inherit;
   text-align: start;
   cursor: pointer;
-  transition: color 0.14s ease, background-color 0.14s ease;
+  transition: color 0.14s ease, opacity 0.14s ease;
 }
 
 .brand-home-btn:hover {
   color: var(--brand-ink);
-  background-color: var(--bg-hover);
 }
 
 .brand-mark {
@@ -259,10 +283,10 @@ html.is-popup[data-bs-theme="dark"] .launch-icon[data-cat] {
 .btn-header-action {
   background: var(--card);
   border: 1px solid var(--line);
-  color: var(--ink-2);
-  border-radius: 7px;
-  height: 28px;
-  padding: 0 8px;
+  color: var(--ink);
+  border-radius: 8px;
+  height: 30px;
+  padding: 0 10px;
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
@@ -270,7 +294,7 @@ html.is-popup[data-bs-theme="dark"] .launch-icon[data-cat] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
@@ -284,7 +308,7 @@ html.is-popup[data-bs-theme="dark"] .launch-icon[data-cat] {
 
 .btn-header-primary {
   background-color: var(--brand-soft);
-  border-color: color-mix(in srgb, var(--brand) 24%, transparent);
+  border-color: color-mix(in srgb, var(--brand) 32%, transparent);
   color: var(--brand-ink);
 }
 
@@ -312,6 +336,21 @@ html.is-popup[data-bs-theme="dark"] .launch-icon[data-cat] {
 .btn-icon:hover {
   background-color: var(--bg-hover);
   border-color: var(--line-3);
+  color: var(--ink);
+}
+
+.btn-header-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-2);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.btn-header-ghost:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--line);
   color: var(--ink);
 }
 
@@ -782,7 +821,8 @@ html[data-bs-theme="dark"] .nav-tab.active {
 .sidepanel-container .cat-pill[aria-pressed="true"]:focus-visible { outline-color: white; }
 
 @media (max-width: 340px) {
-  .btn-header-action { width: 28px; padding: 0; }
+  .sidepanel-header-actions { gap: 4px; }
+  .btn-header-action, .btn-header-ghost { width: 28px; height: 28px; padding: 0; }
   .btn-header-action span { display: none; }
 }
 

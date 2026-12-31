@@ -5893,14 +5893,14 @@ test("主功能页入口去设置化，首次安装自动打开主页，地址�
   assert.ok(optionsJs.includes('urlParams.has("new")'), "options.js 应支持 ?new=1 直达新建动作链");
   assert.ok(optionsJs.includes('request.action === "startNewChain"'), "options.js 应响应 startNewChain 消息");
 
-  // 2. 首次安装自动打开主功能页，升级不打扰
-  let onInstalled;
+  // 2. 首次安装自动打开主功能页，升级与浏览器启动不打扰且不报错
+  let onInstalled, onStartup;
   const opened = [];
   const installCtx = vm.createContext({
     chrome: {
       runtime: {
         onInstalled: { addListener: fn => { onInstalled = fn; } },
-        onStartup: { addListener: () => {} },
+        onStartup: { addListener: fn => { onStartup = fn; } },
         openOptionsPage: async () => opened.push("options"),
       },
       storage: {
@@ -5921,6 +5921,7 @@ test("主功能页入口去设置化，首次安装自动打开主页，地址�
   vm.runInContext(backgroundBetween("// Initialize extension", "const DOCK_SCRIPT_ID ="), installCtx);
   await onInstalled({ reason: "install" });
   await onInstalled({ reason: "update" });
+  await onStartup();
   assert.deepEqual(opened, ["options"]);
 
   // 3. syncActionPopup 按行为动态同步悬停标题
@@ -5973,9 +5974,10 @@ test("主功能页入口去设置化，首次安装自动打开主页，地址�
   await omniboxEnter("   ");
   assert.deepEqual(omniOpened, ["options"]);
 
-  // 5. openNewChain 复用已有主页标签页，未打开或已休眠时正确打开 ?new=1
+  // 5. openNewChain / openEditChain 复用已有主页标签页，未响应、加载中或休眠时回退 URL
   let onMessage;
   let existingTabs = [];
+  let messageReply = { handled: true };
   const tabOps = [];
   const msgCtx = vm.createContext({
     chrome: {
@@ -5983,7 +5985,7 @@ test("主功能页入口去设置化，首次安装自动打开主页，地址�
         id: "test",
         onMessage: { addListener: fn => { onMessage = fn; } },
         getURL: path => `chrome-extension://test/${path}`,
-        sendMessage: async msg => tabOps.push(["msg", msg]),
+        sendMessage: async msg => { tabOps.push(["msg", msg]); return messageReply; },
       },
       tabs: {
         query: async () => existingTabs,
@@ -5996,17 +5998,28 @@ test("主功能页入口去设置化，首次安装自动打开主页，地址�
     },
   });
   vm.runInContext(background.slice(background.indexOf("chrome.runtime.onMessage.addListener(")), msgCtx);
-  const sendNew = () => new Promise(resolve => onMessage({ action: "openNewChain" }, { id: "test" }, resolve));
-  assert.equal((await sendNew()).success, true);
-  existingTabs = [{ id: 11, windowId: 2, discarded: false }];
-  assert.equal((await sendNew()).success, true);
-  existingTabs = [{ id: 12, windowId: 3, discarded: true }];
-  assert.equal((await sendNew()).success, true);
+  const sendAction = payload => new Promise(resolve => onMessage(payload, { id: "test" }, resolve));
+  assert.equal((await sendAction({ action: "openNewChain" })).success, true);
+  existingTabs = [{ id: 11, windowId: 2, discarded: false, status: "complete" }];
+  assert.equal((await sendAction({ action: "openNewChain" })).success, true);
+  assert.equal((await sendAction({ action: "openEditChain", chainKey: "chain_1" })).success, true);
+  messageReply = null;
+  assert.equal((await sendAction({ action: "openNewChain" })).success, true);
+  existingTabs = [{ id: 12, windowId: 3, discarded: true, status: "unloaded" }];
+  assert.equal((await sendAction({ action: "openNewChain" })).success, true);
+  assert.equal((await sendAction({ action: "openEditChain", chainKey: "" })).success, false);
   assert.deepEqual(JSON.parse(JSON.stringify(tabOps)), [
     ["create", { url: "chrome-extension://test/options.html?new=1" }],
     ["update", 11, { active: true }],
     ["window", 2, { focused: true }],
-    ["msg", { action: "startNewChain" }],
+    ["msg", { action: "startNewChain", tabId: 11 }],
+    ["update", 11, { active: true }],
+    ["window", 2, { focused: true }],
+    ["msg", { action: "openChainEditor", tabId: 11, chainKey: "chain_1" }],
+    ["update", 11, { active: true }],
+    ["window", 2, { focused: true }],
+    ["msg", { action: "startNewChain", tabId: 11 }],
+    ["update", 11, { active: true, url: "chrome-extension://test/options.html?new=1" }],
     ["update", 12, { active: true, url: "chrome-extension://test/options.html?new=1" }],
     ["window", 3, { focused: true }],
   ]);

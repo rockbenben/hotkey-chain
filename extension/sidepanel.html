@@ -14,14 +14,14 @@
   <body>
     <div class="sidepanel-container">
       <header class="sidepanel-header">
-        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-          <h1 class="h6 mb-0 fw-bold min-w-0">
-            <button id="brandHomeBtn" type="button" class="brand-home-btn" data-i18n-title="openManager" data-i18n-aria="openManager" title="Manage chains" aria-label="Manage chains">
+        <div class="sidepanel-header-top mb-2">
+          <h1 class="sidepanel-brand-heading mb-0">
+            <button id="brandHomeBtn" type="button" class="brand-home-btn" data-i18n-title="openManager" title="Manage chains">
               <img src="icons/icon32.png" alt="" width="20" height="20" class="brand-mark" aria-hidden="true" />
               <span class="text-truncate" data-i18n="sidepanel_title">Hotkey Chain</span>
             </button>
           </h1>
-          <div class="d-flex align-items-center gap-1 flex-shrink-0">
+          <div class="sidepanel-header-actions">
             <button id="newChainBtn" type="button" class="btn btn-sm btn-header-action btn-header-primary" data-i18n-title="toolbar_add" data-i18n-aria="toolbar_add" title="New Chain" aria-label="New Chain">
               <i class="bi bi-plus-lg" aria-hidden="true"></i>
               <span data-i18n="sidepanel_newChain">新建</span>
@@ -30,7 +30,7 @@
               <i class="bi bi-grid" aria-hidden="true"></i>
               <span data-i18n="sidepanel_manage">管理</span>
             </button>
-            <button id="dockSidePanelBtn" type="button" class="btn btn-sm btn-icon d-none" data-i18n-title="toolbar_sidePanel" data-i18n-aria="toolbar_sidePanel" title="Open side panel" aria-label="Open side panel">
+            <button id="dockSidePanelBtn" type="button" class="btn btn-sm btn-icon btn-header-ghost d-none" data-i18n-title="toolbar_sidePanel" data-i18n-aria="toolbar_sidePanel" title="Open side panel" aria-label="Open side panel">
               <i class="bi bi-layout-sidebar-reverse" aria-hidden="true"></i>
             </button>
           </div>

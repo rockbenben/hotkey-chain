@@ -396,9 +396,6 @@ chrome.runtime.onStartup.addListener(async () => {
   await withConfigWrite(syncScheduleAlarms);
   await syncFloatingDockScript();
   await reapplyKeepAwake();
-  if (reason === "install") {
-    await chrome.runtime.openOptionsPage().catch(() => {});
-  }
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -797,14 +794,11 @@ function actionTitleForBehavior(behavior) {
   return t("action_defaultTitle", "Hotkey Chain - Run or manage chains");
 }
 
-let currentActionTitle = "";
-
 async function syncActionPopup(config) {
   try {
     const behavior = normalizeActionClickBehavior((config || await getConfig()).actionClickBehavior);
-    currentActionTitle = actionTitleForBehavior(behavior);
     await chrome.action.setPopup({ popup: behavior === "popup" ? chrome.runtime.getManifest().action.default_popup : "" });
-    await chrome.action.setTitle({ title: currentActionTitle });
+    await chrome.action.setTitle({ title: actionTitleForBehavior(behavior) });
     await chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: behavior === "sidePanel" });
   } catch (e) {
     console.warn("Failed to sync toolbar action:", e);
@@ -943,6 +937,17 @@ function badgeChainStarted() {
   }
 }
 
+async function restoreActionTitle() {
+  let title = t("action_defaultTitle", "Hotkey Chain");
+  try {
+    if (typeof actionTitleForBehavior === "function" && typeof getConfig === "function") {
+      const behavior = normalizeActionClickBehavior((await getConfig()).actionClickBehavior);
+      title = actionTitleForBehavior(behavior);
+    }
+  } catch {}
+  await chrome.action.setTitle({ title }).catch(() => {});
+}
+
 function badgeChainFinished(hadErrors) {
   try {
     if (hadErrors) {
@@ -951,13 +956,13 @@ function badgeChainFinished(hadErrors) {
       badgeReset = setTimeout(() => {
         if (!visibleRun()) {
           chrome.action.setBadgeText({ text: "" }).catch(() => {});
-          chrome.action.setTitle({ title: (typeof currentActionTitle === "string" && currentActionTitle) || t("action_defaultTitle", "Hotkey Chain") }).catch(() => {});
+          void restoreActionTitle();
         }
       }, 3000);
     } else {
       chrome.action.setBadgeText({ text: "" }).catch(() => {});
       // 恢复默认悬停提示，否则上一次的动作名会一直留在图标上
-      chrome.action.setTitle({ title: (typeof currentActionTitle === "string" && currentActionTitle) || t("action_defaultTitle", "Hotkey Chain") }).catch(() => {});
+      void restoreActionTitle();
     }
   } catch (e) {
     // badge is cosmetic
@@ -4201,19 +4206,34 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       }
     })();
     return true;
-  } else if (request.action === "openNewChain") {
+  } else if (request.action === "openNewChain" || request.action === "openEditChain") {
     (async () => {
       try {
+        const isEdit = request.action === "openEditChain";
+        const chainKey = isEdit ? String(request.chainKey || "") : "";
+        if (isEdit && !chainKey) {
+          sendResponse({ success: false });
+          return;
+        }
         const baseUrl = chrome.runtime.getURL("options.html");
+        const targetUrl = isEdit ? `${baseUrl}?edit=${encodeURIComponent(chainKey)}` : `${baseUrl}?new=1`;
         const existing = await chrome.tabs.query({ url: `${baseUrl}*` });
         const tab = existing.find(item => item.id != null);
         if (tab) {
-          const updateProps = tab.discarded ? { active: true, url: `${baseUrl}?new=1` } : { active: true };
-          await chrome.tabs.update(tab.id, updateProps);
+          const needsLoad = tab.discarded || (tab.status != null && tab.status !== "complete");
+          await chrome.tabs.update(tab.id, needsLoad ? { active: true, url: targetUrl } : { active: true });
           if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
-          if (!tab.discarded) await chrome.runtime.sendMessage({ action: "startNewChain" }).catch(() => {});
+          if (!needsLoad) {
+            const payload = isEdit
+              ? { action: "openChainEditor", tabId: tab.id, chainKey }
+              : { action: "startNewChain", tabId: tab.id };
+            const reply = await chrome.runtime.sendMessage(payload).catch(() => null);
+            if (!reply?.handled) {
+              await chrome.tabs.update(tab.id, { active: true, url: targetUrl });
+            }
+          }
         } else {
-          await chrome.tabs.create({ url: `${baseUrl}?new=1` });
+          await chrome.tabs.create({ url: targetUrl });
         }
         sendResponse({ success: true });
       } catch (e) {

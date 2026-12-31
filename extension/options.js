@@ -303,7 +303,7 @@ const ACTION_NAMES = {
   [ACTION_TYPES.COLLAPSE_ALL_GROUPS]: () => t("actionName_collapse_all_groups", "折叠所有标签分组"),
   [ACTION_TYPES.EXPAND_ALL_GROUPS]: () => t("actionName_expand_all_groups", "展开所有标签分组"),
   [ACTION_TYPES.CLOSE_OTHER_WINDOWS]: () => t("actionName_close_other_windows", "关闭其他窗口"),
-  [ACTION_TYPES.OPEN_OPTIONS_PAGE]: () => t("actionName_open_options_page", "打开扩展设置页"),
+  [ACTION_TYPES.OPEN_OPTIONS_PAGE]: () => t("actionName_open_options_page", "打开 Hotkey Chain 主页"),
   [ACTION_TYPES.RELOAD_EXTENSION]: () => t("actionName_reload_extension", "重新加载扩展"),
   [ACTION_TYPES.OPEN_ACTION_POPUP]: () => t("actionName_open_action_popup", "打开扩展弹窗"),
   [ACTION_TYPES.CLEAR_COOKIES]: () => t("actionName_clear_cookies", "清除全部网站 Cookie（会退出登录）"),
@@ -941,6 +941,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       setSaveStatus("failed");
     }
   });
+  const optionsTab = await chrome.tabs.getCurrent();
+  optionsTabId = optionsTab?.id ?? null;
   await loadConfig();
   showQuickStart = !!(await chrome.storage.local.get("showQuickStart")).showQuickStart;
   configLoaded = true;
@@ -1005,15 +1007,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     const editParam = urlParams.get("edit");
     if (editParam && currentConfig.chains && currentConfig.chains[editParam]) {
+      history.replaceState(null, "", "options.html");
       setTimeout(() => {
         editChain(editParam);
       }, 150);
     }
   } catch (e) {}
 
-  const optionsTab = await chrome.tabs.getCurrent();
   chrome.tabs.onActivated.addListener(({ tabId }) => {
-    if (tabId === optionsTab?.id) void syncShortcutBindings();
+    if (tabId === optionsTabId) void syncShortcutBindings();
   });
 
   // Chrome warns ("Blocked aria-hidden on an element because its descendant
@@ -1029,6 +1031,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 // Setup event listeners
 let showQuickStart = false;
+let optionsTabId = null;
 
 function dismissQuickStart() {
   if (!showQuickStart) return;
@@ -1050,14 +1053,21 @@ function setupEventListeners() {
     document.getElementById("createExample").focus();
   }
   document.getElementById("openGuide").onclick = openGuide;
-  chrome.runtime.onMessage.addListener(request => {
+  chrome.runtime.onMessage.addListener((request, _sender, sendResponse) => {
     if (request.action === "showQuickStart" && !document.hidden && !editingChainId &&
         !document.querySelector("dialog[open], .modal.show")) openGuide();
-    if (request.action === "startNewChain") {
+    if (request.action === "startNewChain" || request.action === "openChainEditor") {
+      if (request.tabId != null && optionsTabId != null && request.tabId !== optionsTabId) return;
       document.querySelectorAll("dialog[open]").forEach(d => d.close());
       document.querySelectorAll(".modal.show").forEach(m => bootstrap.Modal.getInstance(m)?.hide());
       if (batchSelection) setBatchMode(false);
-      void addNewChain();
+      if (request.action === "openChainEditor") {
+        if (!request.chainKey || !currentConfig.chains?.[request.chainKey]) return;
+        editChain(request.chainKey);
+      } else {
+        void addNewChain();
+      }
+      sendResponse({ handled: true });
     }
   });
   document.getElementById("createExample").addEventListener("click", async event => {

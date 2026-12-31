@@ -6024,3 +6024,217 @@ test("主功能页入口去设置化，首次安装自动打开主页，地址�
     ["window", 3, { focused: true }],
   ]);
 });
+
+test("MV3 服务工作线程冷启动语言就绪、批量撤销会话持久化与标签页防循环", async () => {
+  // 1. i18n.js ensureLocaleLoaded 去重并在并发 loadLocaleMessages 时确保译表落盘后再返回
+  let storageReads = 0;
+  let fetchReads = 0;
+  const i18nCtx = vm.createContext({
+    chrome: {
+      i18n: { getMessage: () => "native" },
+      runtime: { getURL: p => `chrome-extension://test/${p}` },
+      storage: { local: { get: async () => { storageReads++; return { localeOverride: "zh_CN" }; } } },
+    },
+    fetch: async () => {
+      fetchReads++;
+      return { ok: true, json: async () => ({ extName: { message: "热键链" } }) };
+    },
+  });
+  vm.runInContext(read("extension/i18n.js"), i18nCtx);
+  await Promise.all([i18nCtx.ensureLocaleLoaded(), i18nCtx.ensureLocaleLoaded()]);
+  assert.equal(storageReads, 1);
+  assert.equal(fetchReads, 1);
+  assert.equal(i18nCtx.t("extName", "Hotkey Chain"), "热键链");
+  await i18nCtx.ensureLocaleLoaded();
+  assert.equal(storageReads, 1);
+
+  // 2. batchChains 撤销状态写入 chrome.storage.session，服务工作线程重启后仍可撤销
+  const sessionStore = {};
+  const localStore = {
+    hotkeyChainConfig: {
+      defaultChain: "a",
+      chainOrder: ["a", "b"],
+      chains: {
+        a: { name: "Alpha", actions: [{ type: "copy_url" }] },
+        b: { name: "Beta", actions: [{ type: "copy_title" }] },
+      },
+    },
+  };
+  const makeBatchSw = () => {
+    let onMessage;
+    const ctx = vm.createContext({
+      crypto,
+      structuredClone,
+      Date,
+      t: (_k, fallback) => fallback || "",
+      getConfig: async () => structuredClone(localStore.hotkeyChainConfig),
+      chrome: {
+        runtime: {
+          id: "test",
+          getURL: p => `chrome-extension://test/${p}`,
+          onMessage: { addListener: fn => { onMessage = fn; } },
+        },
+        storage: {
+          local: {
+            get: async () => structuredClone(localStore),
+            set: async patch => Object.assign(localStore, structuredClone(patch)),
+          },
+          session: {
+            get: async key => ({ [key]: structuredClone(sessionStore[key]) }),
+            set: async patch => Object.assign(sessionStore, structuredClone(patch)),
+          },
+        },
+      },
+    });
+    vm.runInContext(read("extension/shortcuts.js") + "\n" + read("extension/transfer-data.js") + "\n" + read("extension/batch-data.js"), ctx);
+    vm.runInContext(backgroundBetween("const batchUndos = new Map();", "const PAGE_MENU_SIZE"), ctx);
+    vm.runInContext(background.slice(background.indexOf("chrome.runtime.onMessage.addListener(")), ctx);
+    return payload => new Promise(resolve => onMessage(payload, { id: "test", url: "chrome-extension://test/options.html" }, resolve));
+  };
+
+  const sw1 = makeBatchSw();
+  const del = await sw1({ action: "batchChains", operation: "delete", keys: ["b"] });
+  assert.equal(del.success, true);
+  assert.ok(del.token);
+  assert.equal(Object.hasOwn(localStore.hotkeyChainConfig.chains, "b"), false);
+
+  // 模拟 SW 重启（新 VM 上下文，内存 batchUndos 为空，仅 sessionStorage 保留）
+  const sw2 = makeBatchSw();
+  const undone = await sw2({ action: "batchChains", operation: "undo", token: del.token });
+  assert.equal(undone.success, true);
+  assert.equal(Object.hasOwn(localStore.hotkeyChainConfig.chains, "b"), true);
+  assert.deepEqual(Array.from(localStore.hotkeyChainConfig.chainOrder), ["a", "b"]);
+
+  // 3. chainCreatedTabs 写入 chrome.storage.session，SW 重启后仍阻止自动运行死循环
+  const tabSession = {};
+  const makeAutoRunSw = (runs) => {
+    let created, completed;
+    const ctx = createChainTestContext({
+      activeTabCreationOps: 1,
+      getConfig: async () => ({ chains: { loop: { autoRunPatterns: "example.com" } } }),
+      isDockScriptActive: () => false,
+      chrome: {
+        storage: {
+          session: {
+            get: async key => ({ [key]: structuredClone(tabSession[key]) }),
+            set: async patch => Object.assign(tabSession, structuredClone(patch)),
+          },
+        },
+        tabs: {
+          onCreated: { addListener: fn => { created = fn; } },
+          onRemoved: { addListener() {} },
+        },
+        webNavigation: {
+          getFrame: async () => ({ tabId: 42, frameId: 0, documentId: "doc1", url: "https://example.com/" }),
+          onCompleted: { addListener: fn => { completed = fn; } },
+          onHistoryStateUpdated: { addListener() {} },
+        },
+      },
+    });
+    vm.runInContext(backgroundBetween("// --- Auto-run trigger", "// --- Omnibox trigger"), ctx);
+    ctx.executeChain = async key => runs.push(key);
+    return { created, completed, trackTabCreation: ctx.trackTabCreation };
+  };
+  const autoRuns = [];
+  const auto1 = makeAutoRunSw(autoRuns);
+  await auto1.trackTabCreation(async () => auto1.created({ id: 42 }));
+  await new Promise(resolve => setTimeout(resolve, 0));
+  const auto2 = makeAutoRunSw(autoRuns);
+  await auto2.completed({ tabId: 42, frameId: 0, documentId: "doc1", documentLifecycle: "active", url: "https://example.com/" });
+  assert.deepEqual(autoRuns, []);
+  await auto2.completed({ tabId: 42, frameId: 0, documentId: "doc1", documentLifecycle: "active", url: "https://example.com/" });
+  assert.deepEqual(autoRuns, ["loop"]);
+});
+
+test("MV3 命令转发目标标签、右键菜单错误重置签名、侧栏同步手势及内容脚本忽略 dockRefresh", async () => {
+  // 1. chrome.commands.onCommand 转发 tab 给 execute_chain_1..9
+  let onCommand;
+  const cmdRuns = [];
+  const cmdCtx = vm.createContext({
+    chrome: { commands: { onCommand: { addListener: fn => { onCommand = fn; } } } },
+    executeDefaultChain: async ctx => cmdRuns.push(["default", ctx.tabId]),
+    executeChainByNumber: async (n, ctx) => cmdRuns.push(["slot", n, ctx?.tabId]),
+  });
+  vm.runInContext(backgroundBetween("// Handle command events (hotkeys)", "async function executeChainByNumber("), cmdCtx);
+  await onCommand("execute_chain_3", { id: 88 });
+  assert.deepEqual(cmdRuns, [["slot", 3, 88]]);
+
+  // 2. chrome.contextMenus.create 回调消费 runtime.lastError 并在失败后重置签名以允许下次重建
+  let failOnce = true;
+  let createCalls = 0;
+  const menuCtx = menuContext(
+    { defaultChain: "a", chainOrder: ["a"], chains: { a: { name: "Alpha", pinToMenu: true, actions: [{ type: "copy_url" }] } } },
+    {
+      console: { warn() {} },
+    },
+  );
+  // 单独验证带 lastError 的 create 回调会清空 menuSignature
+  let lastError = null;
+  let buildRuns = 0;
+  const errCtx = vm.createContext({
+    console: { warn() {} },
+    ACTION_TYPES: {},
+    t: (_k, f) => f || "",
+    getConfig: async () => ({ defaultChain: "a", chainOrder: ["a"], chains: { a: { name: "Alpha", pinToMenu: true, actions: [{ type: "copy_url" }] } } }),
+    chrome: {
+      runtime: { get lastError() { return lastError; } },
+      contextMenus: {
+        removeAll: async () => { buildRuns++; },
+        create: (_item, cb) => {
+          createCalls++;
+          lastError = failOnce ? { message: "duplicate id" } : null;
+          failOnce = false;
+          cb?.();
+          lastError = null;
+        },
+      },
+    },
+  });
+  vm.runInContext(read("extension/shortcuts.js") + "\n" + read("extension/transfer-data.js") + "\n" + read("extension/batch-data.js"), errCtx);
+  vm.runInContext(backgroundBetween("let configWriteQueue =", "// Initialize extension"), errCtx);
+  vm.runInContext(backgroundBetween("const DEFAULT_ACTION_SPEC =", "function actionNeedsTab("), errCtx);
+  await errCtx.buildContextMenus();
+  await errCtx.buildContextMenus();
+  assert.equal(buildRuns, 2);
+  assert.ok(createCalls >= 2);
+  assert.ok(menuCtx);
+
+  // 3. openCurrentSidePanel 传入 windowId 时跳过 windows.getCurrent 保持用户手势同步
+  let getCurrentCalled = 0;
+  const openedPanels = [];
+  const bpCtx = vm.createContext({
+    chrome: {
+      windows: { getCurrent: async () => { getCurrentCalled++; return { id: 9 }; } },
+      sidePanel: { open: async opts => openedPanels.push(opts) },
+    },
+  });
+  vm.runInContext(read("extension/browser-pages.js"), bpCtx);
+  await bpCtx.openCurrentSidePanel(7);
+  assert.equal(getCurrentCalled, 0);
+  assert.deepEqual(JSON.parse(JSON.stringify(openedPanels)), [{ windowId: 7 }]);
+  await bpCtx.openCurrentSidePanel();
+  assert.equal(getCurrentCalled, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(openedPanels)), [{ windowId: 7 }, { windowId: 9 }]);
+
+  // 4. content.js 忽略 dockRefresh 与非本扩展来源消息，不输出误报警告也不响应
+  const warns = [];
+  const replies = [];
+  let contentListener;
+  const contentCtx = vm.createContext({
+    window: {},
+    console: { warn: (...a) => warns.push(a.join(" ")), error() {} },
+    loadLocaleMessages: async () => {},
+    chrome: {
+      runtime: {
+        id: "ext-id",
+        onMessage: { addListener: fn => { contentListener = fn; } },
+      },
+      storage: { onChanged: { addListener() {} } },
+    },
+  });
+  vm.runInContext(read("extension/content.js"), contentCtx);
+  contentListener({ action: "dockRefresh" }, { id: "ext-id" }, r => replies.push(r));
+  contentListener({ action: "scroll_to_top" }, { id: "other-ext" }, r => replies.push(r));
+  assert.deepEqual(warns, []);
+  assert.deepEqual(replies, []);
+});

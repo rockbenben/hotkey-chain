@@ -1,4 +1,4 @@
-var localeOverride, localeOverrideMap, localeLoad;
+var localeOverride, localeOverrideMap, localeLoad, localeInit;
 
 function t(key, fallback = "", args = null) {
   const replacements = args == null ? [] : (Array.isArray(args) ? args : [args]).map(String);
@@ -35,9 +35,26 @@ async function loadLocaleMessages(locale, read = readLocalePack) {
     localeLoad = null;
     return;
   }
-  const pending = localeLoad = read(locale).catch(() => null);
-  const messages = await pending;
-  if (localeLoad !== pending) return;
-  localeOverrideMap = messages;
-  if (!messages) localeLoad = null;
+  const pending = (async () => {
+    const messages = await read(locale).catch(() => null);
+    if (localeLoad !== pending) return;
+    localeOverrideMap = messages;
+    if (!messages) localeLoad = null;
+  })();
+  localeLoad = pending;
+  return pending;
+}
+
+function ensureLocaleLoaded() {
+  if (localeOverride !== undefined) return localeLoad || Promise.resolve();
+  if (!localeInit) {
+    localeInit = (async () => {
+      try {
+        await loadLocaleMessages();
+      } finally {
+        localeInit = null;
+      }
+    })();
+  }
+  return localeInit;
 }

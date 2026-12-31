@@ -515,7 +515,7 @@ function showEmptyState(emptyList) {
 }
 
 function openQuickStart() {
-  chrome.runtime.sendMessage({ action: "openQuickStart" });
+  chrome.runtime.sendMessage({ action: "openQuickStart" }).catch(() => {});
 }
 
 let toastTimer = null;
@@ -662,7 +662,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     dockBtn.classList.remove("d-none");
     dockBtn.addEventListener("click", async () => {
       try {
-        await openCurrentSidePanel();
+        await openCurrentSidePanel(panelWindowId);
         window.close();
       } catch (e) {
         showToast(e.message || t("toast_executeFailed", "Execution failed"), true);

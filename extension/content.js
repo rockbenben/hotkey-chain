@@ -46,7 +46,9 @@ if (!window.__hotkeyChainContentLoaded) {
 }
 
 function handleBackgroundMessage(request, sender, sendResponse) {
-  const action = request.action;
+  if (sender?.id && sender.id !== chrome.runtime.id) return;
+  const action = request?.action;
+  if (!action || action === "dockRefresh") return;
 
   const fail = (key, fallback) => {
     const error = t(key, fallback);
@@ -1173,11 +1175,26 @@ function computeWordStats(selector) {
 
 // Bionic reading toggle: bold the leading letters of Latin words in main content, restore on second run
 function toggleBionicReading(articleSelector) {
+  const token = (window.__hcBionicToken = (window.__hcBionicToken || 0) + 1);
   if (window.__hcBionic) {
-    for (const [span, original] of window.__hcBionic) {
-      span.replaceWith(span.textContent === original.data ? original : span.textContent);
-    }
+    const entries = window.__hcBionic;
     delete window.__hcBionic;
+    const BATCH = 80;
+    (async () => {
+      for (let i = 0; i < entries.length; i += BATCH) {
+        if (window.__hcBionicToken !== token) return;
+        await new Promise(resolve => requestAnimationFrame(() => {
+          for (let j = i; j < Math.min(i + BATCH, entries.length); j++) {
+            const [span, original] = entries[j];
+            if (span.isConnected) {
+              span.replaceWith(span.textContent === original.data ? original : span.textContent);
+            }
+          }
+          resolve();
+        }));
+        if (globalThis.scheduler?.yield) await scheduler.yield();
+      }
+    })();
     return false;
   }
   const root = articleRoot(articleSelector);
@@ -1195,27 +1212,40 @@ function toggleBionicReading(articleSelector) {
     nodes.push(cur);
   }
   if (!nodes.length) return false;
-  window.__hcBionic = [];
-  for (const node of nodes) {
-    const text = node.nodeValue || "";
-    wordRe.lastIndex = 0;
-    let last = 0;
-    let match;
-    const span = document.createElement("span");
-    window.__hcBionic.push([span, node]);
-    while ((match = wordRe.exec(text))) {
-      if (match.index > last) span.append(text.slice(last, match.index));
-      const word = match[0];
-      const split = Math.max(1, Math.ceil(word.length * 0.45));
-      const bold = document.createElement("b");
-      bold.style.fontWeight = "700";
-      bold.textContent = word.slice(0, split);
-      span.append(bold, word.slice(split));
-      last = match.index + word.length;
+  const applied = [];
+  window.__hcBionic = applied;
+  const BATCH = 80;
+  (async () => {
+    for (let i = 0; i < nodes.length; i += BATCH) {
+      if (window.__hcBionicToken !== token || window.__hcBionic !== applied) return;
+      await new Promise(resolve => requestAnimationFrame(() => {
+        for (let j = i; j < Math.min(i + BATCH, nodes.length); j++) {
+          const node = nodes[j];
+          if (!node.isConnected) continue;
+          const text = node.nodeValue || "";
+          wordRe.lastIndex = 0;
+          let last = 0;
+          let match;
+          const span = document.createElement("span");
+          while ((match = wordRe.exec(text))) {
+            if (match.index > last) span.append(text.slice(last, match.index));
+            const word = match[0];
+            const split = Math.max(1, Math.ceil(word.length * 0.45));
+            const bold = document.createElement("b");
+            bold.style.fontWeight = "700";
+            bold.textContent = word.slice(0, split);
+            span.append(bold, word.slice(split));
+            last = match.index + word.length;
+          }
+          if (last < text.length) span.append(text.slice(last));
+          applied.push([span, node]);
+          node.replaceWith(span);
+        }
+        resolve();
+      }));
+      if (globalThis.scheduler?.yield) await scheduler.yield();
     }
-    if (last < text.length) span.append(text.slice(last));
-    node.replaceWith(span);
-  }
+  })();
   return true;
 }
 

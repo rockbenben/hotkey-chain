@@ -64,7 +64,7 @@ function nextBrowserZoom(current, increase, defaultFactor) {
     : factors.findLast(factor => factor < current - tolerance);
 }
 
-async function openCurrentSidePanel() {
-  const { id } = await chrome.windows.getCurrent();
+async function openCurrentSidePanel(windowId) {
+  const id = windowId ?? (await chrome.windows.getCurrent()).id;
   await chrome.sidePanel.open({ windowId: id });
 }

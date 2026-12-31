@@ -13,7 +13,7 @@ importScripts("ai-availability.js");
 
 importScripts("i18n.js");
 
-void loadLocaleMessages();
+void ensureLocaleLoaded();
 
 // Action types that can be executed
 const ACTION_TYPES = {
@@ -250,6 +250,62 @@ function createDefaultConfig() {
 // template adds, countdown cleanup, restore defaults). Without this, two writes
 // can interleave their get/set and a full save can drop a chain added meanwhile.
 const batchUndos = new Map();
+const BATCH_UNDO_TTL_MS = 30000;
+const BATCH_UNDO_STORAGE_KEY = "hotkeyChainBatchUndos";
+
+async function saveBatchUndo(token, restore) {
+  const expiresAt = Date.now() + BATCH_UNDO_TTL_MS;
+  batchUndos.set(token, { restore, expiresAt });
+  if (chrome.storage?.session && restore?.snapshot) {
+    try {
+      const now = Date.now();
+      const stored = (await chrome.storage.session.get(BATCH_UNDO_STORAGE_KEY))[BATCH_UNDO_STORAGE_KEY];
+      const next = {};
+      if (stored && typeof stored === "object") {
+        for (const [id, entry] of Object.entries(stored)) {
+          if (entry && entry.expiresAt > now) next[id] = entry;
+        }
+      }
+      next[token] = { expiresAt, snapshot: restore.snapshot };
+      await chrome.storage.session.set({ [BATCH_UNDO_STORAGE_KEY]: next });
+    } catch {}
+  }
+  for (const [id, entry] of batchUndos) {
+    if (entry.expiresAt <= Date.now()) batchUndos.delete(id);
+  }
+}
+
+async function consumeBatchUndo(token, config) {
+  const now = Date.now();
+  const cached = batchUndos.get(token);
+  batchUndos.delete(token);
+  let snapshot = null;
+  if (chrome.storage?.session) {
+    try {
+      const stored = (await chrome.storage.session.get(BATCH_UNDO_STORAGE_KEY))[BATCH_UNDO_STORAGE_KEY];
+      if (stored && typeof stored === "object") {
+        const entry = stored[token];
+        if (entry && entry.expiresAt > now) snapshot = entry.snapshot;
+        const next = {};
+        let changed = false;
+        for (const [id, item] of Object.entries(stored)) {
+          if (id === token || !item || item.expiresAt <= now) changed = true;
+          else next[id] = item;
+        }
+        if (changed) await chrome.storage.session.set({ [BATCH_UNDO_STORAGE_KEY]: next });
+      }
+    } catch {}
+  }
+  if (cached && cached.expiresAt > now) {
+    cached.restore(config);
+    return;
+  }
+  if (snapshot && typeof restoreBatchUndoSnapshot === "function") {
+    restoreBatchUndoSnapshot(config, snapshot);
+    return;
+  }
+  throw new Error("Undo expired");
+}
 let configWriteQueue = Promise.resolve();
 async function withConfigWrite(task) {
   const previous = configWriteQueue;
@@ -291,6 +347,7 @@ async function buildContextMenus() {
 
 async function refreshMenusAfter(previous) {
   await previous.catch(() => {});
+  if (typeof ensureLocaleLoaded === "function") await ensureLocaleLoaded();
   const config = await getConfig();
   const order = getOrderedChainKeys(config);
   const pinned = order.filter(key => config.chains[key].pinToMenu);
@@ -361,8 +418,18 @@ async function refreshMenusAfter(previous) {
   const signature = JSON.stringify(items);
   if (signature === menuSignature) return;
   await chrome.contextMenus.removeAll();
-  for (const item of items) chrome.contextMenus.create(item);
-  menuSignature = signature;
+  let createFailed = false;
+  for (const item of items) {
+    chrome.contextMenus.create(item, () => {
+      const err = chrome.runtime?.lastError;
+      if (err) {
+        createFailed = true;
+        menuSignature = undefined;
+        console.warn("Context menu create failed:", item.id, err.message);
+      }
+    });
+  }
+  menuSignature = createFailed ? undefined : signature;
 }
 
 // Initialize extension
@@ -379,6 +446,9 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
     }
   }
   await loadLocaleMessages();
+  if (typeof visibleRun === "function" && !visibleRun()) {
+    await chrome.action?.setBadgeText?.({ text: "" }).catch(() => {});
+  }
   await syncActionPopup();
   await buildContextMenus();
   await withConfigWrite(syncScheduleAlarms);
@@ -391,6 +461,9 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
 
 chrome.runtime.onStartup.addListener(async () => {
   await loadLocaleMessages();
+  if (typeof visibleRun === "function" && !visibleRun()) {
+    await chrome.action?.setBadgeText?.({ text: "" }).catch(() => {});
+  }
   await syncActionPopup();
   await buildContextMenus();
   await withConfigWrite(syncScheduleAlarms);
@@ -404,7 +477,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
     try {
       const change = changes.hotkeyChainConfig;
       if (change) await withConfigWrite(() => syncScheduleAlarms(change));
-      if (changes.localeOverride) await loadLocaleMessages();
+      if (changes.localeOverride) await loadLocaleMessages(changes.localeOverride.newValue || "auto");
       if ((change && change.oldValue?.actionClickBehavior !== change.newValue?.actionClickBehavior) || changes.localeOverride) {
         await syncActionPopup(change?.newValue);
       }
@@ -472,6 +545,7 @@ async function syncFloatingDockScript(configOverride) {
 }
 
 async function buildDockPayload(url) {
+  if (typeof ensureLocaleLoaded === "function") await ensureLocaleLoaded();
   const config = await getConfig();
   const state = dockChainsForUrl(config, url, t);
   const { appearance } = await chrome.storage.local.get(["appearance"]).catch(() => ({}));
@@ -572,7 +646,10 @@ async function syncScheduleAlarms(change) {
       await chrome.storage.local.remove(name);
     }
   }
-  for (const name of existing.keys()) await chrome.alarms.clear(name);
+  for (const name of existing.keys()) {
+    await chrome.alarms.clear(name);
+    if (name.startsWith("countdown:")) await chrome.storage.local.remove(name);
+  }
 }
 
 async function runScheduledChain(key, config, notifyMissing = false) {
@@ -622,14 +699,42 @@ const AUTO_RUN_COOLDOWN_MS = 10000;
 // otherwise spawn tabs forever (each new tab has a fresh id, so the per-tab
 // cooldown above never catches it). A later user-initiated reload still runs.
 const chainCreatedTabs = new Set();
+const CHAIN_CREATED_TABS_KEY = "hotkeyChainCreatedTabs";
+let chainCreatedTabsReady = null;
+function loadChainCreatedTabs() {
+  if (!chrome.storage?.session) return Promise.resolve();
+  if (!chainCreatedTabsReady) {
+    chainCreatedTabsReady = (async () => {
+      try {
+        const saved = (await chrome.storage.session.get(CHAIN_CREATED_TABS_KEY))[CHAIN_CREATED_TABS_KEY];
+        if (Array.isArray(saved)) {
+          for (const id of saved) if (typeof id === "number") chainCreatedTabs.add(id);
+        }
+      } catch {}
+    })();
+  }
+  return chainCreatedTabsReady;
+}
+async function persistChainCreatedTabs() {
+  if (!chrome.storage?.session) return;
+  await loadChainCreatedTabs();
+  await chrome.storage.session.set({ [CHAIN_CREATED_TABS_KEY]: [...chainCreatedTabs] }).catch(() => {});
+}
 chrome.tabs.onCreated.addListener((tab) => {
-  if (activeTabCreationOps > 0 && tab.id != null) chainCreatedTabs.add(tab.id);
+  if (activeTabCreationOps > 0 && tab.id != null) {
+    chainCreatedTabs.add(tab.id);
+    void persistChainCreatedTabs();
+  }
 });
 
 async function autoRunPage({ tabId, frameId, documentId, documentLifecycle, url }, routeChange) {
   if (frameId !== 0 || documentLifecycle !== "active") return;
+  await loadChainCreatedTabs();
   if (chainCreatedTabs.has(tabId)) {
-    if (!routeChange) chainCreatedTabs.delete(tabId);
+    if (!routeChange) {
+      chainCreatedTabs.delete(tabId);
+      persistChainCreatedTabs();
+    }
     return;
   }
   try {
@@ -658,7 +763,7 @@ chrome.webNavigation.onCompleted.addListener(details => autoRunPage(details, fal
 chrome.webNavigation.onHistoryStateUpdated.addListener(details => autoRunPage(details, true), webPages);
 
 chrome.tabs.onRemoved.addListener((tabId) => {
-  chainCreatedTabs.delete(tabId);
+  if (chainCreatedTabs.delete(tabId)) persistChainCreatedTabs();
   for (const key of autoRunLastAt.keys()) {
     if (key.startsWith(`${tabId}:`)) autoRunLastAt.delete(key);
   }
@@ -686,6 +791,7 @@ function matchingChains(config, query) {
 if (chrome.omnibox) {
   chrome.omnibox.onInputChanged.addListener(async (text, suggest) => {
     try {
+      if (typeof ensureLocaleLoaded === "function") await ensureLocaleLoaded();
       const config = await getConfig();
       const query = text.trim().toLowerCase();
       const matches = matchingChains(config, query);
@@ -718,6 +824,7 @@ if (chrome.omnibox) {
       await chrome.runtime?.openOptionsPage?.().catch?.(() => {});
       return;
     }
+    if (typeof ensureLocaleLoaded === "function") await ensureLocaleLoaded();
     const [tab, config] = await Promise.all([getActiveTab(), getConfig()]);
     if (tab?.id == null) return;
     const target = { tabId: tab.id, config };
@@ -768,18 +875,19 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 
 // Handle command events (hotkeys)
 chrome.commands.onCommand.addListener(async (command, tab) => {
+  const target = tab?.id != null ? { tabId: tab.id } : {};
   if (command === "execute_default_chain") {
-    await executeDefaultChain(tab?.id != null ? { tabId: tab.id } : {});
+    await executeDefaultChain(target);
   } else if (command.startsWith("execute_chain_")) {
     // Execute specific chain
     const chainNumber = parseInt(command.split("_")[2], 10);
-    await executeChainByNumber(chainNumber);
+    await executeChainByNumber(chainNumber, target);
   }
 });
 
-async function executeChainByNumber(n) {
+async function executeChainByNumber(n, context) {
   const key = chainKeyByNumber(await getConfig(), n);
-  if (key) await executeChain(key);
+  if (key) await (context && Object.keys(context).length ? executeChain(key, context) : executeChain(key));
 }
 
 function chainKeyByNumber(config, n) {
@@ -796,6 +904,7 @@ function actionTitleForBehavior(behavior) {
 
 async function syncActionPopup(config) {
   try {
+    if (typeof ensureLocaleLoaded === "function") await ensureLocaleLoaded();
     const behavior = normalizeActionClickBehavior((config || await getConfig()).actionClickBehavior);
     await chrome.action.setPopup({ popup: behavior === "popup" ? chrome.runtime.getManifest().action.default_popup : "" });
     await chrome.action.setTitle({ title: actionTitleForBehavior(behavior) });
@@ -1233,6 +1342,7 @@ async function executeChain(chainKey, context = {}) {
   };
   try {
     checkAborted(signal);
+    if (typeof ensureLocaleLoaded === "function") await ensureLocaleLoaded();
     chain = context.chain;
     if (!chain && chainKey) {
       // All linked steps in a run use the same saved definitions.
@@ -2048,6 +2158,7 @@ async function queryPromptAI(prompt, systemPrompt = "", tabId = null, signal = n
 // 返回各上下文里 Chrome 报的**原始** availability 字符串；null 表示该上下文没有这个 API。
 // 故意不回译这些值：它们就是 Chrome 的原话，排查时比任何转述都有用。
 async function probeAiContexts(tabId) {
+  if (typeof ensureLocaleLoaded === "function") await ensureLocaleLoaded();
   const out = { sw: null, isolated: null, main: null, tabId: tabId || null };
 
   // 顺带把「AI 输出语言会解析成什么、由哪一级决定」报出来。
@@ -3821,7 +3932,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (sender?.id !== chrome.runtime.id) return;
   if (request.action === "openQuickStart") {
     (async () => {
-      await chrome.runtime.openOptionsPage();
+      await chrome.runtime.openOptionsPage().catch(() => {});
       await chrome.runtime.sendMessage({ action: "showQuickStart" }).catch(() => {});
     })();
   } else if (request.action === "getConfig") {
@@ -3839,7 +3950,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       const { chainKey, pinned } = request;
       try {
         const success = await withConfigWrite(async () => {
-          const { hotkeyChainConfig: config } = await chrome.storage.local.get("hotkeyChainConfig");
+          const config = await getConfig();
           if (typeof chainKey !== "string" || typeof pinned !== "boolean" || !Object.hasOwn(config.chains, chainKey)) return false;
           const chain = config.chains[chainKey];
           if (!!chain.pinToMenu === pinned) return true;
@@ -3917,11 +4028,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         const result = await withConfigWrite(async () => {
           const config = await getConfig();
           if (request.operation === "undo") {
-            const restore = batchUndos.get(request.token);
-            if (!restore) throw new Error("Undo expired");
-            restore(config);
+            await consumeBatchUndo(request.token, config);
             await chrome.storage.local.set({ hotkeyChainConfig: config });
-            batchUndos.delete(request.token);
             return {};
           }
           if (!Array.isArray(request.keys)) throw new Error("Selection changed");
@@ -3939,8 +4047,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
           if (!restore) return { unchanged: true };
           await chrome.storage.local.set({ hotkeyChainConfig: config });
           const token = crypto.randomUUID();
-          batchUndos.set(token, restore);
-          setTimeout(() => batchUndos.delete(token), 30000);
+          await saveBatchUndo(token, restore);
           return { token, defaultChain: config.defaultChain };
         });
         sendResponse({ success: true, ...result });
@@ -4028,6 +4135,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   } else if (request.action === "addTemplateToChains" || request.action === "addChain") {
     (async () => {
       try {
+        if (typeof ensureLocaleLoaded === "function") await ensureLocaleLoaded();
         const built = await withConfigWrite(async () => {
           const config = await getConfig();
           let id = Date.now();
@@ -4244,6 +4352,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   } else if (request.action === "addBookmarkButton") {
     (async () => {
       try {
+        if (typeof ensureLocaleLoaded === "function") await ensureLocaleLoaded();
         const chainKey = String(request.chainKey || "");
         const config = await getConfig();
         if (!chainKey || !Object.hasOwn(config.chains, chainKey)) {
@@ -4277,6 +4386,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (!sender.url?.startsWith(chrome.runtime.getURL("run.html"))) return;
     (async () => {
       try {
+        if (typeof ensureLocaleLoaded === "function") await ensureLocaleLoaded();
         const chainKey = String(request.chainKey || "");
         const config = await getConfig();
         if (!chainKey || !Object.hasOwn(config.chains, chainKey)) {

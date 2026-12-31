@@ -76,23 +76,15 @@ function moveSelectedChains(config, keys, { position, anchor, scope, groupName }
   }
   if (!previous.size && !groups.size) return null;
 
-  return function restore(latest) {
-    if (previous.size) {
-      const latestOrder = transferOrder(latest);
-      const changed = latestOrder.filter(key => previous.has(key));
-      const expected = [...previous.keys()];
-      if (changed.length !== expected.length || changed.some((key, i) => key !== expected[i])) {
-        throw new Error("Selection changed");
-      }
-      latest.chainOrder = latestOrder.map(key => previous.get(key) ?? key);
-    }
-    for (const [key, name] of groups) {
-      const chain = latest.chains[key];
-      if (!chain || (chain.groupName || "") !== group) continue;
-      if (name === undefined) delete chain.groupName;
-      else chain.groupName = name;
-    }
+  const snapshot = {
+    kind: "move",
+    previous: [...previous.entries()],
+    groups: [...groups.entries()],
+    group,
   };
+  const restore = latest => restoreBatchUndoSnapshot(latest, snapshot);
+  restore.snapshot = snapshot;
+  return restore;
 }
 
 function removeSelectedChains(config, keys) {
@@ -128,28 +120,69 @@ function removeSelectedChains(config, keys) {
   config.chainOrder = remaining;
   if (removed.has(previousDefault)) config.defaultChain = remaining[0];
 
-  return function restore(latest) {
+  const snapshot = {
+    kind: "delete",
+    order,
+    removed: [...removed.entries()],
+    links,
+    shortcuts,
+    previousDefault,
+    fallbackDefault: remaining[0],
+  };
+  const restore = latest => restoreBatchUndoSnapshot(latest, snapshot);
+  restore.snapshot = snapshot;
+  return restore;
+}
+
+function restoreBatchUndoSnapshot(latest, snapshot) {
+  if (!snapshot || typeof snapshot !== "object") throw new Error("Undo expired");
+  if (snapshot.kind === "move") {
+    const previous = new Map(snapshot.previous || []);
+    if (previous.size) {
+      const latestOrder = transferOrder(latest);
+      const changed = latestOrder.filter(key => previous.has(key));
+      const expected = [...previous.keys()];
+      if (changed.length !== expected.length || changed.some((key, i) => key !== expected[i])) {
+        throw new Error("Selection changed");
+      }
+      latest.chainOrder = latestOrder.map(key => previous.get(key) ?? key);
+    }
+    for (const [key, name] of snapshot.groups || []) {
+      const chain = latest.chains[key];
+      if (!chain || (chain.groupName || "") !== snapshot.group) continue;
+      if (name === undefined || name === null) delete chain.groupName;
+      else chain.groupName = name;
+    }
+    return;
+  }
+  if (snapshot.kind === "delete") {
+    const removed = new Map(snapshot.removed || []);
     const currentOrder = transferOrder(latest);
     const before = new Map();
     let pending = [];
-    for (const key of order) {
+    for (const key of snapshot.order || []) {
       if (Object.hasOwn(latest.chains, key)) {
         if (pending.length) before.set(key, pending);
         pending = [];
       } else if (removed.has(key)) {
-        latest.chains[key] = removed.get(key);
+        const saved = removed.get(key);
+        latest.chains[key] = typeof structuredClone === "function" ? structuredClone(saved) : JSON.parse(JSON.stringify(saved));
         pending.push(key);
       }
     }
     latest.chainOrder = currentOrder.flatMap(key => [...(before.get(key) || []), key]).concat(pending);
-    if (removed.has(previousDefault) && latest.defaultChain === remaining[0]) latest.defaultChain = previousDefault;
-    for (const [command, key] of shortcuts) {
+    if (removed.has(snapshot.previousDefault) && latest.defaultChain === snapshot.fallbackDefault) {
+      latest.defaultChain = snapshot.previousDefault;
+    }
+    for (const [command, key] of snapshot.shortcuts || []) {
       if (latest.shortcutTargets?.[command] === null) latest.shortcutTargets[command] = key;
     }
-    for (const { key, index, type, field, target } of links) {
+    for (const { key, index, type, field, target } of snapshot.links || []) {
       const chain = latest.chains[key];
       const owner = index === -1 ? chain : chain?.actions[index];
       if (owner && owner.type === type && !owner[field]) owner[field] = target;
     }
-  };
+    return;
+  }
+  throw new Error("Undo expired");
 }

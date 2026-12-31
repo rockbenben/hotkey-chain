@@ -25,14 +25,14 @@ Guards the failures that stay silent instead of loud: the two copies of the acti
 
 Two of them guard the **docs** against drifting away from the code — because nothing else does:
 
-- **the numbers in the docs match the code.** The action count and the locale key count are written in 7 kinds of file, 50+ places (including all 18 `extDescription` strings and the 18-language store description). Don't hand-edit them:
+- **the numbers in the docs match the code.** The public action count is generated from the action registry. Locale key parity is checked by the tests, not by a documented number:
 
   ```bash
   node scripts/sync-action-count.mjs           # rewrite every occurrence from the code
   node scripts/sync-action-count.mjs --check   # CI mode: exit 1 if stale
   ```
 
-- **the template table in `docs/API.md` matches `CHAIN_TEMPLATES`.** That table had drifted in 18 of 28 rows — a dozen still listed a `show_notification` step that had been removed, three were missing steps, two named the wrong action, one described a different chain entirely. When you change a template, the test tells you which row to fix.
+- **the template table in `docs/API.md` matches `CHAIN_TEMPLATES_METAS` in `extension/shortcuts.js`.** That table had drifted in 18 of 28 rows — a dozen still listed a `show_notification` step that had been removed, three were missing steps, two named the wrong action, one described a different chain entirely. When you change a template, the test tells you which row to fix.
 
 ### Build a package
 

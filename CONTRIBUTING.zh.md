@@ -25,14 +25,14 @@ npm test           # 或：node --test test.mjs
 
 其中两条专门守**文档与代码的漂移** —— 除此之外没有别的机制守它：
 
-- **文档里的数字要与代码一致。** 动作数和语言 key 数写在 7 类文件、50 多处（含 18 个 `extDescription` 与 18 语言的商店长描述）。**不要手改**：
+- **文档里的数字要与代码一致。** 对外展示的动作数量从动作清单自动生成；语言键的一致性由测试检查，不维护固定数量：
 
   ```bash
   node scripts/sync-action-count.mjs           # 从代码重写所有出现处
   node scripts/sync-action-count.mjs --check   # CI 模式：过期就退出码 1
   ```
 
-- **`docs/API.md` 的模板表要与 `CHAIN_TEMPLATES` 一致。** 这张表曾漂移 18/28 行 —— 12 行还列着已删除的 `show_notification`、3 行少了动作、2 行动作名写错、1 行描述的其实是另一条链。改动模板后，测试会告诉你该修哪一行。
+- **`docs/API.md` 的模板表要与 `extension/shortcuts.js` 中的 `CHAIN_TEMPLATES_METAS` 一致。** 这张表曾漂移 18/28 行 —— 12 行还列着已删除的 `show_notification`、3 行少了动作、2 行动作名写错、1 行描述的其实是另一条链。改动模板后，测试会告诉你该修哪一行。
 
 ### 打包构建
 

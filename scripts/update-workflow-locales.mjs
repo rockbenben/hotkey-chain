@@ -225,26 +225,6 @@ const TRANSLATIONS = {
     th: "โหนดปลายทางของเวิร์กโฟลว์: ถูกเรียกใช้โดยห่วงโซ่อื่น",
     pl: "Węzeł podrzędny przepływu: Wyzwalany przez inny łańcuch"
   },
-  workflow_step_current: {
-    zh_CN: "当前动作链",
-    zh_TW: "當前動作鏈",
-    en: "Current chain",
-    ja: "現在のチェーン",
-    ko: "현재 체인",
-    es: "Cadena actual",
-    fr: "Chaîne actuelle",
-    de: "Aktuelle Kette",
-    pt_BR: "Cadeia atual",
-    ru: "Текущая цепочка",
-    it: "Catena corrente",
-    ar: "السلسلة الحالية",
-    hi: "वर्तमान श्रृंखला",
-    id: "Rantai saat ini",
-    tr: "Mevcut zincir",
-    vi: "Chuỗi hiện tại",
-    th: "ห่วงโซ่ปัจจุบัน",
-    pl: "Bieżący łańcuch"
-  },
   workflow_step_next: {
     zh_CN: "后续环节：点击跳转编辑",
     zh_TW: "後續環節：點擊跳轉編輯",
@@ -344,26 +324,6 @@ const TRANSLATIONS = {
     vi: "Chuỗi đơn (không có liên kết sau)",
     th: "ห่วงโซ่เดี่ยว (ไม่มีการเชื่อมโยงถัดไป)",
     pl: "Pojedynczy łańcuch (brak powiązań dalej)"
-  },
-  workflow_step_end: {
-    zh_CN: "终点",
-    zh_TW: "終點",
-    en: "End",
-    ja: "終了",
-    ko: "끝",
-    es: "Fin",
-    fr: "Fin",
-    de: "Ende",
-    pt_BR: "Fim",
-    ru: "Конец",
-    it: "Fine",
-    ar: "نهاية",
-    hi: "समाप्त",
-    id: "Selesai",
-    tr: "Bitiş",
-    vi: "Kết thúc",
-    th: "สิ้นสุด",
-    pl: "Koniec"
   },
   hint_hasSelection: {
     zh_CN: "若当前页面有选中文本则继续，并将选中文本作为 {{output}} 传递给后续动作。",

@@ -6,10 +6,10 @@
 
 - **动作链**：把多个浏览器动作编排成一条「链」，按顺序执行，每步可设延迟（毫秒）。
 - **触发方式**：快捷键、工具栏图标、图标右键菜单、页面右键菜单、地址栏（omnibox）、定时、网址自动运行。
-- **配置存储**：整份配置存于 `chrome.storage.local`（10 MB，无单项 8 KB 限制；不跨设备同步，用导入/导出手动迁移）。
+- **配置存储**：动作链配置、偏好和运行记录保存在 `chrome.storage.local`（10 MB 配额；不提供扩展自己的跨设备同步）。旧版 sync 配置仅在本地配置缺失时迁移；用导入/导出手动迁移。
 - **兼容性门槛**：`read_later` 需 Chrome 120+（缺失时自动降级提示）；`save_page_mhtml` 需 Chrome 116+（`pageCapture` 返回 Promise）。
 
-> 所有 manifest 配置（权限、`commands` ≤4 个建议快捷键、`omnibox`）与 API 用法均经 Chrome 官方文档核对，符合 MV3 规范。
+> 动作及参数以当前源码为准：动作清单与执行逻辑在 [background.js](../extension/background.js)，参数编辑在 [options.js](../extension/options.js)，共享规则与模板在 [shortcuts.js](../extension/shortcuts.js)。实际浏览器能力还取决于版本和已授予的权限。
 
 ## 🎯 扩展控制功能
 
@@ -45,6 +45,8 @@
 | 定时 | 使用 `chrome.alarms` 按分钟重复执行，最小 1 分钟。填 0 关闭。启动时保留现有周期任务，缺失时按配置重新安排。 |
 | 倒计时（一次性） | 以秒设置，填 0 关闭。Chrome 到点后先清零再执行，编辑名称或其他步骤不会重新计时。截止时间仅保存在本机，启动时若 Chrome 闹钟丢失则按原截止时间恢复。浏览器休眠时可能延迟。 |
 | 网址与 SPA 自动运行 | 使用 `chrome.webNavigation` 监听 HTTP(S) 主页面加载完成及单页应用历史记录变化。匹配逗号或换行分隔的规则，同一标签页的同一链共用 10 秒冷却。动作链新建的标签页首次加载跳过，避免循环。 |
+| 网页悬浮快捷栏 | 将链固定到悬浮栏（`pinToDock`），启用后在 HTTP(S) 页显示快捷图标，可限于匹配网址规则（`dockMatchOnly`），支持位置、尺寸、收起及隐藏站点。 |
+| 书签栏入口 | 可为单条链创建书签，指向扩展的 `run.html?chain=<key>`；由扩展启动页运行，不是普通网页脚本。 |
 
 ## 新建、复制与删除
 
@@ -53,6 +55,29 @@
 - 删除前会请你确认。删除后可在提示里撤销，恢复动作链和未被重新分配的关联。至少保留一条动作链。
 
 ## 编辑动作步骤
+
+### 配置与导入结构
+
+完整备份包含 `chains`（按 ID 索引的对象）、`chainOrder`（有序 ID 列表）、`defaultChain`、`actionClickBehavior`，以及设置过的快捷键槽位映射 `shortcutTargets` 等。链对象包含 `name`、`actions`，可选 `icon`、`pinToMenu`、`pinToDock`、`dockMatchOnly`、`scheduleMinutes`、`countdownSeconds`、`autoRunPatterns`、`nextChainKey`、`fallbackChainKey`、`passOutput` 等。示例（可作为完整备份导入）：
+
+```json
+{
+  "defaultChain": "chain_1",
+  "chainOrder": ["chain_1"],
+  "chains": {
+    "chain_1": {
+      "name": "Copy title",
+      "actions": [{ "type": "copy_title", "delay": 0 }]
+    }
+  }
+}
+```
+
+每步通用字段为 `type`、`delay`（执行前等待，0–30000 ms，默认 0）、可选 `continueOnError` 和 `outputVar`；专属参数与这些字段同级。常量名（如 `COPY_TITLE`）不是保存的动作 ID（`copy_title`）。
+
+分享单链可为 `{ "type": "hotkey-chain", "version": 1, "chain": {...} }`；含关联链时采用版本 2，包含 `chains`、`chainOrder`、`defaultChain`。导入默认添加副本、重映射关联 ID，未导入的引用清空；只有完整备份支持替换。自动触发仅在选择启用时导入。Chrome 实际组合键与运行记录不包含在配置备份中。
+
+### 动作编辑行为
 
 - 动作选择器和帮助页共用搜索与分类。可组合输入动作名称、标识、用途、示例或预设值。比如输入 `375 x 812` 可找到调整窗口尺寸的动作。
 - 选择分类后，结果数按该分类统计。只有一个结果或只有一个完全匹配的名称或标识时，回车可直接选取。其他情况可用方向键选中后再按回车。
@@ -73,12 +98,12 @@
 `打开网址`、`显示系统通知`、`按格式复制文字` 等动作支持以下占位符（URL 中自动进行安全编码）：
 
 - `{url}` - 当前页面完整网址
-- `{host}` - 当前页面域名（如 `github.com`，适合 `site:{host}` 站内搜索与 WHOIS 查询）
+- `{host}` - 当前页面 URL 的 host（如 `github.com`，非默认端口会保留），适合站内搜索等
 - `{title}` - 当前页面标题
 - `{selection}` - 当前网页划选文本
-- `{clipboard}` - 剪贴板文本
-- `{date}` / `{time}` - 当前日期与时间
-- `{output}` / `{{output}}` / `{prev.output}` - 上一个步骤或前置链产生的产物（例如：选中文本、提取的全部链接/图片清单、AI 总结分析结果等）。双大括号 `{{output}}` 保持换行原样输出，单大括号 `{output}` 在 URL 中自动转义。
+- `{clipboard}` - 从目标页读取剪贴板文本并去除首尾空白；不可读时为空
+- `{date}` / `{time}` - 当前 UTC 日期（YYYY-MM-DD）与本地时间（HH:mm:ss）
+- `{output}` / `{{output}}` / `{prev.output}` / `{last_output}` - 最近一次返回的产物。文本字段不转义；拼接到网址时单大括号变量经 URL 编码（`{url}` 例外），双大括号保留原值。网址模板仅含一个单大括号变量时不编码，以便直接打开完整网址。
 - 自定义变量支持英文字母、数字、下划线、点和冒号。例如，设置 `outputVar: "images"` 后可用 `{images}` 或 `{var:images}` 引用图片列表。与内置变量同名时，`{title}` 仍取网页标题，`{var:title}` 取另存的值。未定义的占位符保留原文。
 
 示例：
@@ -96,8 +121,7 @@
 `show_notification` 是**系统级（OS）弹窗**，比页内提示重得多。所以：
 
 - **模板末尾不再挂完成通知**。动作链已有统一的进度和结果反馈。添加书签、加入阅读清单和清理浏览数据直接使用 Chrome API，不再逐项弹出成功提示。
-- 唯一的例外是 `selectionSearch` 的伴侣链：没选中文字时链会直接停止，
-  那条引导提示是用户唯一能知道「为什么什么都没发生」的途径。
+- 有明确通知用途的模板例外：`askAiSelection` 的伴侣链在无选区时提示先划词；`pomodoroTimer` 到点发出休息提醒。
 - 要判断某个动作是否自带提示，看它是否调用 `showSystemNotification(`（后台）或
   `showNotification(`（内容脚本，经 `send_to_content` 委托）。注意有些动作
   只在**错误路径**才提示（如 `media_play` 找不到媒体时），那不算重复。
@@ -121,11 +145,11 @@
 
 ## 🔀 流程控制与流水线 (Workflow Pipeline)
 
-- `if_url_matches` - 网址匹配 `pattern`（支持 `*` 通配/子串，逗号分隔多规则）则继续，否则停止或跳转至 `elseChainKey` 备用链
+- `if_url_matches` - 网址匹配 `pattern`（支持 `*` 通配/子串，逗号或换行分隔多规则）则继续，否则停止或跳转至 `elseChainKey` 备用链
 - `if_has_selection` - 页面有选中文字则继续，并将选中文本作为 `{{output}}` 传递给下游；否则停止或跳转至 `elseChainKey` 备用链
-- `if_output_matches` - 匹配上一步 `{{output}}`。规则留空检查非空，否则支持关键词、通配符或 `/regex/`。可用 `negate` 取反，条件不成立则停止或跳转至 `elseChainKey`。无效正则记为错误，不参与取反
+- `if_output_matches` - 匹配上一步 `{{output}}`。规则留空检查非空，否则支持关键词、通配符或 `/regex/flags`。可用 `negate` 取反，条件不成立则停止或跳转至 `elseChainKey`。无效正则记为错误，不参与取反
 - `prompt_input` - 在扩展窗口输入文本，提示语和默认值均支持模板变量。提交空文本会清空 `{{output}}`。取消时停止或跳转 `elseChainKey`，超过 5 分钟未答复则停止，不执行取消分支
-- `confirm` - 前台网页使用浏览器原生确认框。确认后继续，取消时停止本链或执行 `elseChainKey`。`text` 支持模板变量。私密确认、后台运行和非活动标签页使用扩展窗口。打开失败记为错误，超时中断不执行取消分支。
+- `confirm` - 前台网页使用浏览器原生确认框。确认后继续，取消时停止本链或执行 `elseChainKey`。`text` 支持模板变量。设置 `privateConfirm: true` 时，以及后台运行和非活动标签页，使用扩展窗口。打开失败记为错误，超时中断不执行取消分支。
 - `run_chain` - 按 `chainKey` 调用子链。默认向子链传入上一步结果和命名变量的副本，`passOutput: false` 则从空值开始。子链不会覆盖父链变量。子链正常结束后父链继续，子链提前停止时父链也停止。目标缺失、循环引用或超过 20 层会报告错误。
 - `wait` - 使用步骤的执行前延迟（`delay`，0–30000 毫秒），只等待一次，可随时停止
 - `wait_for_navigation` - 使用 Chrome 标签页事件等待当前页面加载完成。已完成且无待导航地址时立即继续，达到 `timeoutMs`（默认 10000 毫秒，范围 500–60000）也会继续。等待时目标标签页关闭则停止本链。
@@ -157,9 +181,9 @@
 - `go_forward` - 前进
 - `print_page` - 打印页面
 - `open_url` - 在来源窗口打开网址（`openIn` 可选 `new`/`current`，默认新标签页）。支持 HTTP(S)、file 和省略协议的域名。`url` 单独填 `{output}` 可直接打开上一步返回的完整网址，填 `https://example.org/?q={output}` 则会编码搜索词。无效网址会停止动作链。
-- `click_element` - 按 CSS 选择器滚动并点击元素。选择器未命中时可按文字查找可见且可点击的控件，点选按钮内的图标或文字会定位到按钮
-- `fill_input` - 向输入框、多行文本框或可编辑区域填写文本，也可按选项值填写原生单选下拉框。支持模板变量，触发 `input` 和 `change` 后回读结果。只读、禁用或拒绝写入的字段会报告失败
-- `inject_css` - 向当前网页注入或再次运行移除自定义 CSS 样式（在每个页面按动作步骤切换；编辑器内置极简阅读、移除遮罩、隐藏固定顶栏、灰度模式、放大正文 5 组常用预设）
+- `click_element` - 按 CSS 选择器（`selector`）滚动并点击元素。选择器未命中时可用 `textMatch` 按文字查找可见且可点击的控件，点选按钮内的图标或文字会定位到按钮
+- `fill_input` - 用 `selector` 定位输入框、多行文本框或可编辑区域，填写 `text`，也可按选项值填写原生单选下拉框。文本支持模板变量，触发 `input` 和 `change` 后回读结果。只读、禁用或拒绝写入的字段会报告失败
+- `inject_css` - 向当前网页注入 `css` 或再次运行移除自定义 CSS 样式（在每个页面按动作步骤切换；编辑器内置极简阅读、移除遮罩、隐藏固定顶栏、灰度模式、放大正文 5 组常用预设）
 - `unlock_copy` - 通过 Chrome 用户样式和隔离环境中的事件处理，恢复网页正文的选择、复制与右键菜单。保留网页原有事件处理器，跳过输入框和可编辑区，不拦截剪切和拖拽。刷新页面恢复默认
 - `pick_color` - 启动浏览器原生取色滴管（`EyeDropper`）点选屏幕任意像素颜色，复制十六进制色值并输出 `{output}`（支持 `noCopy`）
 - `highlight_text` - 使用浏览器原生 CSS 高亮，按逗号或换行分隔关键词，分色标记前 2000 处匹配，不改写网页正文（`text` 支持模板变量；相同内容或留空再次运行可清除高亮，输出匹配数量）
@@ -200,13 +224,13 @@
 - `move_tab_first` / `move_tab_last` - 标签移到最左/最右
 - `prev_tab` - 切换到上一个标签（循环）
 - `next_tab` - 切换到下一个标签（循环）
-- `reopen_closed_tab` - 重新打开最近关闭的标签（需要 `sessions` 权限）
+- `reopen_closed_tab` - 恢复最近关闭的标签页或窗口（需要 `sessions` 权限）；后续步骤跟随 Chrome 返回的标签页
 - `discard_current_tab` - 休眠当前标签页释放内存（`tabs.discard`；手动执行时若为活动标签，先切换到同窗已有的可用标签，不自动创建临时页；后台执行不会切换活动标签）
 - `discard_other_tabs` - 休眠其他未固定标签释放内存（`tabs.discard`，激活时自动重载）
 - `goto_audible_tab` - 跳转到正在发声的标签页
 - `bookmark_all_tabs` - 把窗口内所有 http(s) 标签收藏到带时间戳的新书签夹
-- `open_top_sites` - 打开常用常访工作台站点列表（`chrome.topSites.get`，批量打开前 N 个常用网站至后台标签）
-- `open_multiple_urls` - 从 `{clipboard}` 或指定文本提取去重后的 HTTP(S) 链接并批量在后台标签打开（`maxTabs` 上限 1–50，默认 20）
+- `open_top_sites` - 通过 `chrome.topSites.get` 读取常访站点，`count` 为 1–20（默认 5），依次在后台标签打开去重后的网址，并逐行返回网址。无记录时报告错误。
+- `open_multiple_urls` - 从 `text`（默认 `{clipboard}`）提取去重后的 HTTP(S) 链接并批量在后台标签打开（`maxTabs` 上限 1–50，默认 20）
 
 ### 窗口管理
 
@@ -215,8 +239,8 @@
 - `close_other_windows` - 关闭除当前窗口外的其他窗口
 - `minimize_window` / `maximize_window` - 最小化/最大化当前窗口
 - `toggle_fullscreen` - 切换当前 Chrome 窗口的全屏状态
-- `tile_window` - 将当前窗口贴靠到屏幕左半屏、右半屏、上半屏或下半屏（`position`: `left`/`right`/`top`/`bottom`）
-- `resize_window` - 按指定像素宽高调整当前窗口尺寸（`width`: 320–3840、`height`: 240–2160；编辑器内置手机/平板/笔记本/桌面 4 组常用视口预设）
+- `tile_window` - 将当前窗口贴靠到屏幕左半屏、右半屏、上半屏或下半屏（`position`: `left`/`right`/`top`/`bottom`，默认 `right`）
+- `resize_window` - 按指定像素宽高调整当前浏览器窗口外部尺寸（非网页视口；`width`: 320–3840、默认 1280；`height`: 240–2160、默认 800；编辑器内置手机/平板/笔记本/桌面 4 组常用视口预设）
 - `merge_all_windows` - 将无痕状态相同的其他普通窗口合并到当前窗口，保留固定标签和已有标签组
 - `open_incognito_window` - 打开空白无痕窗口，勾选 `openCurrentUrl` 可带入当前 HTTP(S) 网页。若 Chrome 未返回无痕标签页，单独开窗仍可使用，但后续步骤会停止。要继续执行，请在扩展详情页允许无痕访问。
 - `open_side_panel` - 在触发窗口打开 Chrome 侧边栏，需要用户手势，建议放在快捷键触发的第一步。工具栏选择侧边栏模式后由 Chrome 直接切换开关
@@ -238,7 +262,7 @@
 - `speak_text` - 朗读自定义文本（`text` 字段支持 `{output}`、`{title}` 等模板变量，支持配置 `lang` 朗读语言、`rate` 语速 0.5x~2.0x）
 - `stop_speaking` - 停止朗读
 
-两种朗读动作都使用 Chrome 语音接口。语言设为自动时，优先使用扩展界面语言，其次使用浏览器语言。Chrome 接受请求后，动作链就会继续执行。新朗读会打断正在进行的朗读。
+两种朗读动作都使用 Chrome 语音接口，实际朗读最多 10000 个 UTF-16 代码单元。语言设为自动时，优先使用扩展界面语言，其次使用浏览器语言。Chrome 接受请求后，动作链就会继续执行。新朗读会打断正在进行的朗读。
 
 ### 缩放控制
 
@@ -256,7 +280,7 @@
 - `copy_selected_text` - 复制选中文字
 - `copy_text_fragment` - 将当前选中文字编码为原生 `#:~:text=` 高亮定位链接并复制（支持 `stripTracking` 与 `noCopy`）
 - `count_words` - 优先统计选区，其次读取文章或主内容区。浏览器在本地分词，中日韩文字按字计数，非空白字符按字素计数，每分钟按 250 词估算阅读时长。沿用页内提示并输出 `{output}`
-- `copy_all_tabs` - 将当前窗口所有标签页按 Markdown 列表、纯网址或「标题 - 网址」格式复制并输出（支持 `deduplicate` 去重与 `noCopy`）
+- `copy_all_tabs` - 将当前窗口有网址且非扩展页面的标签页按 `format`（`markdown` 默认、`urls` 纯网址、`titles` 标题 - 网址）复制并输出（支持 `deduplicate` 去重与 `noCopy`）
 - `extract_all_links` - 按网址去重并逐行输出网页链接，优先保留非空标签文字，支持图片链接和图像地图（支持 `noCopy`）
 - `extract_file_links` 扫描当前主文档的 HTML，包括相对路径、懒加载图片、响应式图片及内联样式中的文件地址。返回路径带扩展名的 HTTP(S) 地址，保留查询参数、移除片段并去重，每行一个。提取步骤本身不发送网络请求。
 - `batch_download` 按 `defaultValue` 指定的扩展名（如 `pdf, tar.gz`）筛选上一步逐行输出的 HTTP(S) 链接，去重后直接调用 `chrome.downloads.download`。编辑器内置 5 组常用类型预设（PDF、文档、图片、压缩包、音视频），点击即可快速填入扩展名；扩展名留空时不下载。输出为 Chrome 已接受的地址。“停止提交”会停止当前动作链，未发出的请求不再提交。已发出的请求仍由 Chrome 处理，最后一项若尚未确认，请在 Chrome 下载记录中核对。暂停、恢复和取消下载也在该页操作。
@@ -269,7 +293,7 @@
 - `extract_page_svgs` - 在浏览器原生对话框中预览最多 60 个去重的顶层内联 SVG，返回预览数量。可逐个复制代码或下载 `.svg`，按 Esc 或再次运行关闭
 - `search_selection` - 用浏览器**默认搜索引擎**在新标签页搜索选中文字，`preferOutput` 可优先使用上一步输出。搜索词最多取 500 个字符，无内容时停止。前台动作链后续步骤使用结果页，后台运行保留原标签页作为目标。
 - `bookmark_page` - 添加书签（自动跳过已收藏的页面，避免重复）
-- `read_later` - 加入 Chrome 阅读清单（需 Chrome 120+，自动检测降级提示）
+- `read_later` - 将 HTTP(S) 网页加入 Chrome 阅读清单；先按 URL 查询，已存在则跳过（需 Chrome 120+，API 不可用时报告错误）
 - `ai_summarize` - 使用端侧 AI（Chrome Prompt API / Gemini Nano）智能总结（支持配置 `summaryLang` 语言、`format` 形式: concise/bullets/detailed/one_sentence、`noCopy`）
 - `ai_explain` - 使用端侧 AI 对划选内容深度解析（支持配置 `explainLang` 语言、`style` 风格: concise/simple/technical/analogy、`noCopy`）
 - `ai_translate` - 使用端侧 AI 将划选文本翻译为目标语言（支持配置 `targetLang` 语言、`style` 风格: natural/formal/literal、`noCopy`）
@@ -324,8 +348,7 @@
 
 ### 快捷键与动作链的对应规则
 
-`执行动作链 N` 优先匹配字面键名 `chain_N`（默认配置）；如果该链已被删除，
-则回退到选项页中排序的第 N 条动作链，保证快捷键不会失效。
+`执行动作链 N` 首先读取 `shortcutTargets.execute_chain_N` 的显式分配：ID 对应目标链，`null` 表示解除分配。只有未设置（「自动」）时才优先匹配 `chain_N`，再回退到列表第 N 条链。若没有可用目标则不运行。默认命令使用 `defaultChain`（缺失时取第一条）。Chrome 实际键绑定另行管理。
 
 ### 自定义快捷键
 
@@ -333,18 +356,7 @@
 
 ## 🎨 右键菜单
 
-右键点击扩展图标显示（动作链条目按选项页中的名称与顺序动态生成，最多 10 条）：
-
-```
-执行默认动作链
-─────────────────
-阅读模式
-标签工具
-快速收藏
-…
-─────────────────
-打开设置
-```
+工具栏图标右键菜单固定显示默认链，其余仅显示 `pinToMenu` 的链，按列表顺序排列。超过 Chrome 顶级菜单上限（通常 6 项）时，使用「更多」子菜单，不截断链。页面菜单按选区、媒体、链接和普通页面分组；同组超过 10 项时也收进「更多」。
 
 ## 🧰 动作链模板库
 
@@ -401,10 +413,10 @@
 | **开发测试表单一键填充** | 网页与开发 | `if_url_matches` → `fill_input` → `fill_input` | 仅在本地开发环境填入带日期时间的测试邮箱与姓名 |
 | **一键测速网页性能（PageSpeed）** | 网页与开发 | `open_url` | 在新标签打开当前网址的 Google PageSpeed Insights 性能报告 |
 | **CSS 盒模型轮廓调试** | 网页与开发 | `inject_css` | 为页面元素绘制浅蓝/红色布局轮廓线排查错位与溢出，再次运行关闭 |
-| **切换手机响应式视口（375×812）** | 网页与开发 | `resize_window` | 一键将窗口调整为 375×812 手机视口，编辑器内置 4 组常用预设 |
+| **切换手机响应式视口（375×812）** | 网页与开发 | `resize_window` | 将浏览器外部窗口调整为 375×812；不模拟手机 UA 或实际网页视口。编辑器内置 4 组尺寸预设 |
 | **一键查域名 WHOIS 信息** | 网页与开发 | `open_url` | 在新标签打开当前域名 `{host}` 的 WHOIS 注册与 DNS 信息 |
 | **当前站点脚本防护** | 隐私与清理 | `toggle_site_javascript` → `reload_page` | 一键关闭当前站点的 JavaScript 并刷新页面，再次运行恢复 |
-| **无痕隐身交接与痕迹抹除** | 隐私与清理 | `open_incognito_window`（`openCurrentUrl`） → `delete_url_from_history` → `close_tab` | 把当前网页交给无痕窗口续接 ➔ 关闭原标签并抹除历史足迹 |
+| **无痕隐身交接与痕迹抹除** | 隐私与清理 | `open_incognito_window`（`openCurrentUrl`） → `delete_url_from_history` → `close_tab` | 成功打开无痕页后，仅对原普通窗口、原网址删历史并关标签；原页变化或无痕目标未确认则停止，不清除网站或网络侧记录 |
 | **离席隐私清理（先确认）** | 隐私与清理 | `confirm` → `clear_downloads_history` → `clear_browsing_cache` → `close_other_tabs` | 二次确认后清除下载记录与浏览器缓存并关闭其他标签页 |
 | **VirusTotal 网址安全查毒** | 隐私与清理 | `copy_url`（`stripTracking`、`noCopy`） → `open_url` | 净化追踪参数后在 VirusTotal 检查当前网址的钓鱼与恶意报告 |
 | **AI 知识卡片速记** | AI 智能 | `ai_summarize`（`noCopy`） → `copy_text`（多行格式化模板） | 端侧 AI 提炼要点 ➔ Markdown 引用卡片写入剪贴板；摘要不重复抢剪贴板 |
@@ -430,11 +442,11 @@
 - `bookmarks` - 书签管理
 - `management` - 扩展管理
 - `clipboardWrite` - 剪贴板写入
-- `offscreen` - 在扩展文档内写入标签清单，清单不经过网页
+- `offscreen` - 在扩展文档内写入动作输出到剪贴板，不把内容交给网页
 - `sessions` - 恢复最近关闭的标签页
 - `tabs` - 读取标签网址（去重/排序/分组/自动触发需要）
 - `tabGroups` - 标签分组
-- `downloads` - 保存截图/MHTML、打开下载文件夹
+- `downloads` - 保存截图/MHTML、提交批量下载、打开下载文件夹
 - `notifications` - 系统通知
 - `tts` - 文字朗读
 - `alarms` - 定时与倒计时运行动作链
@@ -445,7 +457,10 @@
 - `search` - 用默认搜索引擎搜索
 - `pageCapture` - 保存页面为 MHTML
 - `sidePanel` - 侧边栏伴侣面板（Chrome 114+）
+- `webNavigation` - HTTP(S) 主页面加载完成及 SPA 路由变化触发网址自动运行
+- `contentSettings` - 当前站点 JavaScript、图片、弹窗的权限切换
+- `topSites` - 获取常访站点供 `open_top_sites` 使用
 - `clipboardRead` - `{clipboard}` 模板变量
-- `<all_urls>`（host） - 截图与读取选中文字（按需加载内容脚本）
+- `<all_urls>`（host） - 访问用户配置的页面、截图和选区；按需加载页面动作脚本，启用且固定链时另行注册悬浮栏脚本。浏览器受限页面仍不能注入。
 
 另有 manifest 配置项 `omnibox.keyword: "hc"`（非权限）。

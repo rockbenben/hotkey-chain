@@ -417,13 +417,13 @@
     "message": "Work through documents from left to right and close the ones already reviewed."
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "Keep one tab for each exact URL in this window."
+    "message": "Close duplicate URLs in the current window, leaving active, pinned and chain-target tabs untouched; skip pending navigations."
   },
   "helpExample_close_duplicate_tabs": {
     "message": "Clear extra copies of the same article after a research session."
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "Sort unpinned tabs in this window by host and URL."
+    "message": "Sort unpinned, ungrouped tabs by domain and URL without moving existing groups."
   },
   "helpExample_sort_tabs_by_url": {
     "message": "Put related documentation pages next to each other for comparison."
@@ -537,10 +537,10 @@
     "message": "Recover a reference page you closed by mistake."
   },
   "helpPurpose_discard_current_tab": {
-    "message": "Ask the browser to unload this page while keeping its tab."
+    "message": "Free memory by discarding the current tab. If it is active, a manual run first switches to another existing tab."
   },
   "helpExample_discard_current_tab": {
-    "message": "Save edits before unloading a large document. The browser may skip an active tab."
+    "message": "Save edits first. If no suitable other tab exists, or the run is in the background, the active tab cannot be discarded."
   },
   "helpPurpose_discard_other_tabs": {
     "message": "Free memory by unloading eligible unpinned background tabs in this window."
@@ -621,16 +621,16 @@
     "message": "Compare two sections of a document side by side."
   },
   "helpPurpose_zoom_in": {
-    "message": "Increase page zoom by 10 percentage points, up to 300%."
+    "message": "Increase page zoom to the next Chrome zoom preset, including your configured default."
   },
   "helpExample_zoom_in": {
-    "message": "Run twice from 100% to read small text at 120%."
+    "message": "Run once to enlarge small text; repeat to step through zoom levels."
   },
   "helpPurpose_zoom_out": {
-    "message": "Reduce page zoom by 10 percentage points, down to 25%."
+    "message": "Decrease page zoom to the previous Chrome zoom preset, including your configured default."
   },
   "helpExample_zoom_out": {
-    "message": "Go from 100% to 90% to fit more columns on screen."
+    "message": "Run once to fit more columns on screen; repeat if needed."
   },
   "helpPurpose_zoom_reset": {
     "message": "Restore Chrome’s default page zoom."
@@ -3171,7 +3171,7 @@
     "message": "Inspect an API endpoint directly in Chrome, then chain copy text with {output} to copy the pretty-printed JSON."
   },
   "helpPurpose_resize_window": {
-    "message": "Resize the current browser window to a specific width and height in pixels for responsive layout testing."
+    "message": "Resize the outer browser window to the specified pixel dimensions; this is not device or viewport emulation."
   },
   "helpExample_resize_window": {
     "message": "Switch to 375 by 812 to preview a mobile layout, or 1440 by 900 for desktop."
@@ -3426,7 +3426,7 @@
     "message": "Check whether a site runs React, Vue, Next.js, Tailwind CSS, WordPress, or Shopify even on localhost."
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "Collect inline SVG graphics on the page into a local preview grid where you can copy markup or download SVG files."
+    "message": "Preview up to 60 distinct top-level inline SVGs locally, with options to copy markup or download them."
   },
   "helpExample_extract_page_svgs": {
     "message": "Inspect and export vector logos or UI icons from a design system page without digging through DOM markup."

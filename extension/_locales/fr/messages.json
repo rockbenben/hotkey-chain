@@ -417,13 +417,13 @@
     "message": "Parcourez les documents de gauche à droite et fermez ceux déjà lus."
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "Garde un onglet par URL identique dans cette fenêtre."
+    "message": "Ferme les URL en double de la fenêtre, sauf les onglets actifs, épinglés et cibles de la chaîne ; ignore les navigations en cours."
   },
   "helpExample_close_duplicate_tabs": {
     "message": "Supprimez les copies du même article après vos recherches."
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "Trie les onglets non épinglés de cette fenêtre par hôte puis URL."
+    "message": "Trie les onglets non épinglés et non groupés par domaine et URL, sans déplacer les groupes existants."
   },
   "helpExample_sort_tabs_by_url": {
     "message": "Rapprochez les pages de documentation pour les comparer."
@@ -537,10 +537,10 @@
     "message": "Récupérez une référence fermée par erreur."
   },
   "helpPurpose_discard_current_tab": {
-    "message": "Demande au navigateur de décharger la page sans fermer l’onglet."
+    "message": "Met l’onglet courant en veille pour libérer de la mémoire. S’il est actif, une exécution manuelle bascule d’abord vers un autre onglet existant."
   },
   "helpExample_discard_current_tab": {
-    "message": "Enregistrez vos modifications avant de décharger un gros document. Le navigateur peut ignorer l’onglet actif."
+    "message": "Enregistrez les modifications. Sans autre onglet approprié ou en arrière-plan, l’onglet actif ne peut pas être mis en veille."
   },
   "helpPurpose_discard_other_tabs": {
     "message": "Libère la mémoire des onglets éligibles non épinglés en arrière-plan dans cette fenêtre."
@@ -621,16 +621,16 @@
     "message": "Comparez deux passages du même document côte à côte."
   },
   "helpPurpose_zoom_in": {
-    "message": "Augmente le zoom de 10 points, jusqu’à 300%."
+    "message": "Agrandit la page au palier de zoom suivant de Chrome, y compris le zoom par défaut configuré."
   },
   "helpExample_zoom_in": {
-    "message": "À partir de 100%, répétez deux fois pour lire à 120%."
+    "message": "Exécutez pour agrandir les petits caractères et répétez si nécessaire."
   },
   "helpPurpose_zoom_out": {
-    "message": "Réduit le zoom de 10 points, jusqu’à 25%."
+    "message": "Réduit la page au palier de zoom précédent de Chrome, y compris le zoom par défaut configuré."
   },
   "helpExample_zoom_out": {
-    "message": "Passez de 100% à 90% pour afficher davantage de colonnes."
+    "message": "Exécutez pour afficher plus de colonnes à l’écran et répétez si nécessaire."
   },
   "helpPurpose_zoom_reset": {
     "message": "Rétablit le niveau de zoom par défaut de Chrome."
@@ -3171,7 +3171,7 @@
     "message": "Inspectez un point de terminaison API dans Chrome, puis copiez {output} pour récupérer le JSON indenté."
   },
   "helpPurpose_resize_window": {
-    "message": "Redimensionne la fenêtre active aux dimensions en pixels choisies pour tester le responsive."
+    "message": "Redimensionne l’extérieur de la fenêtre du navigateur aux pixels demandés, sans émuler un appareil ni la zone d’affichage."
   },
   "helpExample_resize_window": {
     "message": "Passez en 375 par 812 pour l'aperçu mobile, ou en 1440 par 900 pour le bureau."
@@ -3426,7 +3426,7 @@
     "message": "Vérifiez si un site utilise React, Vue, Next.js, Tailwind CSS, WordPress ou Shopify, même sur localhost."
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "Rassemble les SVG intégrés de la page dans une grille locale pour copier leur code ou les télécharger."
+    "message": "Prévisualise localement jusqu’à 60 SVG intégrés distincts de premier niveau, avec copie du code ou téléchargement."
   },
   "helpExample_extract_page_svgs": {
     "message": "Inspectez et exportez des logos vectoriels ou icônes sans fouiller dans le code DOM."

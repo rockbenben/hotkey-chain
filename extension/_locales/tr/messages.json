@@ -417,13 +417,13 @@
     "message": "Belgeleri soldan sağa inceleyip okuduklarınızı kapatın."
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "Bu pencerede aynı URL’ye sahip sekmelerden birini tutar."
+    "message": "Geçerli pencerede yinelenen URL’leri kapatır; etkin, sabitlenmiş ve zincir hedefi sekmelerini korur, gezinmekte olanları atlar."
   },
   "helpExample_close_duplicate_tabs": {
     "message": "Araştırma sonrası aynı yazının fazla kopyalarını kapatın."
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "Bu penceredeki sabitlenmemiş sekmeleri sunucu adına ve URL’ye göre sıralar."
+    "message": "Sabitlenmemiş ve gruplanmamış sekmeleri alan adı ve URL’ye göre sıralar; mevcut grupları korur."
   },
   "helpExample_sort_tabs_by_url": {
     "message": "İlgili belge sayfalarını karşılaştırmak için yan yana getirin."
@@ -537,10 +537,10 @@
     "message": "Yanlışlıkla kapattığınız kaynak sayfasını kurtarın."
   },
   "helpPurpose_discard_current_tab": {
-    "message": "Tarayıcıdan sekmeyi koruyarak sayfayı bellekten çıkarmasını ister."
+    "message": "Bellek boşaltmak için geçerli sekmeyi askıya alır. Etkinse elle çalıştırıldığında önce var olan başka bir sekmeye geçer."
   },
   "helpExample_discard_current_tab": {
-    "message": "Büyük belgedeki değişiklikleri önce kaydedin. Tarayıcı etkin sekmeyi atlayabilir."
+    "message": "Önce değişiklikleri kaydedin. Uygun başka sekme yoksa veya arka planda çalışıyorsa etkin sekme askıya alınamaz."
   },
   "helpPurpose_discard_other_tabs": {
     "message": "Bu penceredeki uygun, sabitlenmemiş arka plan sekmelerini askıya alarak bellek boşaltır."
@@ -621,16 +621,16 @@
     "message": "Aynı belgenin iki bölümünü yan yana karşılaştırın."
   },
   "helpPurpose_zoom_in": {
-    "message": "Yakınlaştırmayı 10 yüzde puanı artırır, üst sınır %300’dür."
+    "message": "Sayfa yakınlaştırmasını ayarlanan varsayılan dahil Chrome’un sonraki yerel düzeyine yükseltir."
   },
   "helpExample_zoom_in": {
-    "message": "Küçük yazılar için iki kez çalıştırarak %100’den %120’ye çıkın."
+    "message": "Küçük metni büyütmek için çalıştırın, gerekirse tekrarlayın."
   },
   "helpPurpose_zoom_out": {
-    "message": "Yakınlaştırmayı 10 yüzde puanı azaltır, alt sınır %25’tir."
+    "message": "Sayfa yakınlaştırmasını ayarlanan varsayılan dahil Chrome’un önceki yerel düzeyine düşürür."
   },
   "helpExample_zoom_out": {
-    "message": "Daha fazla sütun görmek için %100’den %90’a inin."
+    "message": "Daha fazla sütun görmek için çalıştırın, gerekirse tekrarlayın."
   },
   "helpPurpose_zoom_reset": {
     "message": "Chrome’un varsayılan sayfa yakınlaştırma düzeyini geri yükler."
@@ -3171,7 +3171,7 @@
     "message": "Chrome'da bir API uç noktasını inceleyin ve biçimlendirilmiş JSON'u kopyalamak için {output} değerini aktarın."
   },
   "helpPurpose_resize_window": {
-    "message": "Duyarlı tasarım testi için geçerli tarayıcı penceresini belirtilen piksel genişlik ve yüksekliğine ayarlar."
+    "message": "Tarayıcı penceresinin dış boyutlarını belirtilen piksele ayarlar; cihaz veya görünüm alanı emülasyonu değildir."
   },
   "helpExample_resize_window": {
     "message": "Mobil görünüm için 375×812, masaüstü için 1440×900 boyutuna geçin."
@@ -3426,7 +3426,7 @@
     "message": "Bir sitenin localhost üzerinde bile React, Vue, Next.js, Tailwind CSS, WordPress veya Shopify kullanıp kullanmadığını görün."
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "Sayfadaki satır içi SVG grafiklerini kod kopyalama veya SVG indirme için yerel bir önizleme ızgarasında toplar."
+    "message": "En fazla 60 benzersiz üst düzey satır içi SVG’yi yerel olarak önizletir; kod kopyalanabilir veya indirilebilir."
   },
   "helpExample_extract_page_svgs": {
     "message": "DOM kodunu kurcalamadan tasarım sayfasındaki vektör logoları ve simgeleri dışa aktarın."

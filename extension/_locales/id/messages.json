@@ -417,13 +417,13 @@
     "message": "Tinjau dokumen dari kiri ke kanan dan tutup yang sudah selesai."
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "Sisakan satu tab untuk setiap URL yang sama persis di jendela ini."
+    "message": "Menutup URL duplikat di jendela saat ini, mempertahankan tab aktif, tersemat, dan target rantai; melewati navigasi yang berlangsung."
   },
   "helpExample_close_duplicate_tabs": {
     "message": "Bersihkan salinan artikel yang sama setelah riset."
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "Urutkan tab tak disematkan di jendela ini menurut host dan URL."
+    "message": "Mengurutkan tab yang tidak tersemat dan tidak dikelompokkan berdasarkan domain dan URL, tanpa mengubah grup yang ada."
   },
   "helpExample_sort_tabs_by_url": {
     "message": "Jajarkan halaman dokumentasi terkait untuk dibandingkan."
@@ -537,10 +537,10 @@
     "message": "Buka lagi referensi yang tertutup tanpa sengaja."
   },
   "helpPurpose_discard_current_tab": {
-    "message": "Minta browser mengeluarkan halaman dari memori tanpa menutup tab."
+    "message": "Membuang tab saat ini dari memori. Jika aktif, eksekusi manual berpindah dulu ke tab lain yang sudah ada."
   },
   "helpExample_discard_current_tab": {
-    "message": "Simpan perubahan dokumen besar dahulu. Browser bisa melewati tab aktif."
+    "message": "Simpan perubahan terlebih dahulu. Tanpa tab lain yang sesuai atau saat berjalan di latar belakang, tab aktif tidak bisa dibuang."
   },
   "helpPurpose_discard_other_tabs": {
     "message": "Kosongkan memori tab latar yang memenuhi syarat dan tidak disematkan di jendela ini."
@@ -621,16 +621,16 @@
     "message": "Bandingkan dua bagian dokumen secara berdampingan."
   },
   "helpPurpose_zoom_in": {
-    "message": "Naikkan skala halaman 10 poin persentase hingga 300%."
+    "message": "Memperbesar zoom halaman ke tingkat bawaan Chrome berikutnya, termasuk tingkat default yang Anda atur."
   },
   "helpExample_zoom_in": {
-    "message": "Jalankan dua kali dari 100% untuk membaca teks kecil pada 120%."
+    "message": "Jalankan untuk memperbesar teks kecil, lalu ulangi bila perlu."
   },
   "helpPurpose_zoom_out": {
-    "message": "Turunkan skala halaman 10 poin persentase hingga 25%."
+    "message": "Memperkecil zoom halaman ke tingkat bawaan Chrome sebelumnya, termasuk tingkat default yang Anda atur."
   },
   "helpExample_zoom_out": {
-    "message": "Ubah dari 100% ke 90% agar lebih banyak kolom terlihat."
+    "message": "Jalankan untuk menampilkan lebih banyak kolom dan ulangi bila perlu."
   },
   "helpPurpose_zoom_reset": {
     "message": "Pulihkan zoom halaman default Chrome."
@@ -3171,7 +3171,7 @@
     "message": "Periksa endpoint API langsung di Chrome lalu teruskan {output} untuk menyalin JSON yang sudah rapi."
   },
   "helpPurpose_resize_window": {
-    "message": "Mengubah ukuran jendela browser ke lebar dan tinggi piksel tertentu untuk pengujian tata letak responsif."
+    "message": "Mengubah ukuran luar jendela browser sesuai piksel yang ditentukan; bukan emulasi perangkat atau viewport."
   },
   "helpExample_resize_window": {
     "message": "Beralih ke 375×812 untuk pratinjau seluler, atau 1440×900 untuk desktop."
@@ -3426,7 +3426,7 @@
     "message": "Periksa apakah situs memakai React, Vue, Next.js, Tailwind CSS, WordPress, atau Shopify bahkan di localhost."
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "Mengumpulkan grafik SVG sebaris di halaman ke kisi pratinjau lokal untuk menyalin kode atau mengunduh file SVG."
+    "message": "Menampilkan pratinjau lokal hingga 60 SVG sebaris unik tingkat teratas, dengan pilihan menyalin kode atau mengunduhnya."
   },
   "helpExample_extract_page_svgs": {
     "message": "Periksa dan ekspor logo vektor atau ikon UI tanpa membongkar kode DOM."

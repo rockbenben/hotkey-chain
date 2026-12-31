@@ -417,13 +417,13 @@
     "message": "Esamina i documenti da sinistra a destra e chiudi quelli già letti."
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "Mantiene una scheda per ogni URL identico nella finestra."
+    "message": "Chiude gli URL duplicati nella finestra corrente, preservando schede attive, fissate e destinazione della catena; ignora navigazioni in corso."
   },
   "helpExample_close_duplicate_tabs": {
     "message": "Elimina le copie dello stesso articolo dopo una ricerca."
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "Ordina le schede non fissate della finestra per host e URL."
+    "message": "Ordina per dominio e URL le schede non fissate e non raggruppate, preservando i gruppi esistenti."
   },
   "helpExample_sort_tabs_by_url": {
     "message": "Affianca pagine di documentazione correlate per confrontarle."
@@ -537,10 +537,10 @@
     "message": "Recupera una fonte chiusa per errore."
   },
   "helpPurpose_discard_current_tab": {
-    "message": "Chiede al browser di scaricare la pagina dalla memoria mantenendo la scheda."
+    "message": "Scarica la scheda corrente dalla memoria. Se è attiva, l’esecuzione manuale passa prima a un’altra scheda esistente."
   },
   "helpExample_discard_current_tab": {
-    "message": "Salva le modifiche prima di liberare memoria. Il browser potrebbe ignorare la scheda attiva."
+    "message": "Salva le modifiche prima. Senza un’altra scheda adatta o in esecuzione in background, la scheda attiva non può essere scaricata."
   },
   "helpPurpose_discard_other_tabs": {
     "message": "Libera memoria dalle schede in background idonee e non fissate della finestra."
@@ -621,16 +621,16 @@
     "message": "Affianca due sezioni dello stesso documento per confrontarle."
   },
   "helpPurpose_zoom_in": {
-    "message": "Aumenta lo zoom di 10 punti percentuali fino al 300%."
+    "message": "Aumenta lo zoom al livello nativo successivo di Chrome, incluso quello predefinito configurato."
   },
   "helpExample_zoom_in": {
-    "message": "Dal 100%, esegui due volte per leggere al 120%."
+    "message": "Esegui per ingrandire il testo piccolo e ripeti se necessario."
   },
   "helpPurpose_zoom_out": {
-    "message": "Riduce lo zoom di 10 punti percentuali fino al 25%."
+    "message": "Riduce lo zoom al livello nativo precedente di Chrome, incluso quello predefinito configurato."
   },
   "helpExample_zoom_out": {
-    "message": "Passa dal 100% al 90% per vedere più colonne."
+    "message": "Esegui per mostrare più colonne e ripeti se necessario."
   },
   "helpPurpose_zoom_reset": {
     "message": "Ripristina lo zoom predefinito di Chrome."
@@ -3171,7 +3171,7 @@
     "message": "Ispeziona un endpoint API in Chrome e copia {output} per ottenere il JSON formattato."
   },
   "helpPurpose_resize_window": {
-    "message": "Ridimensiona la finestra corrente alla larghezza e altezza in pixel indicate per test responsivi."
+    "message": "Ridimensiona l’esterno della finestra del browser ai pixel indicati; non emula dispositivi o viewport."
   },
   "helpExample_resize_window": {
     "message": "Passa a 375 per 812 per l'anteprima mobile, o 1440 per 900 per desktop."
@@ -3426,7 +3426,7 @@
     "message": "Scopri se un sito usa React, Vue, Next.js, Tailwind CSS, WordPress o Shopify anche su localhost."
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "Raccoglie gli SVG inline della pagina in una griglia locale per copiare il codice o scaricare i file SVG."
+    "message": "Mostra in anteprima locale fino a 60 SVG inline distinti di primo livello, con copia del codice e download."
   },
   "helpExample_extract_page_svgs": {
     "message": "Ispeziona ed esporta loghi vettoriali o icone UI senza cercare nel codice DOM."

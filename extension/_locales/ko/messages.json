@@ -417,13 +417,13 @@
     "message": "왼쪽부터 문서를 읽으며 검토를 마친 탭을 닫으세요."
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "이 창에서 URL이 완전히 같은 탭은 하나만 남깁니다."
+    "message": "현재 창의 중복 URL 탭을 닫되 활성 탭, 고정 탭, 체인 대상 탭은 유지하고 이동 중인 탭은 건너뜁니다."
   },
   "helpExample_close_duplicate_tabs": {
     "message": "조사 후 중복해서 연 글을 정리하세요."
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "이 창의 미고정 탭을 호스트와 URL 순으로 정렬합니다."
+    "message": "고정되지 않고 그룹에 속하지 않은 탭을 도메인과 URL 순으로 정렬하며 기존 그룹은 유지합니다."
   },
   "helpExample_sort_tabs_by_url": {
     "message": "관련 문서를 나란히 놓고 비교하세요."
@@ -537,10 +537,10 @@
     "message": "실수로 닫은 자료를 다시 여세요."
   },
   "helpPurpose_discard_current_tab": {
-    "message": "탭은 남기고 페이지 메모리를 해제하도록 요청합니다."
+    "message": "현재 탭을 휴면 상태로 만들어 메모리를 확보합니다. 활성 탭이라면 수동 실행 시 기존의 다른 탭으로 먼저 전환합니다."
   },
   "helpExample_discard_current_tab": {
-    "message": "큰 문서의 변경 내용을 먼저 저장하세요. 활성 탭은 해제되지 않을 수 있습니다."
+    "message": "먼저 수정 내용을 저장하세요. 적절한 다른 탭이 없거나 백그라운드에서 실행하면 활성 탭을 휴면시킬 수 없습니다."
   },
   "helpPurpose_discard_other_tabs": {
     "message": "현재 창에서 해제 가능한 미고정 백그라운드 탭의 메모리를 비웁니다."
@@ -621,16 +621,16 @@
     "message": "같은 문서의 두 부분을 나란히 놓고 비교하세요."
   },
   "helpPurpose_zoom_in": {
-    "message": "확대율을 10%포인트씩 최대 300%까지 올립니다."
+    "message": "설정된 기본 배율을 포함한 Chrome의 다음 확대 단계로 전환합니다."
   },
   "helpExample_zoom_in": {
-    "message": "100%에서 두 번 실행해 작은 글씨를 120%로 읽으세요."
+    "message": "작은 글자를 읽을 때 실행하고 필요하면 반복하여 단계적으로 확대하세요."
   },
   "helpPurpose_zoom_out": {
-    "message": "확대율을 10%포인트씩 최소 25%까지 낮춥니다."
+    "message": "설정된 기본 배율을 포함한 Chrome의 이전 축소 단계로 전환합니다."
   },
   "helpExample_zoom_out": {
-    "message": "100%에서 90%로 줄여 더 많은 열을 보세요."
+    "message": "화면에 더 많은 열을 표시하려면 실행하고 필요하면 반복하세요."
   },
   "helpPurpose_zoom_reset": {
     "message": "Chrome의 기본 페이지 확대/축소 비율로 되돌립니다."
@@ -3171,7 +3171,7 @@
     "message": "API 엔드포인트를 브라우저에서 바로 보기 좋게 정리하고 {output}을 복사 동작으로 전달할 수 있습니다."
   },
   "helpPurpose_resize_window": {
-    "message": "반응형 레이아웃 테스트를 위해 현재 브라우저 창을 지정한 픽셀 너비와 높이로 조절합니다."
+    "message": "브라우저 창의 외부 크기를 지정 픽셀로 조절합니다. 기기나 뷰포트 에뮬레이션은 아닙니다."
   },
   "helpExample_resize_window": {
     "message": "375×812로 모바일 화면을 확인하거나 1440×900으로 데스크톱 크기로 전환하세요."
@@ -3426,7 +3426,7 @@
     "message": "localhost에서도 사이트가 React, Vue, Next.js, Tailwind CSS, WordPress, Shopify 중 무엇을 쓰는지 확인하세요."
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "페이지의 인라인 SVG 그래픽을 로컬 미리보기 그리드로 모아 코드 복사나 SVG 파일 다운로드를 제공합니다."
+    "message": "중복 없는 최상위 인라인 SVG를 최대 60개 로컬에서 미리 보고 코드를 복사하거나 다운로드합니다."
   },
   "helpExample_extract_page_svgs": {
     "message": "DOM 소스를 뒤지지 않고 디자인 시스템 페이지에서 벡터 로고와 UI 아이콘을 바로 추출하세요."

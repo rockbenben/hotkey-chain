@@ -18,12 +18,12 @@ docs/  scripts/  test.mjs  descriptions.json   ← never shipped
 ### Tests
 
 ```bash
-npm test           # or: node --test test.mjs
+npm test           # node --test test.mjs scripts/test-transfer.mjs
 ```
 
 Guards the failures that stay silent instead of loud: the two copies of the action list agree, every action has a display name, a category and a background handler, every i18n key used in the code exists in all 18 locales (a missing key shows the hard-coded fallback instead of the user's language), and `manifest.json` agrees with `package.json` on the version.
 
-Two of them guard the **docs** against drifting away from the code — because nothing else does:
+Tests also guard the **docs** against drifting from the code: action coverage, permissions, templates, and store copy.
 
 - **the numbers in the docs match the code.** The public action count is generated from the action registry. Locale key parity is checked by the tests, not by a documented number:
 
@@ -76,7 +76,7 @@ Every promo image has a source next to it, because the one that didn't went two 
 
 The screenshots are captured from the running extension with factory chains (`resetToDefaults`), a light theme, and the browser language set per set (`--lang=en-US` / `--lang=zh-CN`) — the factory chain names are localized by the service worker, which follows the browser, not by the page's language override. Encode them as palette PNGs (256 colours, no dither) like the promo tiles: the truecolour capture is about three times the bytes for no visible difference.
 
-Rendered with [html-shot](https://github.com/anthropics/skills) (Playwright + Chromium). `--base .` is what lets the pages resolve the bundled font at `/extension/assets/fonts/`:
+Rendered with [html-shot](https://github.com/rockbenben/aishort-skills/tree/main/skills/html-shot) (Playwright + Chromium). `--base .` is what lets the pages resolve the bundled font at `/extension/assets/fonts/`:
 
 ```bash
 node <html-shot>/render.mjs assets/promo/social.html assets/social-card.png --base . --palette

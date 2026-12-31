@@ -18,12 +18,12 @@ docs/  scripts/  test.mjs  descriptions.json   ← 都不进包
 ### 测试
 
 ```bash
-npm test           # 或：node --test test.mjs
+npm test           # node --test test.mjs scripts/test-transfer.mjs
 ```
 
 守的是那些「不会报错、只会静默失效」的问题：两份动作清单是否一致、每个动作是否都有显示名 / 分类 / 后台处理分支、代码里用到的每个 i18n key 是否 18 种语言都有（缺 key 时用户看到的是源码里的硬编码回退文案，而不是自己的语言）、`manifest.json` 与 `package.json` 的版本是否一致。
 
-其中两条专门守**文档与代码的漂移** —— 除此之外没有别的机制守它：
+测试也守住**文档与代码的漂移**：动作清单、权限说明、模板及商店文案。
 
 - **文档里的数字要与代码一致。** 对外展示的动作数量从动作清单自动生成；语言键的一致性由测试检查，不维护固定数量：
 
@@ -46,7 +46,7 @@ npm run package    # 或：node scripts/package.mjs
 
 ### 发布
 
-推一个 `v*` tag 会触发 [`.github/workflows/release.yml`](.github/workflows/release.yml)：跑测试、校验 tag 与 `extension/manifest.json` 版本一致（不一致直接失败）、打包、验证压缩包，然后建一个带 zip 附件的 GitHub Release。推 main 只跑测试 —— 只在发布时才跑的闸门没有意义，红的时候 tag 已经推出去了。
+推一个 `v*` tag 会触发 [`.github/workflows/release.yml`](.github/workflows/release.yml)：跑测试、校验 tag 与 `extension/manifest.json` 版本一致（不一致直接失败）、打包、验证压缩包，然后建一个带 zip 附件的 GitHub Release。当前 CI 推 main 执行 `node --test test.mjs`；本地 `npm test` 还覆盖独立传输测试。推 main 不打包 —— 只在发布时才跑的闸门没有意义，红的时候 tag 已经推出去了。
 
 ### 选项页设计
 
@@ -76,7 +76,7 @@ npm run package    # 或：node scripts/package.mjs
 
 截图从运行中的扩展实拍：用 `resetToDefaults` 回到出厂链、固定浅色主题，语言靠启动参数分套（`--lang=en-US` / `--lang=zh-CN`）—— 出厂链名由后台按**浏览器**语言生成，页面里那个语言下拉框管不到它。编码与宣传图一致，出成调色板 PNG（256 色、不抖动）：真彩版本体积约为三倍，肉眼看不出差别。
 
-用 [html-shot](https://github.com/anthropics/skills)（Playwright + Chromium）渲染。`--base .` 是这些页面能找到 `/extension/assets/fonts/` 下那个字体的原因：
+用 [html-shot](https://github.com/rockbenben/aishort-skills/tree/main/skills/html-shot)（Playwright + Chromium）渲染。`--base .` 是这些页面能找到 `/extension/assets/fonts/` 下那个字体的原因：
 
 ```bash
 node <html-shot>/render.mjs assets/promo/social.html assets/social-card.png --base . --palette

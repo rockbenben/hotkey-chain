@@ -417,13 +417,13 @@
     "message": "從左到右審閱文件時，關閉已審閱的頁面。"
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "在當前視窗中，每個完全相同的網址只保留一個標籤頁。"
+    "message": "關閉目前視窗的重複網址分頁，保留作用中、固定及動作鏈目標分頁，略過導航中的分頁。"
   },
   "helpExample_close_duplicate_tabs": {
     "message": "整理資料時，清理重複開啟的同一篇文章。"
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "按網站域名和完整網址排列當前視窗的未固定標籤頁。"
+    "message": "依網域和網址排序未固定、未分組的分頁，保留現有群組。"
   },
   "helpExample_sort_tabs_by_url": {
     "message": "把同一網站的文件排在一起，方便逐頁對照。"
@@ -537,10 +537,10 @@
     "message": "誤關資料頁後，用快捷鍵找回它。"
   },
   "helpPurpose_discard_current_tab": {
-    "message": "嘗試解除安裝當前頁面以釋放記憶體，標籤頁仍會保留。"
+    "message": "休眠目前分頁以釋放記憶體；若為作用中分頁，手動執行會先切換至其他現有分頁。"
   },
   "helpExample_discard_current_tab": {
-    "message": "暫時擱置大型文件前先儲存改動。瀏覽器可能跳過活動標籤頁。"
+    "message": "先儲存修改；若沒有其他合適分頁，或在背景執行時，無法休眠作用中分頁。"
   },
   "helpPurpose_discard_other_tabs": {
     "message": "嘗試解除安裝當前視窗中未固定的後臺標籤頁以釋放記憶體。"
@@ -621,16 +621,16 @@
     "message": "並排比較同一份文件的不同段落。"
   },
   "helpPurpose_zoom_in": {
-    "message": "將網頁縮放比例提高 10 個百分點，最高 300%。"
+    "message": "放大網頁至 Chrome 原生的下一檔縮放比例，包含你設定的預設縮放比例。"
   },
   "helpExample_zoom_in": {
-    "message": "從 100% 連續放大兩次，以 120% 閱讀小字。"
+    "message": "閱讀小字時執行一次放大，需要時再次執行逐檔放大。"
   },
   "helpPurpose_zoom_out": {
-    "message": "將網頁縮放比例降低 10 個百分點，最低 25%。"
+    "message": "縮小網頁至 Chrome 原生的上一檔縮放比例，包含你設定的預設縮放比例。"
   },
   "helpExample_zoom_out": {
-    "message": "從 100% 縮小到 90%，讓表格顯示更多列。"
+    "message": "執行一次讓畫面容納更多欄位，需要時再次縮小。"
   },
   "helpPurpose_zoom_reset": {
     "message": "還原 Chrome 設定的預設網頁縮放比例。"
@@ -3171,7 +3171,7 @@
     "message": "在 Chrome 直接開啟 API 端點頁後一鍵美化檢視，也可銜接複製動作透過 {output} 複製格式化後的 JSON。"
   },
   "helpPurpose_resize_window": {
-    "message": "將目前瀏覽器視窗精準調整到指定的像素寬高，方便響應式斷點測試。"
+    "message": "將瀏覽器外部視窗調整為指定像素寬高，不等於模擬裝置或網頁檢視區。"
   },
   "helpExample_resize_window": {
     "message": "一鍵切到 375 × 812 預覽手機排版，或切到 1440 × 900 恢復桌面寬螢幕。"
@@ -3426,7 +3426,7 @@
     "message": "一鍵辨識網站使用 React、Vue、Next.js、Tailwind CSS、WordPress 或 Shopify，連 localhost 也適用。"
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "收集目前頁面所有內嵌 SVG 圖形並在本機彈窗網格預覽，支援一鍵複製程式碼或下載 SVG 檔案。"
+    "message": "在本機預覽最多 60 個去重的頂層內嵌 SVG，可複製程式碼或下載檔案。"
   },
   "helpExample_extract_page_svgs": {
     "message": "無需翻找開發人員工具 DOM 原始碼，直接在頁面上預覽並匯出向量圖示與 Logo。"

@@ -417,13 +417,13 @@
     "message": "Przeglądaj dokumenty od lewej do prawej i zamykaj sprawdzone."
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "Zostawia po jednej karcie na każdy identyczny URL w tym oknie."
+    "message": "Zamyka powtarzające się URL w bieżącym oknie, zachowując karty aktywne, przypięte i docelowe dla łańcucha; pomija trwające nawigacje."
   },
   "helpExample_close_duplicate_tabs": {
     "message": "Po zebraniu informacji usuń dodatkowe kopie artykułu."
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "Sortuje nieprzypięte karty okna według hosta i adresu URL."
+    "message": "Sortuje nieprzypięte i niegrupowane karty według domeny i URL, zachowując istniejące grupy."
   },
   "helpExample_sort_tabs_by_url": {
     "message": "Zestaw obok siebie powiązane strony dokumentacji."
@@ -537,10 +537,10 @@
     "message": "Odzyskaj przypadkowo zamkniętą stronę źródłową."
   },
   "helpPurpose_discard_current_tab": {
-    "message": "Prosi przeglądarkę o zwolnienie pamięci strony bez zamykania karty."
+    "message": "Zwalnia pamięć, usypiając bieżącą kartę. Jeśli jest aktywna, ręczne wykonanie najpierw przełącza na inną istniejącą kartę."
   },
   "helpExample_discard_current_tab": {
-    "message": "Zapisz zmiany w dużym dokumencie. Przeglądarka może pominąć aktywną kartę."
+    "message": "Najpierw zapisz zmiany. Bez odpowiedniej innej karty lub przy uruchomieniu w tle nie można uśpić aktywnej karty."
   },
   "helpPurpose_discard_other_tabs": {
     "message": "Usypia dostępne nieprzypięte karty w tle tego okna, zwalniając pamięć."
@@ -621,16 +621,16 @@
     "message": "Porównaj obok siebie dwa fragmenty tego samego dokumentu."
   },
   "helpPurpose_zoom_in": {
-    "message": "Zwiększa powiększenie o 10 punktów procentowych, do 300%."
+    "message": "Zwiększa powiększenie do następnego natywnego poziomu Chrome, włącznie z ustawionym poziomem domyślnym."
   },
   "helpExample_zoom_in": {
-    "message": "Powtórz dwa razy, aby przejść ze 100% do 120% i przeczytać drobny druk."
+    "message": "Uruchom, aby powiększyć drobny tekst, i powtórz w razie potrzeby."
   },
   "helpPurpose_zoom_out": {
-    "message": "Zmniejsza powiększenie o 10 punktów procentowych, do 25%."
+    "message": "Zmniejsza powiększenie do poprzedniego natywnego poziomu Chrome, włącznie z ustawionym poziomem domyślnym."
   },
   "helpExample_zoom_out": {
-    "message": "Zmień 100% na 90%, aby zmieścić więcej kolumn."
+    "message": "Uruchom, aby zobaczyć więcej kolumn, i powtórz w razie potrzeby."
   },
   "helpPurpose_zoom_reset": {
     "message": "Przywraca domyślne powiększenie strony w Chrome."
@@ -3171,7 +3171,7 @@
     "message": "Sprawdź punkt końcowy API w Chrome, a następnie skopiuj {output}, aby pobrać sformatowany JSON."
   },
   "helpPurpose_resize_window": {
-    "message": "Zmienia rozmiar okna przeglądarki na podaną szerokość i wysokość w pikselach do testów responsywnych."
+    "message": "Zmienia zewnętrzny rozmiar okna przeglądarki na podane piksele; nie emuluje urządzenia ani obszaru widoku."
   },
   "helpExample_resize_window": {
     "message": "Przełącz na 375 na 812 dla widoku mobilnego lub 1440 na 900 dla ekranu komputera."
@@ -3426,7 +3426,7 @@
     "message": "Sprawdź, czy strona korzysta z React, Vue, Next.js, Tailwind CSS, WordPress lub Shopify — nawet na localhost."
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "Zbiera wbudowane grafiki SVG ze strony w lokalnej siatce podglądu z kopiowaniem kodu i pobieraniem plików SVG."
+    "message": "Wyświetla lokalnie do 60 unikalnych SVG inline najwyższego poziomu, z opcją skopiowania kodu lub pobrania."
   },
   "helpExample_extract_page_svgs": {
     "message": "Przeglądaj i eksportuj wektorowe logotypy oraz ikony bez przeszukiwania kodu DOM."

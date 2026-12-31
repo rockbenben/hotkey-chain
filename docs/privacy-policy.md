@@ -1,67 +1,36 @@
 # Privacy Policy — Hotkey Chain
 
-**Last updated: 2026-09-18**
+**Last updated: 2026-12-31**
 
-Hotkey Chain is a browser automation extension for Chrome and Edge. It runs entirely on your
-device. This policy describes exactly what the extension does and does not do with your data.
+Hotkey Chain is a local-first browser automation extension for Chrome and Edge. It has no developer-operated backend, account, analytics, telemetry or crash reporting. The developer does not collect or sell user data.
 
-## Summary
+## Local storage
 
-- **No data is collected.** No analytics, no telemetry, no crash reporting.
-- **No data is transmitted.** There is no backend, no account, and no sync service.
-- **No data is sold or shared** with anyone, for any purpose.
-- Everything you configure stays in your own browser.
+Chains, settings, the chosen language, floating dock preferences, keep-awake state, scheduled countdown information and recent run history are stored in `chrome.storage.local`. Run history includes action names, status, timing, tab identifiers and error details; up to 20 recent runs are retained. The extension provides a clear-history control.
 
-## What the extension stores
+You can export a configuration as a JSON file, or share a chain and its linked chains. Review URLs and private parameters before sharing. Chrome keyboard bindings and run history are not part of the chain backup. Removing the extension removes its local extension storage; downloads, bookmarks and other changes made through browser actions remain under your control.
 
-Chains, settings, the chosen interface language, and the keep-awake state are stored locally via
-`chrome.storage.local`, inside your browser profile. This data never leaves your device unless you
-explicitly export it yourself (**Export** produces a JSON file you choose where to save).
+## Actions that access or send data
 
-You can delete all of it at any time by removing the extension, or by clearing the extension's
-storage from `chrome://extensions`.
+The extension does not automatically send your configuration or browsing activity to the developer. Local page actions read content only as needed for configured actions. You can run actions manually or set up schedules, countdowns and URL auto-run rules.
 
-## Network requests
+Some actions deliberately interact with external destinations: opening URLs with template variables (including selections or clipboard content), search using your default search engine, Google page/selection translation, file downloads, and website-based templates such as dictionary or image searches. These send the required information directly to the destination you configure; those services have their own data handling policies. The external-message action sends the message you configured to a compatible installed extension. Browser-native actions such as bookmarks and the reading list are subject to Chrome's own account and sync settings.
 
-The extension makes **no network requests to any server**. The only two `fetch()` calls in the
-source code read the extension's own bundled locale files through `chrome.runtime.getURL()` —
-i.e. files that ship inside the extension package, loaded from disk.
+## On-device AI
 
-On-device AI features (summarize / explain / translate) run against Chrome's built-in
-`LanguageModel` (Gemini Nano). Prompts, page text, and selections are processed locally on your
-hardware. After Chrome's one-time model download (performed by Chrome itself, not by this
-extension), no network request is involved.
+Summarize, explain and translate actions use the built-in Chrome Prompt API (Gemini Nano) where available, rather than a cloud AI endpoint. Chrome controls any model downloads. Hotkey Chain only creates a session when the model is ready; it does not initiate model downloads. If the background API is absent, the extension can try the page’s isolated world and then its main world. The main world shares the page’s JavaScript environment; avoid using sensitive text on untrusted sites. For browser model requirements, see the [Chrome Prompt API documentation](https://developer.chrome.com/docs/ai/prompt-api).
 
-## Permissions
+## Page access and permissions
 
-Every permission the extension requests exists to perform an action you explicitly configure in a
-chain — for example `tabs` to close duplicate tabs, `bookmarks` to bookmark a page, or `history`
-to remove the current page from history. The extension acts only when you trigger a chain, or when
-a URL auto-run rule **you** created matches.
+The bundled page-action script is injected on demand. If you enable the floating dock and pin at least one chain, a separate bundled dock script is registered on HTTP(S) pages; the dock can be hidden per site or tab.
 
-A permission-by-permission justification is in [../store-permissions.md](../store-permissions.md)
-and in [CHROMEWEBSTORE.md](../CHROMEWEBSTORE.md).
+Permissions support the features you configure, including tab and window management, bookmarks, extraction, clipboard, schedules, site settings and downloads. The extension does not load or execute remote code. Its direct fetch calls read bundled locale files and decode local screenshot data URLs; it has no analytics or reporting endpoint.
 
-## Page content
-
-Actions such as *extract all links*, *copy page HTML*, *summarize*, or *save as MHTML* read page
-content **at the moment you run the chain**, on the tab you are viewing. That content is written to
-your clipboard, saved to a file you chose, or passed to Chrome's on-device model. It is never sent
-anywhere else and never stored by the extension.
-
-## Third parties
-
-There are none. The extension bundles all of its code and libraries; it does not load or execute
-any remote or eval'd code.
+See the [permission-by-permission explanations](../store-permissions.md) and [store listing](../CHROMEWEBSTORE.md).
 
 ## Children's privacy
 
-The extension collects no personal information from anyone, including children under 13.
-
-## Changes
-
-If this policy ever changes, the updated version will be committed to this repository with a new
-"Last updated" date.
+The developer does not collect personal information from anyone, including children under 13.
 
 ## Contact
 

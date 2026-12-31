@@ -417,13 +417,13 @@
     "message": "Duyệt tài liệu từ trái sang phải và đóng những mục đã xem."
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "Chỉ giữ một thẻ cho mỗi URL giống hệt nhau trong cửa sổ này."
+    "message": "Đóng các thẻ có URL trùng trong cửa sổ hiện tại, giữ thẻ đang hoạt động, đã ghim và mục tiêu của chuỗi; bỏ qua thẻ đang điều hướng."
   },
   "helpExample_close_duplicate_tabs": {
     "message": "Dọn các bản trùng của cùng bài viết sau khi tìm tài liệu."
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "Sắp xếp thẻ chưa ghim trong cửa sổ theo tên máy chủ và URL."
+    "message": "Sắp xếp thẻ chưa ghim và chưa nhóm theo tên miền và URL, giữ nguyên các nhóm hiện có."
   },
   "helpExample_sort_tabs_by_url": {
     "message": "Đặt các trang tài liệu liên quan cạnh nhau để so sánh."
@@ -537,10 +537,10 @@
     "message": "Mở lại tài liệu đã đóng nhầm."
   },
   "helpPurpose_discard_current_tab": {
-    "message": "Yêu cầu trình duyệt giải phóng bộ nhớ của trang nhưng vẫn giữ thẻ."
+    "message": "Giải phóng bộ nhớ bằng cách cho thẻ hiện tại ngủ. Nếu đang hoạt động, lần chạy thủ công sẽ chuyển sang thẻ khác hiện có trước."
   },
   "helpExample_discard_current_tab": {
-    "message": "Lưu chỉnh sửa trước khi giải phóng tài liệu lớn. Trình duyệt có thể bỏ qua thẻ đang dùng."
+    "message": "Lưu thay đổi trước. Nếu không có thẻ khác phù hợp hoặc chạy nền, không thể cho thẻ đang hoạt động ngủ."
   },
   "helpPurpose_discard_other_tabs": {
     "message": "Giải phóng bộ nhớ của các thẻ nền chưa ghim đủ điều kiện trong cửa sổ này."
@@ -621,16 +621,16 @@
     "message": "Đặt hai phần của cùng một tài liệu cạnh nhau để so sánh."
   },
   "helpPurpose_zoom_in": {
-    "message": "Tăng mức thu phóng thêm 10 điểm phần trăm, tối đa 300%."
+    "message": "Tăng mức thu phóng trang lên nấc gốc tiếp theo của Chrome, kể cả mức mặc định đã đặt."
   },
   "helpExample_zoom_in": {
-    "message": "Chạy hai lần từ 100% để đọc chữ nhỏ ở 120%."
+    "message": "Chạy để phóng to chữ nhỏ và lặp lại khi cần."
   },
   "helpPurpose_zoom_out": {
-    "message": "Giảm mức thu phóng 10 điểm phần trăm, tối thiểu 25%."
+    "message": "Giảm mức thu phóng trang xuống nấc gốc trước đó của Chrome, kể cả mức mặc định đã đặt."
   },
   "helpExample_zoom_out": {
-    "message": "Giảm từ 100% xuống 90% để thấy thêm cột."
+    "message": "Chạy để hiển thị thêm cột và lặp lại khi cần."
   },
   "helpPurpose_zoom_reset": {
     "message": "Khôi phục mức thu phóng trang mặc định của Chrome."
@@ -3171,7 +3171,7 @@
     "message": "Xem trực tiếp phản hồi API trên Chrome rồi truyền {output} sang bước sao chép để lấy JSON đã định dạng."
   },
   "helpPurpose_resize_window": {
-    "message": "Đổi kích thước cửa sổ trình duyệt theo chiều rộng và cao tính bằng pixel để kiểm thử giao diện đáp ứng."
+    "message": "Điều chỉnh kích thước bên ngoài của cửa sổ trình duyệt theo pixel; không giả lập thiết bị hay vùng hiển thị."
   },
   "helpExample_resize_window": {
     "message": "Chuyển sang 375×812 để xem bố cục di động, hoặc 1440×900 cho màn hình máy tính."
@@ -3426,7 +3426,7 @@
     "message": "Kiểm tra trang web dùng React, Vue, Next.js, Tailwind CSS, WordPress hay Shopify ngay cả trên localhost."
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "Thu thập các đồ họa SVG nội tuyến trên trang vào lưới xem trước cục bộ để sao chép mã hoặc tải tệp SVG."
+    "message": "Xem trước cục bộ tối đa 60 SVG nội tuyến cấp cao nhất không trùng, cho phép sao chép mã hoặc tải xuống."
   },
   "helpExample_extract_page_svgs": {
     "message": "Xem và xuất logo vector hoặc biểu tượng giao diện mà không cần lục tìm mã DOM."

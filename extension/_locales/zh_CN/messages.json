@@ -417,13 +417,13 @@
     "message": "从左到右审阅文档时，关闭已审阅的页面。"
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "在当前窗口中，每个完全相同的网址只保留一个标签页。"
+    "message": "关闭当前窗口的重复网址标签页，保留活动、固定及动作链目标页，跳过正在导航的标签。"
   },
   "helpExample_close_duplicate_tabs": {
     "message": "整理资料时，清理重复打开的同一篇文章。"
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "按网站域名和完整网址排列当前窗口的未固定标签页。"
+    "message": "按域名和网址排序未固定、未分组的标签页，保留已有分组。"
   },
   "helpExample_sort_tabs_by_url": {
     "message": "把同一网站的文档排在一起，方便逐页对照。"
@@ -537,10 +537,10 @@
     "message": "误关资料页后，用快捷键找回它。"
   },
   "helpPurpose_discard_current_tab": {
-    "message": "尝试卸载当前页面以释放内存，标签页仍会保留。"
+    "message": "休眠当前标签以释放内存。若当前标签处于活动状态，手动运行会先切到另一个已有标签。"
   },
   "helpExample_discard_current_tab": {
-    "message": "暂时搁置大型文档前先保存改动。浏览器可能跳过活动标签页。"
+    "message": "先保存改动；没有合适的其他标签，或在后台运行时，不能休眠活动标签。"
   },
   "helpPurpose_discard_other_tabs": {
     "message": "尝试卸载当前窗口中未固定的后台标签页以释放内存。"
@@ -621,16 +621,16 @@
     "message": "并排对比同一篇文档的不同段落。"
   },
   "helpPurpose_zoom_in": {
-    "message": "将网页缩放比例提高 10 个百分点，最高 300%。"
+    "message": "放大网页至 Chrome 原生的下一档缩放比例，包含你设置的默认缩放比例。"
   },
   "helpExample_zoom_in": {
-    "message": "从 100% 连续放大两次，以 120% 阅读小字。"
+    "message": "阅读小字时运行一次放大，需要时再次运行逐档放大。"
   },
   "helpPurpose_zoom_out": {
-    "message": "将网页缩放比例降低 10 个百分点，最低 25%。"
+    "message": "缩小网页至 Chrome 原生的上一档缩放比例，包含你设置的默认缩放比例。"
   },
   "helpExample_zoom_out": {
-    "message": "从 100% 缩小到 90%，让表格显示更多列。"
+    "message": "运行一次让屏幕容纳更多列，需要时再次缩小。"
   },
   "helpPurpose_zoom_reset": {
     "message": "恢复 Chrome 设置的默认网页缩放比例。"
@@ -3171,7 +3171,7 @@
     "message": "在 Chrome 直接打开 API 接口页后一键美化阅读，也可衔接复制动作通过 {output} 复制格式化后的 JSON。"
   },
   "helpPurpose_resize_window": {
-    "message": "将当前浏览器窗口精准调整到指定的像素宽高，便于响应式断点测试。"
+    "message": "将浏览器外部窗口调整为指定像素宽高，不等于模拟设备或网页视口。"
   },
   "helpExample_resize_window": {
     "message": "一键切到 375 × 812 预览手机排版，或切到 1440 × 900 恢复桌面宽屏。"
@@ -3426,7 +3426,7 @@
     "message": "一键识别站点使用 React、Vue、Next.js、Tailwind CSS、WordPress 还是 Shopify，连 localhost 内网也适用。"
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "收集当前页面所有内联 SVG 图形并在本地弹窗网格预览，支持一键复制代码或下载 SVG 文件。"
+    "message": "在本地预览最多 60 个去重的顶层内联 SVG，可复制代码或下载文件。"
   },
   "helpExample_extract_page_svgs": {
     "message": "无需翻找开发者工具 DOM 源码，直接在设计系统或官网页面预览并导出矢量图标与 Logo。"

@@ -417,13 +417,13 @@
     "message": "左から順に資料を確認し、確認済みのものを閉じます。"
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "このウィンドウで URL が完全に一致するタブを一つにします。"
+    "message": "現在のウィンドウの重複 URL を閉じます。アクティブ、固定、チェーン対象のタブと読み込み中の移動は除外します。"
   },
   "helpExample_close_duplicate_tabs": {
     "message": "調査後に同じ記事の重複を整理します。"
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "このウィンドウの未固定タブをホスト名と URL 順に並べます。"
+    "message": "固定もグループ化もされていないタブをドメインと URL 順に並べ、既存グループを維持します。"
   },
   "helpExample_sort_tabs_by_url": {
     "message": "関連資料を隣に並べて比較します。"
@@ -537,10 +537,10 @@
     "message": "誤って閉じた参考資料を開き直します。"
   },
   "helpPurpose_discard_current_tab": {
-    "message": "タブを残してページをメモリから解放するようブラウザに要求します。"
+    "message": "現在のタブを休止してメモリを解放します。アクティブな場合、手動実行では別の既存タブに切り替えてから休止します。"
   },
   "helpExample_discard_current_tab": {
-    "message": "大きな文書の編集を先に保存します。使用中のタブは解放されない場合があります。"
+    "message": "編集内容を保存してください。適切な別タブがない場合やバックグラウンド実行では、アクティブなタブを休止できません。"
   },
   "helpPurpose_discard_other_tabs": {
     "message": "このウィンドウで解放可能な未固定の背景タブからメモリを回収します。"
@@ -621,16 +621,16 @@
     "message": "同じ文書の異なる箇所を左右に並べて比較します。"
   },
   "helpPurpose_zoom_in": {
-    "message": "ページの倍率を 10 ポイントずつ、最大 300% まで上げます。"
+    "message": "Chrome の次の拡大段階に進みます。設定済みの既定倍率も含まれます。"
   },
   "helpExample_zoom_in": {
-    "message": "100% から二度実行し、120% で細かい字を読みます。"
+    "message": "小さな文字を読むときに実行し、必要に応じて段階的に拡大します。"
   },
   "helpPurpose_zoom_out": {
-    "message": "ページの倍率を 10 ポイントずつ、最低 25% まで下げます。"
+    "message": "Chrome の前の縮小段階に戻ります。設定済みの既定倍率も含まれます。"
   },
   "helpExample_zoom_out": {
-    "message": "100% から 90% にして表の列を多く表示します。"
+    "message": "表示する列を増やすために実行し、必要に応じて縮小します。"
   },
   "helpPurpose_zoom_reset": {
     "message": "Chrome の既定のページ倍率に戻します。"
@@ -3171,7 +3171,7 @@
     "message": "APIエンドポイントをブラウザで開いて整形確認し、{output} をコピー動作に渡して整形JSONを取得できます。"
   },
   "helpPurpose_resize_window": {
-    "message": "レスポンシブ確認用に、現在のブラウザウィンドウを指定したピクセル幅・高さへリサイズします。"
+    "message": "ブラウザウィンドウの外寸を指定ピクセルに調整します。端末やビューポートのエミュレーションではありません。"
   },
   "helpExample_resize_window": {
     "message": "375×812でモバイル表示を確認したり、1440×900でデスクトップ表示へ戻したりできます。"
@@ -3426,7 +3426,7 @@
     "message": "React・Vue・Next.js・Tailwind CSS・WordPress・Shopifyなどの採用状況をlocalhost上でも確認できます。"
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "ページ内のインラインSVGを一覧プレビュー表示し、コードのコピーやSVGファイルのダウンロードができます。"
+    "message": "重複を除いた最上位のインライン SVG を最大 60 個ローカルでプレビューし、コードのコピーやダウンロードができます。"
   },
   "helpExample_extract_page_svgs": {
     "message": "DOMソースを探し回らずに、デザインシステムページからベクターロゴやアイコンを書き出せます。"

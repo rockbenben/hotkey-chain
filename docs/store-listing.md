@@ -10,17 +10,17 @@
 | `search-terms.json` | 搜索关键词 |
 | `assets/screenshot/` | 截图 1280×800、marquee 1400×560、small 440×280 |
 
-改文案时先改这里，再同步到那几个文件。**数字不要手写**：动作数与语言 key 数各有单一事实源，跑 `node scripts/sync-action-count.mjs` 会把这 7 类文件里的数字一起对齐（`--check` 供 CI 用），改完再跑一遍 `npm test`。
+改文案时先改这里，再同步到那几个文件。**动作数量不要手写**：跑 `node scripts/sync-action-count.mjs` 同步对外展示的动作数量（`--check` 供 CI 用）；模板数量以 `CHAIN_TEMPLATES_METAS` 为准，语言键集由测试检查，不维护固定 key 数。改完运行 `npm test`。
 
 ---
 
 ## 一句话 · One-liner
 
-**中文**（47 字符）
+**中文**
 
 > 浏览器里的快捷指令：把 142+ 个动作编排成链，用快捷键、地址栏、右键、定时或网址匹配触发。
 
-**English**（120 characters）
+**English**
 
 > Shortcuts for your browser: chain 142+ actions and run them by hotkey, address bar, right-click, schedule, or URL match.
 
@@ -56,11 +56,11 @@
 
 **142+ 个动作，十个分组**
 
-动作按用途分成十组：页面、标签页、窗口、媒体、内容与端侧 AI、缩放、流程控制、高级工具与扩展管理。关闭重复标签页、按域名分组、朗读选中文字、把页面存成 MHTML，都只是其中的一项。完整清单在选项页的动作选择器里，可按分类浏览或直接搜索。
+动作按用途分成十组：执行命令、页面、标签页、窗口、媒体、内容与端侧 AI、缩放、流程控制、高级工具与扩展管理。关闭重复标签页、按域名分组、朗读选中文字、把页面存成 MHTML，都只是其中的一项。完整清单在选项页的动作选择器里，可按分类浏览或直接搜索。
 
 **危险动作，先问一句**
 
-这是这个扩展和「一键工具」最大的不同：在「关闭其他标签页」这类不可撤销的动作前，放一个「询问确认后继续」，链就会停下来等你点头，点「取消」则整条链中止（或分流至失败备用链）。手滑触发的代价从此为零。
+这是这个扩展和「一键工具」最大的不同：在「关闭其他标签页」这类不可撤销的动作前，放一个「询问确认后继续」，链就会停下来等你点头，点「取消」则提前结束或运行指定的取消分支。是否需要确认由链的配置决定。
 
 再加上工作流流水线编排（支持跨链串联执行与错误降级分支）、数据管道直通（`{output}` 变量无缝将上游输出传递至下游）、条件判断（网址匹配才继续、有选中文字才继续）、链调用链，以及 `{url}` `{title}` `{selection}` `{clipboard}` `{date}` `{time}` 这些模板变量，一条链其实是一段自动化脚本。
 
@@ -72,7 +72,7 @@
 
 **关于隐私**
 
-没有账号，没有同步，没有服务端。你的动作链和设置存在浏览器本地，导出 / 导入是你自己选的文件。扩展索要的权限不少，因为一个动作要能提供，背后的权限就得先拿到——每一项对应哪个功能，在开源仓库里逐条写明。
+没有账号，没有扩展自建同步服务或后端。动作链和设置存在浏览器本地，导出 / 导入是你自己选的文件；搜索、翻译、联网下载等动作会按配置访问目标服务。扩展索要的权限不少，因为一个动作要能提供，背后的权限就得先拿到——每一项对应哪个功能，在开源仓库里逐条写明。
 
 免费，MIT 开源。
 
@@ -102,11 +102,11 @@ A chain is a list of actions that run in order, with an optional wait between st
 
 **142+ actions in ten groups**
 
-The actions are grouped by purpose: pages, tabs, windows, media, content and on-device AI, zoom, flow control, advanced tools, and extension control. Closing duplicate tabs, grouping tabs by domain, reading the selection aloud or saving a page as MHTML are each one entry in that list. The full set lives in the action picker in the options page, browsable by category or searchable by name.
+The actions are grouped by purpose: execute command, pages, tabs, windows, media, content and on-device AI, zoom, flow control, advanced tools, and extension control. Closing duplicate tabs, grouping tabs by domain, reading the selection aloud or saving a page as MHTML are each one entry in that list. The full set lives in the action picker in the options page, browsable by category or searchable by name.
 
 **It asks before anything you can't undo**
 
-This is where it differs from a one-click tool: put an "Ask to confirm" step in front of something irreversible like "Close other tabs", and the chain stops and waits for a yes. Choose cancel and the whole chain stops (or routes to a fallback chain). Mis-firing a destructive chain stops being expensive.
+This is where it differs from a one-click tool: put an "Ask to confirm" step in front of something irreversible like "Close other tabs", and the chain stops and waits for a yes. Cancel to stop the chain or run the configured cancellation branch. Confirmation is an explicit step you add to a chain.
 
 Add workflow pipeline orchestration (sequential chain execution with fallback failure branches), context data piping (`{output}` forward to downstream steps), conditions (continue only if URL matches or text selected), sub-chains, and template variables `{url}` `{title}` `{selection}` `{clipboard}` `{date}` `{time}`, and a chain becomes a powerful automation workflow.
 
@@ -118,6 +118,6 @@ Add workflow pipeline orchestration (sequential chain execution with fallback fa
 
 **About privacy**
 
-No account, no sync, no server. Your chains and settings live in your browser's local storage; export and import are files you choose. The extension asks for a fair number of permissions, because an action can only be offered if the permission behind it is granted — every one of them is mapped to the feature it serves in the open-source repository.
+No account, extension-managed sync or developer-operated backend. Chains and settings stay local; export and import are files you choose. Search, translation and downloads contact their configured destinations. The extension asks for a fair number of permissions, because an action can only be offered if the permission behind it is granted — every one of them is mapped to the feature it serves in the open-source repository.
 
 Free and MIT-licensed.

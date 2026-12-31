@@ -34,18 +34,18 @@ Think of macOS/iOS Shortcuts, but living inside Chrome. Build a sequence once (a
 | Browser | Chromium 120+ (including Chrome and Edge) |
 | Install | Chrome Web Store, or load `extension/` unpacked — no build step |
 | On-device AI | The Prompt API requires a supported desktop browser, hardware, and an available local model (see [requirements](#-on-device-ai-requirements)) |
-| Where chains run | Any `http(s)` page. Browser pages (`chrome://`, the Web Store) block extension scripts, so page actions are skipped there |
-| Data | Stays in your browser — no account, no sync, no server |
+| Where chains run | Any `http(s)` page. Browser pages (`chrome://`, the Web Store) restrict page scripts; actions that require a web page may be rejected or report an error |
+| Data | Settings and run history are local; no account, extension-managed sync, or backend. Actions that open external services contact their selected destinations. |
 
 ## ✨ Highlights
 
 - **142+ actions**: across pages, tabs, windows, media, content, on-device AI, site content permissions, and browser automation
-- **Built-in On-Device AI (Prompt API)**: summarize, explain, and translate selection or page content locally via Gemini Nano with zero data leakage; fully configurable target language (English, Chinese, Japanese, French, German, etc.) and format styles (concise, detailed, bullet points, casual, formal); chain cards feature distinct **Needs Chrome's built-in AI** badge indicators
+- **Built-in On-Device AI (Prompt API)**: summarize, explain, and translate selection or page content locally via Gemini Nano without sending the prompt to a cloud AI service; fully configurable target language (English, Chinese, Japanese, French, German, etc.) and format styles (concise, detailed, bullet points, casual, formal); chain cards feature distinct **Needs Chrome's built-in AI** badge indicators
 - **System Speech Synthesis (TTS) & Pipeline**: native voice engine with adjustable speech rate (0.5x~2.0x), custom voice language, and direct consumption of upstream pipeline outputs
 - **Workflow Automation Pipeline**: orchestrate multi-chain execution (`Chain A ➔ Chain B`) with automatic success transitions, failure fallback routes, and seamless context data piping (`{output}` / `{{output}}`)
 - **Seven ways to trigger** a chain: hotkey, customizable toolbar icon click (quick launcher by default), side panel companion, right-click context menu, address bar (omnibox `hc`), scheduled timer & countdown, and URL & SPA auto-run
 - **Dedicated Side Panel companion**: browse any webpage while triggering, inspecting, and monitoring chains with live AI dependency badges side-by-side, plus a curated template showcase with instant test-run and one-click add
-- **Site permissions & content controls**: toggle per-site JavaScript, images, and popups on the fly; wait for page navigation and single-page app (SPA) loading completion
+- **Site permissions & content controls**: toggle per-site JavaScript, images, and popups on the fly; wait for tab loading and auto-trigger on single-page app (SPA) route changes
 - **Modern template gallery**: 58 curated ready-to-run workflow & preset templates (multi-step automations, CSS recipes, and pre-configured URL/tool presets — while single-step atomic actions live directly in **Available actions** without duplication), with zero-configuration instant test-running, including four that ship as a chain *pair* to show off pipeline orchestration and conditional branching
 - **Visual editor**: build chains with grouped action pickers, per-step delays (ms), drag-and-drop ordering, and visual timeline previews — it saves as you type and says so in the header, and the destructive steps come back with an undo
 - **Appearance** follows your system by default. Choose Light or Dark in Settings to apply the same theme to the options page, side panel and quick launcher.
@@ -74,12 +74,12 @@ All 142 actions have descriptions, parameter labels and examples in all 18 inter
 
 | Group | Features & Key Configurations |
 | --- | --- |
-| **Execute command** | Fire a registered extension command: your own `execute_default_chain` or `execute_chain_N`, or another extension's command by id + name |
+| **Execute command** | Fire a registered extension command: your own `execute_default_chain` or `execute_chain_N`, or a Chrome-supported management operation on another extension; private shortcuts cannot be invoked |
 | **Page** | Scroll, reload (optional hard reload bypassing cache), back/forward, dark mode, design mode (in-place editing), toggle site JavaScript/images/popups, page translation (**configurable target language**), print, open a URL, CSS injection, unlock copy, eyedropper, highlight, QR code, bionic reading, auto-scroll, RSVP speed reader, reading ruler, page draw, element zapper, JSON formatter, font inspector, element ruler, password reveal, table sorting |
 | **Tabs** | Close duplicates, sort by URL, group by domain, collapse/expand groups, mute, discard active/other tabs to free memory, reopen closed, open top workstation sites, open multiple URLs, move and switch |
 | **Windows** | New window, close other windows, minimize, maximize, fullscreen, tile half-screen, resize viewport, merge all windows, incognito, side panel companion, move/duplicate tab to its own window |
 | **Media** | Play/pause, **play without pausing** (for use in combinations), playback speed, read selection aloud (**voice language, 0.5x~2.0x speech rate, prefer upstream pipeline output**), custom text TTS speech (**variable interpolation & direct pipeline data streaming**) |
-| **Content & AI** | **On-device AI summarization** (configurable language and concise/detailed/bullet styles); **On-device AI deep explanation** (configurable language and style); **On-device AI translation** (multi-language and plain/markdown formatting); extract all links or images; search selection (**with prefer upstream pipeline output**); copy HTML/Markdown/URL/title/selection; bookmark; reading list |
+| **Content & AI** | **On-device AI summarization** (configurable language and concise/detailed/bullet styles); **On-device AI deep explanation** (configurable language and style); **On-device AI translation** (multiple languages and natural/formal/literal styles); extract all links or images; search selection (**with prefer upstream pipeline output**); copy HTML/Markdown/URL/title/selection; bookmark; reading list |
 | **Zoom** | Zoom in, zoom out, reset |
 | **Flow control** | Condition branching (URL matching / selection checking), confirmation prompts (with confirm / cancel branches), wait for page navigation (configurable millisecond timeout), sub-chain execution (with data piping), delay waits |
 | **Advanced** | Screenshot (visible or full-page), save as MHTML, system notifications, open browser pages (downloads/history/bookmarks/extensions/settings/shortcuts/site settings), clear cache, cookies, downloads, or site data, keep awake, extension options, reload extension |
@@ -95,17 +95,17 @@ A chain is not just a linear list — it is a versatile automation pipeline:
   - Enable `passOutput` to give the next chain the previous result as `{output}`.
 - **Context Data Piping** — Upstream action results (such as scraped links, AI summaries, or highlighted text) automatically flow down the execution pipeline:
   - Reference upstream results dynamically inside text fields using `{output}`, raw unescaped `{{output}}`, or `{prev.output}`
-  - Speech actions (`speak_selection` / `speak_text`) and search selection (`search_selection`) include a **Prefer pipeline output** option to vocalize or search upstream output automatically (e.g. AI Summary ➔ Read Aloud)
+  - Read selection aloud (`speak_selection`) and search selection (`search_selection`) include **Prefer pipeline output**. Custom speech (`speak_text`) uses `{output}` in its text.
 - **Dynamic Variable Interpolation** — Freely use contextual variables in fields like *Open URL*, *Copy text*, *Ask to confirm*, and *Show notification*:
   - `{url}`: current tab full URL
-  - `{host}`: current site domain (e.g. `github.com`)
+  - `{host}`: current site domain (e.g. `github.com`; includes a non-default port when present)
   - `{title}`: current tab page title
   - `{selection}`: current highlighted text selection
   - `{clipboard}`: system clipboard contents
-  - `{date}`: current date (e.g. `2026-09-18`)
-  - `{time}`: current time (e.g. `14:30:00`)
+  - `{date}`: current UTC date (e.g. `2026-09-18`)
+  - `{time}`: local time (e.g. `14:30:00`)
   - `{output}` / `{{output}}`: piped output from previous steps or chains
-- **Navigation Wait** — `Wait for page navigation` smartly pauses execution until page loading or single-page app (SPA) routing is complete
+- **Navigation Wait** — `Wait for page navigation` waits for tab loading to finish; it continues on timeout and stops if the tab closes. SPA routing is a separate auto-run trigger.
 - **Sub-chain Execution** — `Run another chain` invokes modular chains as steps, guarded by recursion depth and circular loop protection
 - **Run feedback** — Hover over the toolbar badge for the current action. Stop a running chain from the popup, side panel or settings page. Open Run History to inspect failed steps and rerun a chain.
 
@@ -191,9 +191,9 @@ Hotkey Chain uses Google Chrome's built-in on-device AI (`LanguageModel` / Promp
 - **No API Key, No Flags**: no subscription, no token, and nothing to enable in `chrome://flags` — the API ships with Chrome
 - **Flexible Tuning**: configure target language (Auto-detect, English, Chinese, Japanese, etc.) and summarization/explanation styles (concise, detailed, casual, formal, etc.)
 - **Visual AI Badges**: options cards and the side panel companion prominently display a **"Needs Chrome's built-in AI"** badge, and 55 of the 58 templates never touch AI at all
-- **Hardware Requirements**: desktop Chrome only — Windows 10/11, macOS 13+, Linux, or Chromebook Plus (not Android/iOS); about 22 GB free on the profile drive; either over 4 GB VRAM, or 16 GB RAM with 4+ cores. The model downloads on first use — watch progress at `chrome://on-device-internals`
+- **Hardware Requirements**: desktop Chrome only — Windows 10/11, macOS 13+, Linux, or Chromebook Plus (not Android/iOS); about 22 GB free on the profile drive; either over 4 GB VRAM, or 16 GB RAM with 4+ cores. Chrome manages the model download; this extension only uses a ready model and does not start the download itself. See [Chrome Prompt API requirements](https://developer.chrome.com/docs/ai/prompt-api#review_the_hardware_requirements) and `chrome://on-device-internals`
 - **Honest Failure**: if the API is missing, the model is still downloading, or the hardware is unsupported, the action says which of those it is and stops the chain there — rather than failing silently and letting later steps build a card out of stale output
-- **Check It Yourself**: the CPU icon in the options toolbar probes every context that could host the model — the extension page, the service worker, and both page worlds — and reports exactly what Chrome said in each, so you can confirm whether AI works on your machine rather than guessing
+- **Check It Yourself**: the on-device AI status check under Settings → Tools & data probes every context that could host the model — the extension page, the service worker, and both page worlds — and reports exactly what Chrome said in each, so you can confirm whether AI works on your machine rather than guessing
 
 ## 🔐 Permissions & privacy
 
@@ -206,7 +206,7 @@ The install prompt asks for a lot, because an action can only be offered if the 
 | `browsingData` | *Clear browser cache* and *Clear this site's data*. |
 | `history` | *Remove page from history*. |
 | `clipboardRead` / `clipboardWrite` | The copy actions, and the `{clipboard}` variable. |
-| `offscreen` | Copies the tab list from an extension document so websites cannot read it. |
+| `offscreen` | Writes action output to the clipboard in a private extension document instead of sending it to page scripts. |
 | `pageCapture` | *Save page as MHTML*. |
 | `tabs` · `tabGroups` · `sessions` · `topSites` | Tab and window actions — sorting, grouping, reopening a closed tab, opening top work sites. |
 | `bookmarks` · `readingList` · `downloads` · `search` | Bookmark, reading-list, download-folder, and search-selection actions. |
@@ -214,7 +214,7 @@ The install prompt asks for a lot, because an action can only be offered if the 
 | `webNavigation` · `contentSettings` | Single-Page App (SPA) route change auto-run, wait for page navigation, and per-site JavaScript/images/popups permission toggling. |
 | `storage` · `contextMenus` · `sidePanel` | Your chains, right-click menu, and the side panel companion. |
 
-**Nothing leaves your browser.** There is no analytics, no telemetry, and no backend — the only two `fetch` calls in the source read the extension's own bundled locale files via `chrome.runtime.getURL()`. Chains and settings live in `chrome.storage`; export/import is a local file you choose.
+**No analytics, telemetry, or extension-operated backend.** Chains, settings and run history are local. Export/import is a file you choose. Search, Google page translation, opening external services, batch downloads and external extension messages transmit information to the destination you configure. The optional floating dock loads its bundled script when enabled. See the [privacy policy](docs/privacy-policy.md).
 
 If you don't want to grant this much, load an unpacked build and delete the permissions you don't need from `extension/manifest.json` — the actions that depend on them will fail, everything else keeps working.
 
@@ -233,7 +233,7 @@ Open **Keyboard shortcuts** in the toolbar or click a shortcut on a chain card. 
 
 Click a shortcut to edit or clear it in Chrome. When you return, the shortcut settings show which command lost its binding and which command in this extension received it, if any.
 
-Working on the extension — tests, packaging, releasing, brand assets — is in [CONTRIBUTING.md](CONTRIBUTING.md).
+Working on the extension — tests, packaging, releasing, brand assets — is in [CONTRIBUTING.md](CONTRIBUTING.md). See the [action API reference (Chinese)](docs/API.md) and [atomic-action development guide (Chinese)](docs/ACTIONS.md) for action IDs, parameters and composition rules.
 
 ## 🚀 Quick Start
 
@@ -246,8 +246,9 @@ Working on the extension — tests, packaging, releasing, brand assets — is in
 
 - The options page is a visual editor: grouped action pickers, per-step delays (ms), and drag-and-drop ordering. Each chain card previews its first three steps as a timeline, with the delay shown on the connector between them
 - Open **Settings** from the toolbar, side panel or quick launcher to change the toolbar icon behavior, default chain, language or appearance. Changes save automatically. **Tools & data** includes the AI status check, import, export and restore controls.
-- Each chain can carry its own triggers — a schedule interval and URL auto-run patterns
-- **Execute command** lists the commands of any extension (including this one); **Call extension** sends a structured message (template or custom JSON)
+- Each chain can carry its own triggers — a schedule interval and URL auto-run patterns, plus a one-time countdown.
+- Pin chains to the optional floating web dock, customize its position, size and visibility, or create a bookmark-bar launcher.
+- **Execute command** supports this extension’s chain commands and Chrome management operations on other extensions; **Call extension** sends a structured message (template or custom JSON) to a compatible extension
 - Chains and their order are stored in `chrome.storage.local`
 
 ### Backup and sharing

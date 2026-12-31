@@ -1063,9 +1063,8 @@ test("诊断会说明活动标签页，且非网页标签页不报成错误", ()
   assert.ok(optionsJs.includes("probe.tabUrl"), "诊断卡没有展示探测的标签页");
 });
 
-test("文档里的动作数与语言 key 数与代码一致", () => {
-  // 这两个数字散在很多文件、几十处（含每种语言的 extDescription 与商店长描述）。
-  // 手写记不住，实测漂移过，所以改成从 SSOT 生成 + 这里守着。
+test("文档里的动作数与代码一致", () => {
+  // 对外动作数量从注册表生成；语言键集由独立测试检查，不维护固定数值。
   const r = spawnSync(process.execPath, ["scripts/sync-action-count.mjs", "--check"], {
     // 用 fileURLToPath 而不是 .pathname：后者在路径含空格时会拿到百分号编码
     cwd: fileURLToPath(new URL(".", import.meta.url)),
@@ -1089,7 +1088,9 @@ test("API.md 的模板表动作序列与代码一致", () => {
   const keyByName = new Map(TPL.map(tpl => [zh[tpl.nameKey]?.message || tpl.key, tpl.key]));
 
   const rows = [...api.matchAll(/^\|\s*\*\*(.+?)\*\*\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|$/gm)];
-  assert.ok(rows.length >= TPL.length, `API.md 模板表只有 ${rows.length} 行，代码里有 ${TPL.length} 个模板`);
+  assert.equal(rows.length, TPL.length, "API.md 模板行数须与代码一致");
+  assert.equal(new Set(rows.map(row => row[1])).size, rows.length, "API.md 模板名称不得重复");
+  assert.deepEqual(rows.map(row => row[1]).sort(), [...keyByName.keys()].sort(), "API.md 必须覆盖每个模板");
 
   // 只比「动作名序列」，忽略参数与说明文字。
   // 不能只匹配带下划线的名字 —— `confirm` / `wait` 没有下划线会被漏掉（实测踩过）。
@@ -1108,6 +1109,43 @@ test("API.md 的模板表动作序列与代码一致", () => {
     if (doc !== real) problems.push(`${name}:\n     文档 ${doc}\n     实际 ${real}`);
   }
   assert.deepEqual(problems, [], `API.md 模板表与代码不一致：\n  ${problems.join("\n  ")}`);
+});
+
+test("API.md 覆盖全部原子动作和 manifest 权限", () => {
+  const api = read("docs/API.md");
+  const actions = api.slice(api.indexOf("## 🔀"), api.indexOf("## 🎮"));
+  const registered = actionValues(background);
+  const documented = [...actions.matchAll(/^- (`[a-z][a-z0-9_]*`(?:\s*\/\s*`[a-z][a-z0-9_]*`)*)/gm)]
+    .flatMap(match => [...match[1].matchAll(/`([^`]+)`/g)].map(id => id[1]));
+  assert.deepEqual(documented.sort(), [...registered].sort(), "API.md 动作条目必须完整、无重复且使用真实 ID");
+  const permissions = api.slice(api.indexOf("## 🔒"));
+  const manifest = JSON.parse(read("extension/manifest.json"));
+  const expected = [...manifest.permissions, ...manifest.host_permissions];
+  const documentedPermissions = [...permissions.matchAll(/^- `([^`]+)`(?:（host）)? - /gm)].map(match => match[1]);
+  assert.deepEqual(documentedPermissions.sort(), expected.sort(), "API.md 权限与 manifest 不一致");
+});
+
+test("动作组合指南的示例与实际模板一致", () => {
+  const guide = read("docs/ACTIONS.md");
+  const example = guide.match(/```json\s*([\s\S]*?)```/);
+  assert.ok(example);
+  const template = TPL.find(tpl => tpl.key === "extractMedia");
+  assert.deepEqual(JSON.parse(example[1]), JSON.parse(JSON.stringify(template.build())));
+  const apiExample = read("docs/API.md").match(/```json\s*([\s\S]*?)```/);
+  assert.ok(apiExample, "API.md 缺少可导入配置示例");
+  const parse = vm.runInNewContext(read("extension/transfer-data.js") + "\nparseTransfer");
+  const parsed = parse(apiExample[1]);
+  assert.equal(parsed.kind, "backup");
+  assert.ok(parsed.config.chains[parsed.config.defaultChain].actions.every(action => actionValues(background).has(action.type)));
+});
+
+test("商店十八种语言的模板数量与实际模板库一致", () => {
+  const descriptions = JSON.parse(read("descriptions.json"));
+  assert.deepEqual(Object.keys(descriptions).sort(), [...LOCALES].sort(), "商店文案必须覆盖全部界面语言");
+  const count = new RegExp(`(?:^|[^0-9])${TPL.length}(?![0-9])`);
+  for (const [locale, description] of Object.entries(descriptions)) {
+    assert.match(description, count, `${locale} 商店模板数量已过期`);
+  }
 });
 
 test("两份权限说明表逐条一致，且覆盖 manifest 的全部权限", () => {

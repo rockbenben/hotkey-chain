@@ -417,13 +417,13 @@
     "message": "Prüfe Dokumente von links nach rechts und schließe bereits geprüfte Tabs."
   },
   "helpPurpose_close_duplicate_tabs": {
-    "message": "Behält in diesem Fenster pro identischer URL einen Tab."
+    "message": "Schließt doppelte URLs im aktuellen Fenster; aktive, angeheftete und Ketten-Ziel-Tabs bleiben erhalten, laufende Navigationen werden übersprungen."
   },
   "helpExample_close_duplicate_tabs": {
     "message": "Entferne nach der Recherche mehrfach geöffnete Exemplare desselben Artikels."
   },
   "helpPurpose_sort_tabs_by_url": {
-    "message": "Sortiert nicht angeheftete Tabs dieses Fensters nach Host und URL."
+    "message": "Sortiert nicht angeheftete und nicht gruppierte Tabs nach Domain und URL; vorhandene Gruppen bleiben erhalten."
   },
   "helpExample_sort_tabs_by_url": {
     "message": "Ordne zusammengehörige Dokumentationsseiten zum Vergleich nebeneinander an."
@@ -537,10 +537,10 @@
     "message": "Hole eine versehentlich geschlossene Quelle zurück."
   },
   "helpPurpose_discard_current_tab": {
-    "message": "Bittet den Browser, die Seite aus dem Speicher zu entfernen und den Tab zu behalten."
+    "message": "Verwirft den aktuellen Tab, um Speicher freizugeben. Ist er aktiv, wechselt eine manuelle Ausführung zuerst zu einem anderen vorhandenen Tab."
   },
   "helpExample_discard_current_tab": {
-    "message": "Speichere Änderungen an großen Dokumenten zuerst. Der Browser kann aktive Tabs überspringen."
+    "message": "Änderungen vorher speichern. Ohne geeigneten anderen Tab oder im Hintergrund kann der aktive Tab nicht verworfen werden."
   },
   "helpPurpose_discard_other_tabs": {
     "message": "Gibt Speicher frei, indem geeignete nicht angeheftete Hintergrundtabs dieses Fensters entladen werden."
@@ -621,16 +621,16 @@
     "message": "Vergleiche zwei Abschnitte desselben Dokuments nebeneinander."
   },
   "helpPurpose_zoom_in": {
-    "message": "Erhöht den Seitenzoom um 10 Prozentpunkte auf maximal 300 %."
+    "message": "Erhöht den Seitenzoom auf die nächste Chrome-Zoomstufe, einschließlich der eingestellten Standardstufe."
   },
   "helpExample_zoom_in": {
-    "message": "Vergrößere kleine Schrift mit zwei Schritten von 100 % auf 120 %."
+    "message": "Bei kleinem Text ausführen und bei Bedarf weiter vergrößern."
   },
   "helpPurpose_zoom_out": {
-    "message": "Verringert den Seitenzoom um 10 Prozentpunkte auf mindestens 25 %."
+    "message": "Verringert den Seitenzoom auf die vorherige Chrome-Zoomstufe, einschließlich der eingestellten Standardstufe."
   },
   "helpExample_zoom_out": {
-    "message": "Wechsle von 100 % auf 90 %, um mehr Spalten zu sehen."
+    "message": "Ausführen, um mehr Spalten zu sehen, und bei Bedarf wiederholen."
   },
   "helpPurpose_zoom_reset": {
     "message": "Stellt den in Chrome festgelegten Standardzoom wieder her."
@@ -3171,7 +3171,7 @@
     "message": "API-Endpunkt direkt in Chrome ansehen und mit {output} das formatierte JSON kopieren."
   },
   "helpPurpose_resize_window": {
-    "message": "Ändert die Größe des Browserfensters exakt auf die angegebene Pixelbreite und -höhe für Responsive-Tests."
+    "message": "Ändert die äußere Browserfenstergröße auf die angegebenen Pixel; keine Geräte- oder Viewport-Emulation."
   },
   "helpExample_resize_window": {
     "message": "Auf 375 mal 812 für die Mobilansicht oder 1440 mal 900 für den Desktop wechseln."
@@ -3426,7 +3426,7 @@
     "message": "Prüfen, ob eine Seite React, Vue, Next.js, Tailwind CSS, WordPress oder Shopify nutzt – sogar auf localhost."
   },
   "helpPurpose_extract_page_svgs": {
-    "message": "Sammelt Inline-SVGs der Seite in einer lokalen Vorschau zum Kopieren des Codes oder Herunterladen als SVG."
+    "message": "Zeigt lokal bis zu 60 verschiedene eingebettete SVGs der obersten Ebene an, mit Codekopie und Download."
   },
   "helpExample_extract_page_svgs": {
     "message": "Vektorlogos und UI-Icons direkt exportieren, ohne im DOM-Quelltext suchen zu müssen."

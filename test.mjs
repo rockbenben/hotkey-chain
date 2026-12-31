@@ -31,6 +31,28 @@ test("background 和 options 的 ACTION_TYPES 完全一致", () => {
   assert.deepEqual([...bg].sort(), [...opt].sort());
 });
 
+test("每种语言的动作说明和示例保留变量、代码及数值", () => {
+  const types = [...actionValues(options)].sort();
+  const messages = locale => JSON.parse(read(`extension/_locales/${locale}/messages.json`));
+  const english = messages("en");
+  const literals = text => (text.match(/https:\/\/example\.org\/(?:docs\/\*|search\?q=\{selection\})|\{[a-z]+\}|#next|#search|article \{ line-height: 1\.8 \}|article h2|\{"type":"ping"\}|hotkey-chain|\d+(?:[.,]\d+)?/g) || [])
+    .map(value => value.replace(/(\d),(\d)/, "$1.$2")).sort();
+  for (const locale of LOCALES) {
+    const pack = messages(locale);
+    for (const prefix of ["helpPurpose_", "helpExample_"]) {
+      assert.deepEqual(Object.keys(pack).filter(key => key.startsWith(prefix)).sort(), types.map(type => prefix + type));
+      for (const type of types) {
+        const key = prefix + type;
+        const text = pack[key].message;
+        const reference = english[key].message;
+        assert.ok(text.trim(), `${locale} ${key}`);
+        if (locale !== "en") assert.notEqual(text, reference, `${locale} ${key}`);
+        assert.deepEqual(literals(text), literals(reference), `${locale} ${key}`);
+      }
+    }
+  }
+});
+
 test("每个动作都有显示名、分类和后台处理分支", () => {
   const constants = new Set([...objectBlock(options, "ACTION_TYPES").matchAll(/^\s+(\w+):/gm)].map((m) => m[1]));
   const named = referencedTypes(objectBlock(options, "ACTION_NAMES"));
@@ -48,61 +70,41 @@ test("每个动作都有显示名、分类和后台处理分支", () => {
 });
 
 // --- 模板规范 ---
+const TPL = vm.runInNewContext(read("extension/shortcuts.js") + "\nCHAIN_TEMPLATES_METAS");
+
 test("所有动作链模板具有完备的元数据和合法动作", () => {
-  const start = options.indexOf("const CHAIN_TEMPLATES = [");
-  assert.notEqual(start, -1, "源码里找不到 CHAIN_TEMPLATES");
-  const end = options.indexOf("\n];", start);
-  const templatesBlock = options.slice(start, end + 3);
-
-  const templateKeys = [...templatesBlock.matchAll(/key:\s*"([^"]+)"/g)].map((m) => m[1]);
-  const categories = [...templatesBlock.matchAll(/category:\s*"([^"]+)"/g)].map((m) => m[1]);
-  const nameKeys = [...templatesBlock.matchAll(/nameKey:\s*"([^"]+)"/g)].map((m) => m[1]);
-  const descKeys = [...templatesBlock.matchAll(/descKey:\s*"([^"]+)"/g)].map((m) => m[1]);
-  // 模板可以带一条「伴侣链」(companion) —— 流水线编排和条件分支都需要第二条链，
-  // 它同样要声明 nameKey/descKey，所以元数据数量是「模板数 + 伴侣链数」。
-  const companionCount = [...templatesBlock.matchAll(/^\s*companion:\s*\{/gm)].length;
-  const metaCount = templateKeys.length + companionCount;
-
-  assert.ok(templateKeys.length >= 25, `模板数量应至少包含25个，当前为 ${templateKeys.length}`);
-  assert.equal(templateKeys.length, categories.length, "每个模板都必须声明 category");
-  assert.equal(metaCount, nameKeys.length, `每个模板和伴侣链都必须声明 nameKey（${templateKeys.length} + ${companionCount}）`);
-  assert.equal(metaCount, descKeys.length, `每个模板和伴侣链都必须声明 descKey（${templateKeys.length} + ${companionCount}）`);
-
-  // "@companion" 是实例化时替换成真实链 key 的占位符。声明了伴侣链才解析得出来，
-  // 否则模板生成的链会指向一个不存在的 key，运行时静默什么都不做。
-  const segments = [...templatesBlock.matchAll(/\r?\n  \{\r?\n    (?:key|companion):/g)];
-  for (let i = 0; i < segments.length; i++) {
-    const seg = templatesBlock.slice(segments[i].index, segments[i + 1] ? segments[i + 1].index : templatesBlock.length);
-    if (seg.includes('"@companion"')) {
-      assert.ok(seg.includes("companion: {"), "模板引用了 @companion 但没有声明 companion 链");
-    }
-  }
-
+  const templateKeys = TPL.map(tpl => tpl.key);
+  assert.ok(templateKeys.length >= 25);
+  assert.equal(new Set(templateKeys).size, TPL.length, "模板 key 不能重复");
   const validCategories = new Set(["ai", "tabs", "reading", "developer", "privacy", "workflow"]);
-  for (const cat of categories) {
-    assert.ok(validCategories.has(cat), `未知的模板分类: ${cat}`);
-  }
-  for (const nk of nameKeys) {
-    assert.ok(EN_KEYS.has(nk), `模板 nameKey ${nk} 在 en/messages.json 中不存在`);
-  }
-  for (const dk of descKeys) {
-    assert.ok(EN_KEYS.has(dk), `模板 descKey ${dk} 在 en/messages.json 中不存在`);
+  const validActions = actionValues(options);
+  for (const tpl of TPL) {
+    assert.ok(tpl.key && validCategories.has(tpl.category), tpl.key);
+    assert.equal(tpl.actionCount, tpl.build().length, tpl.key);
+    for (const chain of [tpl, tpl.companion].filter(Boolean)) {
+      assert.ok(EN_KEYS.has(chain.nameKey), chain.nameKey);
+      assert.ok(EN_KEYS.has(chain.descKey), chain.descKey);
+      const actions = chain.build();
+      for (const action of actions) assert.ok(validActions.has(action.type), tpl.key + ": " + action.type);
+      if (JSON.stringify([chain, actions]).includes("@companion")) assert.ok(tpl.companion, tpl.key);
+    }
   }
   const catNameKeys = [...options.matchAll(/nameKey:\s*"(tmpl_cat_[^"]+)"/g)].map((m) => m[1]);
   for (const cnk of catNameKeys) {
     assert.ok(EN_KEYS.has(cnk), `分类 nameKey ${cnk} 在 en/messages.json 中不存在`);
   }
-  assert.ok(templateKeys.includes("workflowAiResearch"), "缺少 workflowAiResearch 工作流模板");
-  assert.ok(templateKeys.includes("workflowReadLater"), "缺少 workflowReadLater 工作流模板");
-  assert.ok(templateKeys.includes("pureReader"), "缺少 pureReader 纯净阅读模板");
+  assert.ok(templateKeys.includes("mediaPip"), "缺少 mediaPip 画中画模板");
+  assert.ok(templateKeys.includes("cleanShareLink"), "缺少 cleanShareLink 净化链接模板");
+  assert.ok(templateKeys.includes("downloadFiles"), "缺少 downloadFiles 批量下载文件模板");
+  assert.ok(templateKeys.includes("pureReader"), "缺少 pureReader 无图模式模板");
   assert.ok(templateKeys.includes("siteScriptShield"), "缺少 siteScriptShield 脚本防护模板");
-  assert.ok(templateKeys.includes("workstationLaunch"), "缺少 workstationLaunch 工作台模板");
-
-  // 验证模板使用的每一个 ACTION_TYPES 常量都真实存在
-  const templateActionTypes = [...templatesBlock.matchAll(/type:\s*ACTION_TYPES\.(\w+)/g)].map((m) => m[1]);
-  const actionConstants = new Set([...objectBlock(options, "ACTION_TYPES").matchAll(/^\s+(\w+):/gm)].map((m) => m[1]));
-  for (const at of templateActionTypes) {
-    assert.ok(actionConstants.has(at), `模板中使用了未在 ACTION_TYPES 中定义的动作常量: ACTION_TYPES.${at}`);
+  // Prevent zero-config 1:1 single-action mirror templates from creeping back in.
+  for (const tpl of TPL) {
+    const acts = tpl.build();
+    if (acts.length === 1 && !tpl.companion) {
+      const extraKeys = Object.keys(acts[0]).filter((k) => k !== "type" && k !== "delay");
+      assert.ok(extraKeys.length > 0, `单步模板 ${tpl.key} 无任何预设参数，应直接使用原子动作 ${acts[0].type}`);
+    }
   }
 });
 
@@ -116,9 +118,9 @@ test("options.html 包含模板库模态框核心元素与无障碍属性", () =
 
 test("options.html 包含动作选择器模态框核心元素", () => {
   const optionsHtml = read("extension/options.html");
-  assert.ok(optionsHtml.includes('id="actionPickerModal"'), "缺少 actionPickerModal");
+  assert.match(optionsHtml, /<dialog\b[^>]*id="actionPickerModal"/);
   assert.ok(optionsHtml.includes('id="actionPickerSearchInput"'), "缺少 actionPickerSearchInput");
-  assert.ok(optionsHtml.includes('id="actionPickerCategoryFilters"'), "缺少 actionPickerCategoryFilters");
+  assert.match(optionsHtml, /<select\b[^>]*id="actionPickerCategorySelect"/);
   assert.ok(optionsHtml.includes('id="actionPickerListContainer"'), "缺少 actionPickerListContainer");
 });
 
@@ -129,7 +131,7 @@ test("options.js 包含动作挑选器与快捷键感知相关逻辑", () => {
   // （原来写死 shortcut_badge_slot1/2/3，用户改过或没分配时显示的是假值）
   assert.ok(options.includes("refreshCommandShortcuts"), "缺少真实快捷键读取");
   assert.ok(options.includes("shortcut_badge_withKey"), "缺少快捷键徽章标识引用");
-  assert.ok(options.includes("empty_cta_templates"), "空状态缺少从模板库挑选引导");
+  assert.ok(read("extension/options.html").includes("empty_cta_templates"), "空状态缺少从模板库挑选引导");
   assert.ok(options.includes("template-customize-btn"), "模板卡片缺少去编辑自定义按钮");
   assert.ok(options.includes("template-add-btn"), "模板卡片缺少快速添加按钮");
   assert.ok(options.includes("toast-action-btn"), "Toast 缺少操作按钮支持");
@@ -164,7 +166,7 @@ const EN_KEYS = localeKeys("en");
 
 test("代码里静态引用的 i18n key 都存在于 en", () => {
   const used = new Set();
-  for (const file of ["extension/background.js", "extension/options.js", "extension/content.js", "extension/sidepanel.js"]) {
+  for (const file of ["extension/background.js", "extension/options.js", "extension/content.js", "extension/sidepanel.js", "extension/run-feedback.js", "extension/shortcut-settings.js", "extension/transfer.js"]) {
     // 只取字面量 key；模板字符串拼出来的（cmd_execute_chain_${n} 之类）跳过
     for (const m of read(file).matchAll(/\bt\(\s*"([\w.]+)"/g)) used.add(m[1]);
   }
@@ -211,7 +213,7 @@ test("没有无人引用的死 i18n key", () => {
   // 运行时拼出来的 key：源码里只有前缀，没有全名（options.js 里是
   // t(`browserPage_${page}`)）。这类没法用字符串命中，按前缀放行。
   // 改动这些前缀时记得同步下面那条测试。
-  for (const prefix of ["browserPage_", "cmd_execute_chain_"]) {
+  for (const prefix of ["browserPage_", "cmd_execute_chain_", "helpPurpose_", "helpExample_"]) {
     for (const k of EN_KEYS) if (k.startsWith(prefix)) used.add(k);
   }
 
@@ -225,8 +227,8 @@ test("动态拼接的 i18n key 前缀在此登记，且来源说得清", () => {
   //   background.js t(`cmd_execute_chain_${n}`) 再解一层 → 全名不在 en，是
   //                命令描述的 key（cmd_execute_chain_1 等）由别处查
   // 两类都列在这里：漏掉哪一类，死 key 检查就会误报；登记错了则反过来漏检。
-  const dynamicPrefixes = ["browserPage_", "cmd_execute_chain_"];
-  const src = ["background.js", "options.js", "content.js", "sidepanel.js"]
+  const dynamicPrefixes = ["browserPage_", "cmd_execute_chain_", "helpPurpose_", "helpExample_"];
+  const src = ["background.js", "options.js", "content.js", "sidepanel.js", "action-help.js"]
     .map((f) => read(`extension/${f}`))
     .join("\n");
   const en = JSON.parse(read("extension/_locales/en/messages.json"));
@@ -300,7 +302,12 @@ test("每个 JS 源文件都能通过语法解析", () => {
 });
 
 test("源码使用 async/await，不使用 .then() 链式调用", () => {
-  for (const file of ["extension/background.js", "extension/content.js", "extension/options.js", "extension/sidepanel.js"]) {
+  const dir = new URL("./extension/", import.meta.url);
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith(".js"))
+    .sort()
+    .map((f) => "extension/" + f);
+  for (const file of files) {
     const lines = read(file).split("\n");
     const thenLines = lines
       .map((l, i) => ({ line: i + 1, text: l }))
@@ -328,29 +335,160 @@ test("不存在非法的 chrome.windows.query 调用", () => {
   }
 });
 
-test("右键菜单只列用户勾选的链，并按右键上下文分组", () => {
-  const bg = read("extension/background.js");
-  const menu = bg.slice(bg.indexOf("async function buildContextMenus"), bg.indexOf("function getOrderedChainKeys"));
+function menuContext(config, overrides = {}) {
+  const items = new Map();
+  const runs = [];
+  const store = { hotkeyChainConfig: structuredClone(config) };
+  let click, message;
+  const ctx = vm.createContext({
+    chrome: {
+      contextMenus: {
+        removeAll: async () => items.clear(),
+        create: item => {
+          assert.ok(!items.has(item.id), item.id);
+          if (item.parentId) assert.ok(items.has(item.parentId));
+          items.set(item.id, item);
+        },
+        onClicked: { addListener: fn => { click = fn; } },
+      },
+      runtime: { id: "test", onMessage: { addListener: fn => { message = fn; } } },
+      storage: { local: {
+        get: async () => structuredClone(store),
+        set: async patch => Object.assign(store, structuredClone(patch)),
+      } },
+    },
+    ACTION_TYPES: {},
+    t: (key, fallback, n) => key === "label_unnamedChain" ? `Chain ${n}` : fallback,
+    getConfig: async () => structuredClone(store.hotkeyChainConfig),
+    executeChain: (key, target) => runs.push([key, target.tabId]),
+    executeDefaultChain: target => runs.push(["default", target.tabId]),
+    ...overrides,
+  });
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+  vm.runInContext(read("extension/transfer-data.js") + "\n" + read("extension/batch-data.js"), ctx);
+  vm.runInContext(backgroundBetween("let configWriteQueue =", "// Initialize extension"), ctx);
+  vm.runInContext(backgroundBetween("const DEFAULT_ACTION_SPEC =", "function actionNeedsTab("), ctx);
+  vm.runInContext(backgroundBetween("chrome.contextMenus.onClicked.addListener(", "// Handle command events"), ctx);
+  vm.runInContext(background.slice(background.indexOf("chrome.runtime.onMessage.addListener(")), ctx);
+  return {
+    items, runs, store, build: ctx.buildContextMenus,
+    click: menuItemId => click({ menuItemId }, { id: 17 }),
+    send: request => new Promise(resolve => message(request, { id: "test" }, resolve)),
+  };
+}
 
-  // B：进菜单的必须是显式勾选的链。原先是无条件取 chainOrder 前 N 条，
-  // 而 chainOrder 把新链插在最前 —— 加到第 11 条时，最老的链会静默消失。
-  assert.ok(
-    /\.pinToMenu/.test(menu),
-    "菜单必须只收录 pinToMenu 为真的链",
-  );
-  assert.ok(
-    !/getOrderedChainKeys\(config\)\s*\n?\s*\.slice\(0, MAX_MENU_CHAINS\)/.test(menu),
-    "菜单不得再无条件取 chainOrder 前 N 条（那会挤掉老链）",
-  );
-
-  // C：分组。选区类动作不该出现在图片右键里。
-  for (const group of ["selection", "media", "link", "page"]) {
-    assert.ok(menu.includes(`"${group}"`) || menu.includes(`hotkey-chain-parent-${group}`), `缺少 ${group} 分组`);
+test("右键菜单首层展示默认链和固定链，按页面场景分组，保留所有溢出项和原标签", async () => {
+  const pinned = (name, type = "copy_url") => ({ name, pinToMenu: true, actions: [{ type }] });
+  const chains = {
+    hidden: { name: "Hidden" },
+    main: pinned("Read"),
+    "text-note-2": pinned("Notes %s", "copy_selected_text"),
+    media: pinned("", "media_play_pause"),
+    page: pinned("Read"),
+    ...Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`other-${i}`, pinned(`Other ${i}`)])),
+  };
+  const menu = menuContext({ chains, defaultChain: "main", chainOrder: ["hidden", "media", "main", "text-note-2"] });
+  await Promise.all([menu.build(), menu.build()]);
+  const original = menu.items.get("hotkey-chain-execute-default");
+  await menu.build();
+  assert.equal(menu.items.get("hotkey-chain-execute-default"), original);
+  const rows = [...menu.items.values()];
+  const toolbar = rows.filter(r => r.contexts.includes("action") && !r.parentId);
+  assert.equal(toolbar.length, 6);
+  assert.deepEqual(toolbar.slice(0, 3).map(r => r.id), ["hotkey-chain-execute-default", "execute-media", "execute-text-note-2"]);
+  assert.match(toolbar[0].title, /#3 · Read/);
+  assert.equal(toolbar[1].title, "Chain 2");
+  assert.ok(!menu.items.has("execute-main"));
+  assert.ok(!rows.some(r => r.title?.includes("Hidden")));
+  assert.equal(toolbar[4].id, "execute-other-0");
+  assert.equal(toolbar[5].title, "More chains");
+  assert.ok(!menu.items.has("hotkey-chain-options"));
+  assert.equal(JSON.parse(read("extension/manifest.json")).options_ui.page, "options.html");
+  const text = rows.filter(r => r.contexts.includes("selection"));
+  assert.equal(text.length, 1);
+  assert.equal(text[0].parentId, undefined);
+  assert.ok(!text[0].title.includes("%s"));
+  assert.equal(rows.find(r => r.contexts.includes("video")).id, "page-execute-media-media");
+  for (const prefix of ["execute-", "page-execute-page-", "page-execute-link-"]) {
+    const last = menu.items.get(prefix + "other-10");
+    assert.equal(menu.items.get(last.parentId).title, "More chains");
+    assert.notEqual(menu.items.get(prefix + "page").title, "#3 · Read");
   }
-  assert.ok(menu.includes("chainContextKey"), "缺少按动作推断上下文的 chainContextKey");
+  for (const row of [toolbar[0], toolbar[1], text[0]]) await menu.click(row.id);
+  assert.deepEqual(menu.runs, [["default", 17], ["media", 17], ["text-note-2", 17]]);
+});
 
-  // 卡片上要有勾选入口
-  assert.ok(read("extension/options.js").includes("pin-menu-btn"), "设置页缺少 pin-menu-btn");
+test("弹窗固定同步保留并发修改，取消最后一个固定后移除网页右键菜单", async () => {
+  const menu = menuContext({ defaultChain: "a", chains: { a: { name: "A", actions: [] }, b: { name: "B", actions: [] } } });
+  const pin = (chainKey, pinned) => menu.send({ action: "setMenuPin", chainKey, pinned });
+  await Promise.all([pin("a", true), pin("b", true)]);
+  await menu.send({ action: "saveChains", chains: { a: { name: "New", actions: [] } } });
+  assert.equal((await pin("b", "false")).success, false);
+  assert.equal((await pin("missing", true)).success, false);
+  assert.equal((await pin("constructor", true)).success, false);
+  await menu.build();
+  assert.match(menu.items.get("hotkey-chain-execute-default").title, /New/);
+  assert.ok(menu.items.has("page-execute-page-a"));
+  assert.ok(menu.items.has("execute-b"));
+  await Promise.all([pin("a", false), pin("b", false)]);
+  await menu.build();
+  assert.ok([...menu.items.values()].every(r => r.contexts.includes("action")));
+  assert.equal(menu.store.hotkeyChainConfig.chains.a.name, "New");
+});
+
+test("右键启动使用 Chrome 提供的选区，页面变化后重新读取", async () => {
+  let click, reads = 0;
+  const notes = [], tab = { id: 17, url: "https://example.org/" };
+  const actions = [{ type: "if_has_selection" }, { type: "show_notification", text: "{selection}" }];
+  const ctx = createChainTestContext({
+    chrome: {
+      tabs: { get: async () => ({ ...tab }) },
+      contextMenus: { onClicked: { addListener: fn => click = fn } },
+    },
+    getConfig: async () => ({ chains: { "read-it": { name: "Read", actions } } }),
+    getSelectionText: async () => { reads++; return "live"; },
+    showSystemNotification: async text => notes.push(text),
+  });
+  vm.runInContext(backgroundBetween("const MENU_CONTEXT_GROUPS =", "const chainDisplayName =") +
+    backgroundBetween("chrome.contextMenus.onClicked.addListener(", "// Handle command events"), ctx);
+  const info = { menuItemId: "page-execute-selection-read-it", selectionText: " original " };
+  const source = { ...tab };
+  await click(info, source);
+  assert.equal(reads, 0);
+  assert.deepEqual(notes, ["original"]);
+  tab.url += "next";
+  await click(info, source);
+  assert.deepEqual(notes, ["original", "live"]);
+});
+
+test("地址栏完整名称优先，重名建议按唯一键在原标签页运行", async () => {
+  let change, enter, rows;
+  const runs = [];
+  const config = { chains: {
+    a: { name: "Read more" }, b: { name: "Read" }, "template:c": { name: "Read", groupName: "A&B" },
+  } };
+  const ctx = vm.createContext({
+    console, CHAIN_TEMPLATES_METAS: [], t: (_, fallback) => fallback,
+    chrome: { omnibox: {
+      onInputChanged: { addListener: fn => change = fn },
+      onInputEntered: { addListener: fn => enter = fn },
+    } },
+    getActiveTab: async () => ({ id: 7 }), getConfig: async () => config,
+    executeChain: (key, target) => runs.push([key, target.tabId]),
+    executeTemplate: (key, target) => runs.push(["tpl", key, target.tabId]),
+  });
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+  vm.runInContext(backgroundBetween("const chainDisplayName =", "async function buildContextMenus(") +
+    backgroundBetween("// --- Omnibox trigger", "// Handle context menu clicks"), ctx);
+  await change("read", items => rows = items);
+  assert.equal(rows[0].content, "chain:b");
+  assert.match(rows[1].description, /#3 .*Read.*A&amp;B/);
+  await enter(" ");
+  await enter(" READ ");
+  await enter(rows[1].content);
+  await enter("chain:missing");
+  await enter("template:mediaPip");
+  assert.deepEqual(runs, [["b", 7], ["template:c", 7], ["tpl", "mediaPip", 7]]);
 });
 
 test("任何面向用户的界面都不得回退到显示 chainKey 编号", () => {
@@ -410,38 +548,6 @@ test("任何面向用户的界面都不得回退到显示 chainKey 编号", () =
   );
 });
 
-test("page-execute 菜单 id 带分组前缀，点击时必须剥掉分组再取 chainKey", () => {
-  // id 形如 page-execute-<group>-<chainKey>。实测踩过的坑：
-  //   1) 按 indexOf("-") 切会停在 group 名内部的连字符上，剥出来的不是 chainKey；
-  //      chainKey 自己也可能带 "-"（例如 chain_1-2），所以按分隔符位置切根本不成立。
-  //   2) 分组 id 必须与 chainContextKey 的返回值一致 —— 写成 "sel" 而返回值是
-  //      "selection" 时，选区型链会静默地不出现在任何菜单里。
-  const bg = read("extension/background.js");
-  assert.ok(
-    /page-execute-\$\{group\.id\}-\$\{chainKey\}/.test(bg),
-    "菜单 id 必须带上分组前缀",
-  );
-
-  // 分组清单必须在模块级，供构建与解析共用，且 id 与 chainContextKey 返回值一致
-  const groupsSrc = bg.slice(bg.indexOf("const MENU_CONTEXT_GROUPS"), bg.indexOf("async function buildContextMenus"));
-  const groupIds = [...groupsSrc.matchAll(/id:\s*"(\w+)"/g)].map((m) => m[1]);
-  for (const want of ["selection", "media", "link", "page"]) {
-    assert.ok(groupIds.includes(want), `MENU_CONTEXT_GROUPS 缺少 ${want} 分组`);
-  }
-
-  // 解析必须遍历已知分组前缀，不能按连字符位置猜
-  const handler = bg.slice(bg.indexOf('menuItemId.startsWith("page-execute-")'));
-  assert.ok(handler.includes("MENU_CONTEXT_GROUPS"), "点击处理必须复用 MENU_CONTEXT_GROUPS");
-  assert.ok(
-    /rest\.slice\(prefix\.length\)/.test(handler),
-    "必须按分组前缀长度切分 chainKey",
-  );
-  assert.ok(
-    !/rest\.indexOf\("-"\)/.test(handler),
-    "不得按连字符位置切分：group 名与 chainKey 都可能含连字符",
-  );
-});
-
 test("声明的最低 Chrome 版本不低于代码实际用到的 API", () => {
   // chrome.readingList 要 Chrome 120+。不声明 minimum_chrome_version 的话，
   // 老版本用户装得上、跑起来才发现「稍后读」不可用 —— 代码虽有守卫会提示，
@@ -464,37 +570,105 @@ test("声明的最低 Chrome 版本不低于代码实际用到的 API", () => {
   }
 });
 
-test("静音其它标签：没有正在发声的标签时不得全静音", () => {
-  // 实测发现的缺陷：原先只要 audible 集合为空，keepIds 就是空集，
-  // 于是「静音其它」退化成了 mute_all_tabs —— 把用户正在用的标签也静掉。
-  // 前提不成立（没有「那个」）时应当什么都不做。
-  const bg = read("extension/background.js");
-  const start = bg.indexOf("case ACTION_TYPES.MUTE_OTHER_TABS: {");
-  assert.notEqual(start, -1, "缺少 MUTE_OTHER_TABS 分支");
-  const seg = bg.slice(start, start + 900);
+test("去重不使用正在跳转的旧网址，也不关闭跳转中的标签", async () => {
+  const tabs = [
+    { id: 1, active: true, url: "https://a.test/", pendingUrl: "https://b.test/" },
+    { id: 2, url: "https://a.test/" },
+    { id: 3, url: "https://a.test/", pendingUrl: "https://c.test/" },
+  ];
+  const removed = [];
+  const ctx = createChainTestContext({
+    chrome: { tabs: { query: async () => tabs, remove: async ids => removed.push(...ids) } },
+  });
+  const result = await ctx.executeAction(tabs[0], { type: "close_duplicate_tabs" });
+  assert.equal(result.error, undefined);
+  assert.deepEqual(removed, []);
+});
 
-  const audibleAt = seg.indexOf("audible: true");
-  assert.notEqual(audibleAt, -1, "MUTE_OTHER_TABS 必须先查询 audible 标签");
-  const guardAt = seg.indexOf("audibleTabs.length === 0");
-  assert.notEqual(guardAt, -1, "缺少「没有 audible 标签则不作为」的守卫");
-  // 守卫必须在构造 keepIds 之前，否则空集合会先被当成「全部都要静音」
-  const keepAt = seg.indexOf("keepIds");
-  assert.ok(guardAt < keepAt, "守卫必须早于 keepIds 构造");
-  // 先查 audible 再改静音状态：反过来做就查不到了
-  const firstUpdate = seg.indexOf("chrome.tabs.update");
-  assert.ok(audibleAt < firstUpdate, "必须先取 audible 再改静音状态");
+test("静音其它标签：当前窗口无声时不操作，有声时保留所有发声标签", async () => {
+  const tabs = [
+    { ...chainTestTab, audible: false },
+    { id: 2, windowId: 1, audible: false },
+    { id: 3, windowId: 2, audible: true },
+    { id: 4, windowId: 2, audible: false },
+  ];
+  const updates = [];
+  const ctx = createChainTestContext({
+    chrome: { tabs: {
+      query: async ({ windowId, audible }) => tabs.filter(tab =>
+        (windowId === undefined || tab.windowId === windowId) &&
+        (audible === undefined || tab.audible === audible)),
+      update: async (id, { muted }) => updates.push([id, muted]),
+    } },
+  });
+  const action = { type: "mute_other_tabs" };
+  assert.equal((await ctx.executeAction(chainTestTab, action)).error, undefined);
+  assert.deepEqual(updates, []);
+
+  tabs[0].audible = true;
+  tabs.push({ id: 5, windowId: 1, audible: true }, { id: 6, windowId: 1, mutedInfo: { muted: true } });
+  assert.equal((await ctx.executeAction(chainTestTab, action)).error, undefined);
+  assert.deepEqual(updates, [[2, true]]);
 });
 
 test("倒计时走 when 计时，不受周期 alarm 的 1 分钟下限影响", () => {
   const bg = read("extension/background.js");
   assert.ok(bg.includes('countdown:'), "缺少 countdown: alarm 前缀");
-  assert.ok(
-    /chrome\.alarms\.create\(name, \{ when: Date\.now\(\) \+ seconds \* 1000 \}\)/.test(bg),
-    "倒计时必须用 when（一次性）而不是 periodInMinutes",
-  );
+  assert.ok(bg.includes("chrome.alarms.create(name, { when })"), "倒计时使用一次性 Chrome 闹钟");
   assert.ok(bg.includes('alarm.name.startsWith("countdown:")'), "缺少 countdown 的 onAlarm 分支");
   // 触发后清零，避免设置面板留一个不会再触发的数字
   assert.ok(bg.includes("delete config.chains[key].countdownSeconds"), "倒计时触发后应清零配置");
+});
+
+test("修改倒计时会重新计时，其他设置和启动同步不会重置已设时间", async () => {
+  const alarms = new Map();
+  const deadlines = {};
+  let scans = 0;
+  let now = 1000;
+  let config = { chains: { demo: { countdownSeconds: 240, scheduleMinutes: 9 } } };
+  const ctx = vm.createContext({
+    Date: { now: () => now },
+    getConfig: async () => config,
+    chrome: { storage: {local: {
+      get: async () => deadlines,
+      set: async values => Object.assign(deadlines, values),
+      remove: async name => delete deadlines[name],
+    }}, alarms: {
+      getAll: async () => { scans++; return [...alarms.values()]; },
+      clear: async name => alarms.delete(name),
+      create: async (name, options) => alarms.set(name, { name, ...options }),
+    } },
+  });
+  vm.runInContext(backgroundBetween("async function syncScheduleAlarms(", "chrome.alarms.onAlarm.addListener"), ctx);
+  const edit = async fields => {
+    const oldValue = config;
+    config = { chains: { demo: { ...config.chains.demo, ...fields } } };
+    await ctx.syncScheduleAlarms({ oldValue, newValue: config });
+  };
+
+  await ctx.syncScheduleAlarms();
+  assert.equal(alarms.get("countdown:demo").when, 241000);
+  now = 11000;
+  await edit({ countdownSeconds: 125 });
+  assert.equal(alarms.get("countdown:demo").when, 136000);
+  now = 21000;
+  await edit({ name: "Renamed", scheduleMinutes: 17 });
+  assert.equal(scans, 1, "编辑只更新变化的定时任务");
+  await ctx.syncScheduleAlarms();
+  assert.equal(alarms.get("countdown:demo").when, 136000);
+  alarms.delete("countdown:demo");
+  now = 51000;
+  await ctx.syncScheduleAlarms();
+  assert.deepEqual({...alarms.get("countdown:demo")}, {name: "countdown:demo", when: 136000});
+  await edit({ countdownSeconds: 0 });
+  assert.deepEqual(deadlines, {});
+  assert.equal(alarms.has("countdown:demo"), false);
+  assert.equal(alarms.get("chain:demo").periodInMinutes, 17);
+  alarms.set("other:task", { name: "other:task" });
+  await edit({ countdownSeconds: 90 });
+  config = { chains: {} };
+  await ctx.syncScheduleAlarms();
+  assert.deepEqual([...alarms.keys()], ["other:task"]);
 });
 
 test("CHROMEWEBSTORE.md 存在且包含所有必要章节", () => {
@@ -522,9 +696,17 @@ test("store-permissions.md 完备记录了 manifest 声明的全部权限", () =
   }
 });
 
-test("options.js 中 deleteChain 包含工作流断链引用清理逻辑", () => {
-  assert.ok(options.includes("c.nextChainKey === chainKey"), "deleteChain 必须清理下游 nextChainKey 引用");
-  assert.ok(options.includes("c.fallbackChainKey === chainKey"), "deleteChain 必须清理下游 fallbackChainKey 引用");
+test("单条删除清理上下游引用，撤销恢复分支与快捷键", () => {
+  const { config, context } = batchFixture();
+  config.chains.d.fallbackChainKey = "b";
+  const before = structuredClone(config);
+  const undo = context.removeSelectedChains(config, ["b"]);
+  assert.equal(config.chains.a.nextChainKey, undefined);
+  assert.equal(config.chains.d.fallbackChainKey, undefined);
+  assert.equal(config.chains.a.actions[0].chainKey, "");
+  assert.equal(config.shortcutTargets.execute_chain_1, null);
+  undo(config);
+  assert.deepEqual(structuredClone(config), before);
 });
 
 test("background.js 支持 raw unencoded 双大括号与 stoppedEarly 中断防护", () => {
@@ -661,15 +843,11 @@ test("queryPromptAI 在隔离世界拿不到 API 时改用主世界重试", asyn
     },
   );
 
-  // importScripts 只在真实 service worker 里存在；这里给一个 stub，
-  // 顺带确认 background.js 没有往共享模块里塞自己独有的依赖
-  // （否则真机上 importScripts 之后那些函数会 ReferenceError）。
-  const imported = [];
   const ctx = vm.createContext({
     chrome: chromeMock,
     console,
     fetch: async () => ({ ok: false }),
-    importScripts: (f) => imported.push(f),
+    importScripts: file => vm.runInContext(read(`extension/${file}`), ctx),
   });
   new vm.Script(background, { filename: "background.js" }).runInContext(ctx);
 
@@ -696,7 +874,7 @@ test("queryPromptAI 在隔离世界拿不到 API 时改用主世界重试", asyn
     seen.push(opts.world || "ISOLATED");
     return [{ result: { state: "not-ready", raw: "unavailable" } }];
   };
-  assert.equal(await vm.runInContext('queryPromptAI("p", "", 7)', ctx), null);
+  await assert.rejects(vm.runInContext('queryPromptAI("p", "", 7)', ctx), /cannot run Chrome/);
   assert.deepEqual(seen, ["ISOLATED"], "「不支持」不该白试第二个世界");
 
   // 系统提示必须走 initialPrompts（不是已被移除的 systemPrompt 选项）。
@@ -729,7 +907,7 @@ test("AI 状态诊断能区分四个上下文", () => {
   assert.ok(optionsJs.includes('chrome.runtime.sendMessage({ action: "probeAiContexts" })'), "选项页没有调用诊断");
   assert.ok(optionsJs.includes("showAiReport"), "选项页没有展示诊断结果");
   // 诊断结果多行，toast 会压成一行，所以必须用能保留换行的容器
-  assert.ok(optionsJs.includes("<pre"), "诊断结果应放在 <pre> 里保留换行");
+  assert.ok(read("extension/options.html").includes("<pre"), "诊断结果应放在 <pre> 里保留换行");
 });
 
 test("AI 输出语言默认落到浏览器界面语言，而不是空着让模型自己猜", () => {
@@ -776,74 +954,83 @@ test("AI 输出语言默认落到浏览器界面语言，而不是空着让模�
   }
 });
 
-test("执行链会报分步进度（徽章 + 页面 HUD）", () => {
-  // 原来徽章只有一个 ▶：用户知道有事发生，但不知道到哪一步、还有几步，
-  // 长链尤其难判断是卡住了还是快好了。
-  assert.ok(background.includes("async function badgeChainStep("), "缺少分步徽章");
-  assert.ok(background.includes("async function sendProgress("), "缺少进度上报");
-  assert.ok(background.includes('phase: "step"'), "没有上报 step 阶段");
-  assert.ok(background.includes('phase: "end"'), "没有上报 end 阶段");
-
-  // 进度必须在动作执行**之前**上报：AI 总结、等待导航这类动作本身可能耗好几秒，
-  // 报在之后的话用户看到的永远是上一步。
-  const loopIdx = background.indexOf("for (const action of actions) {");
-  const stepIdx = background.indexOf('phase: "step"');
-  const execIdx = background.indexOf("result = await executeAction(tab, action, actionCtx);");
-  assert.ok(loopIdx !== -1 && loopIdx < stepIdx && stepIdx < execIdx, `进度上报位置不对：loop=${loopIdx} step=${stepIdx} exec=${execIdx}`);
-
-  // 嵌套链（run_chain）与后台自动运行链不该覆盖前台进度
-  assert.ok(background.includes("if (!isVisible) return;"), "嵌套链或后台链会覆盖前台徽章");
-  assert.ok(background.includes("const isOutermost = callStack.length === 0 && run.foreground && !foregroundRun;"), "缺少前台最外层判定");
-
-  // 进度用 tabs.sendMessage 直连：sendToContent 在失败时会注入整个 content.js，
-  // 只为显示一个进度条不值得那个副作用。
-  const sendStart = background.indexOf("async function sendProgress(");
-  const sendBody = background.slice(sendStart, background.indexOf("\n}", sendStart));
-  assert.ok(sendBody.includes("chrome.tabs.sendMessage"), "sendProgress 应直连 tabs.sendMessage");
-  assert.ok(!sendBody.includes("sendToContent"), "sendProgress 不应触发 content.js 注入");
-
-  // 内容脚本侧
-  const content = read("extension/content.js");
-  assert.ok(content.includes('case "chain_progress"'), "内容脚本没有接 chain_progress");
-  assert.ok(content.includes("function showChainProgress("), "缺少 HUD 渲染函数");
-  assert.ok(content.includes("function paintChainProgress("), "缺少 HUD 更新函数");
-  // 链名是用户自己填的、动作名来自 locale 文件，都不能拼 innerHTML
-  const hudStart = content.indexOf("function buildChainProgressEl(");
-  const hudEnd = content.indexOf("function showNotification(");
-  const hud = content.slice(hudStart, hudEnd);
-  assert.ok(!hud.includes("innerHTML"), "HUD 不应使用 innerHTML 拼接动态文本");
-  assert.ok(hud.includes("textContent"), "HUD 应用 textContent 写入动态文本");
+test("Chrome 工具栏显示当前进度，网页不接收进度浮层消息", async () => {
+  const pageMessages = [];
+  const updates = [];
+  const duringRun = [];
+  let badge, title;
+  const ctx = createChainTestContext({
+    chrome: {
+      action: {
+        setBadgeText: async data => { badge = data.text; },
+        setBadgeBackgroundColor: async () => {},
+        setTitle: async data => { title = data.title; },
+      },
+      runtime: { sendMessage: async message => { updates.push(message); } },
+      tabs: {
+        get: async () => chainTestTab,
+        reload: async () => { duringRun.push([badge, title]); },
+        sendMessage: async (id, message) => { pageMessages.push(message); },
+      },
+    },
+  });
+  vm.runInContext(backgroundBetween("let badgeReset;", "const STOP = Symbol"), ctx);
+  const actions = [{ type: "reload_page" }, { type: "reload_page" }];
+  const result = await ctx.executeChain("test", { tabId: 1, chain: { name: "Test", actions } });
+  assert.equal(result.errorCount, 0);
+  assert.deepEqual(duringRun.map(([text]) => text), ["1/2", "2/2"]);
+  assert.match(duringRun[0][1], /reload_page/);
+  assert.equal(badge, "");
+  assert.equal(title, "Hotkey Chain");
+  assert.deepEqual(updates.filter(m => m.action === "runProgress").map(m => m.phase), ["step", "step", "end"]);
+  assert.equal(updates[0].actionName, "reload_page");
+  assert.deepEqual(pageMessages, []);
+  assert.doesNotMatch(read("extension/content.js"), /hotkey-chain-progress|chain_progress/);
 });
 
-test("进度里要出现当前动作的名字，而不只是序号", () => {
-  // 徽章文本只够放几个字符，塞不下动作名。所以动作名要出现在两处：
-  // 悬停提示（链跑在别的标签页时唯一的线索）和页面 HUD 的主行。
-  assert.ok(background.includes("function actionDisplayName("), "缺少动作显示名解析");
-  assert.ok(
-    background.includes("t(`actionName_${type}`, type)"),
-    "动作显示名应复用 locale 的 actionName_<type>，不要另建映射表",
-  );
-  // 进度载荷里必须带上动作名
-  assert.ok(background.includes("actionName: stepLabel"), "进度载荷没有带动作名");
-  assert.ok(background.includes("actionDisplayName(action.type)"), "没有解析当前动作名");
-  // 徽章悬停提示
-  assert.ok(background.includes("chrome.action.setTitle"), "徽章没有设置悬停提示");
-  assert.ok(background.includes("badgeChainStep(stepIndex, totalSteps, stepLabel)"), "徽章没传动作名");
-  // 结束后要恢复默认提示，否则上一次的动作名会一直留在图标上
-  assert.ok(
-    background.includes('chrome.action.setTitle({ title: t("action_defaultTitle"'),
-    "结束后没有恢复默认悬停提示",
-  );
+test("Chrome 端侧 AI 优先使用新接口，区分下载状态，取消或超限时只执行一次", async () => {
+  let state = "downloadable", created = 0, destroyed = 0, injected = 0;
+  const controller = new AbortController();
+  const ctx = vm.createContext({
+    LanguageModel: {
+      availability: async () => state,
+      capabilities: async () => ({ available: "readily" }),
+      create: async opts => {
+        created++;
+        assert.equal(opts.signal, controller.signal);
+        return {
+          prompt: async (text, options) => {
+            assert.equal(options.signal, controller.signal);
+            if (text === "long") throw new Error("quota exceeded");
+            if (text === "cancel") controller.abort(ctx.stopToken);
+            return "ok";
+          },
+          destroy: () => destroyed++,
+        };
+      },
+    },
+    chrome: { scripting: { executeScript: async () => { injected++; return []; } } },
+    t: key => key, console, setTimeout, clearTimeout,
+  });
+  vm.runInContext(read("extension/ai-availability.js") + "\n" +
+    backgroundBetween("const STOP = Symbol", "class UnconfirmedTarget") +
+    backgroundBetween("function checkAborted(", "// Execute specific chain.") +
+    backgroundBetween("async function runPromptSession(", "async function probeAiContexts(") +
+    "globalThis.stopToken = STOP;", ctx);
+  const run = text => ctx.queryPromptAI(text, "system", 7, controller.signal);
+  await assert.rejects(run("p"), /ai_modelDownloadable/);
+  state = "downloading";
+  await assert.rejects(run("p"), /ai_modelDownloading/);
+  assert.equal(created, 0);
+  state = "available";
+  assert.equal(await run("p"), "ok");
+  await assert.rejects(run("long"), /ai_contentTooLong/);
+  await assert.rejects(run("cancel"), error => error === ctx.stopToken);
+  assert.equal(injected, 0);
+  assert.equal(destroyed, 3);
+});
 
-  // HUD 主行应是动作名（data-role="name"），链名与计数退到次要行（data-role="meta"）
-  const content = read("extension/content.js");
-  const hudStart = content.indexOf("function buildChainProgressEl(");
-  const hud = content.slice(hudStart, content.indexOf("function showNotification("));
-  assert.ok(hud.includes('name.dataset.role = "name"'), "HUD 缺少主行节点");
-  assert.ok(hud.includes('meta.dataset.role = "meta"'), "HUD 缺少次要行节点");
-  assert.ok(hud.includes("actionName") && hud.includes("label = actionName"), "HUD 主行没有优先用后台给的动作名");
-  assert.ok(!hud.includes('data-role="count"'), "计数不应再占据主行");
-
+test("每个动作都有可显示的本地化名称", () => {
   // 每个动作都要能查出显示名，否则会退化成裸类型名
   const en = JSON.parse(read("extension/_locales/en/messages.json"));
   const actionValues = [...objectBlock(background, "ACTION_TYPES").matchAll(/^\s+\w+:\s*"(\w+)"/gm)].map((m) => m[1]);
@@ -861,11 +1048,6 @@ test("系统提示要声明输出语言，且写明「无论原文语言」", ()
   assert.ok(body.includes("${languageName}"), "系统提示没有带上语言名");
   assert.ok(/no matter what language the/.test(body), "系统提示没有声明「无论原文语言」");
 
-  // 1 处定义 + 3 处调用
-  const calls = (background.match(/buildAiSystemPrompt\(/g) || []).length;
-  assert.equal(calls, 4, `buildAiSystemPrompt 应出现 4 次（1 定义 + 3 调用），实际 ${calls}`);
-  assert.ok(background.includes("buildAiSystemPrompt(langName)"), "摘要/解释没有把语言传进系统提示");
-  assert.ok(background.includes("buildAiSystemPrompt(targetLangName)"), "翻译没有把目标语言传进系统提示");
   assert.equal(background.includes("AI_SYSTEM_PROMPT"), false, "仍有残留的旧常量 AI_SYSTEM_PROMPT");
 });
 
@@ -900,37 +1082,11 @@ test("文档里的动作数与语言 key 数与代码一致", () => {
 test("API.md 的模板表动作序列与代码一致", () => {
   // 这张表曾漂移 18/28 行：12 行多了已删掉的 show_notification、3 行少了动作、
   // 2 行动作名写错（bookmark → bookmark_page）、1 行整条不同。
-  // 用 CHAIN_TEMPLATES 当 SSOT 逐行比对，动作名序列必须一致。
   const api = read("docs/API.md");
   const zh = JSON.parse(read("extension/_locales/zh_CN/messages.json"));
 
-  const ctx = vm.createContext({ console, t: (k, f) => f || k });
-  // CHAIN_TEMPLATES 是数组（objectBlock 只认对象字面量），单独切片。
-  // 模板的 build() 里引用了 ACTION_TYPES，所以要把表也注入进去 ——
-  // 注意 objectBlock 不含结尾的 `};`，得自己补上。
-  const tplStart = options.indexOf("const CHAIN_TEMPLATES = [");
-  assert.notEqual(tplStart, -1, "源码里找不到 CHAIN_TEMPLATES");
-  const tplSrc = options.slice(tplStart, options.indexOf("\n];", tplStart) + 3);
-  const atSrc = objectBlock(background, "ACTION_TYPES").replace("const ACTION_TYPES = ", "") + "};";
-  vm.runInContext(read("extension/shortcuts.js"), ctx);
-  new vm.Script(
-    `globalThis.ACTION_TYPES = ${atSrc}\n${tplSrc.replace("const CHAIN_TEMPLATES = ", "globalThis.__TPL = ")}`,
-  ).runInContext(ctx);
-  const TPL = ctx.__TPL;
-  const AT = ctx.ACTION_TYPES;
-  assert.ok(Array.isArray(TPL) && TPL.length > 0, "没能从源码取出 CHAIN_TEMPLATES");
-  assert.ok(AT && typeof AT === "object", "没能从源码取出 ACTION_TYPES");
-  const actionNames = new Set(Object.values(AT));
-
-  // 模板 key -> 中文名（表格里用的是中文名）
-  const nameOf = new Map();
-  const base = options.indexOf("const CHAIN_TEMPLATES = [");
-  for (const m of options.slice(base).matchAll(/\r?\n  \{\r?\n(?:    \/\/[^\r\n]*\r?\n)*    key: "([^"]+)",/g)) {
-    const seg = options.slice(base + m.index, base + m.index + 900);
-    const nk = (seg.match(/nameKey:\s*"([^"]+)"/) || [])[1];
-    nameOf.set(m[1], zh[nk]?.message || m[1]);
-  }
-  const keyByName = new Map([...nameOf.entries()].map(([k, n]) => [n, k]));
+  const actionNames = actionValues(background);
+  const keyByName = new Map(TPL.map(tpl => [zh[tpl.nameKey]?.message || tpl.key, tpl.key]));
 
   const rows = [...api.matchAll(/^\|\s*\*\*(.+?)\*\*\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|$/gm)];
   assert.ok(rows.length >= TPL.length, `API.md 模板表只有 ${rows.length} 行，代码里有 ${TPL.length} 个模板`);
@@ -981,15 +1137,13 @@ test("两份权限说明表逐条一致，且覆盖 manifest 的全部权限", (
     assert.ok(need.includes(p), `store-permissions.md 写了 manifest 里没有的权限：${p}`);
   }
 
-  // manifest 声明了 content_scripts 对 <all_urls> 在 document_idle 运行 —— 也就是
-  // 每个页面都会加载。两份文档此前都只说「按需、用户触发」，没有一句解释它，
-  // 而审核看到 manifest 一定会问「为什么每个页面都要跑」。
-  assert.ok(manifest.content_scripts?.length, "manifest 已不再声明 content_scripts，本测试需同步更新");
+  assert.equal(manifest.content_scripts, undefined);
+  assert.match(read("extension/background.js"), /files: \["i18n\.js", "content\.js"\]/);
   for (const [name, text] of [
     ["store-permissions.md", sp],
     ["CHROMEWEBSTORE.md", cw],
   ]) {
-    assert.ok(text.includes("Why a content script is declared for all URLs"), `${name} 没有解释常驻内容脚本`);
+    assert.ok(text.includes("On-demand page actions"), `${name} 没有解释按需加载`);
   }
 });
 
@@ -1000,12 +1154,13 @@ test("快捷键徽章显示 Chrome 实际登记的值，不按槽位猜", () => 
   // 也可能因为冲突（被别的扩展或系统占用）Chrome 压根没分配。
   const optionsSrc = read("extension/options.js");
 
-  // 必须读真实值
-  assert.ok(optionsSrc.includes("chrome.commands.getAll()"), "没有读取已登记的命令");
-  assert.ok(optionsSrc.includes("async function refreshCommandShortcuts()"), "缺少快捷键刷新函数");
+  const sharedSrc = read("extension/shortcuts.js");
+  const bindings = read("extension/chain-list.js");
+  assert.ok(bindings.includes("chrome.commands.getAll()"), "没有读取已登记的命令");
+  assert.ok(bindings.includes("async function refreshCommandShortcuts()"), "缺少快捷键刷新函数");
   assert.ok(optionsSrc.includes("commandShortcuts.get(cmdName)"), "徽章没有用实际快捷键");
   // 回到本页时要重读（用户可能刚从 chrome://extensions/shortcuts 回来）
-  assert.ok(optionsSrc.includes('document.addEventListener("visibilitychange"'), "没有在回到页面时刷新快捷键");
+  assert.ok(optionsSrc.includes('chrome.tabs.onActivated.addListener'), "没有在回到页面时刷新快捷键");
 
   // 不能残留按槽位写死的徽章文案
   for (const dead of ["shortcut_badge_default", "shortcut_badge_slot1", "shortcut_badge_slot2", "shortcut_badge_slot3"]) {
@@ -1016,10 +1171,8 @@ test("快捷键徽章显示 Chrome 实际登记的值，不按槽位猜", () => 
 
   // 链 → 命令的解析必须和 background 的 executeChainByNumber 一致。
   // 它现在住在 shortcuts.js：设置页和侧边栏都要显示同一件事，两处各写一份必然漂移。
-  const sharedSrc = read("extension/shortcuts.js");
   assert.ok(sharedSrc.includes("function hotkeyChainCommandName("), "缺少链到命令的解析");
   assert.ok(sharedSrc.includes('const defaultCommand = "execute_default_chain"'), "默认链应绑定独立命令");
-  assert.ok(sharedSrc.includes("!config.chains[`chain_${slot}`]"), "槽位回退条件与 background 不一致");
   for (const page of ["extension/options.js", "extension/sidepanel.js"]) {
     assert.ok(read(page).includes("hotkeyChainCommandName"), `${page} 没有复用共享的链→命令解析`);
   }
@@ -1032,25 +1185,53 @@ test("快捷键徽章显示 Chrome 实际登记的值，不按槽位猜", () => 
   assert.ok(en.shortcut_badge_withKey?.message.includes("{key}"), "快捷键文案应保留 {key} 占位");
 });
 
-test("AI 失败时必须中止，不能让下游拼出「有壳没内容」的假卡片", () => {
-  // 原来三个 AI 动作在拿不到结果时都是静默 break，链继续往下跑，
-  // 后面的 copy_text 会拿**上一步的产物**拼出一张「有卡片壳、没有内容」的卡片 ——
-  // 看起来像成功了，实际 AI 压根没跑。这是典型的「假完成」。
-  const aiCases = ["AI_SUMMARIZE", "AI_EXPLAIN", "AI_TRANSLATE"];
-  for (const name of aiCases) {
-    const i = background.indexOf(`case ACTION_TYPES.${name}:`);
-    assert.notEqual(i, -1, `找不到 ${name}`);
-    const body = background.slice(i, background.indexOf("case ACTION_TYPES.", i + 10));
-    assert.ok(
-      body.includes('return { error: "ai-unavailable", stop: true }'),
-      `${name} 在 AI 无产出时应返回 { error, stop }，而不是静默 break`,
-    );
-    assert.ok(body.includes('return { error: "ai-no-text", stop: true }'), `${name} 在无文字时应返回 { error, stop }`);
-    // 不能残留「通知一下就 break」的写法
-    const notifyThenBreak = /showSystemNotification\([\s\S]{0,200}?\);\r?\n\s+break;/.test(body);
-    assert.equal(notifyThenBreak, false, `${name} 仍有「提示后静默 break」的路径`);
+test("三个 AI 动作保留语言、风格、输入优先级和失败中止", async () => {
+  const requests = [];
+  let selected = "selection";
+  let page = "body";
+  let answer = "result";
+  const ctx = createChainTestContext({
+    getSelectionText: async () => selected,
+    getPageText: async () => page,
+    resolveAiOutputLanguage: code => code,
+    wrapAiContent: text => "[" + text + "]",
+    buildAiSystemPrompt: lang => "system " + lang,
+    queryPromptAI: async (prompt, system) => { requests.push({ prompt, system }); return answer; },
+    copyInExtension: async () => { throw new Error("clipboard denied"); },
+  });
+  for (const [action, wording] of [
+    [{ type: "ai_summarize", summaryLang: "French", format: "bullets" }, "bullet points"],
+    [{ type: "ai_explain", explainLang: "French", style: "analogy" }, "analogy"],
+    [{ type: "ai_translate", targetLang: "French", style: "formal" }, "formal"],
+  ]) {
+    const run = (lastOutput = "", noCopy = true) => ctx.executeAction(chainTestTab, { ...action, noCopy }, { lastOutput });
+    selected = "selection";
+    answer = "result";
+    assert.equal((await run("previous")).output, answer);
+    const request = requests.at(-1);
+    assert.equal(request.system, "system French");
+    assert.ok(request.prompt.includes("French") && request.prompt.includes(wording));
+    assert.ok(request.prompt.endsWith("[selection]"));
+    selected = "";
+    await run("previous");
+    assert.ok(requests.at(-1).prompt.endsWith("[previous]"));
+    const copy = await run("previous", false);
+    assert.equal(copy.error.message, "clipboard denied");
+    assert.equal(copy.output, answer);
+    answer = "  ";
+    const empty = await run("previous");
+    assert.equal(empty.error, "ai-unavailable");
+    assert.equal(empty.stop, true);
+    page = "body";
+    if (action.type === "ai_summarize") {
+      await run();
+      assert.ok(requests.at(-1).prompt.endsWith("[body]"));
+      page = "";
+    }
+    const missing = await run();
+    assert.equal(missing.error, "ai-no-text");
+    assert.equal(missing.stop, true);
   }
-
 });
 
 test("语言解析能报出「是哪一级决定的」", () => {
@@ -1101,26 +1282,21 @@ test("语言解析能报出「是哪一级决定的」", () => {
   const optionsJs = read("extension/options.js");
   assert.ok(optionsJs.includes("probe.aiLanguage"), "诊断卡没有展示 AI 输出语言");
   assert.ok(optionsJs.includes("probe.browserUiLanguage"), "诊断卡没有展示浏览器界面语言");
-  // 动作级语言会覆盖全局，界面上要说明
-  assert.equal(
-    (optionsJs.match(/hint_actionLangOverrides/g) || []).length,
-    3,
-    "三个 AI 语言下拉都应带「动作级会覆盖全局」的提示",
-  );
 });
 
 test("模板不再重复弹系统通知", () => {
-  // 每个模板末尾原本都挂一个 show_notification，而它是**系统级（OS）弹窗**。
-  // 但前一步动作自己就会弹提示（copy_text / bookmark / clear_* / ai_* …），
-  // 或效果本身肉眼可见（页面变暗、侧边栏打开、窗口移动），再弹一次纯属打扰。
-  // 唯一该保留的是 selectionSearch 的引导提示 —— 没有它，没选中文字时链会静默什么都不做。
-  const optionsSrc = read("extension/options.js");
-  const start = optionsSrc.indexOf("const CHAIN_TEMPLATES = [");
-  const endIdx = optionsSrc.indexOf("\n];", start);
-  const block = optionsSrc.slice(start, endIdx);
-  const notifCount = (block.match(/ACTION_TYPES\.SHOW_NOTIFICATION/g) || []).length;
-  assert.equal(notifCount, 1, `模板里应只剩 1 处系统通知（划词即搜的引导），当前 ${notifCount} 处`);
-  assert.ok(block.includes("tmpl_selectionSearch_elseMsg"), "引导提示必须保留");
+  const messages = [];
+  for (const tpl of TPL) {
+    for (const chain of [tpl, tpl.companion].filter(Boolean)) {
+      for (const action of chain.build(key => key)) {
+        if (action.type === "show_notification") messages.push([tpl.key, action.text]);
+      }
+    }
+  }
+  assert.deepEqual(messages, [
+    ["askAiSelection", "tmpl_askAiSelection_elseMsg"],
+    ["pomodoroTimer", "tmpl_pomodoroTimer_msg"],
+  ]);
 
   // 随之失效的文案不应留在 locale 里
   const en = JSON.parse(read("extension/_locales/en/messages.json"));
@@ -1133,93 +1309,77 @@ test("模板不再重复弹系统通知", () => {
   ];
   const stillThere = deadKeys.filter((k) => en[k]);
   assert.deepEqual(stillThere, [], `这些文案已无人引用，应删除：${stillThere.join(", ")}`);
-
-  // AI 工作流不该让 AI_SUMMARIZE 先抢一次剪贴板（后面紧跟 COPY_TEXT 格式化）
-  const aiResearch = block.slice(block.indexOf('key: "workflowAiResearch"'), block.indexOf('key: "workflowReadLater"'));
-  assert.ok(
-    /AI_SUMMARIZE[^}]*noCopy: true/.test(aiResearch),
-    "workflowAiResearch 的 AI_SUMMARIZE 应设 noCopy: true，否则会多弹一条误导的「已复制」",
-  );
 });
 
-test("提取动作支持 noCopy，避免中间结果先占剪贴板", () => {
-  // 模板里常把多个提取结果合并后再复制。若每个提取动作都顺手写剪贴板并弹提示，
-  // 用户会看到「已复制图片」「已复制链接」「已复制」三条，而前两条是误导 ——
-  // 剪贴板最终只有最后那份。所以提取动作要支持「只要输出、不要剪贴板」。
-  const content = read("extension/content.js");
-  const errorKeys = { extract_all_links: "content_noLinksFound", extract_all_images: "content_noImagesFound" };
-  for (const act of ["extract_all_links", "extract_all_images"]) {
-    const i = content.indexOf(`case "${act}": {`);
-    assert.notEqual(i, -1, `找不到 ${act} 的处理器`);
-    const body = content.slice(i, content.indexOf('case "', i + 10));
-    assert.ok(body.includes("request.noCopy"), `${act} 没有处理 noCopy`);
-    // 「没找到内容」是错误路径，提示必须保留（不受 noCopy 影响）
-    assert.ok(body.includes(errorKeys[act]), `${act} 的错误提示不应被 noCopy 关掉`);
+test("复制标签页信息和模板只把结果交给扩展剪贴板，网页仅收到状态", async () => {
+  const writes = [], notices = [];
+  const tab = { id: 1, title: "Notes", url: "https://example.org/" };
+  const ctx = createChainTestContext({
+    copyInExtension: async text => writes.push(text),
+    sendToContent: async (_, message) => notices.push(message),
+  });
+  const actions = [
+    { type: "copy_title" }, { type: "copy_url" }, { type: "copy_as_markdown" },
+    { type: "copy_text", text: "{title} {output}" },
+  ];
+  for (const action of actions) {
+    const result = await ctx.executeAction(tab, action, { lastOutput: "private" });
+    assert.equal(result.output, writes.at(-1));
   }
-  // 后台要把参数转发给内容脚本（原来只传 action.type）
-  assert.ok(
-    background.includes('{ action: action.type, noCopy: !!action.noCopy }'),
-    "后台没有把 noCopy 转发给内容脚本",
-  );
-  // 提取动作要从 COPY_* 的共用分组里拆出来，否则会往复制类动作上挂一个无意义的参数
-  const copyGroup = background.slice(
-    background.indexOf("case ACTION_TYPES.COPY_URL:"),
-    background.indexOf("case ACTION_TYPES.EXTRACT_ALL_LINKS:"),
-  );
-  assert.ok(!copyGroup.includes("EXTRACT_ALL_LINKS"), "提取动作不应和 COPY_* 混在同一分组");
+  assert.deepEqual(writes, [tab.title, tab.url, "[Notes](https://example.org/)", "Notes private"]);
+  ctx.copyInExtension = async () => { throw new Error("Write denied"); };
+  const failed = await ctx.executeAction(tab, { type: "copy_text", text: "private" });
+  assert.equal(failed.error.message, "Write denied");
+  assert.equal(failed.output, "private");
+  assert.deepEqual(notices.map(n => n.isError), [false, false, false, false, true]);
+  assert.ok(notices.every(n => n.action === "show_extension_notification"));
+  assert.doesNotMatch(JSON.stringify(notices), /private|example\.org|Notes/);
+});
 
-  // 模板里确实用上了
+test("提取动作支持 noCopy，避免中间结果先占剪贴板", async () => {
+  const writes = [];
+  const ctx = createChainTestContext({
+    copyInExtension: async text => writes.push(text),
+    sendToContent: async (_, msg) => {
+      if (msg.action === "show_extension_notification") {
+        assert.equal(msg.text, undefined);
+        return;
+      }
+      return { success: true, output: msg.action };
+    },
+  });
+  for (const type of ["extract_all_links", "extract_all_images", "extract_emails", "extract_selector"]) {
+    const output = await ctx.executeAction(chainTestTab, { type, noCopy: true });
+    assert.equal(output.output, type);
+    await ctx.executeAction(chainTestTab, { type });
+  }
+  assert.deepEqual(writes, ["extract_all_links", "extract_all_images", "extract_emails", "extract_selector"]);
+  ctx.sendToContent = async () => ({ success: false, error: "Unavailable" });
+  assert.equal((await ctx.executeAction(chainTestTab, { type: "extract_all_links", noCopy: true })).error.message, "Unavailable");
+  assert.equal((await ctx.executeAction(chainTestTab, { type: "scroll_to_top" })).error.message, "Unavailable");
   const optionsSrc = read("extension/options.js");
-  const extractMedia = optionsSrc.slice(
-    optionsSrc.indexOf('key: "extractMedia"'),
-    optionsSrc.indexOf('key: "cinema"'),
-  );
-  assert.ok(
-    /EXTRACT_ALL_IMAGES[^}]*noCopy: true/.test(extractMedia) &&
-      /EXTRACT_ALL_LINKS[^}]*noCopy: true/.test(extractMedia),
-    "extractMedia 的两个提取步骤都应设 noCopy: true",
-  );
+  const extractMedia = TPL.find(tpl => tpl.key === "extractMedia").build();
+  for (const type of ["extract_all_images", "extract_all_links"]) {
+    assert.equal(extractMedia.find(action => action.type === type)?.noCopy, true, type);
+  }
   // 参数要有界面开关，不能只靠模板写死
   assert.ok(optionsSrc.includes("extract-nocopy-check"), "缺少 noCopy 的界面开关");
-  assert.ok(optionsSrc.includes('target.matches(".extract-nocopy-check")'), "缺少 noCopy 开关的事件处理");
+  assert.ok(optionsSrc.includes('data-param="noCopy"'), "缺少 noCopy 开关的事件处理");
 });
 
-test("稍后读模板真的用了阅读清单动作", () => {
-  // 模板名叫「稍后读」，而 Chrome 的「稍后读」就是阅读清单（read_later）。
-  // 只加书签是另一回事 —— 名不副实会让用户以为进了阅读清单。
-  const optionsSrc = read("extension/options.js");
-  const blk = optionsSrc.slice(
-    optionsSrc.indexOf('key: "workflowReadLater"'),
-    optionsSrc.indexOf('key: "aiKnowledgeCard"'),
-  );
-  assert.ok(blk.includes("ACTION_TYPES.READ_LATER"), "workflowReadLater 没有用 read_later");
-  assert.ok(blk.includes("ACTION_TYPES.COPY_AS_MARKDOWN"), "workflowReadLater 应保留 Markdown 提取");
-  assert.ok(blk.includes("ACTION_TYPES.BOOKMARK"), "workflowReadLater 应保留书签");
-  // 名字里两件事都要有：稍后读（阅读清单）+ 归档（Markdown / 书签）
-  assert.ok(blk.includes("tmpl_workflowReadLater_desc"), "缺少模板描述 key");
+test("摘录卡片模板先检查选区并加入阅读清单", () => {
+  const tpl = TPL.find(tpl => tpl.key === "noteClipper");
+  assert.deepEqual(Array.from(tpl.build(), action => action.type), ["if_has_selection", "copy_text", "read_later"]);
+  assert.equal(tpl.descKey, "tmpl_noteClipper_desc");
 });
 
 test("AI 动作清单在所有判定 AI 徽章的地方保持一致", () => {
-  // 徽章判定写在三个地方：options.js 的 hasAi、sidepanel.js 的 hasAi、
-  // 以及模板的 requiresAi。新增第 4 个 AI 动作时漏掉任何一处，
-  // 卡片就不会显示「需端侧 AI」，用户点下去才发现跑不了。
-  const aiValues = [...objectBlock(background, "ACTION_TYPES").matchAll(/^\s+AI_\w+:\s*"(\w+)"/gm)].map((m) => m[1]);
-  assert.ok(aiValues.length >= 3, `AI 动作数量异常：${aiValues.length}`);
-
-  const grabHasAi = (source, label) => {
-    const start = source.indexOf("const hasAi = (chain.actions || []).some(");
-    assert.notEqual(start, -1, `${label} 里找不到 hasAi 判定`);
-    const end = source.indexOf(");", start);
-    assert.notEqual(end, -1, `${label} 的 hasAi 判定没有正常结束`);
-    return source.slice(start, end);
-  };
-  const optBlock = grabHasAi(read("extension/options.js"), "options.js");
-  const spBlock = grabHasAi(read("extension/sidepanel.js"), "sidepanel.js");
-
-  for (const value of aiValues) {
-    const constant = value.toUpperCase(); // ai_summarize -> AI_SUMMARIZE
-    assert.ok(optBlock.includes(`ACTION_TYPES.${constant}`), `options.js 的 hasAi 漏了 ACTION_TYPES.${constant}`);
-    assert.ok(spBlock.includes(`"${value}"`), `sidepanel.js 的 hasAi 漏了 "${value}"`);
+  const requiresAi = vm.runInNewContext(read("extension/shortcuts.js") + "\nrequiresAi");
+  for (const [, name, type] of objectBlock(background, "ACTION_TYPES").matchAll(/^\s+(\w+):\s*"(\w+)"/gm)) {
+    assert.equal(requiresAi(type), name.startsWith("AI_"), type);
+  }
+  for (const file of ["options.js", "sidepanel.js", "action-help.js"]) {
+    assert.ok(read(`extension/${file}`).includes("requiresAi("), file);
   }
 });
 
@@ -1260,6 +1420,18 @@ test("background.js 包含端侧 Prompt API 委托与异常兜底", () => {
   assert.ok(bg.includes("showSystemNotification(msg,"), "toggleContentSetting 必须包含系统通知兜底");
 });
 
+test("AI 检测读取 Chrome 新旧接口，缺少接口时不会误报就绪", async () => {
+  const source = read("extension/ai-availability.js");
+  const probe = context => vm.runInNewContext(source + "\nreadAiAvailability()", context);
+  assert.equal(await probe({}), null);
+  assert.equal(await probe({ LanguageModel: {} }), null);
+  assert.equal(await probe({ ai: { languageModel: { capabilities: () => ({ available: "readily" }) } } }), "readily");
+  for (const state of ["downloadable", "downloading", "available", "unavailable"]) {
+    assert.equal(await probe({ LanguageModel: { availability: async () => state } }), state);
+  }
+  assert.match(await probe({ LanguageModel: { availability() { throw Error("offline"); } } }), /offline/);
+});
+
 test("Prompt API 的可用性枚举必须新旧两套都认", () => {
   // 这条用例的理由：LanguageModel.availability() 返回
   // available / downloadable / downloading / unavailable，
@@ -1267,12 +1439,7 @@ test("Prompt API 的可用性枚举必须新旧两套都认", () => {
   // 此前只比较旧值，于是 "unavailable" 落进 else 分支被当成「已就绪」——
   // 状态检测会对着一个根本跑不了的浏览器报「✅ 已就绪」，然后 create() 抛错。
   // 所以这里必须真的把归一化函数抠出来，把两套取值都喂进去。
-  const start = background.indexOf("function normalizeAiAvailability(");
-  assert.notEqual(start, -1, "源码里找不到 normalizeAiAvailability");
-  const endMatch = /\r?\n\}\r?\n/.exec(background.slice(start));
-  assert.ok(endMatch, "找不到 normalizeAiAvailability 的函数结尾");
-  const source = background.slice(start, start + endMatch.index + endMatch[0].length);
-  const normalize = new Function(`${source}\nreturn normalizeAiAvailability;`)();
+  const normalize = vm.runInNewContext(read("extension/ai-availability.js") + "\nnormalizeAiAvailability");
 
   // 新 API 取值
   assert.equal(normalize("available"), "ready");
@@ -1326,8 +1493,6 @@ test("background.js 和 options.js 完整支持端侧 AI 与 TTS 语言和参数
   assert.ok(opt.includes("tts-prefer-output-check"), "options.js 缺少 tts-prefer-output-check 控件");
   assert.ok(opt.includes("translate-page-lang-select"), "options.js 缺少 translate-page-lang-select 控件");
   assert.ok(opt.includes("search-prefer-output-check"), "options.js 缺少 search-prefer-output-check 控件");
-  assert.ok(bg.includes("action.targetLang.replace"), "background.js TRANSLATE_PAGE 缺少 action.targetLang 处理");
-  assert.ok(bg.includes("queryText = (action.preferOutput"), "background.js SEARCH_SELECTION 缺少 action.preferOutput 处理");
 
   const sp = read("extension/sidepanel.js");
   assert.ok(opt.includes("hasAi"), "options.js 动作链卡片缺少 AI 标识感知");
@@ -1351,13 +1516,44 @@ test("带占位符的句子不许在调用点自己 replace", () => {
   }
 });
 
-test("t() 的替换契约在三个页面里一致", () => {
-  // background 一直是对的，页面侧曾经各写一份没有 args 的 t()
-  for (const file of ["extension/options.js", "extension/content.js", "extension/sidepanel.js"]) {
-    const src = read(file);
-    assert.ok(/function t\([^)]*args/.test(src), `${file} 的 t() 没有替换参数`);
-    assert.ok(src.includes("chrome.i18n.getMessage("), `${file} 的 t() 没有走 i18n`);
+test("各入口共用 Chrome 翻译，替换参数只处理一次", () => {
+  const ctx = vm.createContext({ chrome: { i18n: {
+    getMessage: (key, args) => key === "native" ? `n=${args[0]}` : "",
+  } } });
+  vm.runInContext(read("extension/i18n.js"), ctx);
+  assert.equal(ctx.t("native", "", ["$2", "bad"]), "n=$2");
+  assert.equal(ctx.t("missing", "x=$1", 0), "x=0");
+  ctx.localeOverrideMap = { native: "$1 / $2" };
+  assert.equal(ctx.t("native", "", ["$2", "ok"]), "$2 / ok");
+  for (const file of ["options.html", "sidepanel.html", "background.js"]) {
+    assert.ok(read("extension/" + file).includes('"i18n.js"'), file);
   }
+});
+
+test("跟随 Chrome 不读语言包，切换时忽略旧响应，失败后可重试", async () => {
+  const ctx = vm.createContext({ chrome: { i18n: { getMessage: () => "native" } } });
+  vm.runInContext(read("extension/i18n.js"), ctx);
+  let calls = 0;
+  let finish;
+  const readPack = () => {
+    calls++;
+    return new Promise(resolve => { finish = resolve; });
+  };
+  await ctx.loadLocaleMessages("auto", readPack);
+  assert.equal(calls, 0);
+  const first = ctx.loadLocaleMessages("ar", readPack);
+  const second = ctx.loadLocaleMessages("ar", readPack);
+  assert.equal(calls, 1);
+  await ctx.loadLocaleMessages("de", async () => ({ title: "Deutsch" }));
+  finish({ title: "old" });
+  await Promise.all([first, second]);
+  assert.equal(ctx.t("title"), "Deutsch");
+  await ctx.loadLocaleMessages("fr", async () => { throw Error("offline"); });
+  assert.equal(ctx.t("title"), "native");
+  await ctx.loadLocaleMessages("fr", async () => ({ title: "Français" }));
+  assert.equal(ctx.t("title"), "Français");
+  await ctx.loadLocaleMessages("auto", readPack);
+  assert.equal(ctx.t("title"), "native");
 });
 
 test("提示弹层不 anchored 在顶部", () => {
@@ -1380,14 +1576,14 @@ test("可见的徽章颜色不写在 JS 内联样式里", () => {
 });
 
 test("破坏性动作的回执说清了对象并给了退路", () => {
-  const src = read("extension/options.js");
+  const src = read("extension/batch.js");
   // 删除链：确认文案是一个完整句子，回执带撤销，而不是复用按钮标签
   assert.ok(src.includes('t("confirm_deleteChain"'), "删除链没有用整句确认文案");
   assert.ok(src.includes('t("toast_deletedChain"'), "删除回执没有写出被删的是哪条链");
   assert.ok(src.includes('t("toast_undo"'), "删除回执没有撤销");
   assert.ok(!/showMessage\(t\("card_delete", "删除"\)\)/.test(src), "删除回执又变回按钮标签两个字");
   // 删一个动作同样要能反悔
-  assert.ok(src.includes('t("toast_removedAction"'), "移除单个动作没有回执");
+  assert.ok(read("extension/options.js").includes('t("toast_removedAction"'), "移除单个动作没有回执");
 });
 
 test("被截断的文本有等价的全量出口", () => {
@@ -1430,10 +1626,8 @@ test("方向与 RTL 语言表只有一份", () => {
   assert.ok(shared.includes("function applyTextDirection("), "direction.js 丢了方向函数");
   assert.ok(!read("extension/options.js").includes("const RTL_LOCALES"), "options.js 又留了一份自己的 RTL 表");
   for (const page of ["extension/options.js", "extension/sidepanel.js"]) {
-    const calls = (read(page).match(/applyTextDirection\(/g) || []).length;
-    // once on load and once when the language changes — a page that only does
-    // the first keeps the old direction until reload
-    assert.ok(calls >= 2, `${page} 只在其中一条路径上应用了文字方向（${calls} 处）`);
+    assert.ok(read(page).includes("applyTextDirection("));
+    assert.ok(read(page).includes("applyI18n()"));
   }
   for (const htmlFile of ["extension/options.html", "extension/sidepanel.html"]) {
     assert.ok(read(htmlFile).includes("direction.js"), `${htmlFile} 没有加载共享脚本`);
@@ -1443,7 +1637,7 @@ test("方向与 RTL 语言表只有一份", () => {
 test("承重的文字颜色对得上对比度", () => {
   // 这些配对是实测翻车过的：灰字压在被调深的胶囊底色上只有 2.36:1。
   // 用算的，不开浏览器，所以 CI 的干净克隆里也能跑。
-  const css = read("extension/options.css");
+  const css = read("extension/theme.css") + read("extension/options.css");
   const hex = (h) => {
     const v = h.replace("#", "");
     return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16));
@@ -1477,7 +1671,7 @@ test("承重的文字颜色对得上对比度", () => {
 test("暗色下的嵌套面要能看出层级", () => {
   // 亮色靠投影把卡片从面板里托起来，暗色没有这件事：嵌套面一旦和容器同色，
   // 模板库看起来就是一个空面板（实测 templateCardVsModal 1.00）。
-  const css = read("extension/options.css");
+  const css = read("extension/theme.css") + read("extension/options.css");
   const hex = (h) => {
     const v = h.replace("#", "");
     return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16));
@@ -1528,12 +1722,9 @@ test("卡片上的「运行」和「编辑」不能挤在同一个按钮里", ()
   assert.ok(!both.test(options), "空链入口同时带了 execute-btn 和 edit-chain-btn");
 });
 
-test("跑起来的链要能在页面上叫停", () => {
-  const content = read("extension/content.js");
-  // HUD 容器屏蔽点击的话，「停止」就是一块看得见的死字
-  assert.match(content, /pointer-events: auto/, "HUD 仍然屏蔽指针事件");
-  assert.match(content, /action: "cancelChainRun"/, "HUD 没有把停止发给后台");
-  assert.match(background, /request\.action === "cancelChainRun"\) \{\s*stopChain\(\)/, "停止消息没有接入执行器");
+test("扩展内的停止按钮能叫停正在执行的链", () => {
+  assert.match(read("extension/run-feedback.js"), /action: "cancelChainRun"/);
+  assert.match(background, /request\.action === "cancelChainRun"\) \{[^}]*stopChain\(request\.runId\)/, "停止消息没有接入执行器");
   // finally 里要读 cancelledRun：声明若落在 try 内，收尾时直接 ReferenceError
   const fn = background.slice(background.indexOf("async function executeChain("), background.indexOf("async function sendToContent("));
   const decl = fn.indexOf("let cancelledRun");
@@ -1554,36 +1745,204 @@ test("编辑页自动保存只提交当前链，不覆盖其他链", () => {
 
 test("整份保存要保留外部新增链并串行化", () => {
   assert.match(options, /knownChainKeys:\s*\[\.\.\.knownChainKeys\]/, "设置页整份保存没有携带已知链快照");
-  assert.match(options, /deletedChainKeys:\s*\[\.\.\.pendingDeletedChainKeys\]/, "设置页整份保存没有携带删除意图");
   assert.match(background, /knownChainKeys/, "后台整份保存没有接收已知链快照");
   assert.match(background, /known\.has\(key\).*incoming\.chains\[key\]/, "后台没有区分本地删除与外部新增");
   assert.match(background, /let configWriteQueue = Promise\.resolve\(\)/, "后台配置写入没有串行队列");
   assert.match(background, /await withConfigWrite\(/, "后台读写没有走串行队列");
 });
 
-test("子链失败必须累计到父链", () => {
-  assert.match(background, /case ACTION_TYPES\.RUN_CHAIN:/, "缺少运行另一条链的分支");
-  const runChain = background.slice(background.indexOf("case ACTION_TYPES.RUN_CHAIN:"), background.indexOf("case ACTION_TYPES.MOVE_TAB_LEFT:"));
-  assert.match(runChain, /runNestedChain\(action\.chainKey/, "run_chain 没有交给执行器运行子链");
-  const executeChain = background.slice(background.indexOf("async function executeChain("), background.indexOf("async function sendToContent("));
-  assert.match(executeChain, /if \(result\?\.nestedErrors\) errorCount \+= result\.nestedErrors/, "父链没有累加 run_chain 错误");
-  assert.match(executeChain, /const nested = await executeChain\(chain\.nextChainKey/, "nextChain 结果被丢弃");
-  assert.match(executeChain, /if \(nested\?\.errorCount\) errorCount \+= nested\.errorCount/, "nextChain 错误没有累计");
+test("子链失败必须累计到父链并保留出错的步骤", async () => {
+  const chains = {
+    child: { name: "Child", actions: [{ type: "click_element", selector: "#missing" }] },
+    inline: { name: "Inline", actions: [{ type: "run_chain", chainKey: "child" }] },
+    next: { name: "Next", actions: [], nextChainKey: "child" },
+  };
+  const history = [];
+  const ctx = createChainTestContext({
+    getConfig: async () => ({ chains }),
+    appendRunHistory: async entry => { history.push(entry); },
+  });
+  for (const key of ["inline", "next"]) {
+    const result = await ctx.executeChain(key, { tabId: chainTestTab.id });
+    assert.equal(result.errorCount, 1);
+    assert.equal(result.issue.nestedIssue.chainName, "Child");
+    assert.equal(result.issue.nestedIssue.index, 1);
+    assert.equal(result.issue.nestedIssue.type, "click_element");
+    assert.ok(result.issue.nestedIssue.error);
+    assert.equal(history.at(-1).status, "error");
+  }
+  assert.equal(history[0].steps[0].status, "error");
+  assert.equal(history[0].steps[0].nestedIssue.chainName, "Child");
+  assert.equal(history[1].issue.nestedIssue.chainName, "Child");
 });
 
-test("定时/倒计时必须落到最后真实网页", () => {
-  const alarm = background.slice(background.indexOf("chrome.alarms.onAlarm.addListener"), background.indexOf("// --- Auto-run trigger"));
-  assert.ok((alarm.match(/resolveUserRunContext\(/g) || []).length >= 2, "alarm 没有解析真实网页目标");
-  assert.match(alarm, /tabId: ctx\.tabId/, "alarm 没有把目标 tab 传给链");
-  assert.match(alarm, /toast_noWebTarget/, "倒计时没有网页目标时没有提示");
-  assert.match(alarm, /withConfigWrite/, "倒计时清理没有走配置写队列");
+test("子链返回后仍可停止父链，后续动作和备用链不执行", { timeout: 1500 }, async () => {
+  const messages = [];
+  const ctx = createChainTestContext({
+    getConfig: async () => ({chains: {child: {actions: []}, backup: {actions: [{type: "show_notification", text: "backup"}]}}}),
+    showSystemNotification: async text => messages.push(text),
+  });
+  vm.runInContext(backgroundBetween("function sleep(ms, signal)", "chrome.runtime.onMessage.addListener("), ctx);
+  const pending = ctx.executeChain("parent", {chain: {actions: [
+    {type: "run_chain", chainKey: "child"}, {type: "wait", delay: 600},
+    {type: "show_notification", text: "after"},
+  ], fallbackChainKey: "backup"}});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(ctx.stopChain(), true);
+  assert.equal((await pending).cancelled, true);
+  assert.equal(ctx.stopChain(), false);
+  assert.deepEqual(messages, []);
+});
+
+test("调用、成功、条件和失败分支传递输出副本，子链变量不会改写父链", async () => {
+  const messages = [];
+  let reads = 0;
+  const note = (text, outputVar) => ({type: "show_notification", text, outputVar});
+  const chains = {
+    child: {actions: [note("child:{output}/{var:item}", "item")]},
+    fail: {actions: [note("failure:{errorCount}/{output}/{item}")]},
+  };
+  const ctx = createChainTestContext({
+    getConfig: async () => { reads++; return {chains}; },
+    showSystemNotification: async text => messages.push(text),
+  });
+  const call = {type: "run_chain", chainKey: "child"};
+  const run = (step, route = {}) => ctx.executeChain("root", {inlineFeedback: true, chain: {
+    actions: [note("first", "item"), note("second"), step], ...route,
+  }});
+  await run(call, {nextChainKey: "child", passOutput: false});
+  await run({...call, passOutput: false}, {nextChainKey: "child"});
+  await run({type: "if_output_matches", pattern: "missing", elseChainKey: "child"}, {nextChainKey: "fail"});
+  await run({type: "if_output_matches", pattern: "/[/"}, {fallbackChainKey: "fail", passOutput: false});
+  assert.equal(reads, 4, "One configuration read per run, including all branches");
+  assert.deepEqual(messages.filter(m => m.includes(":")), [
+    "child:second/first", "child:/{var:item}", "child:/{var:item}", "child:second/first",
+    "child:second/first", "failure:1/second/first",
+  ]);
+  const variables = {url: "custom url", clipboard: "stored", selection: "saved", output: "old"};
+  assert.equal(await ctx.expandTemplate("{url} {var:url} {var:clipboard} {var:selection} {output} {constructor}",
+    {url: "https://example.org/"}, {ctx: {variables, lastOutput: ""}}), "https://example.org/ custom url stored saved  {constructor}");
+});
+
+test("缺失引用、循环与深度超限记入运行结果，显式允许继续时保留子链原因", async () => {
+  const calls = [];
+  const call = chainKey => ({type: "run_chain", chainKey});
+  const after = {type: "show_notification", text: "after"};
+  const chains = {root: {actions: [call("child"), after]}, child: {actions: [], nextChainKey: "root"}};
+  const ctx = createChainTestContext({
+    getConfig: async () => ({chains}), t: key => key,
+    showSystemNotification: async text => calls.push(text),
+  });
+  const run = () => ctx.executeChain("root", {inlineFeedback: true});
+  assert.equal((await run()).issue.nestedIssue.nestedIssue.error, "workflow_cycle");
+  ctx.MAX_CHAIN_DEPTH = 1;
+  assert.equal((await run()).issue.nestedIssue.error, "workflow_depthLimit");
+  ctx.MAX_CHAIN_DEPTH = 20;
+  delete chains.child;
+  assert.equal((await run()).issue.nestedIssue.error, "launcher_notFound");
+  assert.deepEqual(calls, []);
+  chains.root.actions[0].continueOnError = true;
+  const continued = await run();
+  assert.equal(continued.errorCount, 0);
+  assert.equal(continued.issue.nestedIssue.error, "launcher_notFound");
+  assert.deepEqual(calls, ["after"]);
+});
+
+test("定时和倒计时的纯文字提醒无需网页，引用网页标题时仍要求目标", async () => {
+  const calls = [], chains = { demo: { scheduleMinutes: 3, countdownSeconds: 30, actions: [{type: "show_notification", text: "Break"}] } };
+  let alarm, tabId;
+  const ctx = createChainTestContext({
+    chrome: { alarms: { onAlarm: {addListener: fn => {alarm = fn;}}, clear: async () => {}, get: async () => null },
+      storage: {local: {set: async () => {}}} },
+    resolveUserRunContext: async () => ({tabId}),
+    getConfig: async () => ({chains}),
+    withConfigWrite: fn => fn(),
+    showSystemNotification: async () => calls.push("missing"),
+  });
+  ctx.executeChain = async (key, context) => calls.push([key, context.tabId, context.noFocus]);
+  vm.runInContext(backgroundBetween("async function runScheduledChain(", "// --- Auto-run trigger"), ctx);
+  for (const name of ["chain:demo", "countdown:demo"]) await alarm({name, periodInMinutes: 3});
+  chains.demo.actions[0].text = "";
+  chains.demo.countdownSeconds = 30;
+  await alarm({name: "countdown:demo"});
+  assert.ok(!("countdownSeconds" in chains.demo));
+  await alarm({name: "chain:demo", periodInMinutes: 3});
+  tabId = 87;
+  await alarm({name: "chain:demo", periodInMinutes: 3});
+  assert.deepEqual(calls, [["demo", undefined, true], ["demo", undefined, true], "missing", ["demo", 87, true]]);
+});
+
+test("倒计时先清零再运行，旧事件不会删除重设的计时或运行已关闭的周期任务", async () => {
+  let alarm, pending, runs = 0;
+  const demo = {scheduleMinutes: 0, countdownSeconds: 20, actions: []};
+  const ctx = createChainTestContext({
+    chrome: { alarms: {onAlarm: {addListener: fn => {alarm = fn;}}, get: async () => pending},
+      storage: {local: {set: async () => {}}} },
+    withConfigWrite: fn => fn(),
+    getConfig: async () => ({chains: {demo}}),
+    resolveUserRunContext: async () => ({tabId: 42}),
+  });
+  vm.runInContext(backgroundBetween("async function runScheduledChain(", "// --- Auto-run trigger"), ctx);
+  ctx.executeChain = async () => {
+    runs++;
+    assert.equal(demo.countdownSeconds, undefined);
+    demo.countdownSeconds = 45;
+    pending = {scheduledTime: 25000};
+  };
+  await alarm({name: "chain:demo", periodInMinutes: 1});
+  demo.scheduleMinutes = 2;
+  await alarm({name: "chain:demo", periodInMinutes: 1});
+  const once = {name: "countdown:demo", scheduledTime: 20000};
+  await alarm(once);
+  await alarm(once);
+  assert.equal(demo.countdownSeconds, 45);
+  demo.countdownSeconds = 0;
+  pending = undefined;
+  await alarm(once);
+  assert.equal(runs, 1);
+});
+
+test("网页加载与路由共用冷却，只在活动主文档匹配时运行，跳转后停止派发", async () => {
+  const calls = [];
+  let loaded, route, removed, now = 30000;
+  const doc = {tabId: 4, frameId: 0, documentId: "a", documentLifecycle: "active", url: "https://example.com/post"};
+  let current = doc;
+  const config = {chains: {one: {autoRunPatterns: "example.com"}, two: {autoRunPatterns: "example.com"}}};
+  const ctx = createChainTestContext({
+    Date: {now: () => now}, getConfig: async () => config, isDockScriptActive: () => false,
+    chrome: {tabs: {onCreated: {addListener() {}}, onRemoved: {addListener: fn => {removed = fn;}}},
+      webNavigation: {getFrame: async () => current, onCompleted: {addListener: fn => {loaded = fn;}},
+        onHistoryStateUpdated: {addListener: fn => {route = fn;}}}},
+  });
+  vm.runInContext(backgroundBetween("// --- Auto-run trigger", "// --- Omnibox trigger"), ctx);
+  ctx.executeChain = async (key, options) => {
+    assert.equal(options.config, config);
+    calls.push(key);
+  };
+  await loaded({...doc, frameId: 1});
+  await route({...doc, documentLifecycle: "prerender"});
+  await loaded(doc);
+  await route(doc);
+  assert.deepEqual(calls, ["one", "two"]);
+  now += 10001;
+  ctx.executeChain = async key => { calls.push(key); current = {...doc, documentId: "b"}; };
+  await route(doc);
+  assert.deepEqual(calls, ["one", "two", "one"]);
+  removed(4);
+  await loaded(current);
+  assert.deepEqual(calls, ["one", "two", "one", "one", "two"]);
 });
 
 test("侧边栏保留行间键盘导航", () => {
   const side = read("extension/sidepanel.js");
-  assert.match(side, /bindListKeyboardNavigation\("chainsList"\)/, "我的动作链没有键盘行间导航");
-  assert.match(side, /bindListKeyboardNavigation\("templatesList"\)/, "模板列表没有键盘行间导航");
-  const block = side.slice(side.indexOf("const bindListKeyboardNavigation"), side.indexOf("searchInput?.addEventListener(\"input\""));
+  const html = read("extension/sidepanel.html");
+  const panel = html.slice(html.indexOf('id="panelResults"'), html.indexOf("<footer"));
+  for (const list of ["chainsList", "suggestedTemplatesList", "templatesList"]) {
+    assert.ok(panel.includes(`id="${list}"`), list);
+  }
+  const start = side.indexOf('getElementById("panelResults").addEventListener("keydown"');
+  assert.ok(start >= 0);
+  const block = side.slice(start, side.indexOf('searchInput?.addEventListener("input"', start));
   assert.match(block, /ArrowDown/, "缺少向下导航");
   assert.match(block, /ArrowUp/, "缺少向上导航");
   assert.match(block, /\.btn-run/, "导航没有落到显式运行按钮");
@@ -1609,18 +1968,19 @@ test("新增 DOM 自动化、交互输入与多标签导出动作三端一致且
     assert.ok(content.includes(`"${domAct}"`), `content.js 缺少 ${domAct} 处理`);
   }
   const prompt = read("extension/prompt.js");
-  const pickerFn = content.slice(content.indexOf("function startElementPickerOverlay("));
+  const pickerFn = content.slice(content.indexOf("function startInspector("));
   assert.ok(!content.includes('"prompt_input"'), "运行时输入必须留在扩展页面");
   assert.ok(!content.includes('case "inject_css"'), "CSS 应通过扩展 API 切换");
   assert.ok(!prompt.includes("innerHTML") && prompt.includes("textContent"), "运行时输入标签必须以纯文本赋值");
-  assert.ok(!pickerFn.includes("innerHTML"), "startElementPickerOverlay 不得使用 innerHTML");
-  assert.ok(pickerFn.includes("textContent"), "startElementPickerOverlay 应使用 textContent");
+  assert.ok(!pickerFn.includes("innerHTML"), "startInspector 不得使用 innerHTML");
+  assert.ok(pickerFn.includes("textContent"), "startInspector 应使用 textContent");
   assert.ok(shortcuts.includes("bossKey") && shortcuts.includes("zenReaderCss"), "shortcuts.js 缺少新模板元数据");
 });
 
 test("编辑器高效增强与运行记录链路完整", () => {
   assert.ok(background.includes("async function appendRunHistory("), "background.js 缺少 appendRunHistory");
-  assert.ok(background.includes('request.action === "getRunHistory"'), "background.js 缺少 getRunHistory 路由");
+  assert.doesNotMatch(background, /request\.action === "getRunHistory"/);
+  assert.match(read("extension/run-feedback.js"), /chrome\.storage\.local\.get\([^)]*hotkeyChainRunHistory/);
   assert.ok(background.includes('request.action === "clearRunHistory"'), "background.js 缺少 clearRunHistory 路由");
   assert.ok(background.includes('request.action === "startElementPicker"'), "background.js 缺少 startElementPicker 路由");
 
@@ -1635,75 +1995,138 @@ test("编辑器高效增强与运行记录链路完整", () => {
   assert.ok(options.includes("async function pickElementForAction("), "options.js 缺少点选元素函数");
 });
 
-test("options.js 与 shortcuts.js 模板列表、动作序列及关键顺序完全同步", () => {
-  const shortcuts = read("extension/shortcuts.js");
-  const atSrc = objectBlock(background, "ACTION_TYPES").replace("const ACTION_TYPES = ", "") + "};";
-  const tplStart = options.indexOf("const CHAIN_TEMPLATES = [");
-  assert.notEqual(tplStart, -1, "options.js 找不到 CHAIN_TEMPLATES");
-  const tplSrc = options.slice(tplStart, options.indexOf("\n];", tplStart) + 3);
-  const ctx = vm.createContext({ console, t: (k, f) => f || k });
-  vm.runInContext(shortcuts, ctx);
-  new vm.Script(
-    `globalThis.ACTION_TYPES = ${atSrc}\n${tplSrc.replace("const CHAIN_TEMPLATES = ", "globalThis.__TPL = ")}`,
-  ).runInContext(ctx);
-
-  const TPL = ctx.__TPL;
-  const METAS = vm.runInContext("CHAIN_TEMPLATES_METAS", ctx);
-  const validActions = new Set(Object.values(ctx.ACTION_TYPES));
-
-  assert.deepEqual(
-    TPL.map((tpl) => tpl.key),
-    METAS.map((m) => m.key),
-    "options.js 与 shortcuts.js 的模板 key 列表或顺序不一致",
-  );
-
-  for (let i = 0; i < TPL.length; i++) {
-    const tpl = TPL[i];
-    const meta = METAS[i];
-    const seqTpl = [...tpl.build(), ...(tpl.companion ? tpl.companion.build() : [])].map((a) => a.type);
-    const seqMeta = [...meta.build(), ...(meta.companion ? meta.companion.build() : [])].map((a) => a.type);
-    assert.deepEqual(seqMeta, seqTpl, `模板 ${tpl.key} 在 shortcuts.js 与 options.js 的动作序列不一致`);
-    assert.equal(meta.actionCount, meta.build().length, `模板 ${meta.key} 的 actionCount 与 build() 长度不一致`);
-    assert.equal(!!tpl.requiresAi, !!meta.requiresAi, `模板 ${tpl.key} 的 requiresAi 标记不一致`);
-    for (const act of seqTpl) {
-      assert.ok(validActions.has(act), `模板 ${tpl.key} 引用了不存在的动作类型: ${act}`);
+test("从设置页创建模板时保留动作顺序、本地化文本和伴侣链引用", async () => {
+  const ctx = vm.createContext({
+    document: { getElementById: () => null }, t: key => key,
+    dismissQuickStart() {}, knownChainKeys: new Set(), renderMainView() {}, libraryFiltered: () => false,
+    showMessage(_text, failed) { assert.ok(!failed); },
+  });
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+  vm.runInContext(read("extension/chain-list.js").split("function createChainList(")[0], ctx);
+  vm.runInContext(options.match(/async function addToLibrary\([^]*?\n}/)[0], ctx);
+  vm.runInContext(options.match(/async function addChainFromTemplate\([^]*?\n}/)[0], ctx);
+  for (const tpl of TPL) {
+    ctx.currentConfig = { chains: {}, chainOrder: [] };
+    const menu = menuContext(ctx.currentConfig, { t: ctx.t });
+    ctx.chrome = { runtime: { sendMessage: menu.send } };
+    await ctx.addChainFromTemplate(tpl.key);
+    assert.deepEqual(structuredClone(ctx.currentConfig), structuredClone(menu.store.hotkeyChainConfig));
+    const { chains, chainOrder: [key, companion] } = ctx.currentConfig;
+    assert.equal(chains[key].name, tpl.nameKey);
+    assert.equal(chains[key].description, tpl.descKey);
+    assert.equal(!!companion, !!tpl.companion, tpl.key);
+    assert.equal(JSON.stringify(chains).includes("@companion"), false, tpl.key);
+    assert.deepEqual(structuredClone(chains[key].actions), structuredClone(tpl.build(ctx.t, companion)), tpl.key);
+    if (tpl.nextChainKey === "@companion") assert.equal(chains[key].nextChainKey, companion);
+    if (tpl.companion) {
+      assert.equal(chains[companion].name, tpl.companion.nameKey);
+      assert.deepEqual(structuredClone(chains[companion].actions), structuredClone(tpl.companion.build(ctx.t)));
     }
   }
+});
 
+test("试跑模板能执行未选中文字的分支，不读取或保存个人动作链", async () => {
+  const notices = [];
+  const ctx = createChainTestContext({
+    getConfig: () => assert.fail("不应查找个人动作链"),
+    getSelectionText: async () => "",
+    showSystemNotification: async text => notices.push(text),
+  });
+  vm.runInContext(backgroundBetween("function templateForRun(", "// Get the current active tab"), ctx);
+  const result = await ctx.executeTemplate("askAiSelection", { tabId: 1 });
+  assert.equal(result.errorCount, 0);
+  assert.deepEqual(notices, ["请先在页面上选中要提问的文字"]);
+});
+
+test("并发新建保留原有配置、区分重名并只将首条设为默认", async () => {
+  const menu = menuContext({ chains: {}, dock: { enabled: true } }, { Date: { now: () => 42 } });
+  const add = () => menu.send({ action: "addChain", chain: { name: "New", actions: [] } });
+  const [first, second] = await Promise.all([add(), add()]);
+  const config = menu.store.hotkeyChainConfig;
+  assert.notEqual(first.chainKey, second.chainKey);
+  assert.equal(config.defaultChain, first.chainKey);
+  assert.deepEqual(Array.from(config.chainOrder), [second.chainKey, first.chainKey]);
+  assert.equal(config.chains[first.chainKey].name, "New");
+  assert.equal(config.chains[second.chainKey].name, "New 2");
+  assert.equal(config.dock.enabled, true);
+  assert.equal(menu.store.showQuickStart, false);
+});
+
+test("旧设置页整份保存不能复活已删除的动作链、分支及快捷键", async () => {
+  const { config, context } = batchFixture();
+  const old = structuredClone(config);
+  context.removeSelectedChains(config, ["b"]);
+  const menu = menuContext(config);
+  const result = await menu.send({ action: "saveConfig", config: old, knownChainKeys: Object.keys(old.chains) });
+  assert.equal(result.success, true);
+  assert.deepEqual(structuredClone(menu.store.hotkeyChainConfig), structuredClone(config));
+});
+
+test("并行添加双链模板不会覆盖已有链或彼此的分支，失败时不改配置", async () => {
+  const menu = menuContext({ chains: { chain_101: { name: "Keep" } }, chainOrder: [] }, { Date: { now: () => 100 } });
+  const add = templateKey => menu.send({ action: "addTemplateToChains", templateKey });
+  const [a, b] = await Promise.all([add("smartTranslate"), add("pipelineSummarySpeak")]);
+  const { chains, chainOrder } = menu.store.hotkeyChainConfig;
+  assert.deepEqual(Array.from(chainOrder), [b.chainKey, b.companionKey, a.chainKey, a.companionKey, "chain_101"]);
+  assert.equal(Object.keys(chains).length, 5);
+  assert.equal(chains.chain_101.name, "Keep");
+  assert.equal(chains[a.chainKey].actions[0].elseChainKey, a.companionKey);
+  assert.equal(chains[b.chainKey].nextChainKey, b.companionKey);
+  assert.equal((await add("missing")).success, false);
+  assert.equal(menu.store.hotkeyChainConfig.chains, chains);
+});
+
+test("共享模板的 AI 标记和关键动作顺序正确", () => {
+  assert.deepEqual(Array.from(TPL.filter(tpl => tpl.requiresAi), tpl => tpl.key),
+    ["aiKnowledgeCard", "aiTranslate", "pipelineSummarySpeak"]);
   const cleanWs = TPL.find((x) => x.key === "workflowCleanWorkspace")?.build() || [];
   const discardIdx = cleanWs.findIndex((a) => a.type === "discard_other_tabs");
   const moveIdx = cleanWs.findIndex((a) => a.type === "move_tab_to_new_window");
   assert.ok(discardIdx !== -1 && moveIdx !== -1 && discardIdx < moveIdx, "workflowCleanWorkspace 必须先休眠原窗口其他标签再移入新窗口");
 
-  const aiResearch = TPL.find((x) => x.key === "workflowAiResearch")?.build() || [];
-  const aiIdx = aiResearch.findIndex((a) => a.type === "ai_summarize");
-  const linksIdx = aiResearch.findIndex((a) => a.type === "extract_all_links");
-  assert.ok(aiIdx !== -1 && linksIdx !== -1 && aiIdx < linksIdx, "workflowAiResearch 应先由 AI 总结正文再提取链接");
-  assert.equal(aiResearch[aiIdx]?.noCopy, true, "workflowAiResearch 的 ai_summarize 应设 noCopy: true");
-  assert.equal(aiResearch[linksIdx]?.noCopy, true, "workflowAiResearch 的 extract_all_links 应设 noCopy: true");
+  const pip = TPL.find((x) => x.key === "mediaPip")?.build() || [];
+  assert.deepEqual(Array.from(pip, (a) => a.type), ["media_play", "media_pip"], "mediaPip 应先播放再切画中画");
 
-  for (const definitions of [TPL, METAS]) {
-    const [prompt, ...searches] = definitions.find((tpl) => tpl.key === "promptMultiSearch").build();
-    assert.ok(prompt.outputVar && prompt.outputVar !== "output", "搜索词必须单独保存");
-    for (const action of searches) {
-      assert.equal(new URL(action.url).searchParams.get("q"), `{${prompt.outputVar}}`);
-    }
+  const dlFiles = TPL.find((x) => x.key === "downloadFiles")?.build() || [];
+  assert.deepEqual(Array.from(dlFiles, (a) => a.type), ["extract_file_links", "batch_download"]);
+
+  const [prompt, ...searches] = TPL.find(tpl => tpl.key === "promptMultiSearch").build();
+  assert.ok(prompt.outputVar && prompt.outputVar !== "output", "搜索词必须单独保存");
+  for (const action of searches) {
+    assert.equal(new URL(action.url).searchParams.get("q"), `{${prompt.outputVar}}`);
   }
-
-  const bilingual = Array.from(TPL.find((x) => x.key === "bilingualSplit")?.build().map((a) => a.type) || []);
-  assert.deepEqual(bilingual, ["translate_page", "move_tab_to_new_window"], "bilingualSplit 应使用 translate_page + move_tab_to_new_window");
 });
 
-test("开箱默认链与 wait_for_navigation 不存在卡死、顺序错误或重复通知", () => {
-  const defaultCfg = background.slice(background.indexOf("function createDefaultConfig("), background.indexOf("let configWriteQueue"));
-  const c3 = defaultCfg.slice(defaultCfg.indexOf("chain_3:"), defaultCfg.indexOf("chain_4:"));
-  const c4 = defaultCfg.slice(defaultCfg.indexOf("chain_4:"), defaultCfg.indexOf("chain_5:"));
-  const c8 = defaultCfg.slice(defaultCfg.indexOf("chain_8:"));
+test("开箱默认链面向高频通用场景，模板与 wait_for_navigation 不存在卡死、顺序错误或重复通知", () => {
+  const ctx = createChainTestContext();
+  vm.runInContext(backgroundBetween("function createDefaultConfig(", "// Serialize every background config"), ctx);
+  const config = ctx.createDefaultConfig();
+  const defaults = config.chains;
+  assert.equal(config.defaultChain, "chain_1");
+  assert.deepEqual(Array.from(config.chainOrder), ["chain_1", "chain_2", "chain_3", "chain_4", "chain_5", "chain_6", "chain_7", "chain_8", "chain_9"]);
+  for (const key of config.chainOrder) {
+    const chain = defaults[key];
+    assert.ok(chain.actions.length > 0, `${key} 至少包含一个动作`);
+    assert.ok(!chain.actions.some((a) => a.type.startsWith("ai_")), `${key} 开箱默认链不应强依赖端侧 AI`);
+    assert.ok(!chain.actions.some((a) => a.type === "wait_for_navigation"), `${key} 不应包含易超时的 wait_for_navigation`);
+    assert.ok(typeof chain.icon === "string" && chain.icon.trim().length > 0, `${key} 应配置默认图标`);
+  }
+  assert.deepEqual(Array.from(defaults.chain_1.actions, (a) => a.type), ["close_duplicate_tabs", "sort_tabs_by_url", "group_tabs_by_domain"]);
+  assert.deepEqual(Array.from(defaults.chain_3.actions, (a) => a.type), ["toggle_dark_mode"]);
+  assert.deepEqual(Array.from(defaults.chain_4.actions, (a) => a.type), ["unlock_copy"]);
+  assert.deepEqual(Array.from(defaults.chain_6.actions, (a) => a.type), ["close_left_tabs"]);
+  const multiStepCount = config.chainOrder.filter((key) => defaults[key].actions.length >= 2).length;
+  assert.ok(multiStepCount >= 4, "初始动作链应包含多条多步编排链以展现自动化能力");
 
-  assert.ok(!c3.includes("WAIT_FOR_NAVIGATION"), "默认链 chain_3 打开后台标签页时不该干等 wait_for_navigation");
-  assert.ok(/AI_SUMMARIZE[^}]*noCopy:\s*true/.test(c4), "默认链 chain_4 的 AI_SUMMARIZE 应设 noCopy: true");
-  assert.ok(!c4.includes("SHOW_NOTIFICATION"), "默认链 chain_4 末尾已有 copy_text 提示，不应再重复弹窗");
-  assert.ok(c8.indexOf("DISCARD_OTHER_TABS") !== -1 && c8.indexOf("MOVE_TAB_TO_NEW_WINDOW") !== -1 && c8.indexOf("DISCARD_OTHER_TABS") < c8.indexOf("MOVE_TAB_TO_NEW_WINDOW"), "默认链 chain_8 必须先休眠原窗口其他标签再移出当前页");
+  const aiCard = ctx.buildTemplateActions("aiKnowledgeCard", ctx.t);
+  assert.equal(aiCard[0].type, "ai_summarize");
+  assert.equal(aiCard[0].noCopy, true, "aiKnowledgeCard 模板的 AI_SUMMARIZE 应设 noCopy: true");
+  assert.ok(!aiCard.some((a) => a.type === "show_notification"), "aiKnowledgeCard 模板末尾已有 copy_text 提示，不应再重复弹窗");
+  assert.deepEqual(
+    Array.from(ctx.buildTemplateActions("workflowCleanWorkspace", ctx.t), (a) => a.type),
+    ["discard_other_tabs", "move_tab_to_new_window", "maximize_window"],
+    "workflowCleanWorkspace 模板必须先休眠原窗口其他标签再移出当前页",
+  );
 
   const waitCase = background.slice(background.indexOf("case ACTION_TYPES.WAIT_FOR_NAVIGATION:"), background.indexOf("case ACTION_TYPES.COPY_ALL_TABS:"));
   assert.match(waitCase, /chrome\.tabs\.get\(targetTabId\)/, "wait_for_navigation 挂监听后必须检查当前状态是否已完成，防止快页面死等超时");
@@ -1712,12 +2135,13 @@ test("开箱默认链与 wait_for_navigation 不存在卡死、顺序错误或�
 
 test("页面盯盘去重播报与普通用户大白话文案一致", () => {
   const content = read("extension/content.js");
-  const extractBlk = content.slice(content.indexOf('case "extract_selector":'), content.indexOf('case "chain_progress":'));
-  assert.match(extractBlk, /other\.contains\(el\)/, "extract_selector 应过滤祖先已命中的子节点，避免重叠选择器重复拼接正文");
+  const extractBlk = content.slice(content.indexOf('case "extract_selector":'), content.indexOf('case "show_extension_notification":'));
+  assert.match(extractBlk, /matches\.has\(parent\)/, "extract_selector 应过滤祖先已命中的子节点，避免重叠选择器重复拼接正文");
 
-  const watchBlk = options.slice(options.indexOf('key: "pageWatchMonitor"'), options.indexOf('key: "zenReaderCss"'));
-  assert.ok(watchBlk.includes("tmpl_pageWatchMonitor_alert"), "pageWatchMonitor 应使用简短语音播报文案");
-  assert.ok(!watchBlk.includes('text: "{title}: {output}"'), "pageWatchMonitor 不应把整页提取结果全部塞给 TTS");
+  const watch = TPL.find(tpl => tpl.key === "pageWatchMonitor");
+  const speech = watch.build(key => key).find(action => action.type === "speak_text");
+  assert.equal(speech.text, "tmpl_pageWatchMonitor_alert");
+  assert.ok(!watch.build().find(action => action.type === "speak_text").text.includes("{output}"));
 
   const varFn = options.slice(options.indexOf("function renderVarChips("), options.indexOf("function renderSelectorPickerField("));
   assert.ok(varFn.includes("varChip_output") && varFn.includes("varChip_selection"), "变量按钮应显示本地化大白话标签");
@@ -1738,7 +2162,9 @@ function backgroundBetween(start, end) {
 const chainTestTab = { id: 1, windowId: 1 };
 function createChainTestContext(overrides = {}) {
   const ctx = vm.createContext({
+    crypto,
     console,
+    URL,
     AbortController,
     setTimeout,
     clearTimeout,
@@ -1746,10 +2172,10 @@ function createChainTestContext(overrides = {}) {
     clearInterval,
     chrome: { tabs: { get: async () => chainTestTab } },
     getConfig: async () => ({ chains: {} }),
-    badgeChainStarted: async () => { ctx.activeChainRuns++; },
-    badgeChainFinished: async () => { ctx.activeChainRuns--; },
+    badgeChainStarted: () => {},
+    badgeChainFinished: () => {},
     badgeChainStep: async () => {},
-    sendProgress: async () => {},
+    sendProgress: () => {},
     actionDisplayName: (type) => type,
     appendRunHistory: async () => {},
     sleep: async () => {},
@@ -1758,20 +2184,526 @@ function createChainTestContext(overrides = {}) {
     t: (_key, fallback) => fallback,
     askUserForInput: async () => ({ confirmed: false }),
     sendToContent: async () => ({ success: false, error: "Element not found" }),
-    activeChainRuns: 0,
+    localeOverride: "auto",
     MAX_CHAIN_DEPTH: 20,
     ...overrides,
   });
   vm.runInContext(read("extension/shortcuts.js"), ctx);
+  vm.runInContext(read("extension/browser-pages.js"), ctx);
   vm.runInContext([
     objectBlock(background, "ACTION_TYPES") + "};",
-    backgroundBetween("const STOP = Symbol", "// Send a message to the page"),
+    objectBlock(background, "BCP47_LANGUAGE_TAGS") + "};",
+    backgroundBetween("const STOP = Symbol", "async function sendToContent("),
     backgroundBetween("function outputMatchesPattern(", "// --- URL pattern matching"),
     backgroundBetween("async function expandTemplate(", "// Read clipboard"),
-    backgroundBetween("async function removeTabs(", "// Execute command for other extensions"),
+    backgroundBetween("async function toggleContentSetting(", "async function getActiveTabContext("),
   ].join("\n"), ctx);
   return ctx;
 }
+
+test("原生朗读使用配置语言和语速，等 Chrome 接受请求，失败写入记录", async () => {
+  const spoken = [], history = [];
+  let stops = 0;
+  const ctx = createChainTestContext({
+    chrome: {
+      i18n: { getUILanguage: () => "en-GB" },
+      tts: {
+        speak: async (text, options) => { spoken.push([text, options.lang, options.rate]); },
+        stop: () => stops++,
+      },
+    },
+    localeOverride: "zh_TW",
+    appendRunHistory: async entry => history.push(entry),
+    getSelectionText: () => assert.fail("Unexpected selection read"),
+  });
+  const action = { type: "speak_text", text: "{output}", rate: "1.3", lang: "auto" };
+  assert.equal(ctx.actionNeedsTab(action), false);
+  assert.equal(ctx.actionNeedsTab({ ...action, text: "{title}" }), true);
+  await ctx.executeAction(null, action, { lastOutput: "hello" });
+  await ctx.executeAction(chainTestTab, { type: "speak_selection", preferOutput: true, lang: "ja", rate: 4 }, { lastOutput: "text" });
+  ctx.localeOverride = "auto";
+  await ctx.executeAction(null, { ...action, text: "test", rate: -1 });
+  assert.deepEqual(spoken, [["hello", "zh-TW", 1.3], ["text", "ja-JP", 2], ["test", "en-GB", 0.5]]);
+  assert.equal(stops, 0);
+  await ctx.executeAction(null, { type: "stop_speaking" });
+  assert.equal(stops, 1);
+  ctx.chrome.tts.speak = async () => { throw new Error("Voice unavailable"); };
+  const run = await ctx.executeChain("speech", { chain: { name: "Speech", actions: [{ ...action, text: "test" }] } });
+  assert.equal(run.errorCount, 1);
+  assert.equal(history[0].lastError, "Voice unavailable");
+});
+
+test("网页翻译优先使用指定语言，在原窗口打开并切换目标，无法翻译时停止", async () => {
+  const created = [];
+  const ctx = createChainTestContext({
+    localeOverride: "zh_CN",
+    chrome: { tabs: { create: async opts => { created.push(opts); return { id: 8 }; } } },
+  });
+  const tab = { windowId: 3, url: "https://example.org/a?key=one&b=two" };
+  const translate = targetLang => ctx.executeAction(tab, { type: "translate_page", targetLang }, {
+    setCurrentTabId: id => assert.equal(id, 8),
+  });
+  await translate("auto");
+  await translate("fr");
+  assert.deepEqual(created.map(x => x.windowId), [3, 3]);
+  assert.deepEqual(created.map(x => new URL(x.url).searchParams.get("tl")), ["zh-CN", "fr"]);
+  assert.equal(new URL(created[0].url).searchParams.get("u"), tab.url);
+  tab.url = "chrome://settings/";
+  assert.equal((await translate("auto")).stop, true);
+  assert.equal(created.length, 2);
+  ctx.chrome.tabs.create = async () => { throw new Error("Window closed"); };
+  tab.url = "https://example.org/";
+  assert.equal((await translate("fr")).stop, true);
+  const moved = [];
+  ctx.chrome.tabs.get = async id => ({ ...tab, id });
+  ctx.chrome.windows = { create: async options => moved.push(options.tabId) };
+  const chain = { name: "Translate", actions: [{ type: "translate_page" }, { type: "move_tab_to_new_window" }] };
+  const run = () => ctx.executeChain("translate", { tabId: 1, chain });
+  assert.equal((await run()).errorCount, 1);
+  assert.deepEqual(moved, []);
+  ctx.chrome.tabs.create = async () => ({ id: 8 });
+  assert.equal((await run()).errorCount, 0);
+  assert.deepEqual(moved, [8]);
+});
+
+test("新窗口创建失败时只清理副本，保留原标签页和 Chrome 错误", async () => {
+  const removed = [];
+  const failure = new Error("Cannot create window");
+  const ctx = createChainTestContext({
+    console: { error() {} },
+    chrome: {
+      tabs: {
+        duplicate: async id => ({ id: id + 1 }),
+        remove: async id => removed.push(id),
+      },
+      windows: {
+        create: async ({ tabId }) => {
+          assert.equal(tabId, 42);
+          throw failure;
+        },
+      },
+    },
+  });
+  const result = await ctx.executeAction({ id: 41 }, { type: "duplicate_tab_to_new_window" }, {
+    setCurrentTabId: () => assert.fail("Cannot target a discarded copy"),
+  });
+  assert.equal(result.error, failure);
+  assert.deepEqual(removed, [42]);
+});
+
+test("扩展管理直接使用 Chrome 确认卸载，原生操作失败会传回动作链", async () => {
+  const calls = [];
+  const ctx = createChainTestContext({
+    chrome: {
+      runtime: { id: "self" },
+      management: {
+        get: async () => ({ enabled: true, mayDisable: true, installType: "normal" }),
+        uninstall: async (id, options) => calls.push([id, options.showConfirmDialog]),
+        setEnabled: async (id, enabled) => calls.push([id, enabled]),
+      },
+    },
+    sendToContent: () => assert.fail("No injected UI for extension management"),
+  });
+  const run = command => ctx.executeAction(null, { type: "execute_command", extensionId: "other", command });
+  await run("uninstall_extension");
+  await run("toggle_enabled");
+  assert.ok((await run("reload_dev_extension")).error);
+  assert.deepEqual(calls, [["other", true], ["other", false]]);
+});
+
+test("停用、受管扩展与失效命令遵循 Chrome 当前权限，外部消息失败只发送一次", async () => {
+  const calls = [];
+  const ext = { enabled: false, mayEnable: true, mayDisable: false, installType: "development", optionsUrl: "chrome-extension://other/options.html" };
+  const failure = new Error("No receiving end");
+  const ctx = createChainTestContext({
+    console: { error() {} },
+    chrome: {
+      runtime: { id: "self", sendMessage: async id => { calls.push(id); throw failure; } },
+      management: {
+        get: async () => ext,
+        setEnabled: async (id, value) => calls.push([id, value]),
+        uninstall: async () => calls.push("uninstall"),
+      },
+      scripting: { executeScript: async () => calls.push("injected") },
+    },
+  });
+  const run = command => ctx.executeAction(null, {type: "execute_command", extensionId: "other", command});
+  assert.deepEqual([...ctx.managementCommandIds(ext)], ["toggle_enabled", "open_details"]);
+  await run("toggle_enabled");
+  ext.mayEnable = false;
+  for (const command of ["toggle_enabled", "reload_dev_extension", "uninstall_extension", "open_options"]) {
+    assert.ok((await run(command)).error);
+  }
+  ext.enabled = true;
+  assert.ok((await run("toggle_enabled")).error);
+  assert.equal(ctx.getActionSpec({type: "call_extension"}).scope, "none");
+  const res = await ctx.executeAction(chainTestTab, {type: "call_extension", extensionId: "other", message: "ping"});
+  assert.equal(res.error, failure);
+  assert.deepEqual(calls, [["other", true], "other"]);
+});
+
+test("单独打开空白无痕窗口无需查询标签，无法访问新窗口时不能继续操作原页", async () => {
+  const calls = [];
+  const ctx = createChainTestContext({
+    chrome: {
+      windows: { create: async options => { calls.push(options); } },
+      tabs: { get: async () => chainTestTab, remove: async () => calls.push("closed") },
+    },
+  });
+  const open = { type: "open_incognito_window" };
+  const standalone = await ctx.executeChain("blank", { chain: { actions: [open] } });
+  assert.equal(standalone.errorCount, 0);
+  const actions = [{ ...open, continueOnError: true }, { type: "close_tab" }];
+  const chained = await ctx.executeChain("multiple", { tabId: 1, chain: { actions } });
+  assert.equal(chained.errorCount, 1);
+  ctx.getConfig = async () => ({ chains: { child: { name: "Child", actions: [open] } } });
+  const nested = await ctx.executeChain("parent", { tabId: 1, chain: {
+    name: "Parent", actions: [{ type: "run_chain", chainKey: "child" }, { type: "close_tab" }],
+  } });
+  assert.equal(nested.errorCount, 1);
+  assert.deepEqual(structuredClone(calls), [{ incognito: true }, { incognito: true }, { incognito: true }]);
+});
+
+test("无痕交接只清理原网页，开窗失败或原页跳转时不删除记录、不关标签", async () => {
+  const url = "https://example.org/original";
+  for (const scenario of ["success", "denied", "hidden", "navigated"]) {
+    const removed = [];
+    const deleted = [];
+    let original = { id: 1, url };
+    const ctx = createChainTestContext({
+      chrome: {
+        windows: { create: async options => {
+          assert.equal(options.incognito, true);
+          assert.equal(options.url, url);
+          if (scenario === "denied") throw new Error("Not allowed");
+          if (scenario === "hidden") return undefined;
+          if (scenario === "navigated") original = { id: 1, url: url + "/new" };
+          return { tabs: [{ id: 2 }] };
+        } },
+        tabs: {
+          get: async id => id === 1 ? original : { id, url },
+          remove: async ids => removed.push(...ids),
+        },
+        history: { deleteUrl: async args => deleted.push(args.url) },
+      },
+    });
+    const actions = ctx.buildTemplateActions("incognitoHandoff");
+    const result = await ctx.executeChain("test", { tabId: 1, chain: { name: "Test", actions } });
+    assert.equal(result.errorCount, ["denied", "hidden"].includes(scenario) ? 1 : 0);
+    assert.deepEqual(deleted, scenario === "success" ? [url] : []);
+    assert.deepEqual(removed, scenario === "success" ? [1] : []);
+  }
+});
+
+test("清理动作只调用指定的浏览器接口，不向页面发送额外通知", async () => {
+  const calls = [];
+  const ctx = createChainTestContext({
+    URL,
+    t: (key) => key,
+    getActiveTab: async () => assert.fail("Unexpected tab lookup"),
+    chrome: {
+      browsingData: {
+        removeCache: async (options) => calls.push(["cache", options]),
+        removeCookies: async (options) => calls.push(["cookies", options]),
+        removeDownloads: async (options) => calls.push(["downloads", options]),
+        remove: async (options, types) => calls.push(["site", options, types]),
+      },
+      history: { deleteUrl: async (options) => calls.push(["history", options]) },
+      windows: { update: async () => assert.fail("Unexpected window focus") },
+      tabs: { update: async () => assert.fail("Unexpected tab focus") },
+    },
+    sendToContent: () => assert.fail("Unexpected page notification"),
+  });
+  for (const type of ["clear_browsing_cache", "clear_cookies", "clear_downloads_history"]) {
+    assert.equal(ctx.getActionSpec({ type }).scope, "none");
+    assert.equal(ctx.getActionSpec({ type }).idempotent, true);
+    assert.equal(ctx.actionNeedsTab({ type }), false);
+    assert.equal(ctx.actionNeedsWebTab({ type }), false);
+    const run = await ctx.executeChain("browser-clear", { chain: { name: "Clear", actions: [{ type }] } });
+    assert.equal(run.errorCount, 0);
+  }
+  for (const type of ["clear_site_data", "delete_url_from_history"]) {
+    const result = await ctx.executeAction({ id: 7, incognito: true, url: "https://example.org/" }, { type });
+    assert.equal(result.error, "error_regularWindowRequired");
+    assert.equal(result.stop, true);
+  }
+  assert.equal(ctx.getActionSpec({ type: "clear_site_data" }).idempotent, true);
+  assert.equal(ctx.getActionSpec({ type: "delete_url_from_history" }).idempotent, true);
+
+  assert.equal((await ctx.executeAction({ id: 1, url: "https://example.org/page" }, { type: "clear_site_data" })).error, undefined);
+  assert.equal((await ctx.executeAction({ id: 2, url: "chrome://settings/" }, { type: "clear_site_data" })).error, "toast_noWebTarget");
+  assert.equal((await ctx.executeAction({ id: 3, url: "about:blank" }, { type: "clear_site_data" })).error, "toast_noWebTarget");
+
+  assert.equal((await ctx.executeAction({ id: 1, url: "https://example.org/page" }, { type: "delete_url_from_history" })).error, undefined);
+  assert.equal((await ctx.executeAction({ id: 4, url: "file:///tmp/a.html" }, { type: "delete_url_from_history" })).error, undefined);
+  assert.equal((await ctx.executeAction({ id: 2, url: "chrome://settings/" }, { type: "delete_url_from_history" })).error, "toast_noWebTarget");
+  assert.equal((await ctx.executeAction({ id: 5, url: "" }, { type: "delete_url_from_history" })).error, "toast_noWebTarget");
+
+  assert.deepEqual(structuredClone(calls), [
+    ["cache", { since: 0 }],
+    ["cookies", { since: 0 }],
+    ["downloads", { since: 0 }],
+    ["site", { origins: ["https://example.org"] }, {
+      cache: true,
+      cacheStorage: true,
+      cookies: true,
+      fileSystems: true,
+      indexedDB: true,
+      localStorage: true,
+      serviceWorkers: true,
+    }],
+    ["history", { url: "https://example.org/page" }],
+    ["history", { url: "file:///tmp/a.html" }],
+  ]);
+});
+
+test("网站权限切换区分无痕作用域并拦截非网页标签", async () => {
+  const ops = [];
+  const makeSetting = (current) => ({
+    get: async (details) => {
+      ops.push(["get", details]);
+      return { setting: current };
+    },
+    set: async (details) => {
+      ops.push(["set", details]);
+    },
+  });
+  const ctx = createChainTestContext({
+    URL,
+    t: (key) => key,
+    chrome: {
+      contentSettings: {
+        javascript: makeSetting("allow"),
+        images: makeSetting("block"),
+        popups: makeSetting("block"),
+      },
+    },
+  });
+  assert.equal((await ctx.executeAction({ id: 1, url: "https://example.org/a", incognito: false }, { type: "toggle_site_javascript" })).output, "block");
+  assert.equal((await ctx.executeAction({ id: 2, url: "https://example.org/b", incognito: true }, { type: "toggle_site_images" })).output, "allow");
+  assert.equal((await ctx.executeAction({ id: 3, url: "chrome://extensions/" }, { type: "toggle_site_popups" })).error, "toast_noWebTarget");
+  assert.deepEqual(structuredClone(ops), [
+    ["get", { primaryUrl: "https://example.org/a", incognito: false }],
+    ["set", { primaryPattern: "https://example.org/*", setting: "block", scope: "regular" }],
+    ["get", { primaryUrl: "https://example.org/b", incognito: true }],
+    ["set", { primaryPattern: "https://example.org/*", setting: "allow", scope: "incognito_session_only" }],
+  ]);
+});
+
+test("open_browser_page 的 site_settings 打开当前站点详情或内容设置页并复用标签", async () => {
+  const tabs = [];
+  const created = [];
+  const activated = [];
+  const ctx = createChainTestContext({
+    URL,
+    chrome: {
+      tabs: {
+        query: async ({ windowId }) => tabs.filter((t) => t.windowId === windowId),
+        create: async (opts) => {
+          const tab = { id: tabs.length + 1, windowId: opts.windowId, url: opts.url, active: true };
+          tabs.push(tab);
+          created.push(opts.url);
+          return tab;
+        },
+        update: async (id, opts) => {
+          activated.push([id, opts.active]);
+          return { id, ...opts };
+        },
+      },
+    },
+  });
+  await ctx.executeAction({ id: 10, windowId: 1, url: "https://example.org/path?x=1" }, { type: "open_browser_page", page: "site_settings" });
+  await ctx.executeAction({ id: 10, windowId: 1, url: "https://example.org/other" }, { type: "open_browser_page", page: "site_settings" });
+  await ctx.executeAction({ id: 11, windowId: 1, url: "chrome://extensions/" }, { type: "open_browser_page", page: "site_settings" });
+  assert.deepEqual(created, [
+    "chrome://settings/content/siteDetails?site=https%3A%2F%2Fexample.org",
+    "chrome://settings/content",
+  ]);
+  await ctx.executeAction({ id: 12, windowId: 1, incognito: true, url: "https://private.example/" }, { type: "open_browser_page", page: "site_settings" });
+  assert.deepEqual(activated, [[1, true], [2, true]]);
+});
+
+test("默认链和模板复用共享构建器，reload_page 支持绕过缓存强制硬刷新", async () => {
+  const reloadCalls = [];
+  const ctx = createChainTestContext({
+    chrome: {
+      tabs: {
+        reload: async (id, opts) => reloadCalls.push([id, opts]),
+      },
+    },
+  });
+  vm.runInContext(backgroundBetween("function createDefaultConfig(", "// Serialize every background config"), ctx);
+  const defaults = ctx.createDefaultConfig().chains;
+  for (const [chainKey, templateKey] of [
+    ["chain_2", "fullPageScreenshot"],
+    ["chain_5", "mediaPip"],
+    ["chain_7", "splitScreenTabs"],
+    ["chain_8", "downloadFiles"],
+    ["chain_9", "clipArticleMarkdown"],
+  ]) {
+    assert.deepEqual(
+      structuredClone(defaults[chainKey].actions),
+      structuredClone(ctx.buildTemplateActions(templateKey, ctx.t)),
+      `默认链 ${chainKey} 应与 ${templateKey} 模板共享同一份定义`,
+    );
+  }
+
+  assert.deepEqual(Array.from(ctx.buildTemplateActions("pureReader"), (a) => a.type), ["toggle_site_images", "reload_page"]);
+  assert.deepEqual(Array.from(ctx.buildTemplateActions("siteScriptShield"), (a) => a.type), ["toggle_site_javascript", "reload_page"]);
+  assert.deepEqual(Array.from(ctx.buildTemplateActions("workflowDevClean"), (a) => a.type), ["clear_site_data", "reload_page"]);
+  assert.equal(ctx.buildTemplateActions("workflowDevClean")[1].bypassCache, true);
+
+  await ctx.executeAction({ id: 9 }, { type: "reload_page" });
+  await ctx.executeAction({ id: 9 }, { type: "reload_page", bypassCache: true });
+  assert.deepEqual(structuredClone(reloadCalls), [[9, undefined], [9, { bypassCache: true }]]);
+});
+
+test("动作数字参数共用默认值和边界，保留语速小数与自定义延迟", () => {
+  const ctx = createChainTestContext();
+  const rules = vm.runInContext("ACTION_NUMBERS", ctx);
+  for (const [key, { min, max, fallback }] of Object.entries(rules)) {
+    assert.equal(ctx.actionNumber(key, ""), fallback, key);
+    assert.equal(ctx.actionNumber(key, NaN), fallback, key);
+    assert.equal(ctx.actionNumber(key, min - 10), min, key);
+    assert.equal(ctx.actionNumber(key, max + 10), max, key);
+  }
+  assert.equal(ctx.actionNumber("count", 3.9), 3);
+  assert.equal(ctx.actionNumber("rate", 1.25), 1.25);
+  assert.equal(ctx.actionNumber("delay", 175), 175);
+  assert.deepEqual(structuredClone(ctx.windowSize({ width: 200, height: 3000 })), { width: 320, height: 2160 });
+});
+
+test("批量下载模板唯一且常用参数预设与共享 CSS 片段一致", () => {
+  const ctx = vm.createContext({});
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+  assert.equal(ctx.buildTemplateActions("downloadFiles")[1].defaultValue, "pdf");
+  assert.equal(vm.runInContext('CHAIN_TEMPLATES_METAS.filter(t => t.build().some(a => a.type === "batch_download")).length', ctx), 1);
+
+  const optCtx = vm.createContext({
+    t: (key, fallback) => fallback || key,
+    escapeHtmlAttr: (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"),
+  });
+  vm.runInContext(read("extension/shortcuts.js"), optCtx);
+  const presetsStart = options.indexOf("function normalizeFileTypesKey(");
+  const presetsEnd = options.indexOf("// Render clickable template variable chips");
+  const { ACTION_VALUE_PRESETS, normalizeFileTypesKey, renderActionPresets } = vm.runInContext(
+    `${options.slice(presetsStart, presetsEnd)}\n({ ACTION_VALUE_PRESETS, normalizeFileTypesKey, renderActionPresets })`,
+    optCtx,
+  );
+  assert.deepEqual(
+    Object.keys(ACTION_VALUE_PRESETS),
+    ["resize_window", "batch_download", "inject_css", "extract_selector", "copy_text"],
+  );
+  for (const [actionType, cfg] of Object.entries(ACTION_VALUE_PRESETS)) {
+    assert.equal(cfg.presets.length, actionType === "resize_window" ? 4 : 5, actionType);
+  }
+  assert.equal(normalizeFileTypesKey("*.JPG; png, jpg"), "jpg,png");
+
+  const renderedPdf = renderActionPresets("batch_download", "pdf");
+  assert.match(renderedPdf, /class="action-preset-chip active" data-preset-value="pdf" aria-pressed="true"/);
+  assert.match(renderedPdf, /data-preset-value="jpg, jpeg, png, webp, gif, svg, avif" aria-pressed="false"/);
+  const renderedImg = renderActionPresets("batch_download", "*.JPG, jpeg, PNG, webp, gif, svg, avif");
+  assert.match(renderedImg, /class="action-preset-chip active" data-preset-value="jpg, jpeg, png, webp, gif, svg, avif" aria-pressed="true"/);
+
+  // Built-in templates should highlight their matching presets out of the box.
+  const zenCss = ctx.buildTemplateActions("zenReaderCss")[0].css;
+  assert.match(renderActionPresets("inject_css", zenCss), /class="action-preset-chip active"[^>]*aria-pressed="true"[^>]*>极简阅读</);
+  const overlayCss = ctx.buildTemplateActions("removeOverlay")[0].css;
+  assert.match(renderActionPresets("inject_css", overlayCss), /class="action-preset-chip active"[^>]*aria-pressed="true"[^>]*>移除遮罩</);
+  const outlineSel = ctx.buildTemplateActions("pageOutline")[0].selector;
+  assert.match(renderActionPresets("extract_selector", outlineSel), /class="action-preset-chip active"[^>]*aria-pressed="true"[^>]*>标题大纲</);
+  const articleSel = ctx.buildTemplateActions("readArticle")[0].selector;
+  assert.match(renderActionPresets("extract_selector", articleSel), /class="action-preset-chip active"[^>]*aria-pressed="true"[^>]*>文章正文</);
+  const bugCopy = ctx.buildTemplateActions("bugReport")[1].text;
+  assert.match(renderActionPresets("copy_text", bugCopy), /class="action-preset-chip active"[^>]*aria-pressed="true"[^>]*>问题反馈</);
+
+  assert.match(options, /previousType === ACTION_TYPES\.EXTRACT_FILE_LINKS \|\| previousType === ACTION_TYPES\.EXTRACT_ALL_IMAGES/);
+  assert.match(options, /const actionPresetChip = e\.target\.closest\("\.action-preset-chip"\)/);
+});
+
+test("网页文件提取解析相对路径、响应式图片和内联资源，保留查询参数并去重", () => {
+  const src = read("extension/content.js");
+  const collect = vm.runInNewContext(src.slice(src.indexOf("function collectFileLinks"), src.indexOf("async function readContentMessages")) + "\ncollectFileLinks", { URL });
+  const attrs = [
+    { href: "../a.PDF?q=1#page=2" }, { href: "/a.PDF?q=1" }, { href: "/a.PDF?q=2" },
+    { srcset: "small.png 1x, big.webp 2x" }, { "data-src": "//cdn.example.org/a.jpg" },
+    { href: "javascript:fake.pdf" }, { href: "blob:https://example.org/a.jpg" }, { href: "/plain" },
+  ];
+  const result = collect({
+    baseURI: "https://example.org/docs/",
+    querySelectorAll: () => attrs.map(item => ({ getAttribute: key => item[key] })),
+    documentElement: { outerHTML: '<style>body{background:url(bg.svg)}</style><script>const zip="/x.tar.gz"</script>' },
+  });
+  assert.deepEqual(result.split("\n"), [
+    "https://example.org/a.PDF?q=1", "https://example.org/a.PDF?q=2",
+    "https://example.org/docs/small.png", "https://example.org/docs/big.webp",
+    "https://cdn.example.org/a.jpg", "https://example.org/docs/bg.svg", "https://example.org/x.tar.gz",
+  ]);
+});
+
+test("批量下载直接调用 Chrome，按后缀匹配并去重，跳过无效链接和未指定的格式", async () => {
+  const submitted = [];
+  const ctx = createChainTestContext({
+    URL,
+    t: key => key,
+    askUserForInput: () => assert.fail("No download prompt"),
+    chrome: { downloads: { download: async ({ url }) => {
+      submitted.push(url);
+      if (url.endsWith("bad.pdf")) throw new Error("denied");
+      return submitted.length;
+    } } },
+  });
+  const run = defaultValue => ctx.executeAction(chainTestTab, { type: "batch_download", defaultValue }, {
+    lastOutput: [
+      "https://example.org/a.PDF?q=1#page=2", "https://example.org/a.PDF?q=1",
+      "file:///secret.pdf", "https://user@example.org/a.pdf", "https://example.org/no?q=.pdf",
+      "https://example.org/bad.pdf", "https://example.org/b.tar.gz", "https://example.org/c.gz",
+    ].join("\n"),
+  });
+  assert.equal((await run("")).error, "filePresetHint");
+  for (const lastOutput of ["", "not a link", "file:///secret.pdf", "https://user@example.org/a.pdf"]) {
+    const result = await ctx.executeAction(chainTestTab, { type: "batch_download", defaultValue: "pdf" }, { lastOutput });
+    assert.equal(result.error, "fileSourceHint");
+  }
+  assert.equal((await run("jpg")).error, "fileNoMatches");
+  assert.deepEqual(submitted, []);
+  const result = await run("*.Pdf，.tar.gz; pdf");
+  assert.deepEqual(submitted, ["https://example.org/a.PDF?q=1", "https://example.org/bad.pdf", "https://example.org/b.tar.gz"]);
+  assert.equal(result.output, [submitted[0], submitted[2]].join("\n"));
+  assert.equal(result.error, "denied");
+});
+
+test("下载回执区分已提交和匹配数，保留失败原因，停止后不再提交", async () => {
+  const history = [];
+  const progress = [];
+  let now = 0;
+  let calls = 0;
+  const ctx = createChainTestContext({
+    URL, Date: { now: () => now },
+    sendProgress: step => { if (step.downloads) progress.push(step.downloads.submitted); },
+    appendRunHistory: async entry => history.push(entry),
+    chrome: { downloads: { download: async () => {
+      now += 600;
+      calls++;
+      if (calls === 2) throw new Error("denied");
+      if (calls === 5) ctx.stopChain();
+      return calls;
+    } } },
+  });
+  const run = () => ctx.executeChain("files", {
+    tabId: 1, lastOutput: "https://example.org/a.pdf\nhttps://example.org/b.pdf\nhttps://example.org/c.pdf",
+    chain: { name: "Files", actions: [{ type: "batch_download", defaultValue: "pdf" }] },
+  });
+  const partial = await run();
+  assert.equal(partial.issue.error, "denied");
+  assert.deepEqual({ ...partial.downloads }, { submitted: 2, matched: 3 });
+  assert.deepEqual(progress, [1]);
+  assert.deepEqual(history[0].downloads, partial.downloads);
+  const stopped = await run();
+  assert.equal(stopped.cancelled, true);
+  assert.equal(calls, 5);
+  assert.deepEqual({ ...history[1].downloads }, { submitted: 1, matched: 3, unconfirmed: true });
+});
 
 test("严格顺序执行且 delay 在上一步完成后才开始计时", async () => {
   const events = [];
@@ -1807,8 +2739,11 @@ test("默认单步和失败动作如实上报状态，不吞掉错误也不显�
   const history = [];
   const ctx = createChainTestContext({
     sendToContent: async (_tabId, msg) => {
-      if (msg.action === "copy_as_markdown") return { success: true, output: "[t](u)" };
       return { success: false, error: "Element not found" };
+    },
+    chrome: { tabs: { get: async () => ({ id: 1, title: "t", url: "https://example.org/" }) } },
+    copyInExtension: async text => {
+      if (text !== "[t](https://example.org/)") throw new Error("Write denied");
     },
     appendRunHistory: async (entry) => history.push(entry),
   });
@@ -1832,6 +2767,7 @@ test("默认单步和失败动作如实上报状态，不吞掉错误也不显�
   });
   assert.equal(copyFail.errorCount, 1);
   assert.equal(history[2].status, "error");
+  assert.equal(history[2].lastError, "Write denied");
 });
 
 test("continueOnError 允许失败步骤继续执行且不计入 errorCount", async () => {
@@ -1916,6 +2852,65 @@ test("停止时立刻关闭输入弹窗并注销监听器", async () => {
   assert.equal(listeners.tabRemoved, 0);
 });
 
+test("等待加载区分旧页面完成、目标关闭和超时，状态查询挂起也可结束", async () => {
+  let updated, removed, expire;
+  const tabs = {
+    get: async () => ({status: "complete", pendingUrl: "https://next.example/"}),
+    onUpdated: {addListener: fn => updated = fn, removeListener: () => updated = null},
+    onRemoved: {addListener: fn => removed = fn, removeListener: () => removed = null},
+  };
+  const ctx = createChainTestContext({
+    chrome: {tabs},
+    setTimeout: (fn, ms) => { assert.equal(ms, 10000); expire = fn; return 1; },
+    clearTimeout: () => { expire = null; },
+  });
+  const wait = () => ctx.executeAction(chainTestTab, {type: "wait_for_navigation"});
+  const pending = wait();
+  await new Promise(resolve => setImmediate(resolve));
+  updated(1, {status: "complete"}, {pendingUrl: "https://next.example/"});
+  updated(2, {status: "complete"});
+  removed(2);
+  removed(1);
+  assert.equal((await pending).stop, true);
+  assert.deepEqual([updated, removed, expire], [null, null, null]);
+  tabs.get = () => new Promise(() => {});
+  const timeout = wait();
+  expire();
+  assert.deepEqual({...await timeout}, {});
+  const done = wait();
+  updated(1, {status: "complete"});
+  assert.deepEqual({...await done}, {});
+  assert.deepEqual([updated, removed, expire], [null, null, null]);
+  assert.deepEqual([-20, 7500, 90000].map(ctx.navigationTimeoutMs), [500, 7500, 60000]);
+  assert.deepEqual([-1, 400, 90000].map(ctx.stepDelayMs), [0, 400, 30000]);
+});
+
+test("读取失败、确认中断或错误正则不会触发条件分支，明确取消才走备用链", async () => {
+  let branches = 0;
+  const ctx = createChainTestContext({
+    console: {error() {}},
+    chrome: {scripting: {executeScript: async () => []}},
+    askUserForInput: async () => ({confirmed: false, interrupted: true}),
+  });
+  vm.runInContext(backgroundBetween("async function askUserToConfirm(", "const pendingInputDialogs ="), ctx);
+  vm.runInContext(backgroundBetween("async function getSelectionText(", "// Show an OS-level notification"), ctx);
+  ctx.runNestedChain = async () => { branches++; return {}; };
+  const run = (type, params = {}) => ctx.executeAction({...chainTestTab, active: true}, {type, elseChainKey: "alt", ...params});
+  for (const type of ["confirm", "if_has_selection", "if_output_matches"]) {
+    const bad = await run(type, {pattern: "/[/", negate: true});
+    assert.ok(bad.error && bad.stop, type);
+  }
+  assert.equal((await run("prompt_input")).stop, true);
+  assert.equal(branches, 0);
+  ctx.chrome.scripting.executeScript = async () => [{result: false}];
+  assert.equal((await run("confirm")).stop, true);
+  assert.equal(branches, 1);
+  ctx.askUserForInput = async () => ({confirmed: true, value: ""});
+  assert.equal((await run("prompt_input")).output, "");
+  assert.equal((await run("if_output_matches", {pattern: "", negate: true})).stop, undefined);
+  assert.equal(branches, 1);
+});
+
 test("停止时 wait_for_navigation 立即注销 tabs 监听器", async () => {
   const listeners = { updated: 0, removed: 0 };
   const ctx = createChainTestContext({
@@ -1942,12 +2937,14 @@ test("停止时 wait_for_navigation 立即注销 tabs 监听器", async () => {
 });
 
 test("前台 RPC 默认不硬超时并提示等待页面响应，后台超时不重复注入", async () => {
-  // 1) Foreground default: no RPC hard timeout, shows slow-step HUD hint, finishes when page replies
+  // 1) Foreground default: no RPC hard timeout, shows slow-step hint, finishes when page replies
   let injectCalls = 0;
   let resolveMsg;
   const hints = [];
   const ctxFg = vm.createContext({
+    crypto,
     console,
+    URL,
     AbortController,
     setTimeout: (fn, ms) => setTimeout(fn, ms === 2500 ? 15 : ms === 10000 ? 5000 : ms / 100),
     clearTimeout,
@@ -1957,7 +2954,7 @@ test("前台 RPC 默认不硬超时并提示等待页面响应，后台超时不
     badgeChainStarted: async () => {},
     badgeChainFinished: async () => {},
     badgeChainStep: async () => {},
-    sendProgress: async (_, payload) => { if (payload.actionName) hints.push(payload.actionName); },
+    sendProgress: payload => { if (payload.actionName) hints.push(payload.actionName); },
     actionDisplayName: (type) => type,
     appendRunHistory: async () => {},
     sleep: async () => {},
@@ -1977,11 +2974,11 @@ test("前台 RPC 默认不硬超时并提示等待页面响应，后台超时不
   vm.runInContext(read("extension/shortcuts.js"), ctxFg);
   vm.runInContext([
     objectBlock(background, "ACTION_TYPES") + "};",
-    backgroundBetween("const STOP = Symbol", "// Send a message to the page"),
+    backgroundBetween("const STOP = Symbol", "async function sendToContent("),
     backgroundBetween("async function sendToContent(", "const pendingInputDialogs ="),
     backgroundBetween("function outputMatchesPattern(", "// --- URL pattern matching"),
     backgroundBetween("async function expandTemplate(", "// Read clipboard"),
-    backgroundBetween("async function removeTabs(", "// Execute command for other extensions"),
+    backgroundBetween("async function removeTabs(", "async function getActiveTabContext("),
   ].join("\n"), ctxFg);
 
   const fgRun = ctxFg.executeChain("fg-slow", {
@@ -2091,7 +3088,7 @@ test("前台关闭超时比后台更长，且 activeTabCreationOps 仅在建标�
   assert.equal(vm.runInContext("activeTabCreationOps", ctxOps), 0);
 });
 
-test("关闭标签与窗口在收到 onRemoved 时提前完成，等待超 1.5s 更新 HUD，超时按真实状态校验", async () => {
+test("关闭标签与窗口在收到 onRemoved 时提前完成，等待超 1.5s 更新进度，超时按真实状态校验", async () => {
   // 1) onRemoved early completion even if remove() never settles
   let onTabRemoved;
   const hints = [];
@@ -2107,7 +3104,7 @@ test("关闭标签与窗口在收到 onRemoved 时提前完成，等待超 1.5s 
         },
       },
     },
-    sendProgress: async (_, payload) => { hints.push(payload.actionName); },
+    sendProgress: payload => { hints.push(payload.actionName); },
   });
   const closeRun = ctx1.executeChain("close", { tabId: 1, chain: { name: "Close", actions: [{ type: "close_tab" }] } });
   await new Promise((resolve) => setTimeout(resolve, 25));
@@ -2117,7 +3114,6 @@ test("关闭标签与窗口在收到 onRemoved 时提前完成，等待超 1.5s 
   assert.equal(res1.errorCount, 0);
   assert.equal(onTabRemoved, null);
 
-  // 2) close_window unconfirmed timeout throws UnconfirmedClose and stops parent + fallback
   let fallbackRan = false;
   const ctx2 = createChainTestContext({
     setTimeout: (fn, ms) => setTimeout(fn, ms === 1500 ? 500 : ms / 1000),
@@ -2139,17 +3135,17 @@ test("关闭标签与窗口在收到 onRemoved 时提前完成，等待超 1.5s 
   assert.equal(fallbackRan, false);
 });
 
-test("后台自动触发链不劫持前台 HUD、徽章与停止按钮", async () => {
+test("后台自动触发链不劫持前台进度、徽章与停止按钮", async () => {
   const badgeSteps = [];
-  const hudSteps = [];
+  const visibleSteps = [];
   let releaseBg;
   let releaseFg;
   const ctx = createChainTestContext({
     badgeChainStep: async (cur, total, label) => {
       badgeSteps.push([cur, total, label]);
     },
-    sendProgress: async (_, payload) => {
-      if (payload.phase === "step") hudSteps.push(payload.chainName);
+    sendProgress: payload => {
+      if (payload.phase === "step") visibleSteps.push(payload.chainName);
     },
     chrome: {
       tabs: {
@@ -2170,7 +3166,7 @@ test("后台自动触发链不劫持前台 HUD、徽章与停止按钮", async (
     chain: { name: "FG", actions: [{ type: "zoom_reset" }] },
   });
   await new Promise((resolve) => setImmediate(resolve));
-  assert.deepEqual(hudSteps, ["FG"]);
+  assert.deepEqual(visibleSteps, ["FG"]);
   assert.equal(badgeSteps.length, 1);
   ctx.stopChain();
   const fgResult = await fgRun;
@@ -2220,12 +3216,121 @@ test("停止后扩展消息迟到的失败不会再向网页注入重试", async
   assert.equal(retries, 0);
 });
 
-test("content.js 异步触发 window.print 并等待剪贴板写入后再响应", () => {
+test("复制文字优先用浏览器剪贴板，失败时只尝试一次备用复制并清理输入框", async () => {
+  const calls = [];
+  const field = { select() {}, remove() { calls.push("removed"); } };
+  const ctx = vm.createContext({
+    navigator: { clipboard: { writeText: async text => calls.push(text) } },
+    document: {
+      createElement: () => ({ ...field, style: {} }),
+      body: { append() {} },
+      execCommand: command => { calls.push(command); return false; },
+    },
+  });
+  const clipboard = read("extension/clipboard.js");
+  vm.runInContext(clipboard.slice(0, clipboard.indexOf("chrome.runtime.onMessage")), ctx);
+  assert.equal(await ctx.writeClipboard("hello"), true);
+  ctx.navigator.clipboard = undefined;
+  assert.equal(await ctx.writeClipboard("fallback"), false);
+  assert.deepEqual(calls, ["hello", "copy", "removed"]);
+});
+
+test("MHTML 临时文件读取失败只重新归档一次，不重复提交下载", async () => {
+  for (const mode of ["NotFoundError", "NotReadableError", "permanent", "abort", "navigate", "download", "denied"]) {
+    const tab = { id: 7, url: "https://example.org/" };
+    const controller = new AbortController();
+    let documentId = "one", captured = 0, submitted = 0;
+    const ctx = createChainTestContext({
+      console: { error() {} }, t: key => key,
+      FileReader: class {
+        readAsDataURL(blob) {
+          if (mode === "permanent" || (captured === 1 && mode !== "download")) {
+            if (mode === "abort") controller.abort();
+            if (mode === "navigate") documentId = "two";
+            this.error = new DOMException("read failed", mode === "NotFoundError" ? mode : "NotReadableError");
+            this.onerror();
+          } else {
+            this.result = "data:application/octet-stream;base64,b2s=";
+            this.onload({loaded: blob.size});
+          }
+        }
+      },
+      chrome: {
+        webNavigation: {getFrame: async () => ({documentId, url: tab.url})},
+        pageCapture: {saveAsMHTML: async () => {
+          captured++;
+          if (mode === "denied") throw new Error("capture denied");
+          return new Blob(["ok"]);
+        }},
+        downloads: {download: async ({url, filename}) => {
+          submitted++;
+          if (mode === "download") throw new DOMException("download failed", "NotFoundError");
+          assert.equal(url, "data:multipart/related;base64,b2s=");
+          assert.match(filename, /^hotkey-chain\/page-.*\.mhtml$/);
+          return 1;
+        }},
+      },
+    });
+    const result = ctx.executeAction(tab, {type: "save_page_mhtml"}, {signal: controller.signal});
+    if (mode === "abort") await assert.rejects(result, e => e === vm.runInContext("STOP", ctx));
+    else {
+      const res = await result;
+      if (mode.endsWith("Error")) assert.equal(res.error, undefined);
+      else {
+        assert.equal(res.stop, true, mode);
+        if (mode === "permanent") assert.equal(res.error.message, "error_pageArchiveFailed");
+        if (mode === "denied") assert.equal(res.error.message, "capture denied");
+      }
+    }
+    assert.equal(captured, mode.endsWith("Error") || mode === "permanent" ? 2 : 1, mode);
+    assert.equal(submitted, mode.endsWith("Error") || mode === "download" ? 1 : 0, mode);
+  }
+});
+
+test("截图只保存目标标签页，切换标签、页面跳转或归档为空时停止动作链", async () => {
+  const tab = { id: 7, windowId: 4, url: "https://example.org/", active: true };
+  let current = tab;
+  const downloads = [], captures = [];
+  const ctx = createChainTestContext({
+    console: { error() {} },
+    t: key => key,
+    chrome: {
+      tabs: {
+        get: async id => { assert.equal(id, tab.id); return current; },
+        captureVisibleTab: async (id, opts) => {
+          captures.push([id, opts.format]);
+          return "data:image/png;base64,aQ==";
+        },
+      },
+      webNavigation: {getFrame: async () => ({documentId: "test", url: tab.url})},
+      pageCapture: { saveAsMHTML: async ({ tabId }) => { assert.equal(tabId, 7); } },
+      downloads: { download: async opts => downloads.push(opts) },
+    },
+  });
+  const capture = () => ctx.executeAction(tab, { type: "capture_screenshot" });
+  current = { ...tab, active: false };
+  assert.equal((await capture()).stop, true);
+  assert.equal(captures.length, 0);
+  current = tab;
+  assert.equal((await capture()).error, undefined);
+  assert.deepEqual(captures, [[4, "png"]]);
+  assert.match(downloads[0].filename, /^hotkey-chain\/screenshot-.*\.png$/);
+  ctx.chrome.tabs.captureVisibleTab = async () => {
+    current = { ...tab, url: "https://example.org/other" };
+    return "data:image/png;base64,aQ==";
+  };
+  assert.equal((await capture()).stop, true);
+  const archive = await ctx.executeAction(tab, { type: "save_page_mhtml" });
+  assert.equal(archive.stop, true);
+  assert.equal(archive.error.message, "error_pageArchiveFailed");
+  assert.equal(downloads.length, 1);
+});
+
+test("网页脚本异步触发原生打印，不在网页内写剪贴板", () => {
   const content = read("extension/content.js");
   const printBlock = content.slice(content.indexOf('case "print_page":'), content.indexOf('case "toggle_design_mode":'));
   assert.match(printBlock, /setTimeout\(\(\) => window\.print\(\), 0\)/);
-  const copyMdBlock = content.slice(content.indexOf('case "copy_as_markdown":'), content.indexOf('case "copy_selected_text":'));
-  assert.match(copyMdBlock, /return sendCopyResponse\(/);
+  assert.doesNotMatch(content, /clipboard\.writeText|execCommand\("copy"\)/);
   assert.equal(content.includes("progress_sent"), false);
 });
 
@@ -2262,7 +3367,8 @@ test("ACTION_SPECS 完整覆盖所有动作且字段合法", () => {
   }
   assert.equal(ctx.getActionSpec({ type: "open_url", openIn: "current" }).targetChange, "none");
   assert.equal(ctx.getActionSpec({ type: "execute_command" }).scope, "none");
-  assert.equal(ctx.getActionSpec({ type: "execute_command", extensionId: "other" }).scope, "tab");
+  assert.equal(ctx.getActionSpec({ type: "execute_command", extensionId: "other" }).scope, "none");
+  assert.equal(ctx.getActionSpec({ type: "toggle_fullscreen" }).scope, "window");
 });
 
 test("run.currentTabId 锁定运行目标，避免中途切换窗口劫持后续步骤", async () => {
@@ -2353,7 +3459,7 @@ test("慢步骤提示仅在 page-rpc 边界触发，纯浏览器 API 不误报�
   let releaseScroll;
   const ctx = createChainTestContext({
     setTimeout: (fn, ms) => setTimeout(fn, ms === 2500 ? 15 : ms === 10000 ? 5000 : ms / 100),
-    sendProgress: async (_, payload) => { if (payload.actionName) hints.push(payload.actionName); },
+    sendProgress: payload => { if (payload.actionName) hints.push(payload.actionName); },
     sendToContent: async () => new Promise((resolve) => { releaseScroll = resolve; }),
     chrome: {
       tabs: {
@@ -2378,7 +3484,9 @@ test("慢步骤提示仅在 page-rpc 边界触发，纯浏览器 API 不误报�
 test("提取结果交给 AI，AI 失败时计入错误并运行备用链", async () => {
   let finish;
   const events = [];
+  const history = [];
   const ctx = createChainTestContext({
+    appendRunHistory: async entry => history.push(entry),
     chrome: { tabs: { get: async () => chainTestTab, reload: async () => events.push("backup") } },
     getConfig: async () => ({ chains: { backup: { name: "Backup", actions: [{ type: "reload_page" }] } } }),
     sendToContent: () => new Promise(resolve => { finish = resolve; }),
@@ -2387,10 +3495,13 @@ test("提取结果交给 AI，AI 失败时计入错误并运行备用链", async
     localeOverride: "auto",
     wrapAiContent: text => text,
     buildAiSystemPrompt: () => "",
-    queryPromptAI: async prompt => { events.push(prompt.includes("source text")); return null; },
+    queryPromptAI: async prompt => {
+      events.push(prompt.includes("source text"));
+      throw new Error("Model download in progress");
+    },
   });
   const chain = { name: "AI", fallbackChainKey: "backup", actions: [
-    { type: "extract_selector", selector: "p" }, { type: "ai_summarize" }, { type: "reload_page" },
+    { type: "extract_selector", selector: "p", noCopy: true }, { type: "ai_summarize" }, { type: "reload_page" },
   ] };
   const running = ctx.executeChain("test", { tabId: 1, chain });
   await new Promise(resolve => setImmediate(resolve));
@@ -2400,6 +3511,8 @@ test("提取结果交给 AI，AI 失败时计入错误并运行备用链", async
   assert.equal(result.errorCount, 1);
   assert.equal(result.stoppedEarly, true);
   assert.deepEqual(events, [true, "backup"]);
+  assert.equal(history[0].lastError, "Model download in progress");
+  assert.equal(history[0].steps[1].error, history[0].lastError);
 });
 
 test("慢动作等 Chrome 返回后继续，不因耗时触发失败", async () => {
@@ -2422,6 +3535,41 @@ test("慢动作等 Chrome 返回后继续，不因耗时触发失败", async () 
   assert.deepEqual(calls, ["zoom", "reload"]);
 });
 
+test("并发运行按启动顺序交接进度，过期停止请求不会打断下一条", { timeout: 1500 }, async () => {
+  const events = [], history = [];
+  const ctx = createChainTestContext({
+    sendProgress: event => events.push(event),
+    appendRunHistory: async entry => history.push(entry),
+    sleep: (_, signal) => new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason))),
+  });
+  const start = name => ctx.executeChain(name, { chain: { name, actions: [{ type: "wait", delay: 500 }] } });
+  const first = start("A"), second = start("B");
+  assert.deepEqual(events.map(e => e.chainName), ["A"]);
+  const id = events[0].runId;
+  assert.ok(id);
+  assert.ok(ctx.stopChain(id));
+  assert.ok((await first).cancelled);
+  assert.deepEqual(events.map(e => e.phase), ["step", "end", "step"]);
+  assert.equal(events[2].chainName, "B");
+  assert.equal(ctx.stopChain(id), false);
+  assert.ok(ctx.stopChain(events[2].runId));
+  assert.ok((await second).cancelled);
+  assert.equal(ctx.visibleRun(), undefined);
+  assert.deepEqual(history.map(h => h.steps[0].status), ["cancelled", "cancelled"]);
+});
+
+test("无目标标签页和未收到运行结果都不能提示成功", async () => {
+  const ctx = createChainTestContext({ getActiveTab: async () => null });
+  const result = await ctx.executeChain("a", { chain: { name: "A", actions: [{ type: "zoom_in" }] } });
+  assert.equal(result.errorCount, 1);
+  assert.match(result.issue.error, /No web page/);
+  vm.runInContext(read("extension/run-feedback.js").split("(() => {")[0], ctx);
+  assert.ok(ctx.runNotice(undefined, "A").failed);
+  assert.equal(ctx.runNotice({ success: false, reason: "noWebTab" }, "A").text, result.issue.error);
+  assert.equal(ctx.runNotice({ success: true, cancelled: true }, "A").text, "Stopped");
+  assert.equal(ctx.runNotice({ success: true }, "A"), null);
+});
+
 test("停止能结束无响应的动作和子链，不会执行下一步", { timeout: 1500 }, async () => {
   for (const type of ["zoom_in", "click_element", "run_chain"]) {
     const history = [], phases = [];
@@ -2437,7 +3585,7 @@ test("停止能结束无响应的动作和子链，不会执行下一步", { tim
       } },
       getConfig: async () => ({ chains: { child: { name: "Child", actions: [{ type: "zoom_in" }] } } }),
       sendToContent: pending,
-      sendProgress: async (_, payload) => { phases.push(payload.phase); },
+      sendProgress: payload => { phases.push(payload.phase); },
       appendRunHistory: async (entry) => { history.push(entry); },
     });
     const chain = { name: type, actions: [{ type, selector: "#ok", chainKey: "child" }, { type: "reload_page" }] };
@@ -2449,10 +3597,10 @@ test("停止能结束无响应的动作和子链，不会执行下一步", { tim
     assert.equal(run.cancelled, true);
     assert.equal(run.stoppedEarly, true);
     assert.equal(reloaded, false);
-    assert.deepEqual(phases, ["step", "end"]);
+    assert.deepEqual(phases, type === "run_chain" ? ["step", "step", "end"] : ["step", "end"]);
     assert.equal(history.length, 1);
     assert.equal(history[0].status, "cancelled");
-    assert.equal(ctx.activeChainRuns, 0);
+    assert.equal(ctx.visibleRun(), undefined);
   }
 });
 
@@ -2460,11 +3608,11 @@ test("延迟中停止不会触发备用链，也不影响下一次运行", { tim
   let reloads = 0;
   const backup = { name: "Backup", actions: [{ type: "reload_page" }] };
   const ctx = createChainTestContext({
-    sleep: () => new Promise(() => {}),
     getConfig: async () => ({ chains: { backup } }),
     chrome: { tabs: { get: async () => chainTestTab, reload: async () => { reloads++; } } },
   });
-  const chain = { name: "Wait", actions: [{ type: "reload_page", delay: 500 }], fallbackChainKey: "backup" };
+  vm.runInContext(backgroundBetween("function sleep(ms, signal)", "chrome.runtime.onMessage.addListener("), ctx);
+  const chain = { name: "Wait", actions: [{ type: "reload_page", delay: 30000 }], fallbackChainKey: "backup" };
   const running = ctx.executeChain("test", { tabId: 1, chain });
   await new Promise(resolve => setImmediate(resolve));
   ctx.stopChain();
@@ -2525,7 +3673,7 @@ test("进度消息和徽章无响应也能执行并写入历史", { timeout: 100
   const ctx = createChainTestContext({
     chrome: { tabs: { get: async () => chainTestTab, reload: async () => events.push("reload") } },
     badgeChainStep: pending,
-    sendProgress: (_, payload) => { events.push(payload.phase); return pending(); },
+    sendProgress: payload => { events.push(payload.phase); return pending(); },
     appendRunHistory: async entry => events.push(entry.status),
   });
   const chain = { name: "Reload", actions: [{ type: "reload_page" }] };
@@ -2551,7 +3699,7 @@ test("子链等待用户输入后正常完成", { timeout: 1500 }, async () => {
   assert.deepEqual(history, ["success"]);
 });
 
-test("动作链切换标签页时清除上一个页面的进度", async () => {
+test("动作链切换标签页时持续报告当前进度", async () => {
   const events = [];
   const ctx = createChainTestContext({
     getActiveTab: async () => ({ id: 1, windowId: 1 }),
@@ -2562,11 +3710,11 @@ test("动作链切换标签页时清除上一个页面的进度", async () => {
         update: async () => {},
       },
     },
-    sendProgress: async (tabId, payload) => events.push([tabId, payload.phase]),
+    sendProgress: payload => events.push(payload.phase === "step" ? payload.index : payload.phase),
   });
   const chain = { name: "Switch", actions: [{ type: "next_tab" }, { type: "scroll_to_bottom" }] };
   await ctx.executeChain("test", { noFocus: true, chain });
-  assert.deepEqual(events, [[1, "step"], [1, "clear"], [2, "step"], [2, "end"]]);
+  assert.deepEqual(events, [1, 2, "end"]);
 });
 
 test("等待不为进度查标签，静音和移动只读取一次当前状态，优先输出不读选区", async () => {
@@ -2609,7 +3757,7 @@ test("关闭左侧标签页未收到回调时核对结果并结束进度", { tim
         },
         reload: async () => { continued = true; },
       } },
-      sendProgress: async (_, payload) => { phases.push(payload.phase); },
+      sendProgress: payload => { phases.push(payload.phase); },
       appendRunHistory: async (entry) => { history.push(entry.status); },
     });
     const chain = { name: "Close", actions: [{ type: "close_left_tabs" }, { type: "reload_page" }] };
@@ -2621,7 +3769,7 @@ test("关闭左侧标签页未收到回调时核对结果并结束进度", { tim
     assert.equal(phases[0], "step");
     assert.equal(phases.at(-1), "end");
     if (blocked) assert.equal(continued, false);
-    assert.equal(ctx.activeChainRuns, 0);
+    assert.equal(ctx.visibleRun(), undefined);
   }
 });
 
@@ -2642,6 +3790,13 @@ test("并发运行各自记入历史，输入和匹配分支失败计入父链",
   for (const result of results) {
     assert.equal(result.errorCount, 1);
     assert.equal(result.stoppedEarly, true);
+  }
+  for (const entry of history) {
+    assert.equal(entry.steps[0].status, "error");
+    assert.equal(entry.steps[0].nestedIssue.chainName, "Child");
+    assert.equal(entry.steps[0].nestedIssue.index, 1);
+    assert.equal(entry.steps[0].nestedIssue.type, "click_element");
+    assert.ok(entry.steps[0].nestedIssue.error);
   }
   assert.deepEqual(history.map(({ chainKey, status }) => [chainKey, status]).sort(), [
     ["if_output_matches", "error"],
@@ -2688,12 +3843,7 @@ test("调研模板只关闭已归档且地址未变的标签，书签失败时�
       return { confirmed: true };
     },
   });
-  const chain = { name: "Archive", actions: [
-    { type: "close_duplicate_tabs", delay: 0 },
-    { type: "bookmark_all_tabs", delay: 200 },
-    { type: "confirm", delay: 200, text: "Close other tabs?" },
-    { type: "close_other_tabs", delay: 100 },
-  ] };
+  const chain = { name: "Archive", actions: ctx.buildTemplateActions("researchArchiveClean", ctx.t) };
   const run = () => ctx.executeChain("archive", { tabId: 1, chain });
   assert.equal((await run()).errorCount, 0);
   assert.deepEqual(saved, [tabs[0].url, tabs[2].url, tabs[4].url, "https://example.com/old"]);
@@ -2754,10 +3904,7 @@ test("复制在扩展页面完成，旧导出副本只对清单去重", async ()
     },
   });
   vm.runInContext(backgroundBetween("let clipboardSetup;", "const pendingCssOperations"), ctx);
-  const chain = { name: "Old export", actions: [
-    { type: "close_duplicate_tabs", delay: 0 },
-    { type: "copy_all_tabs", delay: 200, format: "markdown" },
-  ] };
+  const chain = { name: "Export", actions: ctx.buildTemplateActions("exportAllTabsMarkdown", ctx.t) };
   const run = () => ctx.executeChain("export", { tabId: tabs[0].id, chain });
   assert.equal((await run()).errorCount, 1);
   writesAllowed = true;
@@ -2832,46 +3979,107 @@ test("同一链内的 CSS 样式标识互相独立，重排行为保持稳定", 
   assert.deepEqual(ids.slice(2), [ids[1], ids[0]]);
 });
 
-test("旧盯盘默认规则和上一版调研确认自动升级，自定义匹配规则保留", () => {
+test("动作图标、分类、右键上下文与交互边界在所有上下文中保持一致", () => {
   const ctx = createChainTestContext();
-  const oldArchive = ctx.buildTemplateActions("researchArchiveClean");
-  delete oldArchive[1].privateConfirm;
-  const upgradedArchive = ctx.upgradeSavedTemplateActions(oldArchive, ctx.t);
-  assert.equal(upgradedArchive[1].privateConfirm, true);
-  assert.equal(upgradedArchive[1].text, oldArchive[1].text);
-
-  const watch = ctx.buildTemplateActions("pageWatchMonitor");
-  const upgraded = watch[3].pattern;
-  for (const pattern of vm.runInContext("LEGACY_PAGE_WATCH_PATTERNS", ctx)) {
-    watch[3].pattern = pattern;
-    assert.equal(ctx.upgradeSavedTemplateActions(watch, ctx.t)[3].pattern, upgraded);
+  const iconKeys = new Set([...objectBlock(options, "ICONS").matchAll(/^\s+([a-zA-Z0-9_]+):/gm)].map((m) => m[1]));
+  const actionIconEntries = [...objectBlock(options, "ACTION_ICON_KEYS").matchAll(/\[ACTION_TYPES\.([A-Z0-9_]+)\]:\s*"([^"]+)"/g)];
+  for (const [, name, icon] of actionIconEntries) {
+    assert.ok(iconKeys.has(icon), `ACTION_ICON_KEYS.${name} 引用了不存在的图标 ${icon}`);
   }
-  watch[3].pattern = "my custom stock message";
-  assert.equal(ctx.upgradeSavedTemplateActions(watch, ctx.t), watch);
+
+  const catSandbox = vm.createContext({});
+  vm.runInContext(`${objectBlock(options, "ACTION_TYPES")}\n};\n${objectBlock(options, "ACTION_CATEGORIES")}\n};\nthis.ACTION_CATEGORIES = ACTION_CATEGORIES;`, catSandbox);
+  const optCategoryOf = new Map();
+  for (const [cat, list] of Object.entries(catSandbox.ACTION_CATEGORIES)) {
+    for (const type of list) optCategoryOf.set(type, cat);
+  }
+  const selSet = vm.runInContext("SELECTION_CONTEXT_ACTIONS", ctx);
+  const medSet = vm.runInContext("MEDIA_CONTEXT_ACTIONS", ctx);
+
+  for (const type of actionValues(background)) {
+    const optCat = optCategoryOf.get(type);
+    const expectedSharedCat = type.startsWith("ai_") ? "ai" : optCat;
+    assert.equal(ctx.chainCategoryOf(type), expectedSharedCat, `${type} 在 shortcuts.chainCategoryOf 与 options.ACTION_CATEGORIES 分类不一致`);
+
+    const spec = ctx.getActionSpec({ type });
+    assert.equal(spec.menuContext === "selection", selSet.has(type), `${type} selection menuContext 不同步`);
+    assert.equal(spec.menuContext === "media", medSet.has(type), `${type} media menuContext 不同步`);
+  }
+
+  for (const type of ["pick_color", "inspect_font", "measure_element", "pick_image_url", "zap_element"]) {
+    assert.equal(ctx.getActionSpec({ type }).boundary, "interactive", `${type} 应标记为 interactive 边界`);
+  }
+});
+
+test("ai_explain 与 ai_translate 支持 noCopy，pipelineSummarySpeak 朗读纯净摘要", async () => {
+  const copies = [];
+  const spoken = [];
+  const ctx = createChainTestContext({
+    getSelectionText: async () => "selected text",
+    getPageText: async () => "page body",
+    resolveAiOutputLanguage: () => "English",
+    wrapAiContent: (text) => text,
+    buildAiSystemPrompt: () => "system",
+    queryPromptAI: async (prompt) => prompt.includes("Explain") ? "clean explanation" : prompt.includes("Translate") ? "clean translation" : "clean summary",
+    copyInExtension: async (text) => copies.push(text),
+    chrome: {
+      tts: {
+        speak: async (text) => spoken.push(text),
+      },
+      tabs: {
+        get: async () => ({ id: 1, windowId: 1, url: "https://example.org/post", title: "Demo" }),
+      },
+    },
+  });
+  const tab = { id: 1, windowId: 1, url: "https://example.org/post", title: "Demo" };
+  const exp = await ctx.executeAction(tab, { type: "ai_explain", noCopy: true });
+  assert.equal(exp.output, "clean explanation");
+  const tr = await ctx.executeAction(tab, { type: "ai_translate", noCopy: true });
+  assert.equal(tr.output, "clean translation");
+  assert.deepEqual(copies, []);
+
+  const built = ctx.buildTemplateChainEntries("pipelineSummarySpeak", ctx.t, 9000);
+  const chains = Object.fromEntries(built.entries);
+  ctx.getConfig = async () => ({ chains, chainOrder: Object.keys(chains), defaultChain: built.chainKey });
+  await ctx.executeChain(built.chainKey, { tabId: 1, noFocus: true });
+  assert.equal(copies.length, 1);
+  assert.match(copies[0], /^## Demo\nhttps:\/\/example\.org\/post\n\nclean summary$/);
+  assert.deepEqual(spoken, ["clean summary"]);
+
+  vm.runInContext(backgroundBetween("function templateForRun(", "// Get the current active tab"), ctx);
+  ctx.getConfig = () => assert.fail("试跑不应从已保存的链查找后续步骤");
+  const preview = await ctx.executeTemplate("pipelineSummarySpeak", { tabId: 1 });
+  assert.equal(preview.errorCount, 0);
+  assert.deepEqual(spoken, ["clean summary", "clean summary"]);
 });
 
 test("定时链经默认命令和编号命令调用时保留窗口焦点策略", async () => {
   const prompts = [];
   const config = {
     defaultChain: "chain_1",
-    chains: { chain_1: { name: "Prompt", actions: [{ type: "prompt_input" }] } },
+    chains: {
+      chain_1: { name: "Prompt", actions: [{ type: "prompt_input", text: "Default" }] },
+      custom: { name: "Other", actions: [{ type: "prompt_input", text: "Assigned" }] },
+    },
+    shortcutTargets: { execute_chain_1: "custom", execute_chain_2: null },
   };
   const ctx = createChainTestContext({
     chrome: { runtime: { id: "test" }, tabs: { get: async () => chainTestTab } },
     getConfig: async () => config,
-    askUserForInput: async (_tab, _text, _default, context) => {
-      prompts.push({ noFocus: context.noFocus, explicit: context.focusPrompt });
+    askUserForInput: async (_tab, text, _default, context) => {
+      prompts.push({ text, noFocus: context.noFocus, explicit: context.focusPrompt });
       return { confirmed: true, value: "" };
     },
   });
-  vm.runInContext(backgroundBetween("async function executeChainByNumber(", "// Handle extension icon click"), ctx);
+  vm.runInContext(backgroundBetween("async function executeChainByNumber(", "async function syncActionPopup("), ctx);
   const chain = { name: "Scheduled", actions: [
     { type: "execute_command", command: "execute_default_chain" },
     { type: "execute_command", command: "_execute_action" },
     { type: "execute_command", command: "execute_chain_1" },
+    { type: "execute_command", command: "execute_chain_2" },
   ] };
   await ctx.executeChain("scheduled", { tabId: chainTestTab.id, noFocus: true, focusPrompt: false, chain });
-  assert.deepEqual(prompts, Array.from({length: 3}, () => ({ noFocus: true, explicit: false })));
+  assert.deepEqual(prompts, ["Default", "Default", "Assigned"].map(text => ({ text, noFocus: true, explicit: false })));
 });
 
 test("共享搜索索引保留顺序、未命名序号、独立字段和合法的多项命中", () => {
@@ -2892,6 +4100,24 @@ test("共享搜索索引保留顺序、未命名序号、独立字段和合法�
   assert.deepEqual(search("alphabeta"), []);
   assert.deepEqual(search(""), ["c", "b", "a"]);
   assert.deepEqual([...index.incoming], ["b"]);
+});
+
+test("分组搜索跨字段匹配全部关键词，兼容重音和全角字符，不索引动作参数", () => {
+  const ctx = vm.createContext({});
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+  const chains = {
+    a: { name: "Café", groupName: " 项目Ａ ", description: "周报", actions: [{ type: "copy_text", text: "private" }] },
+    b: { name: "CAFE", groupName: "项目B", actions: [{ type: "copy_text" }] },
+    c: { name: "Cafe", groupName: { label: "项目A" }, actions: [] },
+  };
+  const index = ctx.createChainIndex(chains, ["b", "c", "a"], null, () => "复制文本");
+  const search = query => Array.from(index.search(query));
+  assert.equal(ctx.chainGroupName(chains.a), "项目Ａ");
+  assert.equal(ctx.chainGroupName(chains.c), "");
+  assert.deepEqual(search("复制  ＣＡＦÉ"), ["b", "a"]);
+  assert.deepEqual(search("项目a　copy_text 周报 cafe"), ["a"]);
+  assert.deepEqual(search("项目A"), ["a"]);
+  assert.deepEqual(search("private"), []);
 });
 
 test("动作点击行为规范化与默认链 1 号槽位快捷键解耦", () => {
@@ -2927,6 +4153,55 @@ test("动作点击行为规范化与默认链 1 号槽位快捷键解耦", () =>
   assert.equal(ctx.hotkeyChainCommandName("custom", ["custom", "chain_1"], sparse, shortcuts), null);
 });
 
+test("快捷键分配、清空和删除与命令执行、选择器及卡片一致", async () => {
+  const config = {
+    chains: { chain_1: { name: "Original" }, work: { name: "Work" }, other: { name: "Other" } },
+    chainOrder: ["other", "work", "chain_1"],
+    defaultChain: "other",
+  };
+  const commands = new Map([["execute_chain_1", "Ctrl+Shift+1"], ["execute_chain_2", ""]]);
+  const runs = [];
+  const ctx = vm.createContext({
+    chrome: { commands: { getAll: async () => Array.from(commands, ([name, shortcut], i) => ({ name, shortcut, description: `Slot ${i + 1}` })) } },
+    getConfig: async () => config,
+    t: (key, fallback) => fallback,
+    executeChain: async key => runs.push(key),
+  });
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+  vm.runInContext(backgroundBetween("const chainDisplayName =", "async function buildContextMenus("), ctx);
+  vm.runInContext(backgroundBetween("async function executeChainByNumber(", "async function syncActionPopup("), ctx);
+  ctx.currentConfig = config;
+  vm.runInContext(options.slice(options.indexOf("function getOrderedKeys()"), options.indexOf("let actionPickerTargetChainKey")), ctx);
+  const settings = read("extension/shortcut-settings.js");
+  vm.runInContext(settings.slice(settings.indexOf("function shortcutCommands("), settings.indexOf("function showTargetEditor(")), ctx);
+  ctx.commandShortcuts = commands;
+  ctx.commandLabels = new Map([["execute_chain_1", "Slot 1"]]);
+  vm.runInContext(options.slice(options.indexOf("function buildOwnCommands("), options.indexOf("function buildManagementCommands(")), ctx);
+  const badge = key => ctx.hotkeyChainCommandName(key, config.chainOrder, config, commands);
+  await ctx.executeChainByNumber(1);
+  await ctx.executeChainByNumber(2);
+  assert.deepEqual(runs, ["chain_1", "work"]);
+  assert.equal(badge("chain_1"), "execute_chain_1");
+  assert.equal(badge("work"), "execute_chain_2");
+  config.shortcutTargets = { execute_chain_1: "work", execute_chain_2: null };
+  config.chainOrder = ["work", "other", "chain_1"];
+  assert.equal(badge("chain_1"), null);
+  assert.equal(badge("work"), "execute_chain_1");
+  assert.equal(ctx.buildOwnCommands()[0].name, "Work");
+  await ctx.executeChainByNumber(1);
+  await ctx.executeChainByNumber(2);
+  assert.deepEqual(runs, ["chain_1", "work", "work"]);
+  delete config.chains.work;
+  config.chainOrder.shift();
+  assert.equal(badge("chain_1"), null);
+  assert.equal(ctx.buildOwnCommands()[0].name, "Slot 1");
+  await ctx.executeChainByNumber(1);
+  assert.equal(runs.length, 3);
+  delete config.shortcutTargets.execute_chain_1;
+  await ctx.executeChainByNumber(1);
+  assert.deepEqual(runs, ["chain_1", "work", "work", "chain_1"]);
+});
+
 test("Ctrl+Shift+H routes to the default chain instead of the toolbar action", async () => {
   const { commands } = JSON.parse(read("extension/manifest.json"));
   assert.equal(commands.execute_default_chain.suggested_key.default, "Ctrl+Shift+H");
@@ -2938,14 +4213,70 @@ test("Ctrl+Shift+H routes to the default chain instead of the toolbar action", a
     executeDefaultChain: async context => runs.push(["default", context.tabId]),
     executeChainByNumber: async number => runs.push(["number", number]),
   });
-  vm.runInContext(backgroundBetween("// Handle command events (hotkeys)", "// Resolve \"chain N\""), ctx);
+  vm.runInContext(backgroundBetween("// Handle command events (hotkeys)", "async function executeChainByNumber("), ctx);
   await listener("execute_default_chain", { id: 12 });
   await listener("execute_chain_2");
   await listener("_execute_action");
   assert.deepEqual(runs, [["default", 12], ["number", 2]]);
 });
 
-test("rankChainsForContext 按页面上下文与最近使用优先级排序", () => {
+test("图标弹窗与侧栏交给 Chrome，默认链点击仅读取一次配置", async () => {
+  let click, actionClickBehavior, reads = 0;
+  const calls = [];
+  const ctx = vm.createContext({
+    chrome: {
+      action: { onClicked: { addListener: fn => { click = fn; } } },
+      runtime: { openOptionsPage: () => calls.push("options") },
+    },
+    getConfig: async () => {
+      reads++;
+      return { actionClickBehavior, chains: { first: {}, second: {} }, chainOrder: ["second", "first"] };
+    },
+    executeChain: (key, { tabId }) => calls.push([key, tabId]),
+  });
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+  vm.runInContext(backgroundBetween("chrome.action.onClicked.addListener(", "// Execute template directly"), ctx);
+  for (actionClickBehavior of ["popup", "sidePanel", "options", "defaultChain"]) {
+    await click({ windowId: 12, id: 42 });
+  }
+  assert.equal(reads, 4);
+  assert.deepEqual(calls, ["options", ["second", 42]]);
+});
+
+test("面板和弹窗只在本窗口执行，模板只构建一次，编辑器保留网页回退", async () => {
+  let message, builds = 0, url = "chrome://settings/";
+  const calls = [];
+  const ctx = vm.createContext({
+    chrome: { runtime: { id: "test", onMessage: { addListener: fn => message = fn } } },
+    getActiveTab: async windowId => ({ id: windowId + 1, url }),
+    resolveUserRunContext: async () => ({ tabId: 99 }),
+    getConfig: async () => ({ chains: { page: { web: true }, browser: {} } }),
+    chainNeedsWebTab: chain => chain.web || !!chain.actions,
+    buildTemplateChainEntries: key => key === "known" && {
+      entries: [["template:known", { actions: [++builds] }]],
+    },
+    t: (_, fallback) => fallback,
+    executeChain: async (key, target) => {
+      calls.push([key, target.tabId, target.inlineFeedback]);
+      return { errorCount: 1 };
+    },
+  });
+  vm.runInContext(backgroundBetween("function templateForRun(", "async function executeTemplate("), ctx);
+  vm.runInContext(background.slice(background.indexOf("chrome.runtime.onMessage.addListener(")), ctx);
+  const send = extra => new Promise(resolve => message({
+    action: "executeChain", chainKey: "page", expectWebTab: true, windowId: 7, activeTabOnly: true, ...extra,
+  }, { id: "test" }, resolve));
+  assert.equal((await send({ fireAndForget: true })).reason, "noWebTab");
+  assert.equal((await send({ chainKey: "browser" })).hadErrors, true);
+  assert.equal((await send({ activeTabOnly: false })).tabId, 99);
+  url = "https://example.org/";
+  assert.equal((await send({ action: "executeTemplate", templateKey: "missing", fireAndForget: true })).success, false);
+  assert.equal((await send({ action: "executeTemplate", templateKey: "known", fireAndForget: true })).started, true);
+  assert.equal(builds, 1);
+  assert.deepEqual(calls, [["browser", 8, true], ["page", 99, true], ["template:known", 8, false]]);
+});
+
+test("按页面上下文和最近使用标记动作链，保持手动顺序", () => {
   const ctx = vm.createContext({});
   vm.runInContext(read("extension/shortcuts.js"), ctx);
 
@@ -2969,36 +4300,25 @@ test("rankChainsForContext 按页面上下文与最近使用优先级排序", ()
     { chainKey: "recentOld", ts: 50 },
   ];
 
-  const ranked = ctx.rankChainsForContext(
+  const ranked = ctx.chainContextReasons(
     order,
     chains,
     { url: "https://github.com/rockbenben/hotkey-chain", hasSelection: true, hasMedia: true },
     history
   );
-  assert.deepEqual(Array.from(ranked.orderedKeys), [
-    "urlAuto",
-    "urlCond",
-    "selAction",
-    "selVar",
-    "media",
-    "recentNew",
-    "recentOld",
-    "plain1",
-    "plain2",
-  ]);
-  assert.equal(ranked.reasons.get("urlAuto"), "url");
-  assert.equal(ranked.reasons.get("urlCond"), "url");
-  assert.equal(ranked.reasons.get("selAction"), "selection");
-  assert.equal(ranked.reasons.get("selVar"), "selection");
-  assert.equal(ranked.reasons.get("media"), "media");
-  assert.equal(ranked.reasons.get("recentNew"), "recent");
-  assert.equal(ranked.reasons.get("recentOld"), "recent");
-  assert.equal(ranked.reasons.has("plain1"), false);
-  assert.equal(ranked.reasons.has("plain2"), false);
+  assert.deepEqual(Array.from(ranked.keys()), order.filter(key => !key.startsWith("plain")));
+  assert.equal(ranked.get("urlAuto"), "url");
+  assert.equal(ranked.get("urlCond"), "url");
+  assert.equal(ranked.get("selAction"), "selection");
+  assert.equal(ranked.get("selVar"), "selection");
+  assert.equal(ranked.get("media"), "media");
+  assert.equal(ranked.get("recentNew"), "recent");
+  assert.equal(ranked.get("recentOld"), "recent");
+  assert.equal(ranked.has("plain1"), false);
+  assert.equal(ranked.has("plain2"), false);
 
-  const plainRanked = ctx.rankChainsForContext(order, chains, {}, []);
-  assert.deepEqual(Array.from(plainRanked.orderedKeys), order);
-  assert.equal(plainRanked.reasons.size, 0);
+  const plainRanked = ctx.chainContextReasons(order, chains, {}, []);
+  assert.equal(plainRanked.size, 0);
 });
 
 test("快捷选择器弹窗、默认固定右键菜单与智能推荐接线完整", () => {
@@ -3015,15 +4335,14 @@ test("快捷选择器弹窗、默认固定右键菜单与智能推荐接线完�
   assert.ok(background.includes('request.action === "getActiveTabContext"'), "onMessage 缺少 getActiveTabContext");
   assert.ok(background.includes("request.fireAndForget"), "executeChain/executeTemplate 缺少 fireAndForget");
   const omniboxBlock = background.slice(
-    background.indexOf("chrome.omnibox.onInputChanged.addListener"),
+    background.indexOf("function matchingChains("),
     background.indexOf("chrome.omnibox.onInputEntered.addListener")
   );
   assert.ok(omniboxBlock.includes("const ordered = getOrderedChainKeys(config);"), "omnibox 应遵循手动 chainOrder");
-  assert.ok(!omniboxBlock.includes("rankChainsForContext("), "omnibox 不得覆盖手动 chainOrder");
+  assert.ok(!omniboxBlock.includes("chainContextReasons("), "omnibox 不得覆盖手动 chainOrder");
 
   const sp = read("extension/sidepanel.js");
   assert.ok(sp.includes("createChainIndex(currentConfig.chains, rawOrder, t, actionLabel)"), "sidepanel 应按手动 rawOrder 渲染动作链");
-  assert.ok(!sp.includes("ranked.orderedKeys"), "sidepanel 不得用 ranked.orderedKeys 覆盖手动顺序");
   assert.ok(sp.includes("searchInput?.focus()"), "打开面板时应自动聚焦搜索框");
   assert.ok(sp.includes("dockSidePanelBtn"), "缺少弹窗切回侧边栏按钮逻辑");
   assert.ok(sp.includes("window.close()"), "弹窗触发运行后应自动关闭");
@@ -3040,17 +4359,16 @@ test("ai_summarize 响应划选上下文，findSuggestedTemplates 联动搜索�
     sum: { name: "AI Sum", actions: [{ type: "ai_summarize" }] },
     plain: { name: "Plain", actions: [{ type: "scroll_to_top" }] },
   };
-  const ranked = ctx.rankChainsForContext(["plain", "sum"], chains, { hasSelection: true }, []);
-  assert.equal(ranked.orderedKeys[0], "sum");
-  assert.equal(ranked.reasons.get("sum"), "selection");
+  const ranked = ctx.chainContextReasons(["plain", "sum"], chains, { hasSelection: true }, []);
+  assert.equal(ranked.get("sum"), "selection");
 
   const metas = vm.runInContext("CHAIN_TEMPLATES_METAS", ctx);
-  const searchRes = ctx.findSuggestedTemplates(metas, {}, "pdf", (_k, f) => f, ranked.reasons);
+  const searchRes = ctx.findSuggestedTemplates(metas, {}, "pdf", (_k, f) => f, ranked);
   assert.equal(searchRes.mode, "search");
-  assert.ok(searchRes.templates.some((tpl) => tpl.key === "cleanPdfPrint"));
+  assert.ok(searchRes.templates.some((tpl) => tpl.key === "downloadFiles"));
 
   // Selection already covered by user chain -> do not duplicate selection templates; media not covered -> suggest media templates.
-  const ctxRes = ctx.findSuggestedTemplates(metas, { hasSelection: true, hasMedia: true }, "", (_k, f) => f, ranked.reasons);
+  const ctxRes = ctx.findSuggestedTemplates(metas, { hasSelection: true, hasMedia: true }, "", (_k, f) => f, ranked);
   assert.equal(ctxRes.mode, "context");
   assert.ok(ctxRes.templates.length > 0 && ctxRes.templates.length <= 2);
   assert.ok(ctxRes.templates.every((tpl) => tpl.category === "reading"));
@@ -3059,6 +4377,20 @@ test("ai_summarize 响应划选上下文，findSuggestedTemplates 联动搜索�
   const bothRes = ctx.findSuggestedTemplates(metas, { hasSelection: true, hasMedia: true }, "", (_k, f) => f, new Map());
   assert.equal(bothRes.templates.length, 2);
   assert.ok(bothRes.templates.every((tpl) => !tpl.requiresAi));
+});
+
+test("模板推荐能按本地化动作名和分类搜索", () => {
+  const ctx = createChainTestContext();
+  const metas = vm.runInContext("CHAIN_TEMPLATES_METAS", ctx);
+  const labels = { actionName_media_pip: "Floating video window", tmpl_cat_tabs: "Tab tools" };
+  const search = (query) => ctx.findSuggestedTemplates(metas, {}, query, (key, fallback) => labels[key] || fallback).templates;
+  assert.deepEqual(Array.from(search("  FLOATING video "), (tpl) => tpl.key), ["mediaPip"]);
+  const tabs = search("Tab tools");
+  assert.ok(tabs.length && tabs.every((tpl) => tpl.category === "tabs"));
+  assert.equal(search("missing template xyz").length, 0);
+  labels.actionName_speak_text = "Énoncer le texte";
+  assert.deepEqual(Array.from(search("  enoncer  AI_SUMMARIZE "), t => t.key), ["pipelineSummarySpeak"]);
+  assert.deepEqual(Array.from(search("if_has_selection translate_page"), t => t.key), ["smartTranslate"]);
 });
 
 test("chainNeedsWebTab 放行纯浏览器链并拦截依赖网页的链", () => {
@@ -3132,11 +4464,12 @@ test("sidepanel 保持手动 chainOrder 并保留上下文/最近徽章与归一
     };
   };
   const makeRow = (key) => {
+    const run = { classList: makeClassList() };
     const kbd = { textContent: "", classList: makeClassList() };
     const reason = { textContent: "", classList: makeClassList() };
     return {
       dataset: { chainKey: key, chainName: "" },
-      querySelector: (sel) => (sel === ".chain-index-kbd" ? kbd : sel === ".reason-chip" ? reason : null),
+      querySelector: (sel) => (sel === ".chain-index-kbd" ? kbd : sel === ".reason-chip" ? reason : sel === ".btn-run" ? run : null),
     };
   };
   const chainsList = { children: [], innerHTML: "", after: () => {} };
@@ -3150,6 +4483,7 @@ test("sidepanel 保持手动 chainOrder 并保留上下文/最近徽章与归一
     suggestedTemplatesList: suggestedList,
     emptyState,
     chainCount: chainCountEl,
+    quickHint: {}, numberHint: {},
     searchInput: { value: "" },
   };
   const sentMessages = [];
@@ -3176,8 +4510,9 @@ test("sidepanel 保持手动 chainOrder 并保留上下文/最近徽章与归一
     },
     chainIndex: null,
     showChainRows: null,
-    storedOrderPositions: new Map(),
     rankedReasons: new Map(),
+    isPopupMode: false,
+    currentTab: "chains",
     commandShortcuts: new Map(Array.from({ length: 9 }, (_, i) => [`execute_chain_${i + 1}`, `Ctrl+Shift+${i + 1}`])),
     runHistory: [{ chainKey: "second", ts: 99999 }],
     activeTabContext: { url: "https://github.com/rockbenben/hotkey-chain", hasSelection: true, hasMedia: true },
@@ -3190,6 +4525,7 @@ test("sidepanel 保持手动 chainOrder 并保留上下文/最近徽章与归一
     t: (_k, fallback) => fallback || _k,
     actionLabel: (type) => type,
     document: {
+      activeElement: { closest: () => null },
       querySelector: () => ({ insertBefore: () => {} }),
       getElementById: (id) => elements[id] || null,
     },
@@ -3210,25 +4546,26 @@ test("sidepanel 保持手动 chainOrder 并保留上下文/最近徽章与归一
         getAll: async () => Array.from({ length: 9 }, (_, i) => ({ name: `execute_chain_${i + 1}`, shortcut: `Ctrl+Shift+${i + 1}` })),
       },
     },
-    renderCurrentView: () => ctx.renderChains(),
+    getVisibleRows: () => chainsList.children,
   });
   vm.runInContext(read("extension/shortcuts.js"), ctx);
   const fnBetween = (start, end) => spSrc.slice(spSrc.indexOf(start), spSrc.indexOf(end));
-  vm.runInContext(fnBetween("async function refreshCommandShortcuts(", "async function loadLocaleMessages("), ctx);
-  vm.runInContext(fnBetween("async function loadChains(", "function renderCurrentView("), ctx);
+  vm.runInContext(read("extension/chain-list.js").split("function createChainList(")[0], ctx);
+  vm.runInContext(fnBetween("function shortcutForChain(", "async function applyPanelLocale("), ctx);
+  vm.runInContext(fnBetween("async function loadChains(", "function renderTemplateCategories("), ctx);
   vm.runInContext(fnBetween("function renderChains(", "function createChainRow("), ctx);
 
   await ctx.loadChains();
 
   const expectedOrder = ["first", "second", "third", "fourth", "fifth", "sixth"];
   assert.deepEqual(Array.from(ctx.getOrderedKeys()), expectedOrder);
-  assert.equal(ctx.storedOrderPositions.get("second"), 1);
-  assert.equal(ctx.storedOrderPositions.get("sixth"), 5);
+  assert.equal(ctx.shortcutForChain("second"), "Ctrl+Shift+2");
   assert.equal(ctx.shortcutForChain("sixth"), "Ctrl+Shift+6");
 
   // Even with url/selection/media/recent matches on later chains, rendered rows stay in manual chainOrder.
   assert.deepEqual(Array.from(chainsList.children, (r) => r.dataset.chainKey), expectedOrder);
   assert.deepEqual(Array.from(chainsList.children, (r) => r.querySelector(".chain-index-kbd").textContent), ["1", "2", "3", "4", "5", "6"]);
+  assert.deepEqual(Array.from(chainsList.children, r => r.querySelector(".btn-run").ariaKeyShortcuts), ["1", "2", "3", "4", "5", "6"]);
   assert.equal(chainsList.children[0].querySelector(".reason-chip").classList.contains("d-none"), true);
   assert.equal(chainsList.children[1].querySelector(".reason-chip").textContent, "Recent");
   assert.equal(chainsList.children[2].querySelector(".reason-chip").textContent, "Media");
@@ -3276,6 +4613,7 @@ test("options 立即保存排序、归一化顺序并保留外部前置新增位
       },
     },
   });
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
   vm.runInContext(optSrc.slice(optSrc.indexOf("function getOrderedKeys()"), optSrc.indexOf("function displayNameOf(")), ctx);
   vm.runInContext(optSrc.slice(optSrc.indexOf("let saveConfigTimer ="), optSrc.indexOf("function readCountdownSeconds(")), ctx);
 
@@ -3309,4 +4647,1189 @@ test("options 立即保存排序、归一化顺序并保留外部前置新增位
     chainOrder: ["extFront1", "extFront2", "b", "a", "c", "extBack"],
   });
   assert.deepEqual(Array.from(ctx.currentConfig.chainOrder), ["extFront1", "extFront2", "b", "a", "c", "extBack"]);
+});
+
+test("连续排序后试运行等待最新步骤保存，写入失败时不执行旧链", async () => {
+  let release;
+  const events = [];
+  const ctx = vm.createContext({
+    currentConfig: { chains: { a: { name: "A", actions: [{ type: "wait", delay: 1 }] } } },
+    editingChainId: "a", setSaveStatus() {}, showMessage() {}, t: key => key,
+    console: { error() {} }, setTimeout, clearTimeout,
+    chrome: { tabs: { getCurrent: async () => ({ windowId: 1 }) }, runtime: {
+      sendMessage: async msg => {
+        if (msg.action === "saveChains") {
+          events.push(msg.chains.a.actions[0].delay);
+          return new Promise(resolve => { release = resolve; });
+        }
+        events.push(msg.action);
+        return { success: true };
+      },
+    } },
+    displayNameOf: () => "A", runNotice: () => null,
+  });
+  vm.runInContext(options.slice(options.indexOf("let saveConfigTimer ="), options.indexOf("function readCountdownSeconds(")), ctx);
+  vm.runInContext(options.slice(options.indexOf("async function executeChain("), options.indexOf("// Set default chain")), ctx);
+  const first = ctx.saveConfig({ immediate: true });
+  ctx.currentConfig.chains.a.actions[0].delay = 2;
+  ctx.saveConfig();
+  const testRun = ctx.executeChain("a");
+  assert.deepEqual(events, [1]);
+  release({ success: true });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(events, [1, 2]);
+  release({ success: true });
+  await Promise.all([first, testRun]);
+  assert.deepEqual(events, [1, 2, "executeChain"]);
+  ctx.saveConfig();
+  const failed = ctx.executeChain("a");
+  release({ success: false, error: "quota" });
+  await failed;
+  assert.deepEqual(events, [1, 2, "executeChain", 2]);
+  assert.ok(vm.runInContext("saveConfigDirty", ctx));
+});
+
+test("替换保留步骤输出变量及适用的分支，复制独立嵌套参数，越界操作不改变步骤", async () => {
+  const actions = [{ type: "prompt_input", delay: 350, outputVar: "answer", continueOnError: true,
+    elseChainKey: "other", defaultValue: "old" }];
+  const ctx = createChainTestContext({
+    crypto, structuredClone, currentConfig: { chains: { a: { actions } } }, editingChainId: "a",
+    commitStepEdit() {}, focusActionStep() {},
+  });
+  vm.runInContext(options.slice(options.indexOf("function createAction("), options.indexOf("async function pickElementForAction(")), ctx);
+  ctx.commitStepEdit = () => {};
+  ctx.focusActionStep = () => {};
+  await ctx.addActionToChain("a", "confirm", 0);
+  assert.equal(actions[0].elseChainKey, "other");
+  assert.equal(actions[0].outputVar, "answer");
+  assert.equal(actions[0].delay, 350);
+  assert.ok(actions[0].continueOnError);
+  assert.ok(!Object.hasOwn(actions[0], "defaultValue"));
+  await ctx.addActionToChain("a", "copy_title", 0);
+  assert.equal(actions[0].elseChainKey, undefined);
+  assert.equal(actions[0].outputVar, "answer");
+  await ctx.addActionToChain("a", "wait", 7);
+  await ctx.moveAction("a", -1, 1);
+  ctx.removeAction("a", 3);
+  assert.equal(actions.length, 1);
+  actions.push({ type: "call_extension", message: { list: [1] } });
+  await ctx.duplicateAction("a", 1);
+  actions[2].message.list.push(2);
+  assert.deepEqual(actions[1].message.list, [1]);
+  await ctx.addActionToChain("a", "inject_css");
+  await ctx.duplicateAction("a", 3);
+  assert.notEqual(actions[3].cssStepId, actions[4].cssStepId);
+});
+
+function batchFixture() {
+  const context = vm.createContext({ crypto, structuredClone });
+  vm.runInContext(read("extension/shortcuts.js") + "\n" + read("extension/transfer-data.js") + "\n" + read("extension/batch-data.js"), context);
+  const config = {
+    chains: {
+      a: { name: "A", actions: [{ type: "call_chain", chainKey: "b", elseChainKey: "c" }],
+        groupName: "Work", nextChainKey: "b", scheduleMinutes: 5, countdownSeconds: 60,
+        autoRunPatterns: "https://example.org/*", pinToMenu: true },
+      b: { name: "B", actions: [], fallbackChainKey: "a" },
+      c: { name: "C", actions: [], nextChainKey: "a" },
+      d: { name: "D", actions: [] },
+    },
+    chainOrder: ["c", "a", "b", "d"],
+    defaultChain: "b",
+    shortcutTargets: { execute_chain_1: "b", execute_chain_2: "d" },
+  };
+  return { config, context };
+}
+
+test("筛选后移动只重排匹配位置，保留所选相对顺序与其他设置，撤销保留后续修改", () => {
+  const { config, context } = batchFixture();
+  const original = structuredClone(config);
+  const restore = context.moveSelectedChains(config, ["d", "a"], {
+    position: "before", anchor: "c", scope: ["c", "a", "d"], groupName: "  Home  ",
+  });
+  assert.deepEqual(Array.from(config.chainOrder), ["a", "d", "b", "c"]);
+  assert.deepEqual(config.chains.a, { ...original.chains.a, groupName: "Home" });
+  assert.equal(config.chains.d.groupName, "Home");
+  assert.deepEqual(config.shortcutTargets, original.shortcutTargets);
+  const latest = structuredClone(config);
+  latest.chains.e = { name: "E", actions: [] };
+  latest.chainOrder.splice(2, 0, "e");
+  latest.chains.d.groupName = "Later";
+  latest.chains.a.name = "Renamed";
+  restore(latest);
+  assert.deepEqual(Array.from(latest.chainOrder), ["c", "a", "e", "b", "d"]);
+  assert.equal(latest.chains.d.groupName, "Later");
+  assert.deepEqual(latest.chains.a, { ...original.chains.a, name: "Renamed" });
+});
+
+test("移动到首尾、指定链后方和移出分组，空操作不写入", () => {
+  const { config, context } = batchFixture();
+  const move = (keys, position, options) => context.moveSelectedChains(config, keys, { position, ...options });
+  assert.equal(move(["c"], "top"), null);
+  move(["a"], "keep", { groupName: "" });
+  assert.equal(config.chains.a.groupName, undefined);
+  assert.deepEqual(config.chainOrder, ["c", "a", "b", "d"]);
+  assert.equal(move(["a"], "keep", { groupName: "" }), null);
+  move(["b", "d"], "top");
+  assert.deepEqual(Array.from(config.chainOrder), ["b", "d", "c", "a"]);
+  move(["b"], "bottom");
+  assert.deepEqual(Array.from(config.chainOrder), ["d", "c", "a", "b"]);
+  move(["a", "c"], "after", { anchor: "b" });
+  assert.deepEqual(Array.from(config.chainOrder), ["d", "b", "c", "a"]);
+});
+
+test("移动遇到过期筛选顺序、未知目标或非法分组时不改动配置", () => {
+  const { config, context } = batchFixture();
+  const original = structuredClone(config);
+  for (const options of [
+    { scope: ["a", "c", "d"] }, { scope: ["c", "b"] }, { scope: ["a", "a", "d"] },
+    { anchor: "a" }, { anchor: "gone" }, { position: "invalid" }, { groupName: "x".repeat(65) },
+  ]) {
+    assert.throws(() => context.moveSelectedChains(config, ["a"], {
+      position: "after", anchor: "d", groupName: "Home", ...options,
+    }));
+    assert.deepEqual(config, original);
+  }
+});
+
+test("单条副本紧邻原链且不继承触发器和置顶", () => {
+  const { config, context } = batchFixture();
+  const [copy] = context.duplicateSelectedChains(config, ["a"], "(copy)");
+  assert.deepEqual(Array.from(config.chainOrder), ["c", "a", copy, "b", "d"]);
+  assert.deepEqual(config.chains[copy], {
+    name: "A (copy)", groupName: "Work", nextChainKey: "b",
+    actions: config.chains.a.actions,
+  });
+});
+
+test("连续复制和复制空白名称时，副本有可识别的独立名称", () => {
+  const { config, context } = batchFixture();
+  const copy = key => config.chains[context.duplicateSelectedChains(config, [key], "(copy)", (_, fallback, n) => "Chain " + n)[0]];
+  assert.equal(copy("a").name, "A (copy)");
+  assert.equal(copy("a").name, "A (copy) 2");
+  config.chains.c.name = "  ";
+  assert.equal(copy("c").name, "Chain 1 (copy)");
+});
+
+test("批量复制保留分组和外部链接，内部引用指向副本，副本不会自动运行", () => {
+  const { config, context } = batchFixture();
+  const original = structuredClone(config.chains);
+  const [b, a] = context.duplicateSelectedChains(config, ["b", "a"], "(copy)");
+  assert.notEqual(a, b);
+  assert.deepEqual(Array.from(config.chainOrder), ["c", "a", "b", "d", b, a]);
+  assert.equal(config.chains[b].fallbackChainKey, a);
+  assert.deepEqual(config.chains[a], {
+    name: "A (copy)", groupName: "Work", nextChainKey: b,
+    actions: [{ type: "call_chain", chainKey: b, elseChainKey: "c" }],
+  });
+  for (const key of Object.keys(original)) assert.deepEqual(config.chains[key], original[key]);
+});
+
+test("批量删除保护最后一条，撤销能恢复顺序、默认链、分支与快捷键并保留后续编辑", () => {
+  const { config, context } = batchFixture();
+  const original = structuredClone(config);
+  assert.throws(() => context.removeSelectedChains(config, config.chainOrder), { name: "RangeError" });
+  assert.deepEqual(config, original);
+  const restore = context.removeSelectedChains(config, ["b", "c"]);
+  assert.deepEqual(Array.from(config.chainOrder), ["a", "d"]);
+  assert.equal(config.defaultChain, "a");
+  assert.equal(config.chains.a.nextChainKey, undefined);
+  assert.equal(config.chains.a.actions[0].chainKey, "");
+  assert.equal(config.chains.a.actions[0].elseChainKey, "");
+  assert.deepEqual(config.shortcutTargets, { execute_chain_1: null, execute_chain_2: "d" });
+  const latest = structuredClone(config);
+  latest.chains.a.name = "Renamed";
+  latest.chains.d.nextChainKey = "a";
+  latest.chains.e = { name: "E", actions: [] };
+  latest.chainOrder.unshift("e");
+  restore(latest);
+  assert.deepEqual(Array.from(latest.chainOrder), ["e", "c", "a", "b", "d"]);
+  assert.equal(latest.defaultChain, "b");
+  assert.deepEqual(latest.shortcutTargets, original.shortcutTargets);
+  assert.deepEqual(latest.chains.a, { ...original.chains.a, name: "Renamed" });
+  assert.equal(latest.chains.d.nextChainKey, "a");
+  assert.deepEqual(latest.chains.b, original.chains.b);
+  assert.deepEqual(latest.chains.c, original.chains.c);
+});
+
+test("stripTracking 仅移除常见追踪参数，保留功能参数与默认行为", async () => {
+  const writes = [];
+  const rawUrl = "https://example.org/watch?v=abc&t=42&utm_source=newsletter&fbclid=xyz&spm_id_from=333.1007&vd_source=999&ref=main#top";
+  const cleanUrl = "https://example.org/watch?v=abc&t=42&ref=main#top";
+  const tab = { id: 1, title: "Demo", url: rawUrl };
+  const ctx = createChainTestContext({
+    copyInExtension: async (text) => writes.push(text),
+    sendToContent: async () => ({ success: true }),
+  });
+
+  await ctx.executeAction(tab, { type: "copy_url" });
+  await ctx.executeAction(tab, { type: "copy_url", stripTracking: true });
+  await ctx.executeAction(tab, { type: "copy_as_markdown" });
+  await ctx.executeAction(tab, { type: "copy_as_markdown", stripTracking: true });
+  assert.deepEqual(writes, [
+    rawUrl,
+    cleanUrl,
+    `[Demo](${rawUrl})`,
+    `[Demo](${cleanUrl})`,
+  ]);
+  // Non-HTTP URLs remain unchanged
+  assert.equal(ctx.cleanTrackingUrl("chrome://extensions/?utm_source=x"), "chrome://extensions/?utm_source=x");
+});
+
+test("unlock_copy 在隔离环境放行复制与右键，仅注入到目标网页", async () => {
+  const calls = [];
+  const notices = [];
+  const ctx = createChainTestContext({
+    sendToContent: async (_, msg) => notices.push(msg),
+    chrome: {
+      scripting: {
+        insertCSS: async opts => calls.push(opts),
+        executeScript: async (opts) => {
+          calls.push(opts);
+          return [{ result: true, documentId: "test" }];
+        },
+      },
+    },
+  });
+
+  const nonWeb = await ctx.executeAction({ id: 1, url: "chrome://settings" }, { type: "unlock_copy" });
+  assert.ok(nonWeb.error);
+  assert.equal(calls.length, 0);
+
+  const web = await ctx.executeAction({ id: 2, url: "https://example.org/article" }, { type: "unlock_copy" });
+  assert.equal(web.error, undefined);
+  assert.equal(calls.length, 2);
+  assert.notEqual(calls[0].world, "MAIN");
+  assert.equal(calls[1].origin, "USER");
+  assert.deepEqual(structuredClone(calls[1].target), { tabId: 2, documentIds: ["test"] });
+  assert.deepEqual(structuredClone(calls[0].target), { tabId: 2, frameIds: [0] });
+  assert.equal(notices.length, 1);
+  assert.equal(notices[0].isError, false);
+});
+
+test("media_pip 进入和退出画中画，并处理无视频或拒绝错误", async () => {
+  const makeContentHarness = (videos, { enabled = true, activePip = null } = {}) => {
+    const events = [];
+    const doc = {
+      pictureInPictureEnabled: enabled,
+      pictureInPictureElement: activePip,
+      exitPictureInPicture: async () => {
+        events.push("exit");
+        doc.pictureInPictureElement = null;
+      },
+      querySelectorAll: (sel) => (sel === "video" ? videos : []),
+      body: { appendChild: () => {} },
+      createElement: () => ({ setAttribute: () => {}, remove: () => {}, style: {} }),
+    };
+    const ctx = vm.createContext({
+      window: {},
+      document: doc,
+      loadLocaleMessages: async () => {},
+      t: (_k, f) => f,
+      chrome: {
+        runtime: { onMessage: { addListener: () => {} } },
+        i18n: { getMessage: () => "" },
+        storage: { local: { get: async () => ({}) }, onChanged: { addListener: () => {} } },
+      },
+      setTimeout,
+      clearTimeout,
+      URL,
+      console,
+    });
+    vm.runInContext(read("extension/content.js"), ctx);
+    const dispatch = () => new Promise((resolve) => {
+      ctx.handleBackgroundMessage({ action: "media_pip" }, {}, resolve);
+    });
+    return { dispatch, events, doc };
+  };
+
+  // No video
+  const none = makeContentHarness([]);
+  assert.equal((await none.dispatch()).success, false);
+
+  // Picks playing video over paused larger one and clears disablePictureInPicture
+  const pipCalls = [];
+  const pausedBig = {
+    paused: true, readyState: 4, disablePictureInPicture: false,
+    getBoundingClientRect: () => ({ width: 800, height: 600 }),
+    requestPictureInPicture: async () => pipCalls.push("big"),
+  };
+  const playingSmall = {
+    paused: false, readyState: 4, disablePictureInPicture: true,
+    getBoundingClientRect: () => ({ width: 320, height: 180 }),
+    requestPictureInPicture: async () => pipCalls.push("playing"),
+  };
+  const enter = makeContentHarness([pausedBig, playingSmall]);
+  assert.equal((await enter.dispatch()).success, true);
+  assert.equal(playingSmall.disablePictureInPicture, false);
+  assert.deepEqual(pipCalls, ["playing"]);
+
+  // Exits when already in PiP
+  const exit = makeContentHarness([], { activePip: playingSmall });
+  assert.equal((await exit.dispatch()).success, true);
+  assert.deepEqual(exit.events, ["exit"]);
+});
+
+test("buildTemplateChainEntries 为双链模板完整创建主链与伴侣链", () => {
+  const ctx = vm.createContext({});
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+  const tFn = (k, f) => f;
+
+  const branch = ctx.buildTemplateChainEntries("askAiSelection", tFn, 1000);
+  assert.equal(branch.chainKey, "chain_1000");
+  assert.equal(branch.companionKey, "chain_1001");
+  assert.equal(branch.entries.length, 2);
+  assert.equal(branch.entries[0][1].actions[0].elseChainKey, "chain_1001");
+  assert.equal(branch.entries[1][1].actions[0].type, "show_notification");
+
+  const pipe = ctx.buildTemplateChainEntries("pipelineSummarySpeak", tFn, 2000);
+  assert.equal(pipe.entries.length, 2);
+  assert.equal(pipe.entries[0][1].nextChainKey, "chain_2001");
+  assert.equal(pipe.entries[0][1].passOutput, true);
+  assert.equal(pipe.entries[0][1].actions[0].outputVar, "summary");
+  assert.equal(pipe.entries[1][1].actions[0].type, "speak_text");
+  assert.equal(pipe.entries[1][1].actions[0].text, "{summary}");
+
+  const single = ctx.buildTemplateChainEntries("mediaPip", tFn, 3000);
+  assert.equal(single.entries.length, 1);
+  assert.equal(single.companionKey, null);
+
+  const translateBranch = ctx.buildTemplateChainEntries("smartTranslate", tFn, 4000);
+  assert.equal(translateBranch.entries.length, 2);
+  assert.equal(translateBranch.entries[0][1].actions[0].elseChainKey, "chain_4001");
+  assert.equal(translateBranch.entries[1][1].actions[0].type, "translate_page");
+
+  const blockerBranch = ctx.buildTemplateChainEntries("siteBlockerGuard", tFn, 5000);
+  assert.equal(blockerBranch.entries.length, 2);
+  assert.equal(blockerBranch.entries[0][1].actions[0].elseChainKey, "chain_5001");
+  assert.equal(blockerBranch.entries[1][1].actions[0].type, "close_tab");
+});
+
+test("tile_window 按屏幕可用区与回退尺寸计算半屏贴靠坐标", async () => {
+  const updates = [];
+  const ctx = createChainTestContext({
+    chrome: {
+      windows: {
+        get: async () => ({ id: 7, left: 100, top: 50, width: 1200, height: 800, state: "maximized" }),
+        update: async (id, patch) => {
+          updates.push({ id, ...patch });
+          return { id, ...patch };
+        },
+      },
+      scripting: {
+        executeScript: async () => [{ result: { left: 0, top: 0, width: 1920, height: 1040 } }],
+      },
+    },
+  });
+
+  await ctx.executeAction({ id: 1, windowId: 7, url: "https://example.org" }, { type: "tile_window", position: "left" });
+  await ctx.executeAction({ id: 1, windowId: 7, url: "https://example.org" }, { type: "tile_window", position: "right" });
+  await ctx.executeAction({ id: 1, windowId: 7, url: "https://example.org" }, { type: "tile_window", position: "bottom" });
+  // Non-web page falls back to window bounds
+  await ctx.executeAction({ id: 2, windowId: 7, url: "chrome://extensions" }, { type: "tile_window", position: "top" });
+
+  assert.deepEqual(updates, [
+    { id: 7, state: "normal", left: 0, top: 0, width: 960, height: 1040 },
+    { id: 7, state: "normal", left: 960, top: 0, width: 960, height: 1040 },
+    { id: 7, state: "normal", left: 0, top: 520, width: 1920, height: 520 },
+    { id: 7, state: "normal", left: 100, top: 50, width: 1200, height: 400 },
+  ]);
+});
+
+test("取色通过原生 EyeDropper 获取颜色，取消或超时不返回色值", async () => {
+  let failure;
+  const ctx = vm.createContext({
+    window: { __hotkeyChainContentLoaded: true },
+    AbortSignal,
+    EyeDropper: class {
+      async open({ signal }) {
+        assert.ok(signal instanceof AbortSignal);
+        if (failure) throw new DOMException("", failure);
+        return { sRGBHex: "#654321" };
+      }
+    },
+  });
+  vm.runInContext(read("extension/content.js"), ctx);
+  const pick = () => new Promise(resolve => ctx.handleBackgroundMessage({action: "pick_color"}, {}, resolve));
+  assert.equal((await pick()).output, "#654321");
+  for (failure of ["AbortError", "TimeoutError"]) {
+    assert.deepEqual(structuredClone(await pick()), {success: true, output: "", cancelled: true});
+  }
+});
+
+test("pick_color 复制十六进制色值，支持 noCopy 与取消中止", async () => {
+  const writes = [];
+  let reply = { success: true, output: "#3b82f6" };
+  const ctx = createChainTestContext({
+    copyInExtension: async (text) => writes.push(text),
+    sendToContent: async () => reply,
+  });
+  const tab = { id: 1, url: "https://example.org" };
+
+  const copied = await ctx.executeAction(tab, { type: "pick_color" });
+  assert.equal(copied.output, "#3b82f6");
+  assert.deepEqual(writes, ["#3b82f6"]);
+
+  const quiet = await ctx.executeAction(tab, { type: "pick_color", noCopy: true });
+  assert.equal(quiet.output, "#3b82f6");
+  assert.equal(writes.length, 1);
+
+  reply = { success: true, output: "", cancelled: true };
+  const cancelled = await ctx.executeAction(tab, { type: "pick_color" });
+  assert.equal(cancelled.stop, true);
+  assert.equal(cancelled.output, "");
+});
+
+test("show_qrcode 净化追踪参数并本地编码标准 QR 矩阵", async () => {
+  const sent = [];
+  const ctx = createChainTestContext({
+    sendToContent: async (_tabId, msg) => {
+      sent.push(msg);
+      return { success: true, output: msg.text };
+    },
+  });
+  const tab = { id: 1, title: "Demo", url: "https://example.org/p?id=5&utm_source=x&fbclid=y" };
+  const res = await ctx.executeAction(tab, { type: "show_qrcode", stripTracking: true });
+  assert.equal(res.output, "https://example.org/p?id=5");
+  assert.equal(sent[0].action, "show_qrcode");
+  assert.equal(sent[0].text, "https://example.org/p?id=5");
+
+  // Verify local ISO/IEC 18004 QR matrix encoder across short, medium, v7+ and overflow inputs
+  const contentCtx = vm.createContext({
+    window: {},
+    document: { body: { appendChild: () => {} }, createElement: () => ({ setAttribute: () => {}, remove: () => {}, style: {} }) },
+    loadLocaleMessages: async () => {},
+    t: (_k, f) => f,
+    chrome: {
+      runtime: { onMessage: { addListener: () => {} } },
+      i18n: { getMessage: () => "" },
+      storage: { local: { get: async () => ({}) }, onChanged: { addListener: () => {} } },
+    },
+    TextEncoder,
+    setTimeout,
+    clearTimeout,
+    URL,
+    console,
+  });
+  vm.runInContext(read("extension/content.js"), contentCtx);
+
+  const m1 = contentCtx.encodeQrMatrix("https://a.co");
+  assert.equal(m1.length, 21); // Version 1
+  // Top-left finder 7x7 outer ring & 3x3 center
+  assert.equal(m1[0][0], 1);
+  assert.equal(m1[1][1], 0);
+  assert.equal(m1[3][3], 1);
+  // Dark module at (4*v + 9, 8)
+  assert.equal(m1[13][8], 1);
+
+  const m7 = contentCtx.encodeQrMatrix("https://example.org/" + "a".repeat(120));
+  assert.ok(m7 && m7.length >= 45, "Long URL should produce Version 7+ matrix");
+  assert.equal(m7[m7.length - 8][8], 1);
+
+  const overflow = contentCtx.encodeQrMatrix("x".repeat(600));
+  assert.equal(overflow, null);
+});
+
+test("extract_selector 支持 Markdown 离线转换标题、链接、代码块与表格", () => {
+  const makeNode = (tag, attrs = {}, children = []) => {
+    const node = {
+      nodeType: 1,
+      tagName: tag.toUpperCase(),
+      hidden: false,
+      className: attrs.class || "",
+      getAttribute: (name) => attrs[name] ?? null,
+      childNodes: [],
+      children: [],
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    };
+    for (const c of children) {
+      const child = typeof c === "string" ? { nodeType: 3, nodeValue: c } : c;
+      node.childNodes.push(child);
+      if (child.nodeType === 1) node.children.push(child);
+    }
+    Object.defineProperty(node, "textContent", {
+      get: () => node.childNodes.map((c) => (c.nodeType === 3 ? c.nodeValue : c.textContent)).join(""),
+    });
+    node.querySelector = (sel) => (sel === "code" ? node.children.find((c) => c.tagName === "CODE") || null : null);
+    node.querySelectorAll = (sel) => {
+      if (sel !== "tr") return [];
+      const rows = [];
+      const visit = (n) => {
+        for (const ch of n.children || []) {
+          if (ch.tagName === "TR") rows.push(ch);
+          visit(ch);
+        }
+      };
+      visit(node);
+      return rows;
+    };
+    return node;
+  };
+
+  const article = makeNode("article", {}, [
+    makeNode("h2", {}, ["Release Notes"]),
+    makeNode("p", {}, ["See ", makeNode("a", { href: "/docs" }, ["the docs"]), " for ", makeNode("strong", {}, ["details"]), "."]),
+    makeNode("pre", {}, [makeNode("code", { class: "language-js" }, ["const x = 1;"])]),
+    makeNode("table", {}, [
+      makeNode("tr", {}, [makeNode("th", {}, ["Key"]), makeNode("th", {}, ["Val"])]),
+      makeNode("tr", {}, [makeNode("td", {}, ["A"]), makeNode("td", {}, ["1"])]),
+    ]),
+  ]);
+
+  const contentCtx = vm.createContext({
+    window: {},
+    document: { baseURI: "https://example.org/blog/post" },
+    loadLocaleMessages: async () => {},
+    t: (_k, f) => f,
+    chrome: {
+      runtime: { onMessage: { addListener: () => {} } },
+      i18n: { getMessage: () => "" },
+      storage: { local: { get: async () => ({}) }, onChanged: { addListener: () => {} } },
+    },
+    URL,
+    console,
+  });
+  vm.runInContext(read("extension/content.js"), contentCtx);
+
+  const md = contentCtx.elementToMarkdown(article);
+  assert.ok(md.includes("## Release Notes"), md);
+  assert.ok(md.includes("[the docs](https://example.org/docs)"), md);
+  assert.ok(md.includes("**details**"), md);
+  assert.ok(md.includes("```js\nconst x = 1;\n```"), md);
+  assert.ok(md.includes("| Key | Val |\n| --- | --- |\n| A | 1 |"), md);
+});
+
+test("copy_title 支持 noCopy 仅输出变量而不覆盖剪贴板", async () => {
+  const writes = [];
+  const ctx = createChainTestContext({
+    copyInExtension: async (text) => writes.push(text),
+    sendToContent: async () => ({ success: true }),
+  });
+  const tab = { id: 1, title: "Original Title", url: "https://example.org" };
+  const silent = await ctx.executeAction(tab, { type: "copy_title", noCopy: true });
+  assert.equal(silent.output, "Original Title");
+  assert.equal(writes.length, 0);
+
+  const loud = await ctx.executeAction(tab, { type: "copy_title" });
+  assert.equal(loud.output, "Original Title");
+  assert.deepEqual(writes, ["Original Title"]);
+});
+
+test("缩放使用 Chromium 原生档位、用户自定义默认档及 Chrome 重置", async () => {
+  const values = [];
+  let zoom = 1.1, defaultZoomFactor = 1;
+  const ctx = createChainTestContext({chrome: {tabs: {
+    getZoom: async () => zoom,
+    getZoomSettings: async () => ({ defaultZoomFactor }),
+    setZoom: async (id, value) => values.push([id, value]),
+  }}});
+  const run = type => ctx.executeAction({id: 7}, {type});
+  await run("zoom_in");
+  await run("zoom_out");
+  zoom = 4;
+  await run("zoom_in");
+  zoom = 5;
+  await run("zoom_in");
+  zoom = 0.25;
+  await run("zoom_out");
+  zoom = 1.1;
+  defaultZoomFactor = 1.2;
+  await run("zoom_in");
+  zoom = 1 / 3 + 0.000001;
+  await run("zoom_out");
+  await run("zoom_reset");
+  assert.deepEqual(values, [[7, 1.25], [7, 1], [7, 5], [7, 1.2], [7, 0.25], [7, 0]]);
+});
+
+test("原生新标签和常访站点归属动作来源窗口，使用 Promise API", async () => {
+  const opened = [], notices = [];
+  const ctx = createChainTestContext({
+    chrome: {
+      tabs: { create: async options => { opened.push(structuredClone(options)); return { id: 8 }; } },
+      topSites: { get: async () => [{url: "https://example.org"}, {url: ""}, {url: "https://example.org"}, {url: "https://example.com"}] },
+    },
+    showSystemNotification: async message => notices.push(message),
+  });
+  const tab = {id: 7, windowId: 3};
+  await ctx.executeAction(tab, {type: "new_tab"});
+  const result = await ctx.executeAction(tab, {type: "open_top_sites", count: 2});
+  assert.deepEqual(opened, [{windowId: 3}, {url: "https://example.org", active: false, windowId: 3}, {url: "https://example.com", active: false, windowId: 3}]);
+  assert.equal(result.output, "https://example.org\nhttps://example.com");
+  assert.equal(notices.length, 0);
+  ctx.chrome.topSites.get = async () => [];
+  assert.ok((await ctx.executeAction(tab, {type: "open_top_sites"})).error);
+});
+
+test("系统通知保留标题和模板输出，原生拒绝时动作失败但辅助提示不影响原操作", async () => {
+  const messages = [];
+  const ctx = createChainTestContext({ console: {warn() {}, error() {}},
+    chrome: { notifications: { create: async opts => messages.push(opts.message) } } });
+  vm.runInContext(backgroundBetween("async function showSystemNotification(", "// Language name mappings"), ctx);
+  const action = {type: "show_notification", text: "{output}!"};
+  assert.equal(ctx.actionNeedsTab(action), false);
+  assert.equal((await ctx.executeAction(null, action, {lastOutput: "OK"})).output, "OK!");
+  for (const text of ["", "{title}", "{selection}", "{clipboard}"]) assert.ok(ctx.actionNeedsTab({...action, text}));
+  await ctx.executeAction({title: "Title"}, {...action, text: ""});
+  assert.deepEqual(messages, ["OK!", "Title"]);
+  const failure = new Error("Notifications denied");
+  let attempts = 0;
+  ctx.chrome.notifications.create = async () => { attempts++; throw failure; };
+  assert.equal((await ctx.executeAction(null, action)).error, failure);
+  await ctx.showSystemNotification("Optional");
+  const result = await ctx.executeChain("notify", {chain: {name: "Reminder", actions: [action]}});
+  assert.equal(result.errorCount, 1);
+  assert.equal(attempts, 3, "A rejected notification must not trigger another error notification");
+});
+
+test("连续切换保持唤醒按顺序执行，写入失败恢复原状态，启动只恢复已开启的请求", async () => {
+  const calls = [], notices = [];
+  let keepAwake = false, fail = false;
+  const ctx = createChainTestContext({
+    console: {error() {}},
+    chrome: { power: {requestKeepAwake: level => calls.push(level), releaseKeepAwake: () => calls.push("release")},
+      storage: { local: { get: async () => ({keepAwake}), set: async data => {
+        if (fail) throw Error("storage");
+        keepAwake = data.keepAwake;
+      } } } },
+    showSystemNotification: async text => notices.push(text),
+  });
+  vm.runInContext(backgroundBetween("let configWriteQueue =", "const PAGE_MENU_SIZE") +
+    backgroundBetween("async function reapplyKeepAwake(", "// --- Scheduled trigger"), ctx);
+  const toggle = () => ctx.executeAction(null, {type: "toggle_keep_awake"});
+  await ctx.reapplyKeepAwake();
+  await Promise.all([toggle(), toggle()]);
+  assert.equal(keepAwake, false);
+  assert.deepEqual(calls, ["display", "release"]);
+  assert.deepEqual(notices, ["Keep awake on", "Keep awake off"]);
+  fail = true;
+  assert.equal((await toggle()).error.message, "storage");
+  assert.deepEqual(calls.slice(2), ["display", "release"]);
+  assert.equal(notices.length, 2);
+  keepAwake = true;
+  await ctx.reapplyKeepAwake();
+  assert.equal(calls.at(-1), "display");
+});
+
+test("原生弹窗与侧栏调用来源窗口，拒绝或不支持时不伪报成功", async () => {
+  const seen = [];
+  const ctx = createChainTestContext({console: {error() {}}, chrome: {
+    action: {openPopup: async options => { seen.push(["popup", options.windowId]); }},
+    sidePanel: {open: async options => { seen.push(["panel", options.windowId]); }},
+  }});
+  const tab = {id: 7, windowId: 3};
+  assert.equal((await ctx.executeAction(tab, {type:"open_action_popup"})).error, undefined);
+  assert.equal((await ctx.executeAction(tab, {type:"open_side_panel"})).error, undefined);
+  assert.deepEqual(seen, [["popup",3],["panel",3]]);
+  ctx.chrome.action.openPopup = async () => {throw Error("Popup unavailable");};
+  ctx.chrome.sidePanel.open = async () => {throw Error("User gesture required");};
+  assert.match(String((await ctx.executeAction(tab,{type:"open_action_popup"})).error), /Popup unavailable/);
+  assert.match(String((await ctx.executeAction(tab,{type:"open_side_panel"})).error), /User gesture required/);
+  delete ctx.chrome.action.openPopup;
+  assert.ok((await ctx.executeAction(tab,{type:"open_action_popup"})).error);
+});
+
+test("休眠活动标签切换到已有标签，不创建临时页，失败回滚且后台不抢焦点", async () => {
+  const calls=[], tab={id:1,index:0,windowId:4,active:true};
+  let activeId=1, alternate=true, canDiscard=true;
+  const ctx=createChainTestContext({console:{error(){}}, chrome:{tabs:{
+    query: async options => {
+      if(options.active) return [{id:activeId}];
+      return alternate ? [tab,{id:2,index:1,windowId:4,active:false}] : [tab];
+    },
+    update: async (id, options) => {calls.push(["activate",id]); activeId=id; return {id,...options};},
+    discard: async id => {calls.push(["discard",id]); return {id,discarded:canDiscard};},
+  }}});
+  const target=[];
+  let result=await ctx.executeAction(tab,{type:"discard_current_tab"},{setCurrentTabId:id=>target.push(id)});
+  assert.equal(result.error,undefined);
+  assert.deepEqual(calls,[["activate",2],["discard",1]]);
+  assert.deepEqual(target,[2]);
+  calls.length=0;
+  canDiscard=false;
+  result=await ctx.executeAction(tab,{type:"discard_current_tab"});
+  assert.ok(result.error);
+  assert.deepEqual(calls,[["activate",2],["discard",1],["activate",1]]);
+  calls.length=0;
+  alternate=false;
+  assert.ok((await ctx.executeAction(tab,{type:"discard_current_tab"})).error);
+  alternate=true;
+  assert.ok((await ctx.executeAction(tab,{type:"discard_current_tab"},{background:true})).error);
+  assert.deepEqual(calls,[]);
+  canDiscard=true;
+  assert.equal((await ctx.executeAction({...tab,active:false},{type:"discard_current_tab"})).error,undefined);
+  assert.deepEqual(calls,[["discard",1]]);
+});
+
+test("批量原生刷新、休眠与切换音频失败时保留实际错误", async () => {
+  const calls=[];
+  const ctx=createChainTestContext({console:{error(){}},chrome:{tabs:{
+    query:async options=>options.audible?[]:[{id:1,pinned:false},{id:2,pinned:false},{id:3,pinned:true}],
+    reload:async id=>{calls.push(["refresh",id]); if(id===2)throw Error("Reload failed");},
+    discard:async id=>{calls.push(["discard",id]);return {id,discarded:id!==2};},
+  }}});
+  const tab={id:7,windowId:4};
+  assert.match(String((await ctx.executeAction(tab,{type:"reload_all_tabs"})).error),/Reload failed/);
+  assert.ok((await ctx.executeAction(tab,{type:"discard_other_tabs"})).error);
+  assert.ok((await ctx.executeAction(tab,{type:"goto_audible_tab"})).error);
+  assert.deepEqual(calls,[["refresh",1],["refresh",2],["refresh",3],["discard",1],["discard",2]]);
+});
+
+test("打开网址区分完整输出和查询参数，拒绝无效协议并在来源窗口打开", async () => {
+  const opened = [];
+  const ctx = createChainTestContext({chrome: { tabs: {
+    create: async opts => { opened.push([opts.windowId, opts.url]); return {id: 8}; },
+    update: async (id, opts) => opened.push([id, opts.url]),
+  } }});
+  const tab = {id: 7, windowId: 3};
+  const open = (url, lastOutput, openIn) => ctx.executeAction(tab, {type: "open_url", url, openIn}, {lastOutput});
+  await open("{output}", "https://example.org/a?x=1&y=2");
+  await open("example.org:8080/?q={output}", "a & b", "current");
+  await open("file:///tmp/test.html");
+  for (const bad of ["", "javascript:alert(1)", "chrome://settings", "data:text/plain,hi", "https://", "{output}"]) {
+    assert.equal((await open(bad, "")).stop, true);
+  }
+  assert.deepEqual(opened, [[3, "https://example.org/a?x=1&y=2"], [7, "https://example.org:8080/?q=a%20%26%20b"], [3, "file:///tmp/test.html"]]);
+});
+
+test("原生搜索跟随结果标签，后台搜索不抢焦点，空选区或导航失败时停止", async () => {
+  const calls = [];
+  const ctx = createChainTestContext({
+    console: {error() {}},
+    getSelectionText: async () => "",
+    chrome: {
+      tabs: {
+        create: async ({windowId, active}) => { calls.push([windowId, active]); return {id: 9}; },
+        goBack: async () => { throw Error("No history"); },
+      },
+      search: {query: async ({text, tabId, disposition}) => calls.push([text, tabId, disposition])},
+    },
+  });
+  const action = {type: "search_selection", preferOutput: true};
+  const tab = {id: 2, windowId: 4};
+  const run = opts => ctx.executeAction(tab, action, {lastOutput: "term", setCurrentTabId: id => calls.push(id), ...opts});
+  await run({});
+  await run({hasFollowingSteps: true});
+  await run({background: true});
+  assert.equal((await run({lastOutput: "  "})).stop, true);
+  assert.equal((await ctx.executeAction(tab, {type: "go_back"})).stop, true);
+  assert.deepEqual(calls, [
+    ["term", undefined, "NEW_TAB"],
+    [4, true], ["term", 9, undefined], 9,
+    [4, false], ["term", 9, undefined],
+  ]);
+});
+
+test("open_multiple_urls 提取去重链接并尊重 maxTabs 上限", async () => {
+  const created = [];
+  const ctx = createChainTestContext({
+    chrome: {
+      tabs: {
+        create: async (opts) => {
+          created.push(opts);
+          return { id: 100 + created.length, ...opts };
+        },
+      },
+    },
+  });
+  const tab = { id: 1, windowId: 9, url: "https://example.org" };
+  const text = "Check https://a.example/1, https://b.example/2. Also https://a.example/1 and https://c.example/3!";
+  const res = await ctx.executeAction(tab, { type: "open_multiple_urls", text, maxTabs: 2 });
+  assert.equal(res.error, undefined);
+  assert.deepEqual(created.map((t) => [t.url, t.active, t.windowId]), [
+    ["https://a.example/1", false, 9],
+    ["https://b.example/2", false, 9],
+  ]);
+  assert.equal(res.output, "https://a.example/1\nhttps://b.example/2");
+
+  const empty = await ctx.executeAction(tab, { type: "open_multiple_urls", text: "no links here" });
+  assert.ok(empty.error);
+});
+
+test("copy_text_fragment 生成带 #:~:text= 的定位链接并支持净化追踪参数与长选区缩写", async () => {
+  const writes = [];
+  let selected = "Hello world - test";
+  const ctx = createChainTestContext({
+    copyInExtension: async (text) => writes.push(text),
+    sendToContent: async () => ({ success: true }),
+    getSelectionText: async () => selected,
+  });
+  const tab = { id: 1, url: "https://example.org/doc?a=1&utm_source=x#old" };
+
+  const shortRes = await ctx.executeAction(tab, { type: "copy_text_fragment", stripTracking: true });
+  assert.equal(shortRes.output, "https://example.org/doc?a=1#:~:text=Hello%20world%20%2D%20test");
+  assert.deepEqual(writes, [shortRes.output]);
+
+  selected = "One two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen";
+  const longRes = await ctx.executeAction(tab, { type: "copy_text_fragment", stripTracking: true, noCopy: true });
+  assert.equal(longRes.output, "https://example.org/doc?a=1#:~:text=One%20two%20three%20four,thirteen%20fourteen%20fifteen%20sixteen");
+  assert.equal(writes.length, 1);
+});
+
+test("resize_window 按像素尺寸调整窗口并限制上下边界", async () => {
+  const updates = [];
+  const ctx = createChainTestContext({
+    chrome: {
+      windows: {
+        update: async (id, patch) => {
+          updates.push({ id, ...patch });
+          return { id, ...patch };
+        },
+      },
+    },
+  });
+  const tab = { id: 1, windowId: 5, url: "https://example.org" };
+  const mobile = await ctx.executeAction(tab, { type: "resize_window", width: 375, height: 812 });
+  assert.equal(mobile.output, "375x812");
+  const clamped = await ctx.executeAction(tab, { type: "resize_window", width: 100, height: 9999 });
+  assert.equal(clamped.output, "320x2160");
+  assert.deepEqual(updates, [
+    { id: 5, state: "normal", width: 375, height: 812 },
+    { id: 5, state: "normal", width: 320, height: 2160 },
+  ]);
+});
+
+test("count_words 与 extract_page_seo 在内容脚本离线统计中英文字数和 SEO 元数据", () => {
+  const makeEl = (attrs = {}, text = "") => ({
+    innerText: text,
+    textContent: text,
+    getAttribute: (k) => attrs[k] ?? null,
+  });
+  const contentCtx = vm.createContext({
+    window: {
+      location: { href: "https://example.org/post", host: "example.org" },
+      getSelection: () => ({ toString: () => "Hello world 你好世界" }),
+    },
+    document: {
+      title: "Demo SEO Page",
+      images: [null, "", "Hero"].map(alt => ({hasAttribute: () => alt !== null, alt})),
+      links: [new URL("https://example.org/about"), new URL("https://other.org/x"), new URL("mailto:user@example.org")],
+      baseURI: "https://example.org/post",
+      documentElement: makeEl({ lang: "en" }),
+      body: makeEl({}, "Fallback body text"),
+      querySelector: (sel) => {
+        if (sel === 'meta[name="description" i]') return makeEl({ content: "A clean description." });
+        if (sel === 'link[rel~="canonical" i][href]') return {href: "https://example.org/post"};
+        if (sel === 'meta[name="robots" i]') return makeEl({ content: "index, follow" });
+        if (sel === 'meta[property="og:title"]') return makeEl({ content: "OG Title" });
+        return null;
+      },
+      querySelectorAll: (sel) => {
+        if (sel === "h1") return [makeEl({}, "Main Heading")];
+        if (sel === "h2") return [makeEl({}, "Sub 1"), makeEl({}, "Sub 2")];
+        if (sel === "h3") return [];
+        return [];
+      },
+    },
+    loadLocaleMessages: async () => {},
+    t: (_k, f, args) => (Array.isArray(args) ? f.replace(/\$(\d)/g, (_, i) => args[Number(i) - 1] ?? "") : f),
+    chrome: {
+      runtime: { onMessage: { addListener: () => {} } },
+      i18n: { getMessage: () => "" },
+      storage: { local: { get: async () => ({}) }, onChanged: { addListener: () => {} } },
+    },
+    URL,
+    console,
+  });
+  vm.runInContext(read("extension/content.js"), contentCtx);
+
+  const stats = contentCtx.computeWordStats();
+  assert.equal(stats.words, 6); // 2 Latin + 4 CJK
+  assert.equal(stats.minutes, 1);
+
+  const seo = contentCtx.collectPageSeoReport();
+  assert.ok(seo.includes("Demo SEO Page"), seo);
+  assert.ok(seo.includes("H1=1, H2=2, H3=0"), seo);
+  assert.ok(seo.includes("3 total, 1 missing alt, 1 empty alt"), seo);
+  assert.ok(seo.includes("1 internal, 1 external"), seo);
+  assert.ok(seo.includes("title=yes, description=no, image=no"), seo);
+});
+
+test("capture_video_frame 下载原画 PNG 并处理无视频错误", async () => {
+  const downloads = [];
+  let reply = { success: true, output: "data:image/png;base64,iVBORw0KGgo=" };
+  const ctx = createChainTestContext({
+    sendToContent: async () => reply,
+    chrome: {
+      downloads: {
+        download: async (opts) => {
+          downloads.push(opts);
+          return 1;
+        },
+      },
+    },
+  });
+  const tab = { id: 1, url: "https://example.org/video" };
+  const ok = await ctx.executeAction(tab, { type: "capture_video_frame" });
+  assert.equal(ok.error, undefined);
+  assert.match(ok.output, /^hotkey-chain\/video-frame-.*\.png$/);
+  assert.equal(downloads.length, 1);
+
+  reply = { success: true, output: "" };
+  const bad = await ctx.executeAction(tab, { type: "capture_video_frame" });
+  assert.ok(bad.error);
+});
+
+test("{host} 模板变量解析当前网页域名且在无痕/非网页地址下安全降级", async () => {
+  const opened = [];
+  const ctx = createChainTestContext({
+    chrome: {
+      tabs: {
+        create: async (opts) => {
+          opened.push(opts.url);
+          return { id: 50, ...opts };
+        },
+      },
+    },
+  });
+  await ctx.executeAction(
+    { id: 1, url: "https://docs.github.com/en/actions?ref=nav" },
+    { type: "open_url", url: "https://who.is/whois/{host}", openIn: "new" },
+  );
+  await ctx.executeAction(
+    { id: 2, url: "https://example.org/blog" },
+    { type: "open_url", url: "https://www.google.com/search?q=site:{host}+{output}", openIn: "new" },
+    { lastOutput: "hotkey chain" },
+  );
+  assert.deepEqual(opened, [
+    "https://who.is/whois/docs.github.com",
+    "https://www.google.com/search?q=site:example.org+hotkey%20chain",
+  ]);
+});
+
+test("merge_all_windows 只合并同无痕状态的普通窗口并保留固定标签", async () => {
+  const moves = [];
+  const pinUpdates = [];
+  const ctx = createChainTestContext({
+    sendToContent: async () => ({ success: true }),
+    chrome: {
+      windows: {
+        getAll: async () => [
+          { id: 1, incognito: false, tabs: [{ id: 10, pinned: false }] },
+          { id: 2, incognito: false, tabs: [{ id: 20, pinned: true }, { id: 21, pinned: false }] },
+          { id: 3, incognito: true, tabs: [{ id: 30, pinned: false }] },
+        ],
+      },
+      tabs: {
+        move: async (tabId, opts) => {
+          moves.push({ tabId, ...opts });
+          return { id: tabId };
+        },
+        update: async (tabId, patch) => {
+          pinUpdates.push({ tabId, ...patch });
+          return { id: tabId };
+        },
+      },
+    },
+  });
+  const res = await ctx.executeAction({ id: 10, windowId: 1, incognito: false, url: "https://example.org" }, { type: "merge_all_windows" });
+  assert.equal(res.output, "2");
+  assert.deepEqual(moves, [
+    { tabId: 20, windowId: 1, index: -1 },
+    { tabId: 21, windowId: 1, index: -1 },
+  ]);
+  assert.deepEqual(pinUpdates, [{ tabId: 20, pinned: true }]);
+});
+
+test("detect_tech_stack 与 pick_image_url 支持主世界探测、noCopy 与取消中止", async () => {
+  const writes = [];
+  let imgReply = { success: true, output: "https://cdn.example.org/pic.png" };
+  const ctx = createChainTestContext({
+    copyInExtension: async (text) => writes.push(text),
+    sendToContent: async () => imgReply,
+    chrome: {
+      scripting: {
+        executeScript: async () => [{ result: ["React", "Next.js", "Tailwind CSS"] }],
+      },
+    },
+  });
+  const tab = { id: 1, url: "https://example.org" };
+
+  const tech = await ctx.executeAction(tab, { type: "detect_tech_stack" });
+  assert.equal(tech.output, "React, Next.js, Tailwind CSS");
+  assert.deepEqual(writes, ["React, Next.js, Tailwind CSS"]);
+
+  const imgQuiet = await ctx.executeAction(tab, { type: "pick_image_url", noCopy: true });
+  assert.equal(imgQuiet.output, "https://cdn.example.org/pic.png");
+  assert.equal(writes.length, 1);
+
+  imgReply = { success: true, output: "", cancelled: true };
+  const imgCancel = await ctx.executeAction(tab, { type: "pick_image_url" });
+  assert.equal(imgCancel.stop, true);
+});
+
+test("content.js 邮箱提取、密码明文切换、视频变换与 RSVP 分词逻辑正确", () => {
+  const video = {
+    tagName: "VIDEO",
+    paused: false,
+    dataset: {},
+    style: {},
+    getBoundingClientRect: () => ({ width: 640, height: 360 }),
+  };
+  const pwInput = { type: "password", dataset: {} };
+  const contentCtx = vm.createContext({
+    window: {},
+    document: {
+      body: { innerText: "Contact Admin@Example.ORG or sales@example.org for info." },
+      links: [new URL("mailto:support%40example.org?subject=hi"), new URL("mailto:invalid%ZZ"), new URL("mailto:sales@example.org")],
+      querySelectorAll: (sel) => {
+        if (sel === 'input[data-hc-pw-revealed="1"]') return pwInput.dataset.hcPwRevealed === "1" ? [pwInput] : [];
+        if (sel === 'input[type="password"]') return pwInput.type === "password" ? [pwInput] : [];
+        if (sel === "video") return [video];
+        return [];
+      },
+    },
+    loadLocaleMessages: async () => {},
+    t: (_k, f) => f,
+    chrome: {
+      runtime: { onMessage: { addListener: () => {} } },
+      i18n: { getMessage: () => "" },
+      storage: { local: { get: async () => ({}) }, onChanged: { addListener: () => {} } },
+    },
+    URL,
+    console,
+  });
+  vm.runInContext(read("extension/content.js"), contentCtx);
+
+  assert.equal(contentCtx.collectPageEmails(), "support@example.org\nsales@example.org\nadmin@example.org");
+
+  const shown = contentCtx.togglePasswordFields();
+  assert.equal(shown.shown, true);
+  assert.equal(pwInput.type, "text");
+  const hidden = contentCtx.togglePasswordFields();
+  assert.equal(hidden.shown, false);
+  assert.equal(pwInput.type, "password");
+
+  assert.equal(contentCtx.transformActiveVideo("mirror").output, "scaleX(-1)");
+  assert.equal(contentCtx.transformActiveVideo("rotate90").output, "scaleX(-1) rotate(90deg)");
+  assert.equal(contentCtx.transformActiveVideo("reset").output, "normal");
+
+  assert.deepEqual(Array.from(contentCtx.tokenizeRsvpText("Fast reading 测试中文长句分词")), ["Fast", "reading", "测试中", "文长句", "分词"]);
+});
+
+test("链图标净化、悬浮栏配置规范化与按网址/黑名单筛选正确", () => {
+  const ctx = vm.createContext({ URL, Intl });
+  vm.runInContext(read("extension/shortcuts.js"), ctx);
+
+  assert.equal(ctx.sanitizeChainIcon("  ⚡  "), "⚡");
+  assert.equal(ctx.sanitizeChainIcon("👨‍💻🚀🔥"), "👨‍💻🚀");
+  assert.equal(ctx.sanitizeChainIcon(" \u0007 "), "");
+
+  const norm = ctx.normalizeDockSettings({
+    enabled: true,
+    edge: "invalid",
+    mode: "expanded",
+    size: "lg",
+    showLabels: true,
+    offset: 120,
+    hiddenHosts: ["https://Example.COM/foo", "example.com", "bad host!!", "docs.github.com"],
+  });
+  assert.equal(norm.enabled, true);
+  assert.equal(norm.edge, "right");
+  assert.equal(norm.mode, "expanded");
+  assert.equal(norm.size, "lg");
+  assert.equal(norm.showLabels, true);
+  assert.equal(norm.offset, 90);
+  assert.deepEqual(Array.from(norm.hiddenHosts), ["example.com", "docs.github.com"]);
+  assert.equal(ctx.normalizeDockSettings({ size: "huge" }).size, "md");
+  assert.equal(ctx.normalizeDockSettings({}).showLabels, false);
+
+  const config = {
+    dock: { enabled: true, edge: "left", mode: "collapsed", offset: 30, hiddenHosts: ["blocked.example"] },
+    chainOrder: ["b", "a", "c"],
+    chains: {
+      a: { name: "Global", icon: "🚀", pinToDock: true, actions: [{ type: "scroll_to_top" }] },
+      b: { name: "GitHub Only", pinToDock: true, dockMatchOnly: true, autoRunPatterns: "*github.com*", actions: [{ type: "copy_url" }] },
+      c: { name: "Not Docked", actions: [{ type: "zoom_in" }] },
+    },
+  };
+
+  const gh = ctx.dockChainsForUrl(config, "https://github.com/rockbenben/hotkey-chain", (_k, f) => f);
+  assert.deepEqual(Array.from(gh.chains, (c) => c.key), ["b", "a"]);
+  assert.equal(gh.chains[1].icon, "🚀");
+
+  const other = ctx.dockChainsForUrl(config, "https://news.ycombinator.com/", (_k, f) => f);
+  assert.deepEqual(Array.from(other.chains, (c) => c.key), ["a"]);
+
+  const blocked = ctx.dockChainsForUrl(config, "https://blocked.example/page", (_k, f) => f);
+  assert.equal(blocked.hidden, true);
+  assert.deepEqual(Array.from(blocked.chains), []);
+});
+
+test("复制动作链保留自定义图标但清除悬浮栏置顶与网址限制", () => {
+  const ctx = vm.createContext({ crypto, structuredClone });
+  vm.runInContext(read("extension/shortcuts.js") + "\n" + read("extension/transfer-data.js") + "\n" + read("extension/batch-data.js"), ctx);
+  const config = {
+    chainOrder: ["c1"],
+    chains: {
+      c1: { name: "Read", icon: "📖", pinToMenu: true, pinToDock: true, dockMatchOnly: true, actions: [{ type: "scroll_to_top" }] },
+    },
+  };
+  const [copyKey] = ctx.duplicateSelectedChains(config, ["c1"], "Copy");
+  assert.equal(config.chains[copyKey].icon, "📖");
+  assert.equal(config.chains[copyKey].pinToMenu, undefined);
+  assert.equal(config.chains[copyKey].pinToDock, undefined);
+  assert.equal(config.chains[copyKey].dockMatchOnly, undefined);
+});
+
+test("快捷图标墙、网页悬浮栏与安全书签栏启动页接线完整", () => {
+  const manifest = JSON.parse(read("extension/manifest.json"));
+  // run.html 绝不放进 web_accessible_resources，防止外部网页恶意触发动作链
+  const war = JSON.stringify(manifest.web_accessible_resources || []);
+  assert.ok(!war.includes("run.html"), "run.html 不应暴露在 web_accessible_resources 中");
+
+  const sidepanelHtml = read("extension/sidepanel.html");
+  assert.ok(sidepanelHtml.includes('id="quickPinDock"'), "sidepanel.html 缺少 quickPinDock");
+  assert.ok(sidepanelHtml.includes('id="quickPinGrid"'), "sidepanel.html 缺少 quickPinGrid");
+
+  const optionsHtml = read("extension/options.html");
+  assert.ok(optionsHtml.includes('id="dockEnabledCheck"'), "options.html 缺少悬浮栏开关");
+  assert.ok(optionsHtml.includes('id="chainIconBtn"'), "options.html 缺少链图标选择器");
+  assert.ok(optionsHtml.includes('id="chainPinDockCheck"'), "options.html 缺少固定到悬浮栏勾选项");
+  assert.ok(optionsHtml.includes('id="addBookmarkBarBtn"'), "options.html 缺少添加到书签栏按钮");
+
+  const dockSrc = read("extension/dock.js");
+  assert.ok(dockSrc.includes("attachShadow("), "dock.js 必须使用 Shadow DOM 隔离样式");
+  assert.ok(!dockSrc.includes("window.open("), "dock.js 不应直接 window.open 内部扩展页");
+  assert.ok(dockSrc.includes('action: "openOptionsPage"'), "dock.js 应通过后台消息打开设置页");
+
+  const bgSrc = read("extension/background.js");
+  assert.ok(bgSrc.includes("registerContentScripts"), "background.js 应按需动态注册悬浮栏脚本");
+  assert.ok(bgSrc.includes('action === "addBookmarkButton"'), "background.js 缺少 addBookmarkButton 处理");
+  assert.ok(bgSrc.includes('action === "executeFromLauncher"'), "background.js 缺少 executeFromLauncher 处理");
+  assert.ok(bgSrc.includes('sender.url?.startsWith(chrome.runtime.getURL("run.html"))'), "executeFromLauncher 必须校验 run.html 来源");
+
+  const runHtml = read("extension/run.html");
+  assert.ok(!/<script\b(?![^>]*\bsrc=)/i.test(runHtml), "run.html 不允许内联 script（MV3 CSP）");
+  assert.ok(runHtml.includes("direction.js"), "run.html 应加载 direction.js 支持 RTL");
+  assert.ok(read("extension/run.js").includes("executeFromLauncher"), "run.js 缺少 executeFromLauncher 调用");
+});
+
+test("已有独立内容脚本监听消息返回 undefined 时，sendToContent 仍会按需注入 content.js", async () => {
+  let injected = false;
+  const calls = [];
+  const ctx = vm.createContext({
+    STOP: Symbol("STOP"),
+    checkAborted: () => {},
+    awaitWithSignal: (p) => p,
+    console,
+    chrome: {
+      tabs: {
+        sendMessage: async (tabId, message) => {
+          calls.push({ tabId, action: message.action, injected });
+          return injected ? { success: true } : undefined;
+        },
+      },
+      scripting: {
+        executeScript: async ({ files }) => {
+          if (files.includes("content.js")) injected = true;
+          return [];
+        },
+      },
+    },
+  });
+  vm.runInContext(backgroundBetween("async function sendToContent(", "async function askUserToConfirm("), ctx);
+  const res = await ctx.sendToContent(42, { action: "scroll_to_top" });
+  assert.deepEqual(res, { success: true });
+  assert.equal(injected, true);
+  assert.equal(calls.length, 2);
 });

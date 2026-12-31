@@ -1,9 +1,72 @@
 {
+  "actionName_extract_file_links": {
+    "message": "ファイルリンクを抽出"
+  },
+  "actionName_batch_download": {
+    "message": "種類別に一括ダウンロード"
+  },
+  "fileTypes": {
+    "message": "拡張子（カンマ区切り）"
+  },
+  "tmpl_downloadFiles": {
+    "message": "ページのファイルを一括保存"
+  },
+  "tmpl_downloadFiles_desc": {
+    "message": "このページの PDF・画像・アーカイブなどを Chrome で一括ダウンロードします。よく使うプリセットや拡張子を変更できます。"
+  },
+  "tmpl_pageOutline": {
+    "message": "ページの目次をコピー"
+  },
+  "tmpl_pageOutline_desc": {
+    "message": "タイトル、URL と第 3 階層までの見出しをコピーします。"
+  },
+  "tmpl_readArticle": {
+    "message": "記事を読み上げる"
+  },
+  "tmpl_readArticle_desc": {
+    "message": "記事またはメイン部分を最大 1 万文字まで読み上げます。"
+  },
+  "tmpl_bugReport": {
+    "message": "不具合を記録"
+  },
+  "tmpl_bugReport_desc": {
+    "message": "画面を保存し、タイトル、URL、時刻、選択テキストをコピーします。"
+  },
+  "filePresetHint": {
+    "message": "実行前にファイルの拡張子を入力してください（例：pdf, zip）。"
+  },
+  "fileSourceHint": {
+    "message": "前のステップから HTTP または HTTPS のリンクを 1 行に 1 件ずつ渡します。このページのファイルを探すには先にリンクを抽出してください。"
+  },
+  "fileNoMatches": {
+    "message": "該当するファイルがありません。別の拡張子をお試しください。"
+  },
+  "downloadsSubmitted": {
+    "message": "Chrome に送信したダウンロードリクエスト：$1 / $2"
+  },
+  "downloadsStop": {
+    "message": "送信を停止"
+  },
+  "downloadsUnconfirmed": {
+    "message": "Chrome が受信を確認したリクエストは $1 / $2 件です。最後のリクエストはダウンロード履歴で確認してください。"
+  },
+  "helpExample_extract_file_links": {
+    "message": "次に「書式を指定してコピー」を追加し、{output} と入力するとリンク一覧をコピーできます。"
+  },
+  "helpExample_batch_download": {
+    "message": "テンプレートでは PDF をダウンロードします。両方の形式を対象にするには、入力欄を pdf, zip に変更します。進捗は Chrome のダウンロード履歴で確認できます。"
+  },
+  "helpPurpose_extract_file_links": {
+    "message": "このページからパスに拡張子のある HTTP(S) リンクを抽出し、重複を除いて一行に一件ずつ出力します。"
+  },
+  "helpPurpose_batch_download": {
+    "message": "前のステップの出力から、URL のパスに指定の拡張子があるリンクを Chrome に渡してダウンロードします。"
+  },
   "extName": {
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "ブラウザ用のショートカット。111+種類のアクションを連鎖させ、ホットキー、アドレスバー、右クリック、スケジュール、URLマッチで実行できます。"
+    "message": "ブラウザ用のショートカット。142+種類のアクションを連鎖させ、ホットキー、アドレスバー、右クリック、スケジュール、URLマッチで実行できます。"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -20,32 +83,71 @@
   "toolbar_add": {
     "message": "新規チェーン"
   },
-  "toolbar_export": {
-    "message": "エクスポート"
+  "transfer_title": {
+    "message": "バックアップと共有"
+  },
+  "transfer_backup": {
+    "message": "完全バックアップ"
+  },
+  "transfer_share": {
+    "message": "チェーンを共有"
+  },
+  "transfer_scope": {
+    "message": "すべてのチェーンとその順序、ショートカットの割り当てを含みます。ブラウザのキーの組み合わせと実行履歴は移行されません。"
+  },
+  "transfer_private": {
+    "message": "共有する前に、アクションのパラメータに含まれる URL、テキスト、個人情報を確認してください。"
+  },
+  "transfer_linked": {
+    "message": "関連するチェーンを含める"
+  },
+  "transfer_download": {
+    "message": "JSON をダウンロード"
+  },
+  "transfer_copy": {
+    "message": "JSON をコピー"
+  },
+  "transfer_drop": {
+    "message": "JSON ファイルを選択またはドロップ"
+  },
+  "transfer_paste": {
+    "message": "JSON を貼り付け"
+  },
+  "transfer_preview": {
+    "message": "インポート内容を確認"
+  },
+  "transfer_add": {
+    "message": "コピーとして追加"
+  },
+  "transfer_keep": {
+    "message": "既存のチェーンと設定を保持"
+  },
+  "transfer_replace": {
+    "message": "すべての設定を置き換える"
+  },
+  "transfer_triggers": {
+    "message": "インポートしたスケジュールと URL トリガーを有効にする"
+  },
+  "transfer_missing": {
+    "message": "関連チェーンが不足しています。インポート後にワークフローを確認してください。"
+  },
+  "transfer_review": {
+    "message": "JSON を表示"
+  },
+  "transfer_retry": {
+    "message": "選び直す"
+  },
+  "transfer_failed": {
+    "message": "操作に失敗しました。もう一度お試しください。"
   },
   "toolbar_import": {
     "message": "インポート"
-  },
-  "toolbar_restoreDefaults": {
-    "message": "デフォルトに戻す"
   },
   "toolbar_shortcuts": {
     "message": "キーボードショートカット"
   },
   "toolbar_templates": {
     "message": "テンプレートから作成"
-  },
-  "tmpl_focusMode": {
-    "message": "集中モード"
-  },
-  "tmpl_tabCleanup": {
-    "message": "タブの整理"
-  },
-  "tmpl_snapshot": {
-    "message": "スナップショットと保存"
-  },
-  "tmpl_wrapUp": {
-    "message": "作業終了モード"
   },
   "extTmpl_genericName": {
     "message": "汎用拡張機能"
@@ -116,6 +218,675 @@
   "extTmpl_reset": {
     "message": "リセット"
   },
+  "helpPurpose_execute_command": {
+    "message": "Hotkey Chain のコマンドを実行するか、別の拡張機能を管理します。"
+  },
+  "helpExample_execute_command": {
+    "message": "既定以外のチェーンで Hotkey Chain を選び、既定のチェーンを実行します。他の拡張機能では有効化や無効化などを選べます。"
+  },
+  "helpPurpose_if_url_matches": {
+    "message": "現在の URL がルールに一致した場合だけ続行します。"
+  },
+  "helpExample_if_url_matches": {
+    "message": "https://example.org/docs/* を指定して資料ページに限定します。それ以外では別のチェーンを実行できます。"
+  },
+  "helpPurpose_if_has_selection": {
+    "message": "選択範囲があれば、そのテキストを出力して続行します。"
+  },
+  "helpExample_if_has_selection": {
+    "message": "読み上げ前に選択を確認し、未選択なら入力を求めるチェーンに分岐します。"
+  },
+  "helpPurpose_if_output_matches": {
+    "message": "前のステップの出力を調べて続行するか決めます。"
+  },
+  "helpExample_if_output_matches": {
+    "message": "在庫表示を抽出し「在庫あり,販売中」でどちらかに一致するか調べます。空欄なら出力の有無を確認します。"
+  },
+  "helpPurpose_prompt_input": {
+    "message": "文字の入力を求め、回答を後続のステップに渡します。"
+  },
+  "helpExample_prompt_input": {
+    "message": "{title} を初期値にして案件名を尋ねます。次に {output} を使い、キャンセル時は分岐します。"
+  },
+  "helpPurpose_confirm": {
+    "message": "続行するか分岐するかを確認します。"
+  },
+  "helpExample_confirm": {
+    "message": "他のタブを閉じる前に「このタブだけを残しますか？」と確認します。"
+  },
+  "helpPurpose_run_chain": {
+    "message": "別のチェーンを実行し、終了後に戻ります。"
+  },
+  "helpExample_run_chain": {
+    "message": "タイトル抽出後にメモ用チェーンを呼び出します。出力を共有すると {output} でタイトルを参照できます。"
+  },
+  "helpPurpose_wait": {
+    "message": "ステップの待ち時間に指定したミリ秒だけ停止します。"
+  },
+  "helpExample_wait": {
+    "message": "メニューを開いてから 500 ミリ秒待って項目をクリックします。読み込みにかかる時間が不定ならページ読み込み待ちを使います。"
+  },
+  "helpPurpose_wait_for_navigation": {
+    "message": "現在のタブの読み込み完了かタイムアウトを待ちます。"
+  },
+  "helpExample_wait_for_navigation": {
+    "message": "URL を開いた後の上限を 10000 ミリ秒にします。読み込み済みならすぐに、時間切れでも次へ進みます。"
+  },
+  "helpPurpose_scroll_to_top": {
+    "message": "ページの先頭まで滑らかにスクロールします。"
+  },
+  "helpExample_scroll_to_top": {
+    "message": "長い記事を読み終えて見出しと目次に戻ります。"
+  },
+  "helpPurpose_scroll_to_bottom": {
+    "message": "読み込み済みのページの末尾へ移動します。"
+  },
+  "helpExample_scroll_to_bottom": {
+    "message": "記事の下のコメントを見ます。無限スクロールでは続きが読み込まれることがあります。"
+  },
+  "helpPurpose_scroll_page_up": {
+    "message": "表示領域の高さの約 90% だけ上に移動します。"
+  },
+  "helpExample_scroll_page_up": {
+    "message": "手順書の前の画面を、少し重ねて読み直します。"
+  },
+  "helpPurpose_scroll_page_down": {
+    "message": "表示領域の高さの約 90% だけ下に移動します。"
+  },
+  "helpExample_scroll_page_down": {
+    "message": "前の数行を残したまま読み進めるショートカットを作ります。"
+  },
+  "helpPurpose_reload_page": {
+    "message": "現在のタブを再読み込みします。キャッシュを無視した強制更新も選べます。"
+  },
+  "helpExample_reload_page": {
+    "message": "未送信の入力内容を保存してからレポートを更新し、読み込みを待って最新の数値を抽出します。"
+  },
+  "helpPurpose_toggle_fullscreen": {
+    "message": "現在の Chrome ウィンドウの全画面表示を切り替えます。"
+  },
+  "helpExample_toggle_fullscreen": {
+    "message": "プレゼン中にツールバーを隠します。もう一度実行すると全画面表示が解除されます。"
+  },
+  "helpPurpose_toggle_dark_mode": {
+    "message": "ページに暗い配色を適用したり解除したりします。"
+  },
+  "helpExample_toggle_dark_mode": {
+    "message": "夜に背景の明るい記事を読み、再実行して元の色に戻します。"
+  },
+  "helpPurpose_toggle_design_mode": {
+    "message": "ページの一時編集を切り替えます。"
+  },
+  "helpExample_toggle_design_mode": {
+    "message": "撮影前に見出しを変えます。再読み込みで編集は消え、公開内容は変わりません。"
+  },
+  "helpPurpose_toggle_site_javascript": {
+    "message": "このサイトの JavaScript を許可またはブロックします。"
+  },
+  "helpExample_toggle_site_javascript": {
+    "message": "切り替え後に再読み込みしてスクリプトなしの表示を確認し、最後に元に戻します。"
+  },
+  "helpPurpose_toggle_site_images": {
+    "message": "このサイトの画像を許可またはブロックします。"
+  },
+  "helpExample_toggle_site_images": {
+    "message": "通信量を抑えたいときに画像を止めて再読み込みします。もう一度実行すると画像を許可できます。"
+  },
+  "helpPurpose_toggle_site_popups": {
+    "message": "このサイトのポップアップを許可またはブロックします。"
+  },
+  "helpExample_toggle_site_popups": {
+    "message": "信頼するサイトで印刷用の窓を許可し、印刷後に元の設定へ戻します。"
+  },
+  "helpPurpose_translate_page": {
+    "message": "新しいタブでページを Google 翻訳に渡します。"
+  },
+  "helpExample_translate_page": {
+    "message": "公開資料の翻訳先を選びます。自動の場合は画面の言語を使い、ページの URL が Google に送られます。"
+  },
+  "helpPurpose_go_back": {
+    "message": "このタブの履歴を一つ戻ります。"
+  },
+  "helpExample_go_back": {
+    "message": "商品ページから検索結果に戻って他の商品と比較します。"
+  },
+  "helpPurpose_go_forward": {
+    "message": "このタブの履歴を一つ進みます。"
+  },
+  "helpExample_go_forward": {
+    "message": "検索結果に戻った後、先ほどの商品をもう一度見ます。"
+  },
+  "helpPurpose_print_page": {
+    "message": "ページの印刷画面を開きます。"
+  },
+  "helpExample_print_page": {
+    "message": "領収書を印刷するか、プレビューで PDF として保存します。"
+  },
+  "helpPurpose_open_url": {
+    "message": "現在のタブまたは新しいタブで URL を開きます。"
+  },
+  "helpExample_open_url": {
+    "message": "新しいタブで https://example.org/search?q={selection} を開くと、元のページを残して選択語句を検索できます。"
+  },
+  "helpPurpose_click_element": {
+    "message": "CSS セレクターに最初に一致した要素をクリックし、必要なら表示文字で探します。"
+  },
+  "helpExample_click_element": {
+    "message": "セレクターを #next、予備の文字を「次へ」にしてページを送ります。"
+  },
+  "helpPurpose_fill_input": {
+    "message": "該当する入力欄に指定した文字を入れます。"
+  },
+  "helpExample_fill_input": {
+    "message": "#search に {output} を入れて前の結果を再利用します。送信する場合はクリック操作を追加します。"
+  },
+  "helpPurpose_inject_css": {
+    "message": "現在のタブでこのステップの CSS を適用または解除します。"
+  },
+  "helpExample_inject_css": {
+    "message": "article { line-height: 1.8 } で行間を広げます。同じステップを再実行すると元に戻ります。"
+  },
+  "helpPurpose_new_tab": {
+    "message": "新しいタブを開き、そこでチェーンを続けます。"
+  },
+  "helpExample_new_tab": {
+    "message": "フォームを残して別のタブで検索を始めます。"
+  },
+  "helpPurpose_close_tab": {
+    "message": "現在のタブを閉じます。"
+  },
+  "helpExample_close_tab": {
+    "message": "読み終えた記事の URL をコピーしてから閉じます。"
+  },
+  "helpPurpose_close_other_tabs": {
+    "message": "このウィンドウで他の固定されていないタブを閉じます。"
+  },
+  "helpExample_close_other_tabs": {
+    "message": "下書きを保存し、会議と固定タブだけを残します。"
+  },
+  "helpPurpose_close_tabs_right": {
+    "message": "右側の固定されていないタブを閉じます。"
+  },
+  "helpExample_close_tabs_right": {
+    "message": "検索結果に戻り、右側に開いた記事をまとめて閉じます。"
+  },
+  "helpPurpose_close_left_tabs": {
+    "message": "左側の固定されていないタブを閉じます。"
+  },
+  "helpExample_close_left_tabs": {
+    "message": "左から順に資料を確認し、確認済みのものを閉じます。"
+  },
+  "helpPurpose_close_duplicate_tabs": {
+    "message": "このウィンドウで URL が完全に一致するタブを一つにします。"
+  },
+  "helpExample_close_duplicate_tabs": {
+    "message": "調査後に同じ記事の重複を整理します。"
+  },
+  "helpPurpose_sort_tabs_by_url": {
+    "message": "このウィンドウの未固定タブをホスト名と URL 順に並べます。"
+  },
+  "helpExample_sort_tabs_by_url": {
+    "message": "関連資料を隣に並べて比較します。"
+  },
+  "helpPurpose_group_tabs_by_domain": {
+    "message": "同じホストの未固定かつ未分類のタブが複数あればまとめます。"
+  },
+  "helpExample_group_tabs_by_domain": {
+    "message": "調査資料をサイト別にグループ化します。"
+  },
+  "helpPurpose_ungroup_all_tabs": {
+    "message": "このウィンドウのグループを全て解除し、タブは残します。"
+  },
+  "helpExample_ungroup_all_tabs": {
+    "message": "案件の完了後に参考ページを並べ替えます。"
+  },
+  "helpPurpose_collapse_all_groups": {
+    "message": "このウィンドウのタブグループを折りたたみます。"
+  },
+  "helpExample_collapse_all_groups": {
+    "message": "発表の前に調査用のグループを隠します。"
+  },
+  "helpPurpose_expand_all_groups": {
+    "message": "このウィンドウの全タブグループを展開します。"
+  },
+  "helpExample_expand_all_groups": {
+    "message": "複数の案件のタブから資料を探します。"
+  },
+  "helpPurpose_duplicate_tab": {
+    "message": "現在のタブを複製し、複製先で続行します。"
+  },
+  "helpExample_duplicate_tab": {
+    "message": "元の結果を残して別の絞り込みを試します。"
+  },
+  "helpPurpose_pin_tab": {
+    "message": "現在のタブの固定を切り替えます。"
+  },
+  "helpExample_pin_tab": {
+    "message": "受信トレイを固定し、終業時に再実行して解除します。"
+  },
+  "helpPurpose_mute_tab": {
+    "message": "現在のタブのミュートを切り替えます。"
+  },
+  "helpExample_mute_tab": {
+    "message": "生配信の音を消し、もう一度実行して音を戻します。"
+  },
+  "helpPurpose_mute_all_tabs": {
+    "message": "このウィンドウの全タブをミュートします。"
+  },
+  "helpExample_mute_all_tabs": {
+    "message": "画面共有前にブラウザの音を消します。"
+  },
+  "helpPurpose_mute_other_tabs": {
+    "message": "このウィンドウで音の出ているタブ以外をミュートします。"
+  },
+  "helpExample_mute_other_tabs": {
+    "message": "先に講義を再生します。音の出ているタブがなければ何も変わりません。"
+  },
+  "helpPurpose_unmute_all_tabs": {
+    "message": "このウィンドウの全タブのミュートを解除します。"
+  },
+  "helpExample_unmute_all_tabs": {
+    "message": "会議後にブラウザの音を戻します。"
+  },
+  "helpPurpose_reload_all_tabs": {
+    "message": "このウィンドウの全タブを再読み込みします。"
+  },
+  "helpExample_reload_all_tabs": {
+    "message": "再接続後、下書きを保存してから全てのダッシュボードを更新します。"
+  },
+  "helpPurpose_move_tab_left": {
+    "message": "現在のタブを一つ左に移動します。"
+  },
+  "helpExample_move_tab_left": {
+    "message": "執筆中の報告書の隣に資料を置きます。"
+  },
+  "helpPurpose_move_tab_right": {
+    "message": "現在のタブを一つ右に移動します。"
+  },
+  "helpExample_move_tab_right": {
+    "message": "発表順に合わせて紹介ページの後にデモを置きます。"
+  },
+  "helpPurpose_move_tab_first": {
+    "message": "現在のタブを先頭へ移動します。"
+  },
+  "helpExample_move_tab_first": {
+    "message": "プロジェクトのホームを左端に置いてすぐに開けるようにします。"
+  },
+  "helpPurpose_move_tab_last": {
+    "message": "現在のタブを末尾へ移動します。"
+  },
+  "helpExample_move_tab_last": {
+    "message": "後で読む記事を列の最後に送ります。"
+  },
+  "helpPurpose_prev_tab": {
+    "message": "左のタブに移り、先頭なら末尾へ戻ります。"
+  },
+  "helpExample_prev_tab": {
+    "message": "隣同士で比較している前の原稿に戻ります。"
+  },
+  "helpPurpose_next_tab": {
+    "message": "右のタブに移り、末尾なら先頭へ戻ります。"
+  },
+  "helpExample_next_tab": {
+    "message": "複数のダッシュボードを順に見ます。"
+  },
+  "helpPurpose_reopen_closed_tab": {
+    "message": "最後に閉じたタブまたはウィンドウを復元します。"
+  },
+  "helpExample_reopen_closed_tab": {
+    "message": "誤って閉じた参考資料を開き直します。"
+  },
+  "helpPurpose_discard_current_tab": {
+    "message": "タブを残してページをメモリから解放するようブラウザに要求します。"
+  },
+  "helpExample_discard_current_tab": {
+    "message": "大きな文書の編集を先に保存します。使用中のタブは解放されない場合があります。"
+  },
+  "helpPurpose_discard_other_tabs": {
+    "message": "このウィンドウで解放可能な未固定の背景タブからメモリを回収します。"
+  },
+  "helpExample_discard_other_tabs": {
+    "message": "資料のタブを残して大きなオンラインエディター用の空きを作ります。"
+  },
+  "helpPurpose_goto_audible_tab": {
+    "message": "音の出ている最初のタブとそのウィンドウを表示します。"
+  },
+  "helpExample_goto_audible_tab": {
+    "message": "別のウィンドウで突然再生された動画を見つけます。"
+  },
+  "helpPurpose_bookmark_all_tabs": {
+    "message": "このウィンドウの HTTP と HTTPS ページを日時付きのブックマークフォルダに保存します。"
+  },
+  "helpExample_bookmark_all_tabs": {
+    "message": "調査を終える前に出典をまとめます。"
+  },
+  "helpPurpose_open_top_sites": {
+    "message": "よく見るサイトを背景タブで開きます。"
+  },
+  "helpExample_open_top_sites": {
+    "message": "件数は 1～20、初期値は 5 です。3 にすると毎朝上位三件を開けます。"
+  },
+  "helpPurpose_new_window": {
+    "message": "新しいウィンドウを開き、そこでチェーンを続けます。"
+  },
+  "helpExample_new_window": {
+    "message": "案件のダッシュボードを別の窓にまとめます。"
+  },
+  "helpPurpose_close_window": {
+    "message": "このウィンドウとその全タブを閉じます。"
+  },
+  "helpExample_close_window": {
+    "message": "作業を保存し、調査用の窓を閉じます。"
+  },
+  "helpPurpose_close_other_windows": {
+    "message": "このウィンドウだけを残して他のブラウザウィンドウを閉じます。"
+  },
+  "helpExample_close_other_windows": {
+    "message": "他の窓の作業を保存して発表用だけ残します。"
+  },
+  "helpPurpose_minimize_window": {
+    "message": "現在のウィンドウを最小化します。"
+  },
+  "helpExample_minimize_window": {
+    "message": "資料の確認後にブラウザをしまいます。"
+  },
+  "helpPurpose_maximize_window": {
+    "message": "現在のウィンドウを最大化します。"
+  },
+  "helpExample_maximize_window": {
+    "message": "横長の表を広く表示します。"
+  },
+  "helpPurpose_open_incognito_window": {
+    "message": "シークレットウィンドウを開き、必要なら現在のページを表示します。"
+  },
+  "helpExample_open_incognito_window": {
+    "message": "現在のページを選んでログアウト時の見え方を確認します。未選択なら空白で開きます。"
+  },
+  "helpPurpose_open_side_panel": {
+    "message": "このウィンドウでチェーンのサイドパネルを開きます。"
+  },
+  "helpExample_open_side_panel": {
+    "message": "ショートカットの最初の操作にしてページの横にチェーンを表示します。"
+  },
+  "helpPurpose_move_tab_to_new_window": {
+    "message": "現在のタブを新しいウィンドウに移します。"
+  },
+  "helpExample_move_tab_to_new_window": {
+    "message": "通話を独立させて別の画面に移します。"
+  },
+  "helpPurpose_duplicate_tab_to_new_window": {
+    "message": "Chrome が現在のタブを「戻る」「進む」の履歴ごと新しいウィンドウに複製します。元のタブは開いたままです。"
+  },
+  "helpExample_duplicate_tab_to_new_window": {
+    "message": "同じ文書の異なる箇所を左右に並べて比較します。"
+  },
+  "helpPurpose_zoom_in": {
+    "message": "ページの倍率を 10 ポイントずつ、最大 300% まで上げます。"
+  },
+  "helpExample_zoom_in": {
+    "message": "100% から二度実行し、120% で細かい字を読みます。"
+  },
+  "helpPurpose_zoom_out": {
+    "message": "ページの倍率を 10 ポイントずつ、最低 25% まで下げます。"
+  },
+  "helpExample_zoom_out": {
+    "message": "100% から 90% にして表の列を多く表示します。"
+  },
+  "helpPurpose_zoom_reset": {
+    "message": "Chrome の既定のページ倍率に戻します。"
+  },
+  "helpExample_zoom_reset": {
+    "message": "レイアウトの確認前に原寸に戻します。"
+  },
+  "helpPurpose_media_play_pause": {
+    "message": "再生中のメディアを一時停止し、全て停止中なら再生します。"
+  },
+  "helpExample_media_play_pause": {
+    "message": "一つのキーで授業を止めてメモし、再開します。"
+  },
+  "helpPurpose_media_play": {
+    "message": "再生中のものは止めずにページのメディアを再生します。"
+  },
+  "helpExample_media_play": {
+    "message": "全画面にする前に講義が確実に再生されるようにします。"
+  },
+  "helpPurpose_media_speed_up": {
+    "message": "再生速度を 0.25 倍ずつ最大 4 倍まで上げます。"
+  },
+  "helpExample_media_speed_up": {
+    "message": "通常速度から二度実行して講義を 1.5 倍速で復習します。"
+  },
+  "helpPurpose_media_speed_down": {
+    "message": "再生速度を 0.25 倍ずつ最低 0.25 倍まで下げます。"
+  },
+  "helpExample_media_speed_down": {
+    "message": "通常速度から 0.75 倍速に落として発音を聞き取ります。"
+  },
+  "helpPurpose_media_speed_reset": {
+    "message": "メディアを通常の再生速度に戻します。"
+  },
+  "helpExample_media_speed_reset": {
+    "message": "講義を早送りした後、実演は 1 倍速で見ます。"
+  },
+  "helpPurpose_speak_selection": {
+    "message": "選択した文章を読み上げます。前の出力も優先できます。"
+  },
+  "helpExample_speak_selection": {
+    "message": "翻訳後は前の出力を優先し、翻訳先の言語と速度 0.8 倍を選びます。"
+  },
+  "helpPurpose_stop_speaking": {
+    "message": "ブラウザの読み上げを停止します。"
+  },
+  "helpExample_stop_speaking": {
+    "message": "単独のチェーンにしてショートカットを割り当て、長い読み上げを中断します。"
+  },
+  "helpPurpose_speak_text": {
+    "message": "変数を含む任意の文章を読み上げます。"
+  },
+  "helpExample_speak_text": {
+    "message": "「表示中のページは {title} です」と入力し、日本語で速度を 1.2 倍にします。"
+  },
+  "helpPurpose_copy_url": {
+    "message": "現在のページの URL をコピーします。"
+  },
+  "helpExample_copy_url": {
+    "message": "記事のリンクをチャットに貼り付けます。"
+  },
+  "helpPurpose_copy_title": {
+    "message": "現在のページのタイトルをコピーします。"
+  },
+  "helpExample_copy_title": {
+    "message": "読書メモの見出しに使います。"
+  },
+  "helpPurpose_copy_as_markdown": {
+    "message": "ページ名と URL を Markdown リンクとしてコピーします。"
+  },
+  "helpExample_copy_as_markdown": {
+    "message": "README に貼ると記事名から記事を開けます。"
+  },
+  "helpPurpose_copy_page_html": {
+    "message": "動的な変更を含む現在のページの HTML をコピーします。"
+  },
+  "helpExample_copy_page_html": {
+    "message": "先に折りたたみ部分を開き、読み込まれた要素も取得します。"
+  },
+  "helpPurpose_copy_text": {
+    "message": "変数に値を入れて結果をコピーします。"
+  },
+  "helpExample_copy_text": {
+    "message": "「{title} · {url}」で記事名と出典をまとめてコピーします。"
+  },
+  "helpPurpose_copy_selected_text": {
+    "message": "選択した文字をコピーし、次のステップに渡します。"
+  },
+  "helpExample_copy_selected_text": {
+    "message": "引用箇所を選んで実行し、メモに貼り付けます。"
+  },
+  "helpPurpose_search_selection": {
+    "message": "選択語句または前の結果を既定の検索エンジンで新しいタブに検索します。"
+  },
+  "helpExample_search_selection": {
+    "message": "見出しの抽出後に前の出力を優先して関連記事を探します。"
+  },
+  "helpPurpose_bookmark_page": {
+    "message": "現在の URL が未登録ならブックマークに追加します。"
+  },
+  "helpExample_bookmark_page": {
+    "message": "タブを閉じる前に資料を保存して後から開きます。"
+  },
+  "helpPurpose_read_later": {
+    "message": "現在のページを未読としてリーディングリストに入れます。"
+  },
+  "helpExample_read_later": {
+    "message": "長い記事を後で読むために登録して閉じます。"
+  },
+  "helpPurpose_ai_summarize": {
+    "message": "内蔵 AI が選択文、前の出力、ページ本文の優先順で要約します。"
+  },
+  "helpExample_ai_summarize": {
+    "message": "日本語の箇条書きを選び、次に整形するなら自動コピーをオフにします。"
+  },
+  "helpPurpose_ai_explain": {
+    "message": "内蔵 AI が選択文か前の出力を解説し、結果をコピーします。"
+  },
+  "helpExample_ai_explain": {
+    "message": "知らない用語を選び、日本語で初心者向けの説明を指定します。"
+  },
+  "helpPurpose_ai_translate": {
+    "message": "内蔵 AI が選択文か前の出力を翻訳し、訳文をコピーします。"
+  },
+  "helpExample_ai_translate": {
+    "message": "メールの一段落を選び、日本語でフォーマルな文体にします。"
+  },
+  "helpPurpose_extract_all_links": {
+    "message": "ページのリンクを文字付きで一行ずつ列挙し、重複を除きます。"
+  },
+  "helpExample_extract_all_links": {
+    "message": "読書リストを作るときは自動コピーを切り、次のステップで出典の見出しを付けます。"
+  },
+  "helpPurpose_extract_all_images": {
+    "message": "ページから重複しない HTTP と HTTPS の画像 URL を集めます。"
+  },
+  "helpExample_extract_all_images": {
+    "message": "自動コピーを有効にし、ギャラリーの画像 URL を表に貼ります。"
+  },
+  "helpPurpose_copy_all_tabs": {
+    "message": "拡張機能のページを除き、このウィンドウのタブを指定形式で列挙します。"
+  },
+  "helpExample_copy_all_tabs": {
+    "message": "調査メモ用に Markdown を選び、URL の重複を除いて自動コピーします。"
+  },
+  "helpPurpose_extract_selector": {
+    "message": "CSS セレクターに一致する要素の文字を抽出します。"
+  },
+  "helpExample_extract_selector": {
+    "message": "article h2 で小見出しを抽出します。次に加工するなら自動コピーは切ります。"
+  },
+  "helpPurpose_capture_screenshot": {
+    "message": "表示領域またはスクロール連結したページ全体を PNG 画像として保存します。"
+  },
+  "helpExample_capture_screenshot": {
+    "message": "グラフまで移動して撮影し、ダウンロード内の hotkey-chain フォルダで確認します。"
+  },
+  "helpPurpose_save_page_mhtml": {
+    "message": "ページと関連ファイルを一つの MHTML ファイルに保存します。"
+  },
+  "helpExample_save_page_mhtml": {
+    "message": "旅行前に日程を保存し、後でダウンロード内の hotkey-chain フォルダから開きます。"
+  },
+  "helpPurpose_show_notification": {
+    "message": "システム通知を表示します。内容が空ならページ名を使います。"
+  },
+  "helpExample_show_notification": {
+    "message": "撮影後に「撮影完了 · {title}」で対象を知らせます。"
+  },
+  "helpPurpose_open_browser_page": {
+    "message": "選択した Chrome ページを開きます。同じウィンドウですでに開いている場合は、そのタブに切り替えます。"
+  },
+  "helpExample_open_browser_page": {
+    "message": "ページ保存後にダウンロードを選び、進み具合を確認します。"
+  },
+  "helpPurpose_show_downloads_folder": {
+    "message": "既定のダウンロードフォルダをファイル管理画面で開きます。"
+  },
+  "helpExample_show_downloads_folder": {
+    "message": "取得した報告書を見つけて名前を変更します。"
+  },
+  "helpPurpose_clear_browsing_cache": {
+    "message": "ブラウザ全体のウェブキャッシュを消去します。"
+  },
+  "helpExample_clear_browsing_cache": {
+    "message": "複数サイトで古い内容が出るときに使います。次の読み込みは遅くなる場合があります。"
+  },
+  "helpPurpose_clear_site_data": {
+    "message": "通常のウィンドウでこのサイトのキャッシュと保存データを削除します。Chrome はこのドメインとサブドメインの Cookie も削除します。"
+  },
+  "helpExample_clear_site_data": {
+    "message": "初回訪問を試す前に下書きを保存します。再ログインが必要になる場合があります。"
+  },
+  "helpPurpose_clear_cookies": {
+    "message": "ブラウザ内の全サイトの Cookie を削除します。"
+  },
+  "helpExample_clear_cookies": {
+    "message": "セッションをリセットします。ログアウトに備えて先に作業を保存します。"
+  },
+  "helpPurpose_clear_downloads_history": {
+    "message": "取得済みファイルを残してダウンロード履歴を消去します。"
+  },
+  "helpExample_clear_downloads_history": {
+    "message": "消す前に必要な配布元のリンクを保存します。"
+  },
+  "helpPurpose_delete_url_from_history": {
+    "message": "現在の URL への全訪問記録を履歴から削除します。"
+  },
+  "helpExample_delete_url_from_history": {
+    "message": "同じサイトの他のページは残してテストページへのアクセスだけ消します。"
+  },
+  "helpPurpose_toggle_keep_awake": {
+    "message": "画面をスリープさせない設定を切り替えます。"
+  },
+  "helpExample_toggle_keep_awake": {
+    "message": "発表前に有効にし、終わったら再実行して通常のスリープに戻します。"
+  },
+  "helpPurpose_open_options_page": {
+    "message": "Hotkey Chain の設定画面を開きます。"
+  },
+  "helpExample_open_options_page": {
+    "message": "次の実行に備えてチェーンを確認し、手順を編集します。"
+  },
+  "helpPurpose_reload_extension": {
+    "message": "後続の手順を止めて Hotkey Chain を再読み込みします。"
+  },
+  "helpExample_reload_extension": {
+    "message": "拡張機能の変更を試す際は、他の操作を終えられるよう最後に置きます。"
+  },
+  "helpPurpose_open_action_popup": {
+    "message": "Hotkey Chain のクイック起動画面を開きます。"
+  },
+  "helpExample_open_action_popup": {
+    "message": "先にツールバーのアイコンでポップアップを開く設定にし、この操作で別のチェーンを選びます。"
+  },
+  "helpPurpose_call_extension": {
+    "message": "外部メッセージに対応する拡張機能に JSON を送ります。"
+  },
+  "helpExample_call_extension": {
+    "message": "拡張機能の仕様に従い、ping 対応時だけ {\"type\":\"ping\"} を使います。"
+  },
+  "help_search": {
+    "message": "アクション、用途、例を検索"
+  },
+  "help_example": {
+    "message": "使用例"
+  },
+  "help_parameters": {
+    "message": "パラメーター"
+  },
+  "help_delay": {
+    "message": "実行前の待ち時間（ミリ秒）。0 ですぐに実行します。"
+  },
+  "help_create": {
+    "message": "このアクションでチェーンを作成"
+  },
   "help_title": {
     "message": "利用可能なアクション"
   },
@@ -134,8 +905,26 @@
   "info_triggers": {
     "message": "自動トリガー"
   },
+  "trigger_minutes": {
+    "message": "分"
+  },
+  "trigger_seconds": {
+    "message": "秒"
+  },
+  "trigger_off": {
+    "message": "オフ"
+  },
+  "trigger_testUrl": {
+    "message": "URL をテスト"
+  },
+  "trigger_match": {
+    "message": "一致"
+  },
+  "trigger_noMatch": {
+    "message": "不一致"
+  },
   "info_schedule": {
-    "message": "実行間隔（分、0 = 無効）"
+    "message": "繰り返し間隔"
   },
   "info_autoRun": {
     "message": "ページ読み込み時に自動実行（URL パターン）"
@@ -227,23 +1016,14 @@
   "menu_executeDefault": {
     "message": "デフォルトのアクションチェーンを実行"
   },
-  "menu_options": {
-    "message": "設定を開く"
-  },
   "settings_language": {
     "message": "言語"
   },
   "language_auto": {
     "message": "自動（ブラウザに従う）"
   },
-  "defaultChain_reading": {
-    "message": "読書モード"
-  },
   "defaultChain_tidyTabs": {
     "message": "タブを整理"
-  },
-  "defaultChain_copyMarkdown": {
-    "message": "Markdown としてコピー"
   },
   "actionName_scroll_to_top": {
     "message": "最上部へスクロール"
@@ -289,9 +1069,6 @@
   },
   "actionName_copy_as_markdown": {
     "message": "Markdown リンクとしてコピー"
-  },
-  "actionName_clear_cache": {
-    "message": "強制再読み込み（キャッシュ無視）"
   },
   "actionName_duplicate_tab": {
     "message": "タブを複製"
@@ -417,7 +1194,7 @@
     "message": "読み上げを停止"
   },
   "actionName_capture_screenshot": {
-    "message": "スクリーンショットを撮影（表示領域）"
+    "message": "スクリーンショットを撮影"
   },
   "actionName_show_notification": {
     "message": "通知を表示"
@@ -566,6 +1343,9 @@
   "browserPage_clear_browsing_data": {
     "message": "閲覧履歴データの削除"
   },
+  "browserPage_site_settings": {
+    "message": "サイトの設定"
+  },
   "label_pattern": {
     "message": "URL パターン"
   },
@@ -620,68 +1400,17 @@
   "newChain_defaultName": {
     "message": "新しいチェーン"
   },
-  "msg_extension_toggled": {
-    "message": "$1 を $2 にしました"
-  },
-  "state_enabled": {
-    "message": "有効"
-  },
-  "state_disabled": {
-    "message": "無効"
-  },
   "label_extension": {
     "message": "拡張機能"
-  },
-  "error_toggle_extension_failed": {
-    "message": "拡張機能の切り替えに失敗しました"
-  },
-  "error_uninstall_extension_failed": {
-    "message": "拡張機能のアンインストールに失敗しました"
-  },
-  "label_extension_name": {
-    "message": "拡張機能名"
-  },
-  "label_version": {
-    "message": "バージョン"
-  },
-  "label_description": {
-    "message": "説明"
-  },
-  "label_type": {
-    "message": "種類"
-  },
-  "label_install_type": {
-    "message": "インストール種別"
-  },
-  "label_permissions": {
-    "message": "権限"
   },
   "label_none": {
     "message": "なし"
   },
-  "label_homepage": {
-    "message": "ホームページ"
-  },
   "label_error": {
     "message": "エラー"
   },
-  "error_get_extension_info_failed": {
-    "message": "拡張機能の情報の取得に失敗しました"
-  },
-  "label_app": {
-    "message": "アプリ"
-  },
-  "error_launch_app_failed": {
-    "message": "アプリの起動に失敗しました"
-  },
-  "label_command": {
-    "message": "コマンド"
-  },
   "error_unknown_command": {
     "message": "不明なコマンド: $1"
-  },
-  "error_execute_command_failed": {
-    "message": "コマンドの実行に失敗しました"
   },
   "cmd_toggle_extension_name": {
     "message": "拡張機能の有効化/無効化"
@@ -706,12 +1435,6 @@
   },
   "cmd_open_details_desc": {
     "message": "拡張機能ページで $1 を表示します"
-  },
-  "cmd_show_info_name": {
-    "message": "拡張機能の情報を表示"
-  },
-  "cmd_show_info_desc": {
-    "message": "$1 の詳細情報を表示します"
   },
   "cmd_open_homepage_name": {
     "message": "ホームページを開く"
@@ -743,20 +1466,11 @@
   "msg_no_options_page": {
     "message": "$1 にはオプションページがありません"
   },
-  "msg_check_console_for_details": {
-    "message": "$1 の詳細: コンソールを確認してください"
-  },
   "msg_no_homepage": {
     "message": "$1 にはホームページが設定されていません"
   },
-  "msg_dev_extension_reloaded": {
-    "message": "開発版拡張機能 $1 を再読み込みしました"
-  },
   "msg_not_dev_extension": {
     "message": "$1 は開発版拡張機能ではないため、再読み込みできません"
-  },
-  "msg_app_launched": {
-    "message": "Chrome アプリ $1 を起動しました"
   },
   "msg_not_chrome_app": {
     "message": "$1 は Chrome アプリではないため、起動できません"
@@ -790,12 +1504,6 @@
   },
   "toast_refreshCommandsFailed": {
     "message": "コマンド一覧の更新に失敗しました"
-  },
-  "toast_chainDuplicated": {
-    "message": "チェーンを複製しました"
-  },
-  "toast_configExported": {
-    "message": "設定をエクスポートしました"
   },
   "toast_configImported": {
     "message": "設定をインポートしました"
@@ -833,12 +1541,6 @@
   "content_copyFailed": {
     "message": "コピーに失敗しました。手動でコピーしてください"
   },
-  "content_bookmarkAdded": {
-    "message": "ページをブックマークしました"
-  },
-  "content_bookmarkExists": {
-    "message": "すでにブックマーク済みです"
-  },
   "content_selectionCopied": {
     "message": "選択範囲をクリップボードにコピーしました"
   },
@@ -847,6 +1549,9 @@
   },
   "content_noMedia": {
     "message": "このページにメディアが見つかりません"
+  },
+  "content_playbackFailed": {
+    "message": "再生できませんでした。ページ上で再生を開始してみてください。"
   },
   "content_playbackRate": {
     "message": "再生速度: $1x"
@@ -863,29 +1568,17 @@
   "error_incognitoNotAllowed": {
     "message": "先にシークレットモードでこの拡張機能を許可してください（chrome://extensions）"
   },
+  "error_regularWindowRequired": {
+    "message": "シークレット モードから通常の閲覧データを誤って削除しないよう、通常のウィンドウで実行してください。"
+  },
   "msg_noAudibleTab": {
     "message": "音声が出ているタブがありません"
   },
   "msg_tabsBookmarked": {
     "message": "$1 個のタブをブックマークしました"
   },
-  "msg_readLaterAdded": {
-    "message": "リーディングリストに追加しました"
-  },
-  "msg_readLaterExists": {
-    "message": "すでにリーディングリストにあります"
-  },
   "msg_readingListUnsupported": {
     "message": "このブラウザにリーディングリストはありません"
-  },
-  "msg_cacheCleared": {
-    "message": "ブラウザのキャッシュを削除しました"
-  },
-  "msg_siteDataCleared": {
-    "message": "サイトのデータを削除しました"
-  },
-  "msg_historyDeleted": {
-    "message": "履歴から削除しました"
   },
   "msg_keepAwakeOn": {
     "message": "スリープ防止 オン"
@@ -899,17 +1592,11 @@
   "menu_pageParent": {
     "message": "アクションチェーンを実行"
   },
-  "toast_chainExported": {
-    "message": "チェーンをエクスポートしました"
-  },
   "toast_chainImported": {
     "message": "チェーンをインポートしました: $1"
   },
   "content_close": {
     "message": "閉じる"
-  },
-  "msg_uninstall_requested": {
-    "message": "アンインストールを要求しました"
   },
   "actionName_copy_text": {
     "message": "書式を指定してコピー"
@@ -929,9 +1616,6 @@
   "placeholder_confirmText": {
     "message": "例: 他のタブをすべて閉じますか？"
   },
-  "hint_confirm": {
-    "message": "ページ上に確認ダイアログを表示します。「続行」を選んだときだけ後続の動作を実行し、「キャンセル」ならチェーン全体を停止します。ダイアログを表示できないページ（chrome:// で始まるページなど）でも停止します。"
-  },
   "confirm_defaultText": {
     "message": "続行しますか？"
   },
@@ -950,9 +1634,6 @@
   "tmpl_safeCloseOthers_ask": {
     "message": "他のタブをすべて閉じますか？"
   },
-  "confirm_importChain": {
-    "message": "アクションチェーン「$1」をインポートしますか？"
-  },
   "actions_count_one": {
     "message": "件のアクション"
   },
@@ -965,11 +1646,32 @@
   "label_msValue": {
     "message": "$1ミリ秒"
   },
+  "guide_title": {
+    "message": "複数のアクションをワンクリックで順番に実行"
+  },
+  "guide_body": {
+    "message": "サンプルを使って手順を編集し、ウェブページで試してみましょう。"
+  },
+  "guide_create": {
+    "message": "サンプルから作成"
+  },
+  "guide_example": {
+    "message": "ページ上部に戻って拡大"
+  },
+  "guide_firstStep": {
+    "message": "最初のアクションを選択"
+  },
+  "guide_stepHint": {
+    "message": "上から順に実行されます。ドラッグして並べ替えられます。"
+  },
+  "guide_noMatch": {
+    "message": "アクション名で検索するか、検索欄をクリアしてすべてのチェーンを表示してください。"
+  },
+  "guide_open": {
+    "message": "はじめに"
+  },
   "empty_title": {
     "message": "アクションチェーンがまだありません"
-  },
-  "empty_body": {
-    "message": "テンプレートから始めるのが一番早いです。空のチェーンを作って自分で組むこともできます。"
   },
   "footer_source": {
     "message": "ソースとフィードバック"
@@ -982,6 +1684,12 @@
   },
   "ai_modelDownloading": {
     "message": "Chrome AI モデルをダウンロード中です。しばらくしてから再試行してください"
+  },
+  "ai_modelDownloadable": {
+    "message": "AI モデルはダウンロードできますが、まだインストールされていません。"
+  },
+  "ai_modelUnavailable": {
+    "message": "Chrome の組み込み AI は現在利用できません。"
   },
   "ai_noTextToProcess": {
     "message": "テキストが選択されていないか、ページ内に見つかりません"
@@ -997,12 +1705,6 @@
   },
   "ai_translationCopied": {
     "message": "AI 翻訳 (コピー済み)"
-  },
-  "msg_cookiesCleared": {
-    "message": "すべての Cookie を消去しました"
-  },
-  "msg_downloadsCleared": {
-    "message": "ダウンロード履歴を消去しました"
   },
   "actionName_open_side_panel": {
     "message": "サイドパネルを開く"
@@ -1033,9 +1735,6 @@
   },
   "actionName_open_options_page": {
     "message": "拡張機能の設定ページを開く"
-  },
-  "actionName_open_shortcuts_page": {
-    "message": "ショートカット管理を開く"
   },
   "actionName_reload_extension": {
     "message": "拡張機能を再読み込み"
@@ -1103,9 +1802,6 @@
   "sidepanel_noChainsFound": {
     "message": "一致するチェーンが見つかりません"
   },
-  "sidepanel_manageChains": {
-    "message": "+ チェーンの管理"
-  },
   "sidepanel_chainsSuffix": {
     "message": "件のチェーン"
   },
@@ -1166,38 +1862,17 @@
   "tmpl_gallery_empty_reset": {
     "message": "検索をリセット"
   },
-  "tmpl_aiExplain": {
-    "message": "AI 選択テキスト解説"
-  },
   "tmpl_aiTranslate": {
     "message": "AI 翻訳 & 音声読み上げ"
   },
   "tmpl_tabHibernateClean": {
     "message": "メモリ解放 & タブ整理"
   },
-  "tmpl_webEditor": {
-    "message": "ウェブページ直接編集モード"
-  },
   "tmpl_extractMedia": {
     "message": "ページ画像・リンク一括抽出"
   },
-  "tmpl_cinemaMode": {
-    "message": "動画を再生して全画面表示"
-  },
-  "tmpl_privacyWipe": {
-    "message": "プライバシー高速クリーン"
-  },
-  "tmpl_focusMode_desc": {
-    "message": "すべてのタブをミュートし、目に優しいダークモードに切り替えて全画面集中します"
-  },
-  "tmpl_tabCleanup_desc": {
-    "message": "重複タブを閉じ、URL順にソートしてドメインごとにグループ化します"
-  },
   "tmpl_safeCloseOthers_desc": {
     "message": "他のすべてのタブを閉じる前に確認ダイアログを表示して安全を確保します"
-  },
-  "tmpl_aiExplain_desc": {
-    "message": "選択したテキストをオンデバイス AI で解説し、結果をクリップボードに自動コピーします"
   },
   "tmpl_aiTranslate_desc": {
     "message": "選択テキストを AI で翻訳し、ブラウザの音声エンジンで読み上げます"
@@ -1205,26 +1880,8 @@
   "tmpl_tabHibernateClean_desc": {
     "message": "重複タブを閉じ、非アクティブなタブを休眠させてメモリを節約し、ドメインごとにグループ化します"
   },
-  "tmpl_webEditor_desc": {
-    "message": "Webページの文字やレイアウトを文書のように直接編集できます（モック作成やスクショ撮影に便利）"
-  },
   "tmpl_extractMedia_desc": {
     "message": "現在のページからすべての画像とハイパーリンクを一度に抽出します"
-  },
-  "tmpl_cinemaMode_desc": {
-    "message": "ページの動画が再生されていることを確認し、全画面に切り替えて邪魔のない視聴を実現します"
-  },
-  "tmpl_privacyWipe_desc": {
-    "message": "確認後、すべてのサイトの Cookie とダウンロード履歴全体を消去します（現在のサイトだけではありません）"
-  },
-  "tmpl_snapshot_desc": {
-    "message": "表示領域のスクリーンショットを撮影し、同時にブックマークに追加します"
-  },
-  "tmpl_wrapUp_desc": {
-    "message": "現在のウィンドウの全タブをブックマークに保存し、全タブをミュートしてウィンドウを最小化します"
-  },
-  "tmpl_privacyWipe_ask": {
-    "message": "これは【すべてのサイト】の Cookie とダウンロード履歴を消去します（現在のサイトだけではありません）。続行しますか？"
   },
   "tmpl_gallery_footer_hint": {
     "message": "「そのまま追加」はテンプレートゝのままチェーンに追加、「追加して編集」は編集画面も開きます。"
@@ -1248,7 +1905,25 @@
     "message": "アドレスバーに「hc + 半角スペース + チェーン名」で実行できます"
   },
   "shortcut_hint_click": {
-    "message": "クリックして Chrome ショートカット設定を開く"
+    "message": "ショートカットを確認・割り当て"
+  },
+  "keys_help": {
+    "message": "ここでアクションチェーンを選択します。ショートカットをクリックすると、Chrome で対応するコマンドのキーを変更できます。"
+  },
+  "keys_auto": {
+    "message": "自動"
+  },
+  "keys_apply": {
+    "message": "適用"
+  },
+  "keys_reassign": {
+    "message": "「$1」を「$2」に変更"
+  },
+  "keys_open": {
+    "message": "Chrome のショートカット設定を開く"
+  },
+  "keys_unbound": {
+    "message": "このコマンドにはショートカットがありません。Chrome で設定してください。"
   },
   "empty_cta_templates": {
     "message": "テンプレート集を見る"
@@ -1265,11 +1940,17 @@
   "toast_chainAdded_actionRun": {
     "message": "今すぐ実行"
   },
+  "workflow_depthLimit": {
+    "message": "アクションチェーンの入れ子は $1 階層までです。"
+  },
+  "workflow_cycle": {
+    "message": "ループを検出しました。重複するチェーンは再実行しません。"
+  },
   "workflow_title": {
-    "message": "次のチェーンに自動で引き継ぎ"
+    "message": "このチェーンの後"
   },
   "workflow_subtitle": {
-    "message": "次のワークフローステージに自動接続し、前の出力データを下流へ引き渡します"
+    "message": "実行する分岐はどちらか一方です。手動で停止すると、どちらも実行しません。"
   },
   "workflow_nextChain": {
     "message": "成功時に次のチェーンを実行"
@@ -1298,9 +1979,6 @@
   "workflow_incomingTooltip": {
     "message": "ワークフロー下流ノード：他のチェーンからトリガーされます"
   },
-  "workflow_step_current": {
-    "message": "現在のチェーン"
-  },
   "workflow_step_next": {
     "message": "後続ステージ：クリックで編集"
   },
@@ -1311,28 +1989,13 @@
     "message": "予備"
   },
   "workflow_pipeline_active": {
-    "message": "パイプライン有効：$1 個の関連ノード"
+    "message": "実行順序（$1 チェーン）"
   },
   "workflow_pipeline_single": {
-    "message": "単一チェーン（下流の連携なし）"
-  },
-  "workflow_step_end": {
-    "message": "終了"
+    "message": "後続のチェーンなし"
   },
   "hint_hasSelection": {
     "message": "ページ上でテキストが選択されている場合のみ続行し、その内容を {output} として次の手順へ渡します。"
-  },
-  "tmpl_workflowAiResearch": {
-    "message": "AI抽出＆要約ワークフロー"
-  },
-  "tmpl_workflowAiResearch_desc": {
-    "message": "ページのリンクを抽出し、AIで要約を生成してクリップボードに整形コピーします"
-  },
-  "tmpl_workflowReadLater": {
-    "message": "後で読む＆アーカイブパイプライン"
-  },
-  "tmpl_workflowReadLater_desc": {
-    "message": "WebページをMarkdown形式でクリップボードに保存し、同時にブックマークへ追加します"
   },
   "tmpl_aiKnowledgeCard": {
     "message": "AI ナレッジカード作成"
@@ -1344,7 +2007,7 @@
     "message": "フロントエンド開発用クリーンリセット"
   },
   "tmpl_workflowDevClean_desc": {
-    "message": "サイトデータとキャッシュをクリアしてハード再読み込みし、キャッシュの影響を排除"
+    "message": "他のサイトのキャッシュは残したまま、このサイトのキャッシュ・Cookie・ストレージを消去して強制再読み込みします"
   },
   "tmpl_workflowCleanWorkspace": {
     "message": "集中作業用ワークスペース"
@@ -1409,44 +2072,17 @@
   "msg_noTopSites": {
     "message": "閲覧履歴によくアクセスするサイトが見つかりませんでした"
   },
-  "msg_topSitesOpened": {
-    "message": "バックグラウンドタブで $1 件のよくアクセスするサイトを開きました"
-  },
   "tmpl_pureReader": {
-    "message": "ピュア・集中読書モード"
+    "message": "画像表示オン／オフ（省データ）"
   },
   "tmpl_pureReader_desc": {
-    "message": "ポップアップと画像をブロックし、ダークモードで集中してテキストを読む"
+    "message": "現在のサイトの画像読み込みを切り替えて即座に再読み込みします。再実行で元に戻せます"
   },
   "tmpl_siteScriptShield": {
-    "message": "スクリプト＆ポップアップ保護"
+    "message": "サイトスクリプト保護"
   },
   "tmpl_siteScriptShield_desc": {
-    "message": "サイトのJavaScriptとポップアップを一発で無効化し、迷惑なスクリプトを遮断"
-  },
-  "tmpl_workstationLaunch": {
-    "message": "ワークステーション起動パイプライン"
-  },
-  "tmpl_workstationLaunch_desc": {
-    "message": "よく使うサイトを一括で開き、重複を整理してドメインごとにグループ化"
-  },
-  "defaultChain_workstation": {
-    "message": "朝のワークステーション"
-  },
-  "defaultChain_workstation_note": {
-    "message": "ワークステーション準備完了：サイトを開いて整理しました"
-  },
-  "defaultChain_aiKnowledge": {
-    "message": "AIナレッジカード"
-  },
-  "defaultChain_pureReader": {
-    "message": "ピュア集中読書"
-  },
-  "defaultChain_devReset": {
-    "message": "開発リセットパイプライン"
-  },
-  "defaultChain_focusSandbox": {
-    "message": "集中サンドボックス"
+    "message": "現在のサイトの JavaScript を切り替えて再読み込みします。もう一度実行すると元に戻ります"
   },
   "label_targetLang": {
     "message": "翻訳先の言語"
@@ -1476,7 +2112,7 @@
     "message": "前のアクションの出力（AI翻訳結果等）を優先"
   },
   "opt_lang_auto": {
-    "message": "自動（ブラウザの UI 言語に従う）"
+    "message": "自動（拡張機能の言語、次にブラウザの言語）"
   },
   "opt_format_bullets": {
     "message": "箇条書きリスト（推奨）"
@@ -1518,7 +2154,7 @@
     "message": "新しいウィンドウで現在のページを開く"
   },
   "hint_incognitoCurrent": {
-    "message": "オフの場合は空のシークレットウィンドウのみを開きます。引き継ぎ系のチェーンではオンにしてください。オフのまま元のタブを閉じるとページが失われます。"
+    "message": "チェックを外すと空のウィンドウが開きます。開いた後もチェーンを続行するには、シークレット モードでの拡張機能の実行を許可してください。"
   },
   "tmpl_pipelineSummarySpeak": {
     "message": "長文要約と読み上げパイプライン"
@@ -1532,32 +2168,8 @@
   "tmpl_pipelineSummarySpeak_next_desc": {
     "message": "最初のチェーンから自動で呼び出されます：前の手順の要約をシステム音声で読み上げます"
   },
-  "tmpl_selectionSearch": {
-    "message": "選択テキストを検索（条件分岐）"
-  },
-  "tmpl_selectionSearch_desc": {
-    "message": "まず選択テキストの有無を判定します。あれば検索し、なければ2つ目のチェーンが選択を促します"
-  },
-  "tmpl_selectionSearch_else": {
-    "message": "選択を促す（分岐）"
-  },
-  "tmpl_selectionSearch_else_desc": {
-    "message": "条件が満たされないときに条件アクションから呼び出されます：先に検索したい文字を選択するよう促します"
-  },
-  "tmpl_selectionSearch_elseMsg": {
-    "message": "まずページ上で検索したい文字を選択してください"
-  },
-  "tmpl_reloadThenExtract": {
-    "message": "読み込み完了後にリンクを抽出"
-  },
-  "tmpl_reloadThenExtract_desc": {
-    "message": "ページを再読み込みし、読み込みが実際に完了するまで待ってから（SPA に有効）、すべての外部リンクを抽出してコピーします"
-  },
   "ai_contentTooLong": {
     "message": "内容がオンデバイスモデルの上限を超えています。選択範囲を短くして再試行してください。"
-  },
-  "progress_starting": {
-    "message": "開始中…"
   },
   "progress_waitingClose": {
     "message": "ブラウザの確認を待っています…"
@@ -1570,12 +2182,6 @@
   },
   "actions_continueOnError": {
     "message": "エラー時に続行"
-  },
-  "progress_done": {
-    "message": "完了"
-  },
-  "progress_failed": {
-    "message": "完了しましたがエラーがあります"
   },
   "hud_stop": {
     "message": "停止"
@@ -1614,10 +2220,10 @@
     "message": "アクションチェーン「$1」を削除しますか？"
   },
   "label_delayBefore": {
-    "message": "开始前"
+    "message": "実行前の待機"
   },
-  "label_delayAfter": {
-    "message": "次への間"
+  "label_navigationTimeout": {
+    "message": "ページ読み込みの最大待機時間"
   },
   "edit_autosave": {
     "message": "変更は自動保存されます"
@@ -1634,17 +2240,11 @@
   "sidepanel_noMatches": {
     "message": "検索に一致するチェーンはありません"
   },
-  "empty_restore_hint": {
-    "message": "間違って削除した場合、初期チェーンを戻せます。"
-  },
   "toast_removedAction": {
     "message": "アクション「$1」を削除しました"
   },
   "toast_defaultMoved": {
     "message": "デフォルチェーンを $1 に変更"
-  },
-  "sidepanel_openInSettings": {
-    "message": "設定で開く"
   },
   "toast_noWebTarget": {
     "message": "作用先の Web ページがありません。まずタブを開いてください"
@@ -1665,10 +2265,10 @@
     "message": "音声を再生中のタブ以外すべてミュートし、バックグラウンド音楽だけ聞こえるようにします"
   },
   "info_countdown": {
-    "message": "カウントダウン後に 1 回実行（秒、0 = 無効）"
+    "message": "1 回だけ実行するまでの時間"
   },
   "info_countdown_hint": {
-    "message": "時間になると 1 回だけ実行します。25 分ごとの繰り返しは上の「定期実行」を使ってください。"
+    "message": "両方のタイマーを同時に使えます。オフにするタイマーに 0 を入力してください。"
   },
   "tooltip_pinToMenu": {
     "message": "右クリックメニューに表示"
@@ -1690,9 +2290,6 @@
   },
   "tmpl_gallery_run_now": {
     "message": "テスト実行"
-  },
-  "toast_templateTesting": {
-    "message": "テンプレート「$1」をテスト実行中..."
   },
   "toast_templateSuccess": {
     "message": "テンプレートの実行が完了しました"
@@ -1723,6 +2320,24 @@
   },
   "omnibox_tagTemplate": {
     "message": "テンプレート"
+  },
+  "settings_theme": {
+    "message": "外観"
+  },
+  "settings_system": {
+    "message": "システム"
+  },
+  "settings_light": {
+    "message": "ライト"
+  },
+  "settings_dark": {
+    "message": "ダーク"
+  },
+  "settings_restoreChains": {
+    "message": "デフォルトのチェーンを復元"
+  },
+  "settings_tools": {
+    "message": "ツールとデータ"
   },
   "settings_actionClick": {
     "message": "ツールバーアイコンのクリック"
@@ -1763,23 +2378,11 @@
   "tmpl_bossKey_desc": {
     "message": "現在のウィンドウの全タブをミュートして即座に最小化します"
   },
-  "tmpl_bilingualSplit": {
-    "message": "原文＆翻訳の並べて表示"
-  },
-  "tmpl_bilingualSplit_desc": {
-    "message": "現在のページを翻訳版で開き、比較しやすいよう別ウィンドウに分離して見比べられます"
-  },
   "tmpl_noteClipper": {
     "message": "Markdown 引用ノートクリップ"
   },
   "tmpl_noteClipper_desc": {
-    "message": "選択テキスト・タイトル・URL・日付を Markdown 引用としてコピーし、リーディングリストへ追加"
-  },
-  "tmpl_courseSpeedRead": {
-    "message": "動画 1.5倍速＋ダーク学習モード"
-  },
-  "tmpl_courseSpeedRead_desc": {
-    "message": "動画を再生して 1.5 倍速に上げ、目に優しいダークモードに切り替えます"
+    "message": "選択テキストがあることを確認し、タイトル・URL・日付付きの Markdown 引用としてコピーしてリーディングリストに追加します"
   },
   "tmpl_researchArchiveClean": {
     "message": "全タブをブックマークして他を閉じる"
@@ -1789,12 +2392,6 @@
   },
   "tmpl_researchArchiveClean_confirm": {
     "message": "ブックマークに保存した他のタブだけを閉じますか？"
-  },
-  "tmpl_cleanPdfPrint": {
-    "message": "ページをリセットして PDF 印刷"
-  },
-  "tmpl_cleanPdfPrint_desc": {
-    "message": "ズームをリセットして先頭へ戻り、印刷／PDF保存ダイアログを開きます"
   },
   "tmpl_exportAllTabsMarkdown": {
     "message": "全タブを Markdown でコピー"
@@ -1844,6 +2441,15 @@
   "content_cssRemoved": {
     "message": "カスタム CSS を解除しました"
   },
+  "content_notClickable": {
+    "message": "この要素はクリックできません。"
+  },
+  "content_fillFailed": {
+    "message": "この欄は編集できないか、入力した値が受け付けられませんでした。"
+  },
+  "content_emptyCss": {
+    "message": "先に CSS ルールを入力してください。"
+  },
   "content_elementNotFound": {
     "message": "一致する要素が見つかりません"
   },
@@ -1865,6 +2471,9 @@
   "history_clear": {
     "message": "履歴を消去"
   },
+  "history_confirmClear": {
+    "message": "フィルターで非表示になっている記録も含め、すべての実行履歴を消去しますか？"
+  },
   "history_status_success": {
     "message": "完了"
   },
@@ -1874,8 +2483,11 @@
   "history_status_cancelled": {
     "message": "停止"
   },
+  "history_status_continued": {
+    "message": "エラー後も続行"
+  },
   "history_status_stopped": {
-    "message": "条件不一致 / キャンセル"
+    "message": "途中で終了"
   },
   "label_buttonTextFallback": {
     "message": "ボタン文言フォールバック (任意)"
@@ -1967,10 +2579,1134 @@
   "sidepanel_badge_recent": {
     "message": "最近"
   },
+  "menu_moreChains": {
+    "message": "その他のチェーン"
+  },
+  "quick_pinned": {
+    "message": "固定済み"
+  },
+  "quick_recent": {
+    "message": "最近"
+  },
+  "quick_templates": {
+    "message": "テンプレート"
+  },
+  "quick_unpin": {
+    "message": "右クリックメニューから固定を解除"
+  },
+  "quick_pinHint": {
+    "message": "ピンをクリックすると、ここにも右クリックメニューにもチェーンを固定できます。"
+  },
+  "quick_noRecent": {
+    "message": "実行したチェーンがここに表示されます。"
+  },
+  "quick_search": {
+    "message": "チェーン、アクション、ショートカットを検索"
+  },
+  "quick_runFirst": {
+    "message": "先頭を実行"
+  },
+  "quick_navigate": {
+    "message": "選択"
+  },
   "sidepanel_quickHint": {
     "message": "行をクリック、または 1-9 で実行"
   },
   "sidepanel_suggestedTemplates": {
     "message": "おすすめテンプレート"
-  }
+  },
+  "keyboard_chainNavigation": {
+    "message": "↑ ↓ でチェーンを選択、← → で「実行」と「編集」を切り替え、Enter で決定、Esc で検索に戻ります。"
+  },
+  "library_search": {
+    "message": "チェーン、アクション、グループで検索"
+  },
+  "library_group": {
+    "message": "グループ"
+  },
+  "library_allGroups": {
+    "message": "すべてのグループ"
+  },
+  "library_ungrouped": {
+    "message": "未分類"
+  },
+  "library_allChains": {
+    "message": "すべてのチェーン"
+  },
+  "library_groupHint": {
+    "message": "グループ名を選択または入力"
+  },
+  "library_selectAll": {
+    "message": "検索結果をすべて選択"
+  },
+  "library_reset": {
+    "message": "フィルターをクリア"
+  },
+  "batch_start": {
+    "message": "複数選択"
+  },
+  "batch_selected": {
+    "message": "選択中：$1 件"
+  },
+  "batch_clear": {
+    "message": "選択を解除"
+  },
+  "batch_export": {
+    "message": "選択項目をエクスポート"
+  },
+  "batch_deleteConfirm": {
+    "message": "選択した $1 件のチェーンを削除しますか？他のチェーンからの参照も削除されます。"
+  },
+  "batch_deleted": {
+    "message": "$1 件を削除しました"
+  },
+  "batch_copied": {
+    "message": "$1 件を複製しました。複製したチェーンの自動トリガーはオフです。"
+  },
+  "batch_hidden": {
+    "message": "フィルターで非表示：$1 件"
+  },
+  "move_action": {
+    "message": "移動"
+  },
+  "move_handle": {
+    "message": "ドラッグで並べ替え、クリックで移動"
+  },
+  "move_top": {
+    "message": "先頭に移動"
+  },
+  "move_bottom": {
+    "message": "末尾に移動"
+  },
+  "move_before": {
+    "message": "指定したチェーンの前"
+  },
+  "move_after": {
+    "message": "指定したチェーンの後"
+  },
+  "move_position": {
+    "message": "位置"
+  },
+  "move_keep": {
+    "message": "現在の位置を維持"
+  },
+  "move_keepGroup": {
+    "message": "現在のグループを維持"
+  },
+  "move_drop": {
+    "message": "グループにドロップ"
+  },
+  "move_done": {
+    "message": "$1 件を移動しました"
+  },
+  "move_changed": {
+    "message": "リストが変更されました。もう一度お試しください。"
+  },
+  "move_tip": {
+    "message": "ハンドルをドラッグして並べ替えたり、グループにドロップしたりできます。クリックすると移動先を選べます。"
+  },
+  "actionName_media_pip": {
+    "message": "ピクチャー イン ピクチャー切替"
+  },
+  "actionName_unlock_copy": {
+    "message": "コピー・右クリック制限を解除"
+  },
+  "helpPurpose_media_pip": {
+    "message": "ページ内の動画をフローティングのピクチャー イン ピクチャー表示にし、開いている場合は終了します。"
+  },
+  "helpExample_media_pip": {
+    "message": "メディア再生と組み合わせると、別タブで作業しながら講義や配信を小窓で見続けられます。"
+  },
+  "helpPurpose_unlock_copy": {
+    "message": "テキスト選択・コピー・右クリックメニューが制限されたページで操作を再有効化します。"
+  },
+  "helpExample_unlock_copy": {
+    "message": "選択不可の記事で一度実行すれば普通にコピーできます。再読み込みで元の状態に戻ります。"
+  },
+  "label_stripTracking": {
+    "message": "トラッキングパラメータを除去（utm_*、fbclid など）"
+  },
+  "content_pipEntered": {
+    "message": "ピクチャー イン ピクチャーを開始しました"
+  },
+  "content_pipExited": {
+    "message": "ピクチャー イン ピクチャーを終了しました"
+  },
+  "content_noVideo": {
+    "message": "このページに動画が見つかりません"
+  },
+  "content_pipFailed": {
+    "message": "ピクチャー イン ピクチャーを開始できませんでした。動画を再生してからもう一度お試しください。"
+  },
+  "content_copyUnlocked": {
+    "message": "コピー・選択制限を解除しました"
+  },
+  "tmpl_mediaPip": {
+    "message": "動画ピクチャー イン ピクチャー"
+  },
+  "tmpl_mediaPip_desc": {
+    "message": "ページ内の動画を再生してフローティング小窓（PiP）に表示します。再実行で終了"
+  },
+  "tmpl_videoSpeedBoost": {
+    "message": "動画を 1.5 倍速で再生"
+  },
+  "tmpl_videoSpeedBoost_desc": {
+    "message": "動画を再生状態にして 2 段階加速（+0.5 倍速）します。ページの配色は変えません"
+  },
+  "tmpl_removeOverlay": {
+    "message": "オーバーレイ除去＆スクロール解除"
+  },
+  "tmpl_removeOverlay_desc": {
+    "message": "ページのスクロールを復元し、よくあるポップアップ背景や遮蔽レイヤーを隠します。再実行で元に戻せます"
+  },
+  "tmpl_cleanShareLink": {
+    "message": "追跡パラメータを除いて Markdown コピー"
+  },
+  "tmpl_cleanShareLink_desc": {
+    "message": "utm_* や fbclid などの追跡パラメータを取り除いてからきれいな Markdown リンクをコピーします"
+  },
+  "tmpl_webArchiveSnapshot": {
+    "message": "Wayback Machine で過去スナップショットを見る"
+  },
+  "tmpl_webArchiveSnapshot_desc": {
+    "message": "現在の URL の Wayback Machine アーカイブを新しいタブで開き、リンク切れや変更前の内容を確認します"
+  },
+  "tmpl_askAiSelection": {
+    "message": "選択テキストを AI に質問（条件分岐）"
+  },
+  "tmpl_askAiSelection_desc": {
+    "message": "選択テキストがあれば新しいタブで Perplexity に質問（ローカルモデル不要）、未選択なら通知します"
+  },
+  "tmpl_askAiSelection_else": {
+    "message": "テキスト選択を促す（分岐）"
+  },
+  "tmpl_askAiSelection_else_desc": {
+    "message": "未選択時に条件分岐から起動し、質問したいテキストを先に選択するよう通知します"
+  },
+  "tmpl_askAiSelection_elseMsg": {
+    "message": "先にページ上で質問したいテキストを選択してください"
+  },
+  "filePresetGroup": {
+    "message": "よく使うファイル形式"
+  },
+  "filePreset_pdf": {
+    "message": "PDF"
+  },
+  "filePreset_documents": {
+    "message": "文書"
+  },
+  "filePreset_images": {
+    "message": "画像"
+  },
+  "filePreset_archives": {
+    "message": "アーカイブ"
+  },
+  "filePreset_media": {
+    "message": "音声・動画"
+  },
+  "cssPresetGroup": {
+    "message": "よく使うスタイル"
+  },
+  "cssPreset_reader": {
+    "message": "シンプル閲覧"
+  },
+  "cssPreset_overlay": {
+    "message": "オーバーレイ除去"
+  },
+  "cssPreset_hideSticky": {
+    "message": "固定ヘッダー解除"
+  },
+  "cssPreset_grayscale": {
+    "message": "グレースケール"
+  },
+  "cssPreset_largeText": {
+    "message": "文字を拡大"
+  },
+  "selectorPresetGroup": {
+    "message": "よく使う抽出範囲"
+  },
+  "selectorPreset_article": {
+    "message": "記事本文"
+  },
+  "selectorPreset_headings": {
+    "message": "見出し一覧"
+  },
+  "selectorPreset_code": {
+    "message": "コードブロック"
+  },
+  "selectorPreset_tables": {
+    "message": "テーブル"
+  },
+  "selectorPreset_body": {
+    "message": "ページ全体"
+  },
+  "copyPresetGroup": {
+    "message": "よく使う書式"
+  },
+  "copyPreset_titleUrl": {
+    "message": "タイトル + URL"
+  },
+  "copyPreset_markdown": {
+    "message": "Markdown リンク"
+  },
+  "copyPreset_quote": {
+    "message": "引用カード"
+  },
+  "copyPreset_issue": {
+    "message": "不具合報告"
+  },
+  "copyPreset_outputSource": {
+    "message": "結果 + 出典"
+  },
+  "actionName_tile_window": {
+    "message": "ウィンドウを画面半分に配置"
+  },
+  "actionName_pick_color": {
+    "message": "スポイトで色を取得"
+  },
+  "actionName_highlight_text": {
+    "message": "ページ内のキーワードをハイライト"
+  },
+  "actionName_show_qrcode": {
+    "message": "QRコードを表示"
+  },
+  "helpPurpose_tile_window": {
+    "message": "現在のブラウザウィンドウを画面の左・右・上・下の半分に配置します。"
+  },
+  "helpExample_tile_window": {
+    "message": "現在のウィンドウを左半分に配置し、タブを新しいウィンドウへ移して右半分に配置すると左右比較ができます。"
+  },
+  "helpPurpose_pick_color": {
+    "message": "ブラウザのスポイト機能で画面上の色を取得し、HEX値をコピーして {output} として渡します。"
+  },
+  "helpExample_pick_color": {
+    "message": "参考デザインからアクセントカラーを取得し、{output} をそのままスタイルシートへ貼り付けます。"
+  },
+  "helpPurpose_highlight_text": {
+    "message": "カンマ区切りのキーワードをページ内で色分けハイライトします。同じ内容または空で再実行すると解除します。"
+  },
+  "helpExample_highlight_text": {
+    "message": "テキスト入力プロンプトと組み合わせて {output} を渡すと、長い記事で複数語を一括強調できます。"
+  },
+  "helpPurpose_show_qrcode": {
+    "message": "外部サーバーに送信せず、現在のページURLや任意のテキストのQRコードをローカル生成して重ね表示します。"
+  },
+  "helpExample_show_qrcode": {
+    "message": "空欄のままなら現在のページをスマホで読み取れ、{output} を入れれば前の手順の結果をQR化できます。"
+  },
+  "label_extractFormat": {
+    "message": "出力形式"
+  },
+  "option_extractFormat_text": {
+    "message": "プレーンテキスト"
+  },
+  "option_extractFormat_markdown": {
+    "message": "Markdown（見出し・リンク・コード・表を保持）"
+  },
+  "label_fullPageScreenshot": {
+    "message": "ページ全体をスクロール結合して撮影"
+  },
+  "error_captureChanged": {
+    "message": "撮影を中止しました。対象のタブをアクティブにしたまま、ページをスクロールしないでください。"
+  },
+  "error_fullPageLimit": {
+    "message": "ページが大きすぎて全体を撮影できません。表示範囲を撮影するか、「印刷」から PDF として保存してください。"
+  },
+  "error_pageArchiveFailed": {
+    "message": "Chrome でこのページを MHTML として保存できませんでした。ページを再読み込みしてからもう一度お試しください。"
+  },
+  "label_tilePosition": {
+    "message": "配置位置"
+  },
+  "option_tile_left": {
+    "message": "左半分"
+  },
+  "option_tile_right": {
+    "message": "右半分"
+  },
+  "option_tile_top": {
+    "message": "上半分"
+  },
+  "option_tile_bottom": {
+    "message": "下半分"
+  },
+  "label_highlightKeywords": {
+    "message": "ハイライトするキーワード（カンマ区切り・空欄で解除）"
+  },
+  "placeholder_highlightKeywords": {
+    "message": "例: 無料, 割引 または {output}"
+  },
+  "label_qrText": {
+    "message": "QRコードの内容（空欄で現在のページURL）"
+  },
+  "content_colorCopied": {
+    "message": "色をコピーしました: $1"
+  },
+  "content_eyeDropperUnsupported": {
+    "message": "このブラウザではスポイト機能を利用できません"
+  },
+  "content_eyeDropperFailed": {
+    "message": "スポイトを開けませんでした。ページをクリックしてから再試行してください。"
+  },
+  "content_highlightsCleared": {
+    "message": "ハイライトを解除しました"
+  },
+  "content_highlightsApplied": {
+    "message": "$1 件をハイライトしました"
+  },
+  "content_noMatches": {
+    "message": "一致するテキストが見つかりませんでした"
+  },
+  "content_qrTooLong": {
+    "message": "テキストが長すぎてQRコードにできません"
+  },
+  "tmpl_splitScreenTabs": {
+    "message": "左右分割で並べて表示"
+  },
+  "tmpl_splitScreenTabs_desc": {
+    "message": "現在のウィンドウを左半分に配置し、アクティブタブを新しいウィンドウで右半分に並べます"
+  },
+  "tmpl_smartTranslate": {
+    "message": "選択翻訳またはページ全体翻訳"
+  },
+  "tmpl_smartTranslate_desc": {
+    "message": "選択文字があればGoogle翻訳で翻訳し、未選択ならページ全体を翻訳します（ローカルAI不要）"
+  },
+  "tmpl_smartTranslate_else": {
+    "message": "ページ全体翻訳（分岐）"
+  },
+  "tmpl_smartTranslate_else_desc": {
+    "message": "テキスト未選択時に実行され、現在のページ全体をGoogle翻訳で開きます"
+  },
+  "tmpl_cleanPdfExport": {
+    "message": "クリーン印刷・PDF書き出し"
+  },
+  "tmpl_cleanPdfExport_desc": {
+    "message": "サイドバーやナビ・フッターを隠してから印刷／PDF保存ダイアログを開きます"
+  },
+  "tmpl_grayscaleFocus": {
+    "message": "グレースケール集中モード"
+  },
+  "tmpl_grayscaleFocus_desc": {
+    "message": "ページを白黒にして視覚的な誘惑を抑えます。再実行で元に戻り、SNSのURL自動実行にも最適"
+  },
+  "tmpl_killStickyBar": {
+    "message": "固定ヘッダー・追従バーを解除"
+  },
+  "tmpl_killStickyBar_desc": {
+    "message": "画面を塞ぐ固定・追従ヘッダーを通常配置に戻します。再実行で復元"
+  },
+  "tmpl_multiHighlight": {
+    "message": "複数キーワード色分けハイライト"
+  },
+  "tmpl_multiHighlight_desc": {
+    "message": "カンマ区切りのキーワードを入力してページ内を色分け強調します。空欄で解除"
+  },
+  "tmpl_multiHighlight_ask": {
+    "message": "ハイライトするキーワード（カンマ区切り・空欄で解除）:"
+  },
+  "tmpl_clipArticleMarkdown": {
+    "message": "記事をMarkdownでオフラインクリップ"
+  },
+  "tmpl_clipArticleMarkdown_desc": {
+    "message": "本文の見出し・リンク・コード・表をオフラインでMarkdown変換し、出典付きでコピーします"
+  },
+  "tmpl_pageQrCode": {
+    "message": "スマホ転送用ページQRコード"
+  },
+  "tmpl_pageQrCode_desc": {
+    "message": "追跡パラメータを除去し、外部通信なしで現在のページのQRコードをローカル表示します"
+  },
+  "tmpl_siteBlockerGuard": {
+    "message": "気が散るサイトのガード"
+  },
+  "tmpl_siteBlockerGuard_desc": {
+    "message": "気が散るサイトにURL自動実行を設定すると、開いた瞬間に確認を出しキャンセルでタブを閉じます"
+  },
+  "tmpl_siteBlockerGuard_else": {
+    "message": "気が散るタブを閉じる（分岐）"
+  },
+  "tmpl_siteBlockerGuard_else_desc": {
+    "message": "確認ダイアログでキャンセルした時に実行され、現在のタブを即座に閉じます"
+  },
+  "tmpl_siteBlockerGuard_ask": {
+    "message": "集中タイム中です。このサイトを開いたままにしますか？キャンセルでタブを閉じます。"
+  },
+  "tmpl_pomodoroTimer": {
+    "message": "ポモドーロ＆休憩音声アラート"
+  },
+  "tmpl_pomodoroTimer_desc": {
+    "message": "追加後に1500秒カウントダウンや20分タイマーを設定すると、時間経過で通知と音声で休憩を促します"
+  },
+  "tmpl_pomodoroTimer_msg": {
+    "message": "ポモドーロが終了しました。5分ほど休憩しましょう。"
+  },
+  "tmpl_communityDiscussions": {
+    "message": "HNとRedditの議論を検索"
+  },
+  "tmpl_communityDiscussions_desc": {
+    "message": "現在のページタイトルでHacker NewsとRedditの関連スレッドを同時に検索します"
+  },
+  "tmpl_fullPageScreenshot": {
+    "message": "ページ全体のフルスクリーンショット"
+  },
+  "tmpl_fullPageScreenshot_desc": {
+    "message": "自動スクロールして固定バーを避け、1枚の縦長PNG画像に結合して保存します"
+  },
+  "tmpl_autoRefreshWatch": {
+    "message": "URL条件付き自動リロード"
+  },
+  "tmpl_autoRefreshWatch_desc": {
+    "message": "URLパターンを確認してから再読み込みします。分単位の定期実行を設定してダッシュボード更新に活用"
+  },
+  "tmpl_extractPageTables": {
+    "message": "ページ内の表をMarkdownで抽出"
+  },
+  "tmpl_extractPageTables_desc": {
+    "message": "ページ上のHTMLテーブルを抽出し、Markdown形式の表としてクリップボードにコピーします"
+  },
+  "tmpl_quickFormFiller": {
+    "message": "開発テスト用フォーム一括入力"
+  },
+  "tmpl_quickFormFiller_desc": {
+    "message": "localhost環境で日時付きのテスト用メールと名前を自動入力します。セレクタは自由に調整可能"
+  },
+  "tmpl_pageSpeedAudit": {
+    "message": "PageSpeedパフォーマンス診断"
+  },
+  "tmpl_pageSpeedAudit_desc": {
+    "message": "現在のURLをGoogle PageSpeed Insightsで開き、LighthouseスコアやCore Web Vitalsを確認します"
+  },
+  "tmpl_quickPrivacySweep": {
+    "message": "離席前プライバシー一括クリア（確認付き）"
+  },
+  "tmpl_quickPrivacySweep_desc": {
+    "message": "確認後にダウンロード履歴とブラウザキャッシュを消去し、他のタブを閉じます"
+  },
+  "tmpl_quickPrivacySweep_ask": {
+    "message": "ダウンロード履歴とキャッシュを消去し、他のタブを閉じますか？"
+  },
+  "actionName_open_multiple_urls": {
+    "message": "複数のURLを一括で開く"
+  },
+  "actionName_copy_text_fragment": {
+    "message": "選択箇所へのハイライトリンクをコピー"
+  },
+  "actionName_count_words": {
+    "message": "文字数・読了時間を集計"
+  },
+  "actionName_toggle_bionic_reading": {
+    "message": "バイオニックリーディング切替"
+  },
+  "actionName_toggle_auto_scroll": {
+    "message": "自動スクロール切替"
+  },
+  "actionName_media_toggle_loop": {
+    "message": "動画ループ再生切替"
+  },
+  "actionName_capture_video_frame": {
+    "message": "動画フレームをPNG保存"
+  },
+  "actionName_format_json_page": {
+    "message": "JSONページを整形表示"
+  },
+  "actionName_resize_window": {
+    "message": "ウィンドウサイズを変更"
+  },
+  "actionName_inspect_font": {
+    "message": "ページフォントを確認"
+  },
+  "actionName_measure_element": {
+    "message": "要素のピクセルサイズを計測"
+  },
+  "actionName_extract_page_seo": {
+    "message": "ページのSEOレポートを抽出"
+  },
+  "helpPurpose_open_multiple_urls": {
+    "message": "{clipboard} や指定テキストから重複を除いたURLを抽出し、上限数までバックグラウンドタブで一括表示します。"
+  },
+  "helpExample_open_multiple_urls": {
+    "message": "チャットやメモからリンク一覧をコピーし、{clipboard} で最大 20 タブをまとめて開きます。"
+  },
+  "helpPurpose_copy_text_fragment": {
+    "message": "選択したテキストへのテキストフラグメントURLを作成し、開いた瞬間に該当箇所へスクロール強調します。"
+  },
+  "helpExample_copy_text_fragment": {
+    "message": "長いドキュメントの重要な一文を選択し、チャットや課題にそのまま貼れるハイライトリンクをコピーします。"
+  },
+  "helpPurpose_count_words": {
+    "message": "選択範囲（未選択時は本文）の単語数・文字数・読了目安を算出して通知し、{output} に出力します。"
+  },
+  "helpExample_count_words": {
+    "message": "長い記事を読む前に所要時間を確認したり、{output} をメモカードに追記したりできます。"
+  },
+  "helpPurpose_toggle_bionic_reading": {
+    "message": "本文中の英単語の前半を太字にして速読を補助します。再実行すると元の表示に戻ります。"
+  },
+  "helpExample_toggle_bionic_reading": {
+    "message": "長い英語の技術ドキュメントや記事を速読したい時にワンクリックで切り替えられます。"
+  },
+  "helpPurpose_toggle_auto_scroll": {
+    "message": "選んだ速度でページを滑らかに自動スクロールします。再実行・ホイール操作・Escapeキーで停止します。"
+  },
+  "helpExample_toggle_auto_scroll": {
+    "message": "長い小説や歌詞、コード譜、レシピをハンズフリーで読む時に便利です。"
+  },
+  "helpPurpose_media_toggle_loop": {
+    "message": "ページ内のアクティブな動画・音声のループ再生をオン／オフします。"
+  },
+  "helpExample_media_toggle_loop": {
+    "message": "音楽や語学クリップ、チュートリアル動画をメニューを開かずワンタッチでリピート再生します。"
+  },
+  "helpPurpose_capture_video_frame": {
+    "message": "再生中の動画をコントロール無しの元解像度PNGとして取得し、hotkey-chain に保存します。"
+  },
+  "helpExample_capture_video_frame": {
+    "message": "講義動画のスライドや図表を、ブラウザ枠を切り抜く手間なく鮮明なPNGで保存します。"
+  },
+  "helpPurpose_format_json_page": {
+    "message": "ページ内で JSON をオフラインで整形します。再実行すると元のテキストに戻ります。"
+  },
+  "helpExample_format_json_page": {
+    "message": "APIエンドポイントをブラウザで開いて整形確認し、{output} をコピー動作に渡して整形JSONを取得できます。"
+  },
+  "helpPurpose_resize_window": {
+    "message": "レスポンシブ確認用に、現在のブラウザウィンドウを指定したピクセル幅・高さへリサイズします。"
+  },
+  "helpExample_resize_window": {
+    "message": "375×812でモバイル表示を確認したり、1440×900でデスクトップ表示へ戻したりできます。"
+  },
+  "helpPurpose_inspect_font": {
+    "message": "ページ上の文字にカーソルを合わせてフォント・サイズ・太さ・行間・色を確認し、クリックでコピーして {output} に渡します。"
+  },
+  "helpExample_inspect_font": {
+    "message": "参考サイトの見出しフォント構成を調べ、{output} をデザインメモへ貼り付けます。"
+  },
+  "helpPurpose_measure_element": {
+    "message": "ページ要素にカーソルを合わせてピクセル幅・高さ・位置を計測し、クリックでコピーして {output} に渡します。"
+  },
+  "helpExample_measure_element": {
+    "message": "DevToolsを開かずに、公開ページ上のカード幅やバナー高さを素早く確認できます。"
+  },
+  "helpPurpose_extract_page_seo": {
+    "message": "タイトル・メタ説明・canonical・robots・Open Graph・H1〜H3数・alt欠落画像数・リンク数をオフラインで抽出します。"
+  },
+  "helpExample_extract_page_seo": {
+    "message": "ランディングページ公開前に実行し、Markdown形式のSEOチェックリストをそのままコピーします。"
+  },
+  "label_multiUrlsText": {
+    "message": "URLを含むテキスト（改行区切りまたは混在テキスト）"
+  },
+  "label_maxTabs": {
+    "message": "1回あたりの最大タブ数"
+  },
+  "label_scrollSpeed": {
+    "message": "スクロール速度"
+  },
+  "option_scrollSpeed_slow": {
+    "message": "低速（精読向け）"
+  },
+  "option_scrollSpeed_medium": {
+    "message": "中速（標準）"
+  },
+  "option_scrollSpeed_fast": {
+    "message": "高速（流し読み）"
+  },
+  "viewportPresetGroup": {
+    "message": "よく使う画面サイズ"
+  },
+  "viewportPreset_mobile": {
+    "message": "モバイル"
+  },
+  "viewportPreset_tablet": {
+    "message": "タブレット"
+  },
+  "viewportPreset_laptop": {
+    "message": "ノートPC"
+  },
+  "viewportPreset_desktop": {
+    "message": "デスクトップ"
+  },
+  "label_windowWidth": {
+    "message": "幅 (px)"
+  },
+  "label_windowHeight": {
+    "message": "高さ (px)"
+  },
+  "content_noUrlsFound": {
+    "message": "有効なURLが見つかりませんでした"
+  },
+  "content_textFragmentCopied": {
+    "message": "ハイライトリンクをコピーしました"
+  },
+  "content_wordStats": {
+    "message": "$1 語 · $2 文字 · 約 $3 分で読了"
+  },
+  "content_bionicOn": {
+    "message": "バイオニックリーディングを有効にしました"
+  },
+  "content_bionicOff": {
+    "message": "バイオニックリーディングを解除しました"
+  },
+  "content_autoScrollStarted": {
+    "message": "自動スクロールを開始しました（ホイール操作またはEscで停止）"
+  },
+  "content_autoScrollStopped": {
+    "message": "自動スクロールを停止しました"
+  },
+  "content_mediaLoopOn": {
+    "message": "動画のループ再生を有効にしました"
+  },
+  "content_mediaLoopOff": {
+    "message": "動画のループ再生を解除しました"
+  },
+  "content_videoFrameProtected": {
+    "message": "この動画はDRMまたはクロスオリジン制限により直接取得できません"
+  },
+  "content_invalidJson": {
+    "message": "このページには有効なJSONが含まれていません"
+  },
+  "content_fontCopied": {
+    "message": "フォント情報をコピーしました"
+  },
+  "content_measureCopied": {
+    "message": "要素サイズをコピーしました: $1"
+  },
+  "content_seoCopied": {
+    "message": "SEOレポートをコピーしました"
+  },
+  "inspector_fontHint": {
+    "message": "文字をクリックでフォント情報をコピー · Escで終了"
+  },
+  "inspector_measureHint": {
+    "message": "要素をクリックでサイズをコピー · Escで終了"
+  },
+  "tmpl_warmNightFilter": {
+    "message": "暖色ナイトシフト・ブルーライト軽減"
+  },
+  "tmpl_warmNightFilter_desc": {
+    "message": "画像の色を反転せずに穏やかな暖色フィルターを重ねます。再実行で解除"
+  },
+  "tmpl_unhookYoutube": {
+    "message": "YouTube集中モード（おすすめ非表示）"
+  },
+  "tmpl_unhookYoutube_desc": {
+    "message": "YouTubeのホーム一覧・関連動画・Shorts・コメント欄を非表示にします。再実行で復元"
+  },
+  "tmpl_lookupDictionary": {
+    "message": "選択した英単語を辞書で調べる"
+  },
+  "tmpl_lookupDictionary_desc": {
+    "message": "選択した語句をCambridge Dictionaryの新規タブで開き、意味・発音・例文を確認します"
+  },
+  "tmpl_copyTextFragmentLink": {
+    "message": "選択箇所へのハイライトリンクをコピー"
+  },
+  "tmpl_copyTextFragmentLink_desc": {
+    "message": "追跡パラメータを除いた #:~:text= リンクを生成し、開いた瞬間に選択箇所へジャンプします"
+  },
+  "tmpl_scholarSelectionSearch": {
+    "message": "選択語句をGoogle Scholarで検索"
+  },
+  "tmpl_scholarSelectionSearch_desc": {
+    "message": "選択した論文名や専門用語をGoogle Scholarの新規タブで検索します"
+  },
+  "tmpl_pesticideLayout": {
+    "message": "CSSレイアウト枠線デバッグ"
+  },
+  "tmpl_pesticideLayout_desc": {
+    "message": "全要素にアウトラインを描画して余白崩れや横はみ出しを即座に確認します。再実行で解除"
+  },
+  "tmpl_mobileViewportResize": {
+    "message": "モバイル表示サイズ切替（375×812）"
+  },
+  "tmpl_mobileViewportResize_desc": {
+    "message": "ウィンドウを375×812のモバイルサイズに変更します。編集画面でタブレットやPCプリセットにも切替可能"
+  },
+  "tmpl_virusTotalCheck": {
+    "message": "VirusTotal URL安全性チェック"
+  },
+  "tmpl_virusTotalCheck_desc": {
+    "message": "追跡パラメータを除いた現在のURLをVirusTotalの新規タブで開き、フィッシングやマルウェア判定を確認します"
+  },
+  "varChip_host": {
+    "message": "サイトドメイン"
+  },
+  "actionName_toggle_cinema_dim": {
+    "message": "シネマ暗転モード切替"
+  },
+  "actionName_media_transform": {
+    "message": "動画を反転・回転"
+  },
+  "actionName_speed_read_rsvp": {
+    "message": "RSVP速読リーダー"
+  },
+  "actionName_toggle_reading_ruler": {
+    "message": "読書フォーカスルーラー切替"
+  },
+  "actionName_toggle_page_draw": {
+    "message": "ページ手書き注釈モード切替"
+  },
+  "actionName_pick_image_url": {
+    "message": "ページ内の画像URLを選択取得"
+  },
+  "actionName_zap_element": {
+    "message": "クリックでページ要素を削除"
+  },
+  "actionName_extract_emails": {
+    "message": "ページ内のメールアドレスを抽出"
+  },
+  "actionName_detect_tech_stack": {
+    "message": "サイトの技術スタックを検出"
+  },
+  "actionName_extract_page_svgs": {
+    "message": "ページのSVGアイコンを抽出"
+  },
+  "actionName_toggle_password_visibility": {
+    "message": "パスワード入力欄の表示切替"
+  },
+  "actionName_merge_all_windows": {
+    "message": "全ウィンドウのタブを現在へ統合"
+  },
+  "actionName_enable_table_sort": {
+    "message": "HTMLテーブルのクリック並び替えを有効化"
+  },
+  "helpPurpose_toggle_cinema_dim": {
+    "message": "動画プレイヤーだけを明るく操作可能なまま周囲を暗転します。暗い領域のクリックかEscapeキーで元に戻ります。"
+  },
+  "helpExample_toggle_cinema_dim": {
+    "message": "ページ全体を反転させずに、映画や講義動画だけに集中して視聴できます。"
+  },
+  "helpPurpose_media_transform": {
+    "message": "再生中の動画を左右反転、時計回りに 90 度回転、または元の向きへリセットします。"
+  },
+  "helpExample_media_transform": {
+    "message": "ダンスやギター練習動画を左右反転したり、横向きのスマホ動画を 90 度回転したりできます。"
+  },
+  "helpPurpose_speed_read_rsvp": {
+    "message": "選択範囲または本文を設定速度で一語ずつ中央表示するオフライン速読リーダーを開きます。"
+  },
+  "helpExample_speed_read_rsvp": {
+    "message": "長い記事を毎分 350 語で速読し、スペースキーで一時停止、上下キーで速度調整できます。"
+  },
+  "helpPurpose_toggle_reading_ruler": {
+    "message": "カーソルに追従する読書フォーカス帯を表示し上下を暗くします。Escapeまたは再実行で終了。"
+  },
+  "helpExample_toggle_reading_ruler": {
+    "message": "横幅の広い表や文字密度の高い論文で行を見失わずに読み進められます。"
+  },
+  "helpPurpose_toggle_page_draw": {
+    "message": "ペン・蛍光ペン・取り消し・消去付きの透明キャンバスをページ上に重ねます。Escapeまたは再実行で終了。"
+  },
+  "helpExample_toggle_page_draw": {
+    "message": "画面共有中に不具合箇所を丸で囲み、そのままスクリーンショットを保存できます。"
+  },
+  "helpPurpose_pick_image_url": {
+    "message": "ページ上の画像をクリックして絶対URLを取得・コピーし、{output} として後続ステップへ渡します。"
+  },
+  "helpExample_pick_image_url": {
+    "message": "URLを開くアクションに {output} を渡せば、クリックした画像の逆画像検索ができます。"
+  },
+  "helpPurpose_zap_element": {
+    "message": "要素削除モードに入り、不要なバナーやサイドバーをクリックで非表示にします（取り消し対応・Escapeで終了）。"
+  },
+  "helpExample_zap_element": {
+    "message": "記事を読む前や印刷前に、邪魔なチャットボタンや宣伝バーを素早く消せます。"
+  },
+  "helpPurpose_extract_emails": {
+    "message": "ページ本文とmailtoリンクをオフライン走査し、重複を除いたメールアドレスをコピーして {output} に渡します。"
+  },
+  "helpExample_extract_emails": {
+    "message": "お問い合わせページや名簿ページから連絡先メールアドレスを一括取得できます。"
+  },
+  "helpPurpose_detect_tech_stack": {
+    "message": "ページのグローバル変数やスクリプトをローカル検査してフレームワークやCMSを特定し、{output} に出力します。"
+  },
+  "helpExample_detect_tech_stack": {
+    "message": "React・Vue・Next.js・Tailwind CSS・WordPress・Shopifyなどの採用状況をlocalhost上でも確認できます。"
+  },
+  "helpPurpose_extract_page_svgs": {
+    "message": "ページ内のインラインSVGを一覧プレビュー表示し、コードのコピーやSVGファイルのダウンロードができます。"
+  },
+  "helpExample_extract_page_svgs": {
+    "message": "DOMソースを探し回らずに、デザインシステムページからベクターロゴやアイコンを書き出せます。"
+  },
+  "helpPurpose_toggle_password_visibility": {
+    "message": "現在のページのパスワード欄を一時的に平文表示します。再実行すると伏せ字に戻ります。"
+  },
+  "helpExample_toggle_password_visibility": {
+    "message": "表示切替ボタンのないログインフォームで、送信前に複雑なパスワードを確認できます。"
+  },
+  "helpPurpose_merge_all_windows": {
+    "message": "他の通常ウィンドウの全タブをピン留め状態を保ったまま現在のウィンドウへ統合します。"
+  },
+  "helpExample_merge_all_windows": {
+    "message": "画面分割作業の後に散らばったウィンドウを一つにまとめ、続けてドメイン別グループ化できます。"
+  },
+  "helpPurpose_enable_table_sort": {
+    "message": "静的HTMLテーブルの見出しをクリック可能にし、数値・テキストを自動判別して昇順／降順に並び替えます。"
+  },
+  "helpExample_enable_table_sort": {
+    "message": "スプレッドシートへ書き出さずに、料金比較表やベンチマーク表をページ上で直接並び替えられます。"
+  },
+  "label_videoTransform": {
+    "message": "映像の変換"
+  },
+  "option_transform_mirror": {
+    "message": "左右反転（ミラー）"
+  },
+  "option_transform_rotate90": {
+    "message": "時計回りに 90° 回転"
+  },
+  "option_transform_reset": {
+    "message": "元に戻す"
+  },
+  "label_rsvpWpm": {
+    "message": "読書速度 (WPM)"
+  },
+  "content_cinemaOn": {
+    "message": "シネマ暗転モード中（暗い部分をクリックまたはEscで終了）"
+  },
+  "content_cinemaOff": {
+    "message": "シネマ暗転モードを終了しました"
+  },
+  "content_videoTransformed": {
+    "message": "動画表示を変更しました: $1"
+  },
+  "content_rulerOn": {
+    "message": "読書フォーカスルーラーを有効にしました（Escで終了）"
+  },
+  "content_rulerOff": {
+    "message": "読書フォーカスルーラーを閉じました"
+  },
+  "content_imageUrlCopied": {
+    "message": "画像URLをコピーしました"
+  },
+  "content_noEmailsFound": {
+    "message": "このページにメールアドレスは見つかりませんでした"
+  },
+  "content_emailsCopied": {
+    "message": "メールアドレスをコピーしました"
+  },
+  "content_noTechDetected": {
+    "message": "既知のフレームワークやCMSは検出されませんでした"
+  },
+  "content_techDetected": {
+    "message": "技術スタックをコピーしました: $1"
+  },
+  "btn_copySvg": {
+    "message": "SVG をコピー"
+  },
+  "content_noSvgsFound": {
+    "message": "このページにインラインSVGは見つかりませんでした"
+  },
+  "content_noPasswordsFound": {
+    "message": "このページにパスワード入力欄は見つかりませんでした"
+  },
+  "content_passwordsShown": {
+    "message": "パスワード入力欄を表示しました"
+  },
+  "content_passwordsHidden": {
+    "message": "パスワード入力欄を非表示に戻しました"
+  },
+  "content_windowsMerged": {
+    "message": "他のウィンドウから $1 個のタブを統合しました"
+  },
+  "content_noOtherWindows": {
+    "message": "統合できる他のウィンドウはありません"
+  },
+  "content_noTablesFound": {
+    "message": "このページに並び替え可能なテーブルはありません"
+  },
+  "content_tableSortEnabled": {
+    "message": "$1 個のテーブルで見出しクリックによる並び替えを有効にしました"
+  },
+  "inspector_imageHint": {
+    "message": "画像をクリックでURL取得 · Escでキャンセル"
+  },
+  "inspector_zapHint": {
+    "message": "クリックした要素を削除 · Escで終了"
+  },
+  "tmpl_searchCurrentSite": {
+    "message": "現在のサイト内をGoogle検索"
+  },
+  "tmpl_searchCurrentSite_desc": {
+    "message": "キーワードを入力して現在のドメインに限定したGoogleの site: 検索を新規タブで開きます"
+  },
+  "tmpl_searchCurrentSite_ask": {
+    "message": "このサイト内を検索:"
+  },
+  "tmpl_reverseImageSearch": {
+    "message": "ページ画像クリックで逆画像検索"
+  },
+  "tmpl_reverseImageSearch_desc": {
+    "message": "ページ上の任意の画像をクリックしてURLを取得し、そのままGoogle Lensで検索します"
+  },
+  "tmpl_whoisDomainLookup": {
+    "message": "ドメインWHOIS・DNS情報照会"
+  },
+  "tmpl_whoisDomainLookup_desc": {
+    "message": "現在のサイトドメインのWHOIS登録情報・有効期限・DNSレコードを新規タブで開きます"
+  },
+  "quick_pinWall": {
+    "message": "クイックボタン"
+  },
+  "quick_pinLess": {
+    "message": "折りたたむ"
+  },
+  "dock_title": {
+    "message": "ページ端のフローティングドック"
+  },
+  "dock_enable": {
+    "message": "ピン留めしたチェーンのアイコンをページ端に表示"
+  },
+  "dock_edgeLabel": {
+    "message": "表示位置"
+  },
+  "dock_edgeRight": {
+    "message": "右端"
+  },
+  "dock_edgeLeft": {
+    "message": "左端"
+  },
+  "dock_edgeBottom": {
+    "message": "下端"
+  },
+  "dock_modeLabel": {
+    "message": "表示スタイル"
+  },
+  "dock_modeCollapsed": {
+    "message": "端に自動収納"
+  },
+  "dock_modeExpanded": {
+    "message": "常に展開"
+  },
+  "dock_hiddenSites": {
+    "message": "非表示にしたサイト"
+  },
+  "dock_unhideSite": {
+    "message": "再表示"
+  },
+  "dock_filterPinned": {
+    "message": "フローティングドック"
+  },
+  "dock_pinChain": {
+    "message": "フローティングドックに固定"
+  },
+  "dock_unpinChain": {
+    "message": "フローティングドックから外す"
+  },
+  "dock_autoEnabledToast": {
+    "message": "フローティングドックを有効にしました。設定で位置変更やオフにできます。"
+  },
+  "dock_expand": {
+    "message": "クイックドックを開く"
+  },
+  "dock_collapse": {
+    "message": "クイックドックを閉じる"
+  },
+  "dock_pinOpen": {
+    "message": "常に展開する"
+  },
+  "dock_autoHide": {
+    "message": "端に自動収納する"
+  },
+  "dock_drag": {
+    "message": "ドラッグして位置を調整"
+  },
+  "dock_hideSite": {
+    "message": "このサイトでは非表示"
+  },
+  "dock_hideTab": {
+    "message": "このタブのみ非表示"
+  },
+  "dock_more": {
+    "message": "ドックのオプション"
+  },
+  "icon_pick": {
+    "message": "アイコンを選択"
+  },
+  "icon_customPlaceholder": {
+    "message": "絵文字を入力"
+  },
+  "icon_reset": {
+    "message": "既定"
+  },
+  "quickAccess_title": {
+    "message": "クイックアクセス"
+  },
+  "quickAccess_pinMenu": {
+    "message": "ポップアップのアイコン欄と右クリックメニューに固定"
+  },
+  "quickAccess_pinDock": {
+    "message": "ページのフローティングドックに固定"
+  },
+  "quickAccess_dockMatchOnly": {
+    "message": "URLルールに一致するサイトのみ表示"
+  },
+  "quickAccess_addBookmark": {
+    "message": "ブックマークバーに追加"
+  },
+  "quickAccess_bookmarkHint": {
+    "message": "ヒント：中クリックまたは Ctrl+クリックで現在のページを離れずに実行できます。"
+  },
+  "quickAccess_bookmarkAdded": {
+    "message": "ブックマークバーに追加しました：$1"
+  },
+  "quickAccess_bookmarkUpdated": {
+    "message": "ブックマークバーのボタンを更新しました：$1"
+  },
+  "launcher_running": {
+    "message": "実行中…"
+  },
+  "launcher_done": {
+    "message": "完了しました"
+  },
+  "launcher_notFound": {
+    "message": "アクションチェーンが見つかりません"
+  },
+  "label_bypassCache": {
+    "message": "強制再読み込み（キャッシュ無視）"
+  },
+  "label_deduplicateTabs": {
+    "message": "重複URLを除外"
+  },
+  "dock_sizeLabel": {
+    "message": "ボタンサイズ"
+  },
+  "dock_sizeSm": {
+    "message": "コンパクト"
+  },
+  "dock_sizeMd": {
+    "message": "標準"
+  },
+  "dock_sizeLg": {
+    "message": "大きめ"
+  },
+  "dock_showLabels": {
+    "message": "ドックのボタンにチェーン名を表示"
+  },
+  "dock_toggleLabelsOn": {
+    "message": "名前を表示"
+  },
+  "dock_toggleLabelsOff": {
+    "message": "アイコンのみ"
+  },
+  "defaultChain_fullScreenshot": {
+    "message": "ページ全体をスクショ"
+  },
+  "defaultChain_mediaPip": {
+    "message": "ピクチャ イン ピクチャ"
+  },
+  "defaultChain_darkMode": {
+    "message": "ダークモード"
+  },
+  "defaultChain_unlockCopy": {
+    "message": "コピー制限を解除"
+  },
+  "defaultChain_clipArticle": {
+    "message": "記事を Markdown 抽出"
+  },
+  "error_discardActiveTab": { "message": "このタブを休止する前に、別の既存タブに切り替えてください。" },
+  "error_discardFailed": { "message": "Chrome はこのタブを休止できませんでした。" }
 }

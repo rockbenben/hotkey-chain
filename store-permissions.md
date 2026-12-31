@@ -22,7 +22,7 @@ Hotkey Chain lets users combine multiple browser actions into a reusable "chain"
 | `clipboardWrite` | Powers "Copy URL/Title/Selection", "Copy as Markdown link", "Copy page HTML", "Extract all links/images", and "Copy all tabs". |
 | `offscreen` | Copies the window's tab list in a private extension document so websites cannot access its contents. |
 | `clipboardRead` | Reads the clipboard only when a user-configured chain uses the {clipboard} template variable. |
-| `downloads` | Saves screenshots and MHTML page archives to the Downloads folder, and opens the downloads folder. |
+| `downloads` | Saves screenshots and MHTML archives, downloads file links selected and confirmed by the user, and opens the Downloads folder. |
 | `notifications` | Shows the "Show notification" action, AI summary results, and surfaces chain run execution feedback and error messages. |
 | `tts` | Powers "Read selection aloud", "Speak custom text", and "Stop reading" via `chrome.tts`. |
 | `alarms` | Runs chains on a user-set schedule (every N minutes) via `chrome.alarms`. |
@@ -43,23 +43,11 @@ Hotkey Chain lets users combine multiple browser actions into a reusable "chain"
 | --- | --- |
 | `<all_urls>` | Two things need this host permission. **(1) User-triggered page actions** — scroll, copy the selection, toggle dark mode or design mode, extract links/images, capture a screenshot, save as MHTML, translate, … must be able to run on whatever page the user is looking at, so the scope cannot be narrowed to a fixed list of sites. **(2) URL auto-run rules** the user configured must be matched against page URLs. The extension only executes on a page when the user triggers a chain, or when an auto-run rule they created matches. |
 
-### Why a content script is declared for all URLs
+### On-demand page actions
 
-The manifest also declares `content_scripts` for `<all_urls>` at `document_idle`, so a
-content script is loaded on every page. This is deliberate, and it is worth stating plainly
-because it is the broadest-looking thing in the manifest:
-
-- **It is a passive message listener.** On load it registers a `chrome.runtime.onMessage`
-  listener and reads the extension's own bundled locale file (via `chrome.runtime.getURL()`).
-  It reads nothing from the page and sends nothing anywhere.
-- **It only acts when the user acts.** Every handler is driven by a message the background
-  sends while a chain runs. No chain, no reads.
-- **Why it is declared rather than injected on demand.** The extension can inject on demand —
-  and does, as a fallback for tabs opened before install or update — but the in-page progress
-  HUD must be able to appear *while* a chain runs, and the HUD deliberately does **not** trigger
-  injection (spawning a whole content script just to draw a progress bar is not a trade worth
-  making). Declaring the script is what makes the HUD work on any page the user starts a chain
-  from.
+Chrome loads the bundled `content.js` on demand when a chain or the element picker needs it.
+The script handles subsequent requests in that document. Opening a page alone does not load it.
+The toolbar badge and extension views show progress without modifying the page.
 
 ## Remote code
 

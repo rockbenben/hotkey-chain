@@ -1,9 +1,72 @@
 {
+  "actionName_extract_file_links": {
+    "message": "Trích xuất liên kết tệp"
+  },
+  "actionName_batch_download": {
+    "message": "Tải hàng loạt theo loại"
+  },
+  "fileTypes": {
+    "message": "Đuôi tệp cách nhau bằng dấu phẩy"
+  },
+  "tmpl_downloadFiles": {
+    "message": "Tải tệp trên trang"
+  },
+  "tmpl_downloadFiles_desc": {
+    "message": "Tải hàng loạt PDF, ảnh, tệp nén và nhiều định dạng khác trên trang này bằng Chrome. Chọn mẫu định dạng phổ biến hoặc sửa phần mở rộng."
+  },
+  "tmpl_pageOutline": {
+    "message": "Sao chép dàn ý"
+  },
+  "tmpl_pageOutline_desc": {
+    "message": "Sao chép tên trang, URL và ba cấp tiêu đề đầu tiên."
+  },
+  "tmpl_readArticle": {
+    "message": "Đọc to bài viết"
+  },
+  "tmpl_readArticle_desc": {
+    "message": "Đọc tối đa 10.000 ký tự của bài viết hoặc nội dung chính."
+  },
+  "tmpl_bugReport": {
+    "message": "Ghi lại lỗi"
+  },
+  "tmpl_bugReport_desc": {
+    "message": "Lưu ảnh màn hình và sao chép tiêu đề, URL, thời gian và văn bản đã chọn."
+  },
+  "filePresetHint": {
+    "message": "Nhập đuôi tệp trước khi chạy, ví dụ pdf, zip."
+  },
+  "fileSourceHint": {
+    "message": "Bước trước cần trả về mỗi dòng một liên kết HTTP hoặc HTTPS. Để tìm tệp trên trang này, hãy trích xuất liên kết trước."
+  },
+  "fileNoMatches": {
+    "message": "Không có tệp phù hợp. Hãy thử phần mở rộng khác."
+  },
+  "downloadsSubmitted": {
+    "message": "Đã gửi cho Chrome để tải xuống: $1 / $2"
+  },
+  "downloadsStop": {
+    "message": "Dừng gửi"
+  },
+  "downloadsUnconfirmed": {
+    "message": "Chrome đã xác nhận $1 / $2 yêu cầu. Kiểm tra yêu cầu cuối trong mục Tệp đã tải xuống."
+  },
+  "helpExample_extract_file_links": {
+    "message": "Tiếp theo, thêm “Sao chép văn bản (định dạng tùy ý)” và nhập {output} để sao chép danh sách liên kết."
+  },
+  "helpExample_batch_download": {
+    "message": "Mẫu này tải tệp PDF. Đổi giá trị trong ô thành pdf, zip để tải cả hai định dạng. Xem tiến trình trên trang Tệp đã tải xuống của Chrome."
+  },
+  "helpPurpose_extract_file_links": {
+    "message": "Liệt kê các URL HTTP(S) trên trang này có phần mở rộng tệp trong đường dẫn, mỗi dòng một URL và không trùng lặp."
+  },
+  "helpPurpose_batch_download": {
+    "message": "Gửi liên kết từ kết quả của bước trước cho Chrome tải xuống nếu phần mở rộng tệp trong đường dẫn URL khớp với một trong các phần mở rộng đã chọn."
+  },
   "extName": {
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Phím tắt cho trình duyệt: nối 111+ hành động, chạy bằng phím nóng, thanh địa chỉ, chuột phải hoặc lịch trình."
+    "message": "Phím tắt cho trình duyệt: nối 142+ hành động, chạy bằng phím nóng, thanh địa chỉ, chuột phải hoặc lịch trình."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -20,32 +83,71 @@
   "toolbar_add": {
     "message": "Chuỗi mới"
   },
-  "toolbar_export": {
-    "message": "Xuất"
+  "transfer_title": {
+    "message": "Sao lưu và chia sẻ"
+  },
+  "transfer_backup": {
+    "message": "Sao lưu toàn bộ"
+  },
+  "transfer_share": {
+    "message": "Chia sẻ chuỗi"
+  },
+  "transfer_scope": {
+    "message": "Bao gồm tất cả chuỗi, thứ tự và cách gán phím tắt. Tổ hợp phím của trình duyệt và lịch sử chạy vẫn ở trên thiết bị này."
+  },
+  "transfer_private": {
+    "message": "Kiểm tra URL, văn bản và thông tin riêng tư trong tham số hành động trước khi chia sẻ."
+  },
+  "transfer_linked": {
+    "message": "Bao gồm các chuỗi liên kết"
+  },
+  "transfer_download": {
+    "message": "Tải JSON xuống"
+  },
+  "transfer_copy": {
+    "message": "Sao chép JSON"
+  },
+  "transfer_drop": {
+    "message": "Chọn hoặc thả tệp JSON vào đây"
+  },
+  "transfer_paste": {
+    "message": "Dán JSON"
+  },
+  "transfer_preview": {
+    "message": "Xem trước khi nhập"
+  },
+  "transfer_add": {
+    "message": "Thêm dưới dạng bản sao"
+  },
+  "transfer_keep": {
+    "message": "Giữ các chuỗi và cài đặt hiện có"
+  },
+  "transfer_replace": {
+    "message": "Thay thế toàn bộ cấu hình"
+  },
+  "transfer_triggers": {
+    "message": "Bật lịch chạy và trình kích hoạt theo URL đã nhập"
+  },
+  "transfer_missing": {
+    "message": "Thiếu chuỗi liên kết. Hãy kiểm tra quy trình sau khi nhập."
+  },
+  "transfer_review": {
+    "message": "Xem JSON"
+  },
+  "transfer_retry": {
+    "message": "Chọn lại"
+  },
+  "transfer_failed": {
+    "message": "Thao tác thất bại. Vui lòng thử lại."
   },
   "toolbar_import": {
     "message": "Nhập"
-  },
-  "toolbar_restoreDefaults": {
-    "message": "Khôi phục mặc định"
   },
   "toolbar_shortcuts": {
     "message": "Phím tắt"
   },
   "toolbar_templates": {
     "message": "Tạo từ mẫu"
-  },
-  "tmpl_focusMode": {
-    "message": "Chế độ tập trung"
-  },
-  "tmpl_tabCleanup": {
-    "message": "Dọn dẹp thẻ"
-  },
-  "tmpl_snapshot": {
-    "message": "Chụp & lưu"
-  },
-  "tmpl_wrapUp": {
-    "message": "Chế độ thu dọn"
   },
   "extTmpl_genericName": {
     "message": "Tiện ích chung"
@@ -116,6 +218,675 @@
   "extTmpl_reset": {
     "message": "Đặt lại"
   },
+  "helpPurpose_execute_command": {
+    "message": "Chạy lệnh Hotkey Chain hoặc quản lý tiện ích khác."
+  },
+  "helpExample_execute_command": {
+    "message": "Trong chuỗi không phải mặc định, chọn Hotkey Chain rồi chọn lệnh chạy chuỗi mặc định. Với tiện ích khác, có thể chọn bật hoặc tắt."
+  },
+  "helpPurpose_if_url_matches": {
+    "message": "Chỉ tiếp tục nếu URL hiện tại khớp quy tắc."
+  },
+  "helpExample_if_url_matches": {
+    "message": "Dùng https://example.org/docs/* để chỉ xử lý trang tài liệu. Chọn chuỗi khác cho các trang còn lại."
+  },
+  "helpPurpose_if_has_selection": {
+    "message": "Nếu đã chọn văn bản, dùng phần đó làm đầu ra và tiếp tục."
+  },
+  "helpExample_if_has_selection": {
+    "message": "Kiểm tra vùng chọn trước khi đọc. Nếu chưa chọn, chuyển sang chuỗi yêu cầu nhập văn bản."
+  },
+  "helpPurpose_if_output_matches": {
+    "message": "Kiểm tra đầu ra trước khi tiếp tục."
+  },
+  "helpExample_if_output_matches": {
+    "message": "Sau khi lấy trạng thái hàng, nhập “còn hàng,có sẵn” để khớp một trong hai cụm. Để trống nếu chỉ cần biết có văn bản hay không."
+  },
+  "helpPurpose_prompt_input": {
+    "message": "Yêu cầu nhập văn bản rồi chuyển câu trả lời cho các bước sau."
+  },
+  "helpExample_prompt_input": {
+    "message": "Hỏi tên dự án với giá trị mặc định {title}. Dùng {output} ở bước sau hoặc rẽ nhánh khi hủy."
+  },
+  "helpPurpose_confirm": {
+    "message": "Yêu cầu xác nhận trước khi tiếp tục hoặc rẽ nhánh."
+  },
+  "helpExample_confirm": {
+    "message": "Trước khi đóng các thẻ khác, hãy hỏi “Chỉ giữ lại thẻ này?”"
+  },
+  "helpPurpose_run_chain": {
+    "message": "Chạy một chuỗi khác rồi quay lại khi hoàn tất."
+  },
+  "helpExample_run_chain": {
+    "message": "Sau khi lấy tiêu đề, gọi chuỗi ghi chú. Bật chia sẻ đầu ra để đọc tiêu đề qua {output}."
+  },
+  "helpPurpose_wait": {
+    "message": "Tạm dừng theo số mili giây đã đặt cho bước này."
+  },
+  "helpExample_wait": {
+    "message": "Chờ 500 ms sau khi mở trình đơn rồi nhấp vào mục cần chọn. Nếu thời gian tải thay đổi, hãy dùng bước chờ tải trang."
+  },
+  "helpPurpose_wait_for_navigation": {
+    "message": "Chờ thẻ hiện tại tải xong hoặc hết thời gian chờ."
+  },
+  "helpExample_wait_for_navigation": {
+    "message": "Đặt 10000 ms sau khi mở URL. Nếu đã tải xong thì tiếp tục ngay. Hết thời gian chờ vẫn tiếp tục."
+  },
+  "helpPurpose_scroll_to_top": {
+    "message": "Cuộn mượt lên đầu trang."
+  },
+  "helpExample_scroll_to_top": {
+    "message": "Quay về tiêu đề và mục lục sau khi đọc bài dài."
+  },
+  "helpPurpose_scroll_to_bottom": {
+    "message": "Cuộn đến cuối phần trang đã tải."
+  },
+  "helpExample_scroll_to_bottom": {
+    "message": "Đến bình luận dưới bài viết. Trang cuộn vô hạn có thể tải thêm nội dung."
+  },
+  "helpPurpose_scroll_page_up": {
+    "message": "Cuộn lên khoảng 90% chiều cao vùng hiển thị."
+  },
+  "helpExample_scroll_page_up": {
+    "message": "Xem lại màn hình hướng dẫn trước và giữ vài dòng chung."
+  },
+  "helpPurpose_scroll_page_down": {
+    "message": "Cuộn xuống khoảng 90% chiều cao vùng hiển thị."
+  },
+  "helpExample_scroll_page_down": {
+    "message": "Đặt phím tắt đọc bài để vẫn thấy vài dòng của màn hình trước."
+  },
+  "helpPurpose_reload_page": {
+    "message": "Tải lại thẻ hiện tại, tùy chọn bỏ qua bộ nhớ đệm trình duyệt."
+  },
+  "helpExample_reload_page": {
+    "message": "Lưu dữ liệu chưa gửi rồi làm mới báo cáo, chờ tải xong và lấy số liệu mới."
+  },
+  "helpPurpose_toggle_fullscreen": {
+    "message": "Bật hoặc tắt chế độ toàn màn hình cho cửa sổ Chrome hiện tại."
+  },
+  "helpExample_toggle_fullscreen": {
+    "message": "Ẩn thanh công cụ khi thuyết trình. Chạy lại thao tác để thoát chế độ toàn màn hình."
+  },
+  "helpPurpose_toggle_dark_mode": {
+    "message": "Áp dụng hoặc gỡ giao diện tối trên trang này."
+  },
+  "helpExample_toggle_dark_mode": {
+    "message": "Đọc bài nền sáng vào ban đêm. Chạy lại để khôi phục màu gốc."
+  },
+  "helpPurpose_toggle_design_mode": {
+    "message": "Bật hoặc tắt chế độ chỉnh sửa trang tạm thời."
+  },
+  "helpExample_toggle_design_mode": {
+    "message": "Sửa tiêu đề trước khi chụp. Tải lại để bỏ thay đổi cục bộ. Nội dung đã đăng vẫn giữ nguyên."
+  },
+  "helpPurpose_toggle_site_javascript": {
+    "message": "Cho phép hoặc chặn JavaScript trên trang web này."
+  },
+  "helpExample_toggle_site_javascript": {
+    "message": "Chặn rồi tải lại để thử trang không có mã lệnh. Bật lại khi xong."
+  },
+  "helpPurpose_toggle_site_images": {
+    "message": "Cho phép hoặc chặn ảnh trên trang web này."
+  },
+  "helpExample_toggle_site_images": {
+    "message": "Chặn ảnh rồi tải lại khi cần tiết kiệm dữ liệu. Chạy lại để cho phép tải ảnh."
+  },
+  "helpPurpose_toggle_site_popups": {
+    "message": "Cho phép hoặc chặn cửa sổ bật lên trên trang web này."
+  },
+  "helpExample_toggle_site_popups": {
+    "message": "Cho phép trang đáng tin cậy mở cửa sổ in rồi khôi phục cài đặt cũ."
+  },
+  "helpPurpose_translate_page": {
+    "message": "Mở trang trong Google Dịch ở thẻ mới."
+  },
+  "helpExample_translate_page": {
+    "message": "Chọn ngôn ngữ đích cho tài liệu công khai. Chế độ tự động dùng ngôn ngữ giao diện. Google sẽ nhận URL trang."
+  },
+  "helpPurpose_go_back": {
+    "message": "Lùi một trang trong lịch sử thẻ này."
+  },
+  "helpExample_go_back": {
+    "message": "Từ trang sản phẩm, trở lại kết quả tìm kiếm để so sánh."
+  },
+  "helpPurpose_go_forward": {
+    "message": "Tiến một trang trong lịch sử thẻ này."
+  },
+  "helpExample_go_forward": {
+    "message": "Xem lại sản phẩm sau khi quay về danh sách kết quả."
+  },
+  "helpPurpose_print_page": {
+    "message": "Mở hộp thoại in trang này."
+  },
+  "helpExample_print_page": {
+    "message": "In biên lai hoặc chọn lưu dưới dạng PDF trong bản xem trước."
+  },
+  "helpPurpose_open_url": {
+    "message": "Mở URL trong thẻ này hoặc thẻ mới."
+  },
+  "helpExample_open_url": {
+    "message": "Mở https://example.org/search?q={selection} trong thẻ mới để tìm văn bản đã chọn mà vẫn giữ trang gốc."
+  },
+  "helpPurpose_click_element": {
+    "message": "Nhấp vào phần tử khớp CSS đầu tiên, nếu cần thì tìm theo chữ hiển thị."
+  },
+  "helpExample_click_element": {
+    "message": "Nhập bộ chọn #next và chữ dự phòng “Tiếp” để chuyển trang."
+  },
+  "helpPurpose_fill_input": {
+    "message": "Điền văn bản vào ô khớp với bộ chọn."
+  },
+  "helpExample_fill_input": {
+    "message": "Chọn #search rồi nhập {output} để dùng kết quả trước. Thêm bước nhấp nếu cần gửi biểu mẫu."
+  },
+  "helpPurpose_inject_css": {
+    "message": "Bật hoặc gỡ CSS tùy chỉnh của bước này trong thẻ hiện tại."
+  },
+  "helpExample_inject_css": {
+    "message": "Dùng article { line-height: 1.8 } để tăng khoảng cách dòng. Chạy lại cùng bước để gỡ kiểu."
+  },
+  "helpPurpose_new_tab": {
+    "message": "Mở thẻ mới và tiếp tục chuỗi tại đó."
+  },
+  "helpExample_new_tab": {
+    "message": "Bắt đầu tìm kiếm trong khi giữ biểu mẫu đang mở."
+  },
+  "helpPurpose_close_tab": {
+    "message": "Đóng thẻ hiện tại."
+  },
+  "helpExample_close_tab": {
+    "message": "Sao chép URL trước khi đóng bài vừa đọc."
+  },
+  "helpPurpose_close_other_tabs": {
+    "message": "Đóng các thẻ khác chưa ghim trong cửa sổ này."
+  },
+  "helpExample_close_other_tabs": {
+    "message": "Lưu bản nháp rồi chỉ giữ thẻ cuộc họp và các thẻ đã ghim."
+  },
+  "helpPurpose_close_tabs_right": {
+    "message": "Đóng các thẻ chưa ghim bên phải thẻ này."
+  },
+  "helpExample_close_tabs_right": {
+    "message": "Trở lại kết quả tìm kiếm và đóng các bài đã mở bên phải."
+  },
+  "helpPurpose_close_left_tabs": {
+    "message": "Đóng các thẻ chưa ghim bên trái thẻ này."
+  },
+  "helpExample_close_left_tabs": {
+    "message": "Duyệt tài liệu từ trái sang phải và đóng những mục đã xem."
+  },
+  "helpPurpose_close_duplicate_tabs": {
+    "message": "Chỉ giữ một thẻ cho mỗi URL giống hệt nhau trong cửa sổ này."
+  },
+  "helpExample_close_duplicate_tabs": {
+    "message": "Dọn các bản trùng của cùng bài viết sau khi tìm tài liệu."
+  },
+  "helpPurpose_sort_tabs_by_url": {
+    "message": "Sắp xếp thẻ chưa ghim trong cửa sổ theo tên máy chủ và URL."
+  },
+  "helpExample_sort_tabs_by_url": {
+    "message": "Đặt các trang tài liệu liên quan cạnh nhau để so sánh."
+  },
+  "helpPurpose_group_tabs_by_domain": {
+    "message": "Nhóm các thẻ cùng máy chủ nếu có từ hai thẻ chưa ghim và chưa thuộc nhóm nào."
+  },
+  "helpExample_group_tabs_by_domain": {
+    "message": "Sắp xếp tài liệu theo từng trang web."
+  },
+  "helpPurpose_ungroup_all_tabs": {
+    "message": "Bỏ mọi nhóm trong cửa sổ này và giữ các thẻ mở."
+  },
+  "helpExample_ungroup_all_tabs": {
+    "message": "Sắp xếp lại trang tham khảo sau khi hoàn thành dự án."
+  },
+  "helpPurpose_collapse_all_groups": {
+    "message": "Thu gọn các nhóm thẻ trong cửa sổ này."
+  },
+  "helpExample_collapse_all_groups": {
+    "message": "Ẩn nhóm tài liệu trước khi trình bày."
+  },
+  "helpPurpose_expand_all_groups": {
+    "message": "Mở rộng mọi nhóm thẻ trong cửa sổ này."
+  },
+  "helpExample_expand_all_groups": {
+    "message": "Hiện thẻ của nhiều dự án để tìm tài liệu."
+  },
+  "helpPurpose_duplicate_tab": {
+    "message": "Nhân đôi thẻ hiện tại và tiếp tục trong bản sao."
+  },
+  "helpExample_duplicate_tab": {
+    "message": "Thử bộ lọc khác mà vẫn giữ kết quả ban đầu."
+  },
+  "helpPurpose_pin_tab": {
+    "message": "Ghim hoặc bỏ ghim thẻ hiện tại."
+  },
+  "helpExample_pin_tab": {
+    "message": "Ghim hộp thư và chạy lại vào cuối ngày để bỏ ghim."
+  },
+  "helpPurpose_mute_tab": {
+    "message": "Tắt hoặc bật tiếng của thẻ hiện tại."
+  },
+  "helpExample_mute_tab": {
+    "message": "Tắt tiếng buổi phát trực tiếp rồi chạy lại để nghe."
+  },
+  "helpPurpose_mute_all_tabs": {
+    "message": "Tắt tiếng mọi thẻ trong cửa sổ này."
+  },
+  "helpExample_mute_all_tabs": {
+    "message": "Tắt âm thanh trình duyệt trước khi chia sẻ màn hình."
+  },
+  "helpPurpose_mute_other_tabs": {
+    "message": "Giữ nguyên thẻ đang phát âm thanh trong cửa sổ này và tắt tiếng các thẻ còn lại."
+  },
+  "helpExample_mute_other_tabs": {
+    "message": "Phát bài giảng trước. Nếu không thẻ nào phát tiếng, mọi thứ giữ nguyên."
+  },
+  "helpPurpose_unmute_all_tabs": {
+    "message": "Bật tiếng cho mọi thẻ trong cửa sổ này."
+  },
+  "helpExample_unmute_all_tabs": {
+    "message": "Khôi phục âm thanh trình duyệt sau cuộc họp."
+  },
+  "helpPurpose_reload_all_tabs": {
+    "message": "Tải lại mọi thẻ trong cửa sổ này."
+  },
+  "helpExample_reload_all_tabs": {
+    "message": "Khi có mạng trở lại, lưu bản nháp rồi làm mới các bảng theo dõi."
+  },
+  "helpPurpose_move_tab_left": {
+    "message": "Dịch thẻ hiện tại sang trái một vị trí."
+  },
+  "helpExample_move_tab_left": {
+    "message": "Đặt tài liệu bên cạnh báo cáo đang viết."
+  },
+  "helpPurpose_move_tab_right": {
+    "message": "Dịch thẻ hiện tại sang phải một vị trí."
+  },
+  "helpExample_move_tab_right": {
+    "message": "Đặt trang minh họa sau phần giới thiệu theo thứ tự trình bày."
+  },
+  "helpPurpose_move_tab_first": {
+    "message": "Đưa thẻ hiện tại lên đầu thanh thẻ."
+  },
+  "helpExample_move_tab_first": {
+    "message": "Đặt trang chủ dự án ở mép trái để tiện truy cập."
+  },
+  "helpPurpose_move_tab_last": {
+    "message": "Đưa thẻ hiện tại xuống cuối thanh thẻ."
+  },
+  "helpExample_move_tab_last": {
+    "message": "Chuyển một bài xuống cuối hàng đợi đọc."
+  },
+  "helpPurpose_prev_tab": {
+    "message": "Chuyển sang thẻ bên trái, từ thẻ đầu vòng về thẻ cuối."
+  },
+  "helpExample_prev_tab": {
+    "message": "Quay lại bản nháp cũ khi so sánh hai thẻ kề nhau."
+  },
+  "helpPurpose_next_tab": {
+    "message": "Chuyển sang thẻ bên phải, từ thẻ cuối vòng về thẻ đầu."
+  },
+  "helpExample_next_tab": {
+    "message": "Lần lượt xem các bảng theo dõi."
+  },
+  "helpPurpose_reopen_closed_tab": {
+    "message": "Khôi phục thẻ hoặc cửa sổ vừa đóng gần nhất."
+  },
+  "helpExample_reopen_closed_tab": {
+    "message": "Mở lại tài liệu đã đóng nhầm."
+  },
+  "helpPurpose_discard_current_tab": {
+    "message": "Yêu cầu trình duyệt giải phóng bộ nhớ của trang nhưng vẫn giữ thẻ."
+  },
+  "helpExample_discard_current_tab": {
+    "message": "Lưu chỉnh sửa trước khi giải phóng tài liệu lớn. Trình duyệt có thể bỏ qua thẻ đang dùng."
+  },
+  "helpPurpose_discard_other_tabs": {
+    "message": "Giải phóng bộ nhớ của các thẻ nền chưa ghim đủ điều kiện trong cửa sổ này."
+  },
+  "helpExample_discard_other_tabs": {
+    "message": "Dành bộ nhớ cho trình soạn thảo trực tuyến mà vẫn giữ các thẻ tham khảo."
+  },
+  "helpPurpose_goto_audible_tab": {
+    "message": "Chuyển tới thẻ đầu tiên đang phát tiếng và cửa sổ chứa thẻ đó."
+  },
+  "helpExample_goto_audible_tab": {
+    "message": "Tìm video đột nhiên phát trong cửa sổ khác."
+  },
+  "helpPurpose_bookmark_all_tabs": {
+    "message": "Lưu các trang HTTP và HTTPS của cửa sổ vào thư mục dấu trang có ghi thời gian."
+  },
+  "helpExample_bookmark_all_tabs": {
+    "message": "Gom nguồn trước khi kết thúc buổi nghiên cứu."
+  },
+  "helpPurpose_open_top_sites": {
+    "message": "Mở các trang thường truy cập nhất trong thẻ nền."
+  },
+  "helpExample_open_top_sites": {
+    "message": "Chọn từ 1 đến 20 trang, mặc định 5. Đặt 3 để mở ba trang đầu mỗi sáng."
+  },
+  "helpPurpose_new_window": {
+    "message": "Mở cửa sổ mới rồi tiếp tục chuỗi ở đó."
+  },
+  "helpExample_new_window": {
+    "message": "Dùng cửa sổ riêng cho các bảng theo dõi dự án."
+  },
+  "helpPurpose_close_window": {
+    "message": "Đóng cửa sổ này cùng toàn bộ thẻ bên trong."
+  },
+  "helpExample_close_window": {
+    "message": "Lưu công việc rồi đóng cửa sổ tra cứu tạm thời."
+  },
+  "helpPurpose_close_other_windows": {
+    "message": "Đóng các cửa sổ trình duyệt khác và giữ cửa sổ này."
+  },
+  "helpExample_close_other_windows": {
+    "message": "Lưu công việc ở cửa sổ khác trước khi chỉ giữ bài trình bày."
+  },
+  "helpPurpose_minimize_window": {
+    "message": "Thu nhỏ cửa sổ trình duyệt hiện tại."
+  },
+  "helpExample_minimize_window": {
+    "message": "Tạm ẩn trình duyệt sau khi tra cứu."
+  },
+  "helpPurpose_maximize_window": {
+    "message": "Phóng to cửa sổ trình duyệt hiện tại."
+  },
+  "helpExample_maximize_window": {
+    "message": "Tạo thêm chỗ để xem bảng tính rộng."
+  },
+  "helpPurpose_open_incognito_window": {
+    "message": "Mở cửa sổ ẩn danh, có thể kèm theo trang hiện tại."
+  },
+  "helpExample_open_incognito_window": {
+    "message": "Chọn trang hiện tại để xem khi chưa đăng nhập. Bỏ chọn để mở cửa sổ trống."
+  },
+  "helpPurpose_open_side_panel": {
+    "message": "Mở bảng chuỗi ở bên cạnh cửa sổ này."
+  },
+  "helpExample_open_side_panel": {
+    "message": "Đặt làm bước đầu của phím tắt để luôn thấy chuỗi bên cạnh trang."
+  },
+  "helpPurpose_move_tab_to_new_window": {
+    "message": "Tách thẻ hiện tại sang cửa sổ mới."
+  },
+  "helpExample_move_tab_to_new_window": {
+    "message": "Tách cuộc gọi video để đưa sang màn hình khác."
+  },
+  "helpPurpose_duplicate_tab_to_new_window": {
+    "message": "Chrome sao chép thẻ hiện tại sang cửa sổ mới, giữ cả lịch sử điều hướng lùi và tiến. Thẻ gốc vẫn mở."
+  },
+  "helpExample_duplicate_tab_to_new_window": {
+    "message": "Đặt hai phần của cùng một tài liệu cạnh nhau để so sánh."
+  },
+  "helpPurpose_zoom_in": {
+    "message": "Tăng mức thu phóng thêm 10 điểm phần trăm, tối đa 300%."
+  },
+  "helpExample_zoom_in": {
+    "message": "Chạy hai lần từ 100% để đọc chữ nhỏ ở 120%."
+  },
+  "helpPurpose_zoom_out": {
+    "message": "Giảm mức thu phóng 10 điểm phần trăm, tối thiểu 25%."
+  },
+  "helpExample_zoom_out": {
+    "message": "Giảm từ 100% xuống 90% để thấy thêm cột."
+  },
+  "helpPurpose_zoom_reset": {
+    "message": "Khôi phục mức thu phóng trang mặc định của Chrome."
+  },
+  "helpExample_zoom_reset": {
+    "message": "Trở về kích thước thật trước khi kiểm tra bố cục."
+  },
+  "helpPurpose_media_play_pause": {
+    "message": "Tạm dừng nội dung đang phát hoặc phát nếu tất cả đang dừng."
+  },
+  "helpExample_media_play_pause": {
+    "message": "Dùng một phím tắt để tạm dừng bài học, ghi chép rồi tiếp tục."
+  },
+  "helpPurpose_media_play": {
+    "message": "Bắt đầu phát mà không dừng nội dung đang chạy trên trang."
+  },
+  "helpExample_media_play": {
+    "message": "Phát bài học trước khi mở toàn màn hình để tránh vô tình tạm dừng."
+  },
+  "helpPurpose_media_speed_up": {
+    "message": "Tăng tốc độ phát từng 0.25× đến tối đa 4×."
+  },
+  "helpExample_media_speed_up": {
+    "message": "Chạy hai lần từ tốc độ thường để ôn bài ở 1.5×."
+  },
+  "helpPurpose_media_speed_down": {
+    "message": "Giảm tốc độ phát từng 0.25× đến tối thiểu 0.25×."
+  },
+  "helpExample_media_speed_down": {
+    "message": "Giảm từ tốc độ thường xuống 0.75× để nghe rõ phát âm."
+  },
+  "helpPurpose_media_speed_reset": {
+    "message": "Khôi phục tốc độ phát bình thường."
+  },
+  "helpExample_media_speed_reset": {
+    "message": "Trở về 1× để xem phần thực hành sau khi tua nhanh bài giảng."
+  },
+  "helpPurpose_speak_selection": {
+    "message": "Đọc to văn bản đã chọn, có thể ưu tiên kết quả trước."
+  },
+  "helpExample_speak_selection": {
+    "message": "Sau khi dịch, ưu tiên đầu ra trước, chọn ngôn ngữ bản dịch và tốc độ 0.8×."
+  },
+  "helpPurpose_stop_speaking": {
+    "message": "Dừng trình duyệt đọc văn bản."
+  },
+  "helpExample_stop_speaking": {
+    "message": "Đặt thao tác này trong chuỗi riêng có phím tắt để ngắt bài đọc dài."
+  },
+  "helpPurpose_speak_text": {
+    "message": "Đọc to văn bản tùy chỉnh có hỗ trợ biến."
+  },
+  "helpExample_speak_text": {
+    "message": "Nhập “Đang xem {title}”, chọn tiếng Việt và đặt tốc độ 1.2×."
+  },
+  "helpPurpose_copy_url": {
+    "message": "Sao chép URL trang vào bộ nhớ tạm."
+  },
+  "helpExample_copy_url": {
+    "message": "Dán liên kết bài viết vào cuộc trò chuyện."
+  },
+  "helpPurpose_copy_title": {
+    "message": "Sao chép tiêu đề trang vào bộ nhớ tạm."
+  },
+  "helpExample_copy_title": {
+    "message": "Dùng làm tiêu đề ghi chú đọc sách."
+  },
+  "helpPurpose_copy_as_markdown": {
+    "message": "Sao chép tiêu đề và URL thành liên kết Markdown."
+  },
+  "helpExample_copy_as_markdown": {
+    "message": "Dán vào README để có thể nhấp vào tiêu đề bài viết."
+  },
+  "helpPurpose_copy_page_html": {
+    "message": "Sao chép HTML của trang, kể cả thay đổi động."
+  },
+  "helpExample_copy_page_html": {
+    "message": "Mở rộng một mục trước để lấy cả phần tử vừa tải."
+  },
+  "helpPurpose_copy_text": {
+    "message": "Thay biến bằng giá trị rồi sao chép kết quả."
+  },
+  "helpExample_copy_text": {
+    "message": "Nhập “{title} · {url}” để sao chép tiêu đề kèm nguồn."
+  },
+  "helpPurpose_copy_selected_text": {
+    "message": "Sao chép phần đã chọn và chuyển sang bước tiếp theo."
+  },
+  "helpExample_copy_selected_text": {
+    "message": "Bôi đen câu trích dẫn trước khi chạy chuỗi rồi dán vào ghi chú."
+  },
+  "helpPurpose_search_selection": {
+    "message": "Tìm văn bản đã chọn hoặc kết quả trước trong thẻ mới bằng công cụ tìm kiếm mặc định."
+  },
+  "helpExample_search_selection": {
+    "message": "Sau khi lấy tiêu đề, ưu tiên đầu ra trước để tìm bài liên quan."
+  },
+  "helpPurpose_bookmark_page": {
+    "message": "Đánh dấu trang hiện tại nếu URL chưa được lưu."
+  },
+  "helpExample_bookmark_page": {
+    "message": "Lưu tài liệu tham khảo trước khi đóng thẻ để dễ tìm lại."
+  },
+  "helpPurpose_read_later": {
+    "message": "Thêm trang hiện tại vào danh sách đọc ở trạng thái chưa đọc."
+  },
+  "helpExample_read_later": {
+    "message": "Lưu bài dài để đọc sau rồi đóng thẻ."
+  },
+  "helpPurpose_ai_summarize": {
+    "message": "AI tích hợp tóm tắt theo thứ tự ưu tiên là phần đã chọn, đầu ra trước, rồi nội dung trang."
+  },
+  "helpExample_ai_summarize": {
+    "message": "Chọn tiếng Việt và dạng gạch đầu dòng. Tắt tự động sao chép nếu bước sau định dạng bản tóm tắt."
+  },
+  "helpPurpose_ai_explain": {
+    "message": "AI tích hợp giải thích phần đã chọn hoặc đầu ra trước rồi sao chép lời giải thích."
+  },
+  "helpExample_ai_explain": {
+    "message": "Chọn thuật ngữ lạ, tiếng Việt và cách giải thích cho người mới."
+  },
+  "helpPurpose_ai_translate": {
+    "message": "AI tích hợp dịch phần đã chọn hoặc đầu ra trước rồi sao chép bản dịch."
+  },
+  "helpExample_ai_translate": {
+    "message": "Chọn một đoạn email, tiếng Việt và văn phong trang trọng."
+  },
+  "helpPurpose_extract_all_links": {
+    "message": "Liệt kê mỗi liên kết một dòng, giữ chữ hiển thị và bỏ mục trùng."
+  },
+  "helpExample_extract_all_links": {
+    "message": "Để lập danh sách đọc, tắt tự động sao chép rồi thêm tiêu đề nguồn ở bước sau."
+  },
+  "helpPurpose_extract_all_images": {
+    "message": "Thu thập URL ảnh HTTP và HTTPS không trùng lặp trên trang."
+  },
+  "helpExample_extract_all_images": {
+    "message": "Bật tự động sao chép để dán URL ảnh của thư viện vào bảng tính."
+  },
+  "helpPurpose_copy_all_tabs": {
+    "message": "Liệt kê thẻ trong cửa sổ theo định dạng đã chọn, bỏ qua trang tiện ích."
+  },
+  "helpExample_copy_all_tabs": {
+    "message": "Để ghi chú nghiên cứu, chọn Markdown, loại URL trùng và bật tự động sao chép."
+  },
+  "helpPurpose_extract_selector": {
+    "message": "Lấy văn bản từ các phần tử khớp bộ chọn CSS."
+  },
+  "helpExample_extract_selector": {
+    "message": "Nhập article h2 để lấy tiêu đề phụ. Tắt tự động sao chép để xử lý ở bước tiếp theo."
+  },
+  "helpPurpose_capture_screenshot": {
+    "message": "Lưu vùng hiển thị hoặc toàn bộ trang sau khi cuộn thành ảnh PNG."
+  },
+  "helpExample_capture_screenshot": {
+    "message": "Cuộn đến biểu đồ trước khi chụp. Tìm ảnh trong thư mục hotkey-chain ở phần Tải xuống."
+  },
+  "helpPurpose_save_page_mhtml": {
+    "message": "Lưu trang và tài nguyên vào một tệp MHTML."
+  },
+  "helpExample_save_page_mhtml": {
+    "message": "Lưu lịch trình trước chuyến đi và mở lại từ thư mục hotkey-chain trong phần Tải xuống."
+  },
+  "helpPurpose_show_notification": {
+    "message": "Hiện thông báo hệ thống, dùng tiêu đề trang nếu nội dung trống."
+  },
+  "helpExample_show_notification": {
+    "message": "Sau khi chụp, nhập “Đã chụp · {title}” để nhận biết trang."
+  },
+  "helpPurpose_open_browser_page": {
+    "message": "Mở trang Chrome đã chọn. Nếu trang đã mở trong cửa sổ này, chuyển sang thẻ đó."
+  },
+  "helpExample_open_browser_page": {
+    "message": "Chọn Tải xuống để xem tiến độ sau khi lưu trang."
+  },
+  "helpPurpose_show_downloads_folder": {
+    "message": "Mở thư mục tải xuống mặc định trong trình quản lý tệp."
+  },
+  "helpExample_show_downloads_folder": {
+    "message": "Tìm và đổi tên báo cáo vừa tải."
+  },
+  "helpPurpose_clear_browsing_cache": {
+    "message": "Xóa tài nguyên web lưu đệm trên toàn trình duyệt."
+  },
+  "helpExample_clear_browsing_cache": {
+    "message": "Dùng khi nhiều trang vẫn hiện nội dung cũ. Lần tải sau có thể chậm hơn."
+  },
+  "helpPurpose_clear_site_data": {
+    "message": "Xóa bộ nhớ đệm và dữ liệu lưu trữ của trang web này trong cửa sổ thường. Chrome cũng xóa cookie của miền và các miền con."
+  },
+  "helpExample_clear_site_data": {
+    "message": "Thử truy cập lần đầu. Lưu bản nháp trước vì có thể cần đăng nhập lại."
+  },
+  "helpPurpose_clear_cookies": {
+    "message": "Xóa cookie của mọi trang web trong trình duyệt."
+  },
+  "helpExample_clear_cookies": {
+    "message": "Đặt lại phiên trên nhiều trang. Hãy lưu công việc trước vì bạn có thể bị đăng xuất."
+  },
+  "helpPurpose_clear_downloads_history": {
+    "message": "Xóa lịch sử tải xuống nhưng giữ các tệp đã tải."
+  },
+  "helpExample_clear_downloads_history": {
+    "message": "Lưu các liên kết nguồn cần dùng trước khi xóa danh sách."
+  },
+  "helpPurpose_delete_url_from_history": {
+    "message": "Xóa mọi lượt truy cập URL hiện tại khỏi lịch sử."
+  },
+  "helpExample_delete_url_from_history": {
+    "message": "Xóa các lần mở trang thử nghiệm mà vẫn giữ lịch sử trang khác cùng tên miền."
+  },
+  "helpPurpose_toggle_keep_awake": {
+    "message": "Bật hoặc tắt chế độ giữ màn hình sáng."
+  },
+  "helpExample_toggle_keep_awake": {
+    "message": "Bật trước khi trình bày rồi chạy lại sau đó để màn hình ngủ bình thường."
+  },
+  "helpPurpose_open_options_page": {
+    "message": "Mở trang cài đặt Hotkey Chain."
+  },
+  "helpExample_open_options_page": {
+    "message": "Xem lại chuỗi và sửa các bước cho lần chạy sau."
+  },
+  "helpPurpose_reload_extension": {
+    "message": "Dừng các bước sau và tải lại Hotkey Chain."
+  },
+  "helpExample_reload_extension": {
+    "message": "Khi thử thay đổi tiện ích, đặt thao tác này cuối cùng để các bước trước hoàn tất."
+  },
+  "helpPurpose_open_action_popup": {
+    "message": "Mở trình khởi chạy nhanh Hotkey Chain."
+  },
+  "helpExample_open_action_popup": {
+    "message": "Đặt biểu tượng trên thanh công cụ mở cửa sổ bật lên trước, rồi dùng thao tác này để chọn chuỗi khác."
+  },
+  "helpPurpose_call_extension": {
+    "message": "Gửi thông điệp JSON đến tiện ích nhận thông điệp bên ngoài."
+  },
+  "helpExample_call_extension": {
+    "message": "Chọn tiện ích và dùng đúng định dạng của nó. Chỉ dùng {\"type\":\"ping\"} khi hỗ trợ ping."
+  },
+  "help_search": {
+    "message": "Tìm thao tác, cách dùng hoặc ví dụ"
+  },
+  "help_example": {
+    "message": "Ví dụ"
+  },
+  "help_parameters": {
+    "message": "Tham số"
+  },
+  "help_delay": {
+    "message": "Thời gian chờ trước bước này tính bằng mili giây. Nhập 0 để bắt đầu ngay."
+  },
+  "help_create": {
+    "message": "Tạo chuỗi với thao tác này"
+  },
   "help_title": {
     "message": "Các hành động khả dụng"
   },
@@ -134,8 +905,26 @@
   "info_triggers": {
     "message": "Trình kích hoạt tự động"
   },
+  "trigger_minutes": {
+    "message": "phút"
+  },
+  "trigger_seconds": {
+    "message": "giây"
+  },
+  "trigger_off": {
+    "message": "Tắt"
+  },
+  "trigger_testUrl": {
+    "message": "Kiểm tra URL"
+  },
+  "trigger_match": {
+    "message": "Khớp"
+  },
+  "trigger_noMatch": {
+    "message": "Không khớp"
+  },
   "info_schedule": {
-    "message": "Chạy mỗi (phút, 0 = tắt)"
+    "message": "Lặp lại sau mỗi"
   },
   "info_autoRun": {
     "message": "Tự động chạy khi tải trang (mẫu URL)"
@@ -227,23 +1016,14 @@
   "menu_executeDefault": {
     "message": "Chạy chuỗi hành động mặc định"
   },
-  "menu_options": {
-    "message": "Mở cài đặt"
-  },
   "settings_language": {
     "message": "Ngôn ngữ"
   },
   "language_auto": {
     "message": "Theo trình duyệt"
   },
-  "defaultChain_reading": {
-    "message": "Chế độ đọc"
-  },
   "defaultChain_tidyTabs": {
     "message": "Sắp xếp thẻ"
-  },
-  "defaultChain_copyMarkdown": {
-    "message": "Sao chép dưới dạng Markdown"
   },
   "actionName_scroll_to_top": {
     "message": "Cuộn lên đầu"
@@ -289,9 +1069,6 @@
   },
   "actionName_copy_as_markdown": {
     "message": "Sao chép dưới dạng liên kết Markdown"
-  },
-  "actionName_clear_cache": {
-    "message": "Tải lại trang (bỏ qua bộ nhớ đệm)"
   },
   "actionName_duplicate_tab": {
     "message": "Nhân bản thẻ"
@@ -417,7 +1194,7 @@
     "message": "Dừng đọc"
   },
   "actionName_capture_screenshot": {
-    "message": "Chụp ảnh màn hình (vùng hiển thị)"
+    "message": "Chụp ảnh màn hình"
   },
   "actionName_show_notification": {
     "message": "Hiển thị thông báo"
@@ -566,6 +1343,9 @@
   "browserPage_clear_browsing_data": {
     "message": "Xóa dữ liệu duyệt web"
   },
+  "browserPage_site_settings": {
+    "message": "Cài đặt trang web"
+  },
   "label_pattern": {
     "message": "Mẫu URL"
   },
@@ -620,68 +1400,17 @@
   "newChain_defaultName": {
     "message": "Chuỗi mới"
   },
-  "msg_extension_toggled": {
-    "message": "$1 hiện đang $2"
-  },
-  "state_enabled": {
-    "message": "được bật"
-  },
-  "state_disabled": {
-    "message": "bị tắt"
-  },
   "label_extension": {
     "message": "Tiện ích"
-  },
-  "error_toggle_extension_failed": {
-    "message": "Không thể bật/tắt tiện ích"
-  },
-  "error_uninstall_extension_failed": {
-    "message": "Không thể gỡ cài đặt tiện ích"
-  },
-  "label_extension_name": {
-    "message": "Tên tiện ích"
-  },
-  "label_version": {
-    "message": "Phiên bản"
-  },
-  "label_description": {
-    "message": "Mô tả"
-  },
-  "label_type": {
-    "message": "Loại"
-  },
-  "label_install_type": {
-    "message": "Loại cài đặt"
-  },
-  "label_permissions": {
-    "message": "Quyền"
   },
   "label_none": {
     "message": "Không có"
   },
-  "label_homepage": {
-    "message": "Trang chủ"
-  },
   "label_error": {
     "message": "Lỗi"
   },
-  "error_get_extension_info_failed": {
-    "message": "Không thể lấy thông tin tiện ích"
-  },
-  "label_app": {
-    "message": "Ứng dụng"
-  },
-  "error_launch_app_failed": {
-    "message": "Không thể khởi chạy ứng dụng"
-  },
-  "label_command": {
-    "message": "Lệnh"
-  },
   "error_unknown_command": {
     "message": "Lệnh không xác định: $1"
-  },
-  "error_execute_command_failed": {
-    "message": "Thực thi lệnh thất bại"
   },
   "cmd_toggle_extension_name": {
     "message": "Bật/Tắt tiện ích"
@@ -706,12 +1435,6 @@
   },
   "cmd_open_details_desc": {
     "message": "Xem $1 trong trang tiện ích"
-  },
-  "cmd_show_info_name": {
-    "message": "Hiển thị thông tin tiện ích"
-  },
-  "cmd_show_info_desc": {
-    "message": "Hiển thị thông tin chi tiết của $1"
   },
   "cmd_open_homepage_name": {
     "message": "Mở trang chủ"
@@ -743,20 +1466,11 @@
   "msg_no_options_page": {
     "message": "$1 không có trang tùy chọn"
   },
-  "msg_check_console_for_details": {
-    "message": "Chi tiết $1: kiểm tra bảng điều khiển"
-  },
   "msg_no_homepage": {
     "message": "$1 chưa cấu hình trang chủ"
   },
-  "msg_dev_extension_reloaded": {
-    "message": "Đã tải lại tiện ích phát triển $1"
-  },
   "msg_not_dev_extension": {
     "message": "$1 không phải là tiện ích phát triển; không thể tải lại"
-  },
-  "msg_app_launched": {
-    "message": "Đã khởi chạy ứng dụng Chrome $1"
   },
   "msg_not_chrome_app": {
     "message": "$1 không phải là ứng dụng Chrome; không thể khởi chạy"
@@ -790,12 +1504,6 @@
   },
   "toast_refreshCommandsFailed": {
     "message": "Không thể làm mới danh sách lệnh"
-  },
-  "toast_chainDuplicated": {
-    "message": "Đã nhân bản chuỗi"
-  },
-  "toast_configExported": {
-    "message": "Đã xuất cấu hình"
   },
   "toast_configImported": {
     "message": "Đã nhập cấu hình"
@@ -833,12 +1541,6 @@
   "content_copyFailed": {
     "message": "Sao chép thất bại, vui lòng sao chép thủ công"
   },
-  "content_bookmarkAdded": {
-    "message": "Đã đánh dấu trang"
-  },
-  "content_bookmarkExists": {
-    "message": "Đã đánh dấu trước đó"
-  },
   "content_selectionCopied": {
     "message": "Đã sao chép vùng chọn vào bộ nhớ tạm"
   },
@@ -847,6 +1549,9 @@
   },
   "content_noMedia": {
     "message": "Không tìm thấy phương tiện nào trên trang này"
+  },
+  "content_playbackFailed": {
+    "message": "Không phát được. Hãy thử nhấn nút phát trên trang."
   },
   "content_playbackRate": {
     "message": "Tốc độ phát: $1x"
@@ -863,29 +1568,17 @@
   "error_incognitoNotAllowed": {
     "message": "Hãy cho phép tiện ích này ở chế độ ẩn danh trước (chrome://extensions)"
   },
+  "error_regularWindowRequired": {
+    "message": "Hãy dọn dẹp trong cửa sổ thường để tránh xóa dữ liệu duyệt web thông thường từ chế độ Ẩn danh."
+  },
   "msg_noAudibleTab": {
     "message": "Không có thẻ phát âm thanh"
   },
   "msg_tabsBookmarked": {
     "message": "Đã đánh dấu $1 thẻ"
   },
-  "msg_readLaterAdded": {
-    "message": "Đã thêm vào danh sách đọc"
-  },
-  "msg_readLaterExists": {
-    "message": "Đã có trong danh sách đọc"
-  },
   "msg_readingListUnsupported": {
     "message": "Trình duyệt này không có danh sách đọc"
-  },
-  "msg_cacheCleared": {
-    "message": "Đã xóa bộ nhớ đệm trình duyệt"
-  },
-  "msg_siteDataCleared": {
-    "message": "Đã xóa dữ liệu trang"
-  },
-  "msg_historyDeleted": {
-    "message": "Đã xóa khỏi lịch sử"
   },
   "msg_keepAwakeOn": {
     "message": "Đã bật chống ngủ"
@@ -899,17 +1592,11 @@
   "menu_pageParent": {
     "message": "Chạy chuỗi hành động"
   },
-  "toast_chainExported": {
-    "message": "Đã xuất chuỗi"
-  },
   "toast_chainImported": {
     "message": "Đã nhập chuỗi: $1"
   },
   "content_close": {
     "message": "Đóng"
-  },
-  "msg_uninstall_requested": {
-    "message": "Đã yêu cầu gỡ cài đặt"
   },
   "actionName_copy_text": {
     "message": "Sao chép văn bản (định dạng tùy ý)"
@@ -929,9 +1616,6 @@
   "placeholder_confirmText": {
     "message": "vd. Đóng tất cả các thẻ khác?"
   },
-  "hint_confirm": {
-    "message": "Hiển thị hộp thoại trên trang. Chuỗi chỉ tiếp tục nếu bạn chọn Tiếp tục; chọn Hủy sẽ dừng lại. Những trang không thể hiện hộp thoại (trang chrome://) cũng sẽ dừng."
-  },
   "confirm_defaultText": {
     "message": "Tiếp tục?"
   },
@@ -950,9 +1634,6 @@
   "tmpl_safeCloseOthers_ask": {
     "message": "Đóng tất cả các thẻ khác?"
   },
-  "confirm_importChain": {
-    "message": "Nhập chuỗi hành động \"$1\"?"
-  },
   "actions_count_one": {
     "message": "hành động"
   },
@@ -965,11 +1646,32 @@
   "label_msValue": {
     "message": "$1 ms"
   },
+  "guide_title": {
+    "message": "Chạy nhiều hành động theo thứ tự chỉ với một lần nhấp"
+  },
+  "guide_body": {
+    "message": "Bắt đầu với ví dụ, chỉnh sửa các bước rồi chạy thử trên một trang web."
+  },
+  "guide_create": {
+    "message": "Dùng ví dụ"
+  },
+  "guide_example": {
+    "message": "Về đầu trang và phóng to"
+  },
+  "guide_firstStep": {
+    "message": "Chọn hành động đầu tiên"
+  },
+  "guide_stepHint": {
+    "message": "Các hành động chạy từ trên xuống dưới. Kéo để đổi thứ tự."
+  },
+  "guide_noMatch": {
+    "message": "Thử tìm theo tên hành động hoặc xóa nội dung tìm kiếm để xem tất cả chuỗi."
+  },
+  "guide_open": {
+    "message": "Bắt đầu nhanh"
+  },
   "empty_title": {
     "message": "Chưa có chuỗi hành động nào"
-  },
-  "empty_body": {
-    "message": "Bắt đầu từ mẫu là nhanh nhất, hoặc tạo chuỗi trống rồi tự thêm hành động."
   },
   "footer_source": {
     "message": "Mã nguồn & phản hồi"
@@ -982,6 +1684,12 @@
   },
   "ai_modelDownloading": {
     "message": "Mô hình Chrome AI đang tải xuống thiết bị, vui lòng thử lại sau giây lát"
+  },
+  "ai_modelDownloadable": {
+    "message": "Bạn có thể tải mô hình AI xuống. Mô hình này chưa được cài đặt."
+  },
+  "ai_modelUnavailable": {
+    "message": "Hiện không thể sử dụng AI tích hợp trong Chrome."
   },
   "ai_noTextToProcess": {
     "message": "Không có văn bản nào được chọn hoặc tìm thấy trên trang"
@@ -997,12 +1705,6 @@
   },
   "ai_translationCopied": {
     "message": "Bản dịch AI (Đã sao chép)"
-  },
-  "msg_cookiesCleared": {
-    "message": "Đã xóa tất cả cookie"
-  },
-  "msg_downloadsCleared": {
-    "message": "Đã xóa lịch sử tải xuống"
   },
   "actionName_open_side_panel": {
     "message": "Mở bảng điều khiển bên"
@@ -1033,9 +1735,6 @@
   },
   "actionName_open_options_page": {
     "message": "Mở trang tùy chọn tiện ích"
-  },
-  "actionName_open_shortcuts_page": {
-    "message": "Mở quản lý phím tắt"
   },
   "actionName_reload_extension": {
     "message": "Tải lại tiện ích"
@@ -1103,9 +1802,6 @@
   "sidepanel_noChainsFound": {
     "message": "Không tìm thấy chuỗi nào"
   },
-  "sidepanel_manageChains": {
-    "message": "+ Quản lý chuỗi"
-  },
   "sidepanel_chainsSuffix": {
     "message": "chuỗi"
   },
@@ -1166,38 +1862,17 @@
   "tmpl_gallery_empty_reset": {
     "message": "Đặt lại tìm kiếm"
   },
-  "tmpl_aiExplain": {
-    "message": "Giải thích văn bản đã chọn bằng AI"
-  },
   "tmpl_aiTranslate": {
     "message": "Dịch và đọc văn bản bằng AI"
   },
   "tmpl_tabHibernateClean": {
     "message": "Giải phóng bộ nhớ và sắp xếp thẻ"
   },
-  "tmpl_webEditor": {
-    "message": "Chỉnh sửa trang web trực tiếp"
-  },
   "tmpl_extractMedia": {
     "message": "Trích xuất liên kết và hình ảnh"
   },
-  "tmpl_cinemaMode": {
-    "message": "Phát video & toàn màn hình"
-  },
-  "tmpl_privacyWipe": {
-    "message": "Xóa nhanh dữ liệu riêng tư"
-  },
-  "tmpl_focusMode_desc": {
-    "message": "Tắt tiếng tất cả các thẻ, chuyển sang chế độ tối và mở toàn màn hình"
-  },
-  "tmpl_tabCleanup_desc": {
-    "message": "Đóng thẻ trùng lặp, sắp xếp theo URL và nhóm gọn gàng theo tên miền"
-  },
   "tmpl_safeCloseOthers_desc": {
     "message": "Hiển thị hộp thoại xác nhận trước khi đóng các thẻ khác để tránh mất dữ liệu"
-  },
-  "tmpl_aiExplain_desc": {
-    "message": "Chọn đoạn văn bản để AI trên thiết bị giải thích chi tiết và tự động sao chép vào khay nhớ tạm"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Dịch văn bản đã chọn bằng AI và đọc to bằng công cụ giọng nói"
@@ -1205,26 +1880,8 @@
   "tmpl_tabHibernateClean_desc": {
     "message": "Đóng thẻ trùng, đóng băng thẻ không hoạt động để giải phóng RAM và nhóm theo tên miền"
   },
-  "tmpl_webEditor_desc": {
-    "message": "Chỉnh sửa trực tiếp chữ và bố cục trang web như soạn tài liệu — rất tiện để chụp màn hình minh họa"
-  },
   "tmpl_extractMedia_desc": {
     "message": "Trích xuất danh sách toàn bộ hình ảnh và liên kết từ trang web hiện tại"
-  },
-  "tmpl_cinemaMode_desc": {
-    "message": "Đảm bảo video trên trang đang phát, rồi chuyển sang toàn màn hình để xem không bị gián đoạn"
-  },
-  "tmpl_privacyWipe_desc": {
-    "message": "Yêu cầu xác nhận, rồi xóa TOÀN BỘ cookie và TOÀN BỘ lịch sử tải xuống — của mọi trang, không chỉ trang hiện tại"
-  },
-  "tmpl_snapshot_desc": {
-    "message": "Chụp ảnh màn hình khu vực hiển thị và lưu trang vào dấu trang"
-  },
-  "tmpl_wrapUp_desc": {
-    "message": "Đánh dấu tất cả thẻ trong cửa sổ hiện tại, tắt toàn bộ âm thanh và thu nhỏ cửa sổ khi tan làm"
-  },
-  "tmpl_privacyWipe_ask": {
-    "message": "Thao tác này xóa cookie và lịch sử tải xuống của TẤT CẢ các trang, không chỉ trang này. Tiếp tục?"
   },
   "tmpl_gallery_footer_hint": {
     "message": "“Thêm ngay” thêm mẫu nguyên trạng; “Thêm và sửa” còn mở trình sửa."
@@ -1248,7 +1905,25 @@
     "message": "Nhập 'hc' + dấu cách + tên chuỗi trên thanh địa chỉ để chạy"
   },
   "shortcut_hint_click": {
-    "message": "Nhấp để mở cài đặt phím tắt Chrome"
+    "message": "Xem hoặc gán phím tắt"
+  },
+  "keys_help": {
+    "message": "Chọn chuỗi hành động tại đây. Nhấp vào phím tắt để đổi tổ hợp phím của lệnh tương ứng trong Chrome."
+  },
+  "keys_auto": {
+    "message": "Tự động"
+  },
+  "keys_apply": {
+    "message": "Áp dụng"
+  },
+  "keys_reassign": {
+    "message": "Đổi “$1” thành “$2”"
+  },
+  "keys_open": {
+    "message": "Mở cài đặt phím tắt của Chrome"
+  },
+  "keys_unbound": {
+    "message": "Lệnh này chưa có phím tắt. Hãy đặt phím tắt trong Chrome."
   },
   "empty_cta_templates": {
     "message": "Khám phá thư viện mẫu"
@@ -1265,11 +1940,17 @@
   "toast_chainAdded_actionRun": {
     "message": "Chạy ngay"
   },
+  "workflow_depthLimit": {
+    "message": "Đã đạt giới hạn $1 cấp chuỗi hành động lồng nhau."
+  },
+  "workflow_cycle": {
+    "message": "Đã phát hiện vòng lặp. Chuỗi trùng lặp sẽ không chạy lại."
+  },
   "workflow_title": {
-    "message": "Tự động nối sang chuỗi tiếp theo"
+    "message": "Sau chuỗi này"
   },
   "workflow_subtitle": {
-    "message": "Tự động nối tiếp bước tiếp theo với dữ liệu đầu ra truyền xuống"
+    "message": "Chỉ một nhánh chạy. Nếu bạn dừng thủ công, cả hai nhánh đều bị bỏ qua."
   },
   "workflow_nextChain": {
     "message": "Chạy chuỗi tiếp theo khi thành công"
@@ -1298,9 +1979,6 @@
   "workflow_incomingTooltip": {
     "message": "Nút hạ lưu luồng: Được kích hoạt bởi chuỗi khác"
   },
-  "workflow_step_current": {
-    "message": "Chuỗi hiện tại"
-  },
   "workflow_step_next": {
     "message": "Giai đoạn tiếp theo: Nhấp để sửa"
   },
@@ -1311,28 +1989,13 @@
     "message": "Dự phòng"
   },
   "workflow_pipeline_active": {
-    "message": "Quy trình đang bật: $1 nút liên kết"
+    "message": "Thứ tự thực hiện ($1 chuỗi)"
   },
   "workflow_pipeline_single": {
-    "message": "Chuỗi đơn (không có liên kết sau)"
-  },
-  "workflow_step_end": {
-    "message": "Kết thúc"
+    "message": "Không có chuỗi tiếp theo"
   },
   "hint_hasSelection": {
     "message": "Chỉ tiếp tục khi trang có văn bản được chọn và truyền nó làm {output} cho các bước sau."
-  },
-  "tmpl_workflowAiResearch": {
-    "message": "Quy trình trích xuất & tóm tắt bằng AI"
-  },
-  "tmpl_workflowAiResearch_desc": {
-    "message": "Trích xuất liên kết, tạo tóm tắt bằng AI và sao chép markdown đã định dạng vào khay nhớ tạm"
-  },
-  "tmpl_workflowReadLater": {
-    "message": "Quy trình Đọc sau & Lưu trữ tài liệu"
-  },
-  "tmpl_workflowReadLater_desc": {
-    "message": "Trích xuất Markdown sạch vào khay nhớ tạm và đánh dấu trang cùng lúc"
   },
   "tmpl_aiKnowledgeCard": {
     "message": "Thẻ ghi chú kiến thức AI"
@@ -1344,7 +2007,7 @@
     "message": "Quy trình làm mới nhanh cho lập trình viên"
   },
   "tmpl_workflowDevClean_desc": {
-    "message": "Xóa dữ liệu trang, xóa bộ nhớ đệm và tải lại để gỡ lỗi sạch hoàn toàn"
+    "message": "Xóa bộ nhớ đệm, cookie và dữ liệu của trang này rồi tải lại bắt buộc mà không xóa bộ nhớ đệm trang khác"
   },
   "tmpl_workflowCleanWorkspace": {
     "message": "Không gian làm việc tập trung độc lập"
@@ -1409,44 +2072,17 @@
   "msg_noTopSites": {
     "message": "Không tìm thấy trang web thường xuyên truy cập trong lịch sử"
   },
-  "msg_topSitesOpened": {
-    "message": "Đã mở $1 trang web thường dùng trong thẻ nền"
-  },
   "tmpl_pureReader": {
-    "message": "Chế độ đọc thuần khiết"
+    "message": "Bật/tắt tải ảnh trang web"
   },
   "tmpl_pureReader_desc": {
-    "message": "Chặn cửa sổ bật lên, tắt tải ảnh và bật chế độ tối để tập trung đọc văn bản"
+    "message": "Bật hoặc chặn tải ảnh cho trang hiện tại rồi tải lại ngay; chạy lại để khôi phục"
   },
   "tmpl_siteScriptShield": {
-    "message": "Lá chắn tập lệnh & cửa sổ bật lên"
+    "message": "Bảo vệ tập lệnh trang"
   },
   "tmpl_siteScriptShield_desc": {
-    "message": "Tắt JavaScript và chặn cửa sổ bật lên cho trang web để ngăn chặn mã độc hại"
-  },
-  "tmpl_workstationLaunch": {
-    "message": "Quy trình khởi chạy bàn làm việc"
-  },
-  "tmpl_workstationLaunch_desc": {
-    "message": "Mở hàng loạt trang web thường dùng trong thẻ nền, lọc trùng và gom nhóm theo tên miền"
-  },
-  "defaultChain_workstation": {
-    "message": "Bàn làm việc buổi sáng"
-  },
-  "defaultChain_workstation_note": {
-    "message": "Bàn làm việc đã sẵn sàng: các trang web đã mở và sắp xếp"
-  },
-  "defaultChain_aiKnowledge": {
-    "message": "Thẻ kiến thức AI"
-  },
-  "defaultChain_pureReader": {
-    "message": "Đọc thuần khiết không phân tâm"
-  },
-  "defaultChain_devReset": {
-    "message": "Quy trình đặt lại nhà phát triển"
-  },
-  "defaultChain_focusSandbox": {
-    "message": "Hộp cát tập trung"
+    "message": "Bật/tắt JavaScript cho trang hiện tại và tải lại trang; chạy lại để khôi phục"
   },
   "label_targetLang": {
     "message": "Ngôn ngữ đích"
@@ -1473,10 +2109,10 @@
     "message": "Tốc độ đọc"
   },
   "label_preferOutput": {
-    "message": "Ưu tiên đọc đầu ra của bước trước (như kết quả dịch AI)"
+    "message": "Ưu tiên dùng kết quả của bước trước (như bản dịch AI)"
   },
   "opt_lang_auto": {
-    "message": "Tự động (theo ngôn ngữ giao diện trình duyệt)"
+    "message": "Tự động (ngôn ngữ tiện ích, sau đó là ngôn ngữ trình duyệt)"
   },
   "opt_format_bullets": {
     "message": "Gạch đầu dòng chính (khuyên dùng)"
@@ -1518,7 +2154,7 @@
     "message": "Mở trang hiện tại trong cửa sổ mới"
   },
   "hint_incognitoCurrent": {
-    "message": "Không chọn chỉ mở cửa sổ ẩn danh trống. Chuỗi bàn giao cần bật tùy chọn này, nếu không khi đóng tab gốc sẽ mất trang."
+    "message": "Bỏ chọn để mở cửa sổ trống. Để chuỗi tiếp tục sau khi mở cửa sổ, hãy cho phép tiện ích chạy ở chế độ Ẩn danh."
   },
   "tmpl_pipelineSummarySpeak": {
     "message": "Quy trình tóm tắt và đọc thành tiếng văn bản dài"
@@ -1532,32 +2168,8 @@
   "tmpl_pipelineSummarySpeak_next_desc": {
     "message": "Được chuỗi đầu tiên tự động kích hoạt: đọc to bản tóm tắt của bước trước"
   },
-  "tmpl_selectionSearch": {
-    "message": "Tìm kiếm vùng chọn (có điều kiện)"
-  },
-  "tmpl_selectionSearch_desc": {
-    "message": "Kiểm tra trước xem có vùng chọn nào không: nếu có thì tìm kiếm, nếu không chuỗi thứ hai sẽ nhắc bạn chọn văn bản"
-  },
-  "tmpl_selectionSearch_else": {
-    "message": "Yêu cầu chọn văn bản (nhánh)"
-  },
-  "tmpl_selectionSearch_else_desc": {
-    "message": "Được hành động điều kiện kích hoạt khi không thỏa mãn: nhắc người dùng chọn văn bản trước"
-  },
-  "tmpl_selectionSearch_elseMsg": {
-    "message": "Hãy chọn văn bản trên trang trước"
-  },
-  "tmpl_reloadThenExtract": {
-    "message": "Trích xuất liên kết sau khi tải xong"
-  },
-  "tmpl_reloadThenExtract_desc": {
-    "message": "Tải lại trang và chờ quá trình tải thực sự hoàn tất (phù hợp với SPA), sau đó trích xuất và sao chép mọi liên kết ra ngoài"
-  },
   "ai_contentTooLong": {
     "message": "Nội dung quá dài so với mô hình trên thiết bị. Hãy chọn đoạn ngắn hơn rồi thử lại."
-  },
-  "progress_starting": {
-    "message": "Đang bắt đầu…"
   },
   "progress_waitingClose": {
     "message": "Đang chờ trình duyệt xác nhận…"
@@ -1570,12 +2182,6 @@
   },
   "actions_continueOnError": {
     "message": "Tiếp tục khi lỗi"
-  },
-  "progress_done": {
-    "message": "Xong"
-  },
-  "progress_failed": {
-    "message": "Hoàn tất nhưng có lỗi"
   },
   "hud_stop": {
     "message": "Dừng"
@@ -1614,10 +2220,10 @@
     "message": "Xoá chuỗi “$1”?"
   },
   "label_delayBefore": {
-    "message": "Đợi trước"
+    "message": "Chờ trước khi chạy"
   },
-  "label_delayAfter": {
-    "message": "Đợi sau"
+  "label_navigationTimeout": {
+    "message": "Thời gian chờ tải trang tối đa"
   },
   "edit_autosave": {
     "message": "Thay đổi được lưu tự động"
@@ -1634,17 +2240,11 @@
   "sidepanel_noMatches": {
     "message": "Không có chuỗi nào khớp"
   },
-  "empty_restore_hint": {
-    "message": "Đã xoá nhầm? Khôi phục lại chuỗi sẵn."
-  },
   "toast_removedAction": {
     "message": "Đã xóa bước “$1”"
   },
   "toast_defaultMoved": {
     "message": "Chuỗi mặc định hiện là $1"
-  },
-  "sidepanel_openInSettings": {
-    "message": "Mở trong Cài đặt"
   },
   "toast_noWebTarget": {
     "message": "Không có trang web để tác động — hãy mở một tab trước"
@@ -1665,10 +2265,10 @@
     "message": "Tắt tiếng mọi thẻ trong cửa sổ này trừ những thẻ đang phát âm thanh, chỉ còn nhạc nền"
   },
   "info_countdown": {
-    "message": "Chạy một lần sau khi đếm ngược (giây, 0 = tắt)"
+    "message": "Chạy một lần sau"
   },
   "info_countdown_hint": {
-    "message": "Chạy đúng một lần khi hết thời gian. Muốn lặp mỗi 25 phút hãy dùng 'Hẹn giờ' ở trên."
+    "message": "Hai bộ hẹn giờ có thể hoạt động cùng lúc. Đặt bộ hẹn giờ cần tắt về 0."
   },
   "tooltip_pinToMenu": {
     "message": "Hiển thị trong menu chuột phải"
@@ -1690,9 +2290,6 @@
   },
   "tmpl_gallery_run_now": {
     "message": "Chạy thử"
-  },
-  "toast_templateTesting": {
-    "message": "Đang chạy thử mẫu: $1..."
   },
   "toast_templateSuccess": {
     "message": "Mẫu đã chạy thành công"
@@ -1723,6 +2320,24 @@
   },
   "omnibox_tagTemplate": {
     "message": "Mẫu"
+  },
+  "settings_theme": {
+    "message": "Giao diện"
+  },
+  "settings_system": {
+    "message": "Hệ thống"
+  },
+  "settings_light": {
+    "message": "Sáng"
+  },
+  "settings_dark": {
+    "message": "Tối"
+  },
+  "settings_restoreChains": {
+    "message": "Khôi phục chuỗi mặc định"
+  },
+  "settings_tools": {
+    "message": "Công cụ và dữ liệu"
   },
   "settings_actionClick": {
     "message": "Nhấp biểu tượng thanh công cụ"
@@ -1763,23 +2378,11 @@
   "tmpl_bossKey_desc": {
     "message": "Tắt tiếng toàn bộ thẻ trong cửa sổ hiện tại và thu nhỏ ngay"
   },
-  "tmpl_bilingualSplit": {
-    "message": "Đọc song ngữ cửa sổ mới"
-  },
-  "tmpl_bilingualSplit_desc": {
-    "message": "Mở bản dịch của trang hiện tại và tách sang cửa sổ mới để dễ dàng đọc đối chiếu song song"
-  },
   "tmpl_noteClipper": {
     "message": "Trích xuất thẻ ghi chú Markdown"
   },
   "tmpl_noteClipper_desc": {
-    "message": "Định dạng đoạn chọn kèm nguồn, ngày thành trích dẫn Markdown và thêm vào Danh sách đọc"
-  },
-  "tmpl_courseSpeedRead": {
-    "message": "Chế độ học video tốc độ 1.5x"
-  },
-  "tmpl_courseSpeedRead_desc": {
-    "message": "Phát video, tăng tốc lên 1.5x và bật chế độ tối dịu mắt"
+    "message": "Kiểm tra có văn bản đã chọn, sao chép dạng trích dẫn Markdown kèm tiêu đề, URL, ngày và lưu vào Danh sách đọc"
   },
   "tmpl_researchArchiveClean": {
     "message": "Lưu dấu tất cả thẻ & dọn dẹp"
@@ -1789,12 +2392,6 @@
   },
   "tmpl_researchArchiveClean_confirm": {
     "message": "Chỉ đóng các thẻ khác đã được lưu vào dấu trang?"
-  },
-  "tmpl_cleanPdfPrint": {
-    "message": "In trang / Xuất PDF gọn gàng"
-  },
-  "tmpl_cleanPdfPrint_desc": {
-    "message": "Đặt lại thu phóng, cuộn lên đầu và mở hộp thoại in / lưu PDF"
   },
   "tmpl_exportAllTabsMarkdown": {
     "message": "Sao chép tất cả thẻ dạng Markdown"
@@ -1844,6 +2441,15 @@
   "content_cssRemoved": {
     "message": "Đã gỡ CSS tùy chỉnh"
   },
+  "content_notClickable": {
+    "message": "Không thể nhấp vào phần tử này."
+  },
+  "content_fillFailed": {
+    "message": "Trường này không thể chỉnh sửa hoặc không chấp nhận giá trị đã nhập."
+  },
+  "content_emptyCss": {
+    "message": "Hãy nhập quy tắc CSS trước."
+  },
   "content_elementNotFound": {
     "message": "Không tìm thấy phần tử"
   },
@@ -1865,6 +2471,9 @@
   "history_clear": {
     "message": "Xóa lịch sử"
   },
+  "history_confirmClear": {
+    "message": "Xóa toàn bộ lịch sử chạy, bao gồm cả các mục bị bộ lọc ẩn?"
+  },
   "history_status_success": {
     "message": "Xong"
   },
@@ -1874,8 +2483,11 @@
   "history_status_cancelled": {
     "message": "Đã dừng"
   },
+  "history_status_continued": {
+    "message": "Tiếp tục sau lỗi"
+  },
   "history_status_stopped": {
-    "message": "Đã bỏ qua / Đã hủy"
+    "message": "Kết thúc sớm"
   },
   "label_buttonTextFallback": {
     "message": "Chữ trên nút dự phòng (tùy chọn)"
@@ -1967,10 +2579,1134 @@
   "sidepanel_badge_recent": {
     "message": "Gần đây"
   },
+  "menu_moreChains": {
+    "message": "Các chuỗi khác"
+  },
+  "quick_pinned": {
+    "message": "Đã ghim"
+  },
+  "quick_recent": {
+    "message": "Gần đây"
+  },
+  "quick_templates": {
+    "message": "Mẫu"
+  },
+  "quick_unpin": {
+    "message": "Bỏ ghim khỏi menu chuột phải"
+  },
+  "quick_pinHint": {
+    "message": "Nhấn biểu tượng ghim để ghim chuỗi vào đây và menu chuột phải."
+  },
+  "quick_noRecent": {
+    "message": "Các chuỗi bạn chạy sẽ xuất hiện ở đây."
+  },
+  "quick_search": {
+    "message": "Tìm chuỗi, tác vụ hoặc phím tắt"
+  },
+  "quick_runFirst": {
+    "message": "Chạy mục đầu"
+  },
+  "quick_navigate": {
+    "message": "Chọn"
+  },
   "sidepanel_quickHint": {
     "message": "Nhấp dòng hoặc nhấn 1-9 để chạy"
   },
   "sidepanel_suggestedTemplates": {
     "message": "Mẫu đề xuất"
-  }
+  },
+  "keyboard_chainNavigation": {
+    "message": "↑ ↓ duyệt chuỗi tác vụ, ← → chuyển giữa Chạy và Chỉnh sửa, Enter để xác nhận, Esc để quay lại tìm kiếm."
+  },
+  "library_search": {
+    "message": "Tìm theo chuỗi, hành động hoặc nhóm"
+  },
+  "library_group": {
+    "message": "Nhóm"
+  },
+  "library_allGroups": {
+    "message": "Tất cả nhóm"
+  },
+  "library_ungrouped": {
+    "message": "Chưa phân nhóm"
+  },
+  "library_allChains": {
+    "message": "Tất cả chuỗi"
+  },
+  "library_groupHint": {
+    "message": "Chọn hoặc nhập tên nhóm"
+  },
+  "library_selectAll": {
+    "message": "Chọn tất cả kết quả"
+  },
+  "library_reset": {
+    "message": "Xóa bộ lọc"
+  },
+  "batch_start": {
+    "message": "Chọn"
+  },
+  "batch_selected": {
+    "message": "Đã chọn: $1"
+  },
+  "batch_clear": {
+    "message": "Bỏ chọn tất cả"
+  },
+  "batch_export": {
+    "message": "Xuất mục đã chọn"
+  },
+  "batch_deleteConfirm": {
+    "message": "Xóa các chuỗi đã chọn ($1)? Các tham chiếu đến những chuỗi này cũng sẽ bị xóa."
+  },
+  "batch_deleted": {
+    "message": "Đã xóa: $1"
+  },
+  "batch_copied": {
+    "message": "Đã tạo $1 bản sao. Trình kích hoạt tự động đã tắt trên các bản sao."
+  },
+  "batch_hidden": {
+    "message": "Bộ lọc đã ẩn: $1"
+  },
+  "move_action": {
+    "message": "Di chuyển"
+  },
+  "move_handle": {
+    "message": "Kéo để sắp xếp lại hoặc nhấp để di chuyển"
+  },
+  "move_top": {
+    "message": "Đưa lên đầu"
+  },
+  "move_bottom": {
+    "message": "Đưa xuống cuối"
+  },
+  "move_before": {
+    "message": "Trước"
+  },
+  "move_after": {
+    "message": "Sau"
+  },
+  "move_position": {
+    "message": "Vị trí"
+  },
+  "move_keep": {
+    "message": "Giữ vị trí hiện tại"
+  },
+  "move_keepGroup": {
+    "message": "Giữ các nhóm hiện tại"
+  },
+  "move_drop": {
+    "message": "Thả vào nhóm"
+  },
+  "move_done": {
+    "message": "Đã di chuyển: $1"
+  },
+  "move_changed": {
+    "message": "Danh sách đã thay đổi. Vui lòng thử lại."
+  },
+  "move_tip": {
+    "message": "Kéo tay cầm để đổi thứ tự hoặc thả chuỗi vào nhóm. Nhấp vào tay cầm để xem thêm tùy chọn."
+  },
+  "actionName_media_pip": {
+    "message": "Bật/tắt Hình trong hình (PiP)"
+  },
+  "actionName_unlock_copy": {
+    "message": "Mở khóa sao chép & chuột phải"
+  },
+  "helpPurpose_media_pip": {
+    "message": "Đưa video đang phát vào cửa sổ nổi Hình trong hình, hoặc thoát nếu đang bật."
+  },
+  "helpExample_media_pip": {
+    "message": "Kết hợp với phát phương tiện để bài giảng hoặc livestream luôn nổi khi bạn làm việc ở tab khác."
+  },
+  "helpPurpose_unlock_copy": {
+    "message": "Bật lại chọn văn bản, sao chép và menu chuột phải trên các trang chặn thao tác này."
+  },
+  "helpExample_unlock_copy": {
+    "message": "Chạy một lần trên bài viết chặn bôi đen rồi sao chép bình thường. Tải lại trang để khôi phục mặc định."
+  },
+  "label_stripTracking": {
+    "message": "Xóa tham số theo dõi (utm_*, fbclid, v.v.)"
+  },
+  "content_pipEntered": {
+    "message": "Đã bật Hình trong hình"
+  },
+  "content_pipExited": {
+    "message": "Đã thoát Hình trong hình"
+  },
+  "content_noVideo": {
+    "message": "Không tìm thấy video trên trang này"
+  },
+  "content_pipFailed": {
+    "message": "Không thể mở Hình trong hình. Hãy phát video trên trang rồi thử lại."
+  },
+  "content_copyUnlocked": {
+    "message": "Đã mở khóa sao chép và chọn văn bản"
+  },
+  "tmpl_mediaPip": {
+    "message": "Video Hình trong hình (PiP)"
+  },
+  "tmpl_mediaPip_desc": {
+    "message": "Phát video và mở trong cửa sổ nổi Hình trong hình; chạy lại để thoát"
+  },
+  "tmpl_videoSpeedBoost": {
+    "message": "Xem video tốc độ 1,5×"
+  },
+  "tmpl_videoSpeedBoost_desc": {
+    "message": "Đảm bảo video đang phát và tăng tốc hai nấc (+0,5×) mà không đổi màu trang"
+  },
+  "tmpl_removeOverlay": {
+    "message": "Gỡ lớp phủ & mở khóa cuộn trang"
+  },
+  "tmpl_removeOverlay_desc": {
+    "message": "Khôi phục cuộn trang và ẩn các lớp phủ hộp thoại phổ biến; chạy lại để hoàn tác"
+  },
+  "tmpl_cleanShareLink": {
+    "message": "Sao chép liên kết Markdown sạch"
+  },
+  "tmpl_cleanShareLink_desc": {
+    "message": "Xóa các tham số theo dõi như utm_*, fbclid trước khi sao chép liên kết Markdown sạch"
+  },
+  "tmpl_webArchiveSnapshot": {
+    "message": "Xem bản lưu Wayback Machine"
+  },
+  "tmpl_webArchiveSnapshot_desc": {
+    "message": "Mở bản lưu lịch sử của URL hiện tại trên Wayback Machine khi trang bị lỗi hoặc thay đổi"
+  },
+  "tmpl_askAiSelection": {
+    "message": "Hỏi AI về đoạn đã chọn (rẽ nhánh)"
+  },
+  "tmpl_askAiSelection_desc": {
+    "message": "Nếu đã chọn văn bản, hỏi Perplexity ở tab mới (không cần mô hình cục bộ); nếu chưa, hiện thông báo nhắc"
+  },
+  "tmpl_askAiSelection_else": {
+    "message": "Nhắc chọn văn bản trước (nhánh)"
+  },
+  "tmpl_askAiSelection_else_desc": {
+    "message": "Chạy khi chưa có văn bản được chọn: nhắc người dùng bôi đen nội dung trước khi hỏi AI"
+  },
+  "tmpl_askAiSelection_elseMsg": {
+    "message": "Hãy chọn văn bản trên trang trước khi hỏi AI"
+  },
+  "filePresetGroup": {
+    "message": "Mẫu định dạng phổ biến"
+  },
+  "filePreset_pdf": {
+    "message": "PDF"
+  },
+  "filePreset_documents": {
+    "message": "Tài liệu"
+  },
+  "filePreset_images": {
+    "message": "Hình ảnh"
+  },
+  "filePreset_archives": {
+    "message": "Tệp nén"
+  },
+  "filePreset_media": {
+    "message": "Âm thanh & video"
+  },
+  "cssPresetGroup": {
+    "message": "Mẫu kiểu phổ biến"
+  },
+  "cssPreset_reader": {
+    "message": "Đọc tối giản"
+  },
+  "cssPreset_overlay": {
+    "message": "Gỡ lớp phủ"
+  },
+  "cssPreset_hideSticky": {
+    "message": "Bỏ ghim thanh trên"
+  },
+  "cssPreset_grayscale": {
+    "message": "Chế độ xám"
+  },
+  "cssPreset_largeText": {
+    "message": "Cỡ chữ lớn"
+  },
+  "selectorPresetGroup": {
+    "message": "Mẫu vùng phổ biến"
+  },
+  "selectorPreset_article": {
+    "message": "Nội dung bài viết"
+  },
+  "selectorPreset_headings": {
+    "message": "Dàn ý tiêu đề"
+  },
+  "selectorPreset_code": {
+    "message": "Khối mã"
+  },
+  "selectorPreset_tables": {
+    "message": "Bảng biểu"
+  },
+  "selectorPreset_body": {
+    "message": "Toàn bộ văn bản"
+  },
+  "copyPresetGroup": {
+    "message": "Mẫu định dạng phổ biến"
+  },
+  "copyPreset_titleUrl": {
+    "message": "Tiêu đề + URL"
+  },
+  "copyPreset_markdown": {
+    "message": "Liên kết Markdown"
+  },
+  "copyPreset_quote": {
+    "message": "Thẻ trích dẫn"
+  },
+  "copyPreset_issue": {
+    "message": "Thông tin lỗi"
+  },
+  "copyPreset_outputSource": {
+    "message": "Kết quả + nguồn"
+  },
+  "actionName_tile_window": {
+    "message": "Gắn cửa sổ vào nửa màn hình"
+  },
+  "actionName_pick_color": {
+    "message": "Chấm màu (Ống nhỏ giọt)"
+  },
+  "actionName_highlight_text": {
+    "message": "Tô sáng từ khóa trên trang"
+  },
+  "actionName_show_qrcode": {
+    "message": "Hiển thị mã QR"
+  },
+  "helpPurpose_tile_window": {
+    "message": "Gắn cửa sổ trình duyệt hiện tại vào nửa trái, phải, trên hoặc dưới của màn hình."
+  },
+  "helpExample_tile_window": {
+    "message": "Gắn cửa sổ hiện tại sang trái, chuyển thẻ đang mở sang cửa sổ mới rồi gắn sang phải để xem song song."
+  },
+  "helpPurpose_pick_color": {
+    "message": "Mở ống nhỏ giọt của trình duyệt để chấm màu pixel trên màn hình, sao chép mã hex và truyền qua {output}."
+  },
+  "helpExample_pick_color": {
+    "message": "Chấm màu nhấn từ mẫu thiết kế và dán ngay {output} vào tệp CSS của bạn."
+  },
+  "helpPurpose_highlight_text": {
+    "message": "Tô sáng nhiều từ khóa cách nhau bằng dấu phẩy với các màu khác nhau; chạy lại với cùng nội dung hoặc để trống để xóa."
+  },
+  "helpExample_highlight_text": {
+    "message": "Kết hợp với hộp nhập văn bản và truyền {output} để tô sáng nhiều từ khóa trên bài viết dài."
+  },
+  "helpPurpose_show_qrcode": {
+    "message": "Hiển thị lớp phủ mã QR tạo cục bộ cho URL trang hiện tại hoặc văn bản tùy chỉnh mà không gửi dữ liệu ra máy chủ ngoài."
+  },
+  "helpExample_show_qrcode": {
+    "message": "Để trống để quét trang hiện tại trên điện thoại, hoặc nhập {output} để mã hóa liên kết đã làm sạch."
+  },
+  "label_extractFormat": {
+    "message": "Định dạng đầu ra"
+  },
+  "option_extractFormat_text": {
+    "message": "Văn bản thuần"
+  },
+  "option_extractFormat_markdown": {
+    "message": "Markdown (tiêu đề, liên kết, mã nguồn & bảng)"
+  },
+  "label_fullPageScreenshot": {
+    "message": "Chụp toàn bộ trang cuộn dài"
+  },
+  "error_captureChanged": {
+    "message": "Đã dừng chụp màn hình. Hãy giữ thẻ cần chụp ở phía trước và không cuộn trang."
+  },
+  "error_fullPageLimit": {
+    "message": "Trang quá lớn để chụp toàn bộ. Hãy chụp phần đang hiển thị hoặc lưu dưới dạng PDF từ mục In."
+  },
+  "error_pageArchiveFailed": {
+    "message": "Chrome không thể lưu trang này dưới dạng MHTML. Hãy tải lại trang và thử lại."
+  },
+  "label_tilePosition": {
+    "message": "Nửa màn hình"
+  },
+  "option_tile_left": {
+    "message": "Nửa trái"
+  },
+  "option_tile_right": {
+    "message": "Nửa phải"
+  },
+  "option_tile_top": {
+    "message": "Nửa trên"
+  },
+  "option_tile_bottom": {
+    "message": "Nửa dưới"
+  },
+  "label_highlightKeywords": {
+    "message": "Từ khóa cần tô sáng (cách nhau bằng dấu phẩy; để trống để xóa)"
+  },
+  "placeholder_highlightKeywords": {
+    "message": "vd. miễn phí, giảm giá hoặc {output}"
+  },
+  "label_qrText": {
+    "message": "Nội dung mã QR (để trống để dùng URL trang hiện tại)"
+  },
+  "content_colorCopied": {
+    "message": "Đã sao chép màu: $1"
+  },
+  "content_eyeDropperUnsupported": {
+    "message": "Trình duyệt này không hỗ trợ công cụ chấm màu"
+  },
+  "content_eyeDropperFailed": {
+    "message": "Không thể mở công cụ chấm màu. Hãy nhấp vào trang trước rồi thử lại."
+  },
+  "content_highlightsCleared": {
+    "message": "Đã xóa tô sáng"
+  },
+  "content_highlightsApplied": {
+    "message": "Đã tô sáng $1 kết quả khớp"
+  },
+  "content_noMatches": {
+    "message": "Không tìm thấy văn bản phù hợp"
+  },
+  "content_qrTooLong": {
+    "message": "Văn bản quá dài để tạo mã QR"
+  },
+  "tmpl_splitScreenTabs": {
+    "message": "Chia đôi màn hình song song"
+  },
+  "tmpl_splitScreenTabs_desc": {
+    "message": "Gắn cửa sổ hiện tại sang trái, tách thẻ đang mở ra cửa sổ mới và gắn sang phải"
+  },
+  "tmpl_smartTranslate": {
+    "message": "Dịch đoạn chọn hoặc cả trang"
+  },
+  "tmpl_smartTranslate_desc": {
+    "message": "Dịch văn bản đã chọn bằng Google Dịch, hoặc dịch cả trang nếu chưa chọn gì (không cần AI cục bộ)"
+  },
+  "tmpl_smartTranslate_else": {
+    "message": "Dịch cả trang (nhánh)"
+  },
+  "tmpl_smartTranslate_else_desc": {
+    "message": "Chạy khi chưa chọn văn bản: mở bản dịch toàn trang trên Google Dịch"
+  },
+  "tmpl_cleanPdfExport": {
+    "message": "In sạch & xuất PDF"
+  },
+  "tmpl_cleanPdfExport_desc": {
+    "message": "Ẩn thanh bên, thanh điều hướng và chân trang rồi mở hộp thoại In / Lưu thành PDF"
+  },
+  "tmpl_grayscaleFocus": {
+    "message": "Chế độ xám chống xao nhãng"
+  },
+  "tmpl_grayscaleFocus_desc": {
+    "message": "Chuyển trang sang thang xám để giảm xao nhãng; chạy lại để khôi phục màu hoặc ghép tự chạy theo URL"
+  },
+  "tmpl_killStickyBar": {
+    "message": "Gỡ thanh tiêu đề dính"
+  },
+  "tmpl_killStickyBar_desc": {
+    "message": "Bỏ cố định các thanh tiêu đề dính che nội dung; chạy lại để khôi phục"
+  },
+  "tmpl_multiHighlight": {
+    "message": "Tô sáng nhiều từ khóa"
+  },
+  "tmpl_multiHighlight_desc": {
+    "message": "Hỏi các từ khóa cách nhau bằng dấu phẩy và tô sáng bằng nhiều màu khác nhau; để trống để xóa"
+  },
+  "tmpl_multiHighlight_ask": {
+    "message": "Từ khóa cần tô sáng (cách nhau bằng dấu phẩy, để trống để xóa):"
+  },
+  "tmpl_clipArticleMarkdown": {
+    "message": "Cắt bài viết sang Markdown"
+  },
+  "tmpl_clipArticleMarkdown_desc": {
+    "message": "Chuyển đổi bài viết chính ngoại tuyến sang Markdown gọn đẹp gồm tiêu đề, liên kết, mã nguồn, bảng và nguồn"
+  },
+  "tmpl_pageQrCode": {
+    "message": "Mã QR trang web cho điện thoại"
+  },
+  "tmpl_pageQrCode_desc": {
+    "message": "Xóa tham số theo dõi và hiện mã QR cục bộ để mở trên điện thoại mà không gửi yêu cầu ra ngoài"
+  },
+  "tmpl_siteBlockerGuard": {
+    "message": "Chặn trang web gây xao nhãng"
+  },
+  "tmpl_siteBlockerGuard_desc": {
+    "message": "Ghép với tự chạy theo URL cho các trang dễ xao nhãng: hỏi xác nhận trước khi vào và đóng thẻ nếu hủy"
+  },
+  "tmpl_siteBlockerGuard_else": {
+    "message": "Đóng thẻ gây xao nhãng (nhánh)"
+  },
+  "tmpl_siteBlockerGuard_else_desc": {
+    "message": "Chạy khi bạn bấm hủy xác nhận: lập tức đóng thẻ hiện tại"
+  },
+  "tmpl_siteBlockerGuard_ask": {
+    "message": "Giờ tập trung — bạn có chắc muốn mở trang này? Bấm Hủy để đóng thẻ ngay."
+  },
+  "tmpl_pomodoroTimer": {
+    "message": "Nhắc giọng nói Pomodoro & nghỉ giải lao"
+  },
+  "tmpl_pomodoroTimer_desc": {
+    "message": "Đặt đếm ngược 1500 giây (Pomodoro) hoặc lịch 20 phút để hiện thông báo và đọc lời nhắc nghỉ ngơi"
+  },
+  "tmpl_pomodoroTimer_msg": {
+    "message": "Hết giờ Pomodoro! Hãy nghỉ giải lao 5 phút nhé."
+  },
+  "tmpl_communityDiscussions": {
+    "message": "Xem thảo luận trên HN & Reddit"
+  },
+  "tmpl_communityDiscussions_desc": {
+    "message": "Tìm song song các chủ đề thảo luận về tiêu đề trang hiện tại trên Hacker News và Reddit"
+  },
+  "tmpl_fullPageScreenshot": {
+    "message": "Chụp ảnh toàn bộ trang web"
+  },
+  "tmpl_fullPageScreenshot_desc": {
+    "message": "Tự động cuộn trang, ẩn thanh dính và ghép thành một ảnh PNG toàn trang lưu về máy"
+  },
+  "tmpl_autoRefreshWatch": {
+    "message": "Tự động tải lại theo lịch"
+  },
+  "tmpl_autoRefreshWatch_desc": {
+    "message": "Kiểm tra mẫu URL trước khi tải lại; đặt lịch lặp theo phút để tự làm mới bảng điều khiển an toàn"
+  },
+  "tmpl_extractPageTables": {
+    "message": "Trích xuất bảng sang Markdown"
+  },
+  "tmpl_extractPageTables_desc": {
+    "message": "Trích xuất các bảng HTML trên trang và sao chép thành bảng Markdown chuẩn"
+  },
+  "tmpl_quickFormFiller": {
+    "message": "Điền nhanh biểu mẫu thử nghiệm"
+  },
+  "tmpl_quickFormFiller_desc": {
+    "message": "Điền sẵn email và tên thử nghiệm kèm ngày giờ trên localhost; tùy chỉnh bộ chọn theo ứng dụng của bạn"
+  },
+  "tmpl_pageSpeedAudit": {
+    "message": "Kiểm tra tốc độ trang (PageSpeed)"
+  },
+  "tmpl_pageSpeedAudit_desc": {
+    "message": "Mở URL hiện tại trong Google PageSpeed Insights để kiểm tra điểm Lighthouse và Core Web Vitals"
+  },
+  "tmpl_quickPrivacySweep": {
+    "message": "Dọn dẹp quyền riêng tư nhanh (hỏi xác nhận)"
+  },
+  "tmpl_quickPrivacySweep_desc": {
+    "message": "Hỏi xác nhận rồi xóa lịch sử tải xuống, bộ nhớ đệm trình duyệt và đóng các thẻ khác"
+  },
+  "tmpl_quickPrivacySweep_ask": {
+    "message": "Xóa lịch sử tải xuống, bộ nhớ đệm trình duyệt và đóng các thẻ khác?"
+  },
+  "actionName_open_multiple_urls": {
+    "message": "Mở nhiều URL cùng lúc"
+  },
+  "actionName_copy_text_fragment": {
+    "message": "Sao chép liên kết đến đoạn đã chọn"
+  },
+  "actionName_count_words": {
+    "message": "Đếm từ & thời gian đọc"
+  },
+  "actionName_toggle_bionic_reading": {
+    "message": "Bật/tắt đọc sinh học"
+  },
+  "actionName_toggle_auto_scroll": {
+    "message": "Bật/tắt tự động cuộn"
+  },
+  "actionName_media_toggle_loop": {
+    "message": "Bật/tắt lặp lại video"
+  },
+  "actionName_capture_video_frame": {
+    "message": "Chụp khung hình video (PNG)"
+  },
+  "actionName_format_json_page": {
+    "message": "Định dạng trang JSON"
+  },
+  "actionName_resize_window": {
+    "message": "Đổi kích thước cửa sổ"
+  },
+  "actionName_inspect_font": {
+    "message": "Kiểm tra phông chữ trang"
+  },
+  "actionName_measure_element": {
+    "message": "Đo kích thước phần tử"
+  },
+  "actionName_extract_page_seo": {
+    "message": "Trích xuất báo cáo SEO trang"
+  },
+  "helpPurpose_open_multiple_urls": {
+    "message": "Trích xuất các liên kết không trùng từ {clipboard} hoặc văn bản tùy chỉnh và mở chúng ở các thẻ nền trong giới hạn."
+  },
+  "helpExample_open_multiple_urls": {
+    "message": "Sao chép danh sách liên kết từ ghi chú rồi chạy với {clipboard} để mở tối đa 20 thẻ cùng lúc."
+  },
+  "helpPurpose_copy_text_fragment": {
+    "message": "Tạo liên kết đoạn văn bản gốc cho phần đã chọn để khi mở sẽ cuộn thẳng và tô sáng đoạn đó."
+  },
+  "helpExample_copy_text_fragment": {
+    "message": "Chọn một câu quan trọng trong tài liệu dài và sao chép liên kết định vị sạch để chia sẻ."
+  },
+  "helpPurpose_count_words": {
+    "message": "Đếm số từ, ký tự và phút đọc ước tính cho đoạn đã chọn hoặc bài viết chính rồi xuất ra {output}."
+  },
+  "helpExample_count_words": {
+    "message": "Xem trước thời gian đọc bài viết hoặc ghép {output} vào thẻ ghi chú của bạn."
+  },
+  "helpPurpose_toggle_bionic_reading": {
+    "message": "In đậm các chữ cái đầu của từ trong bài viết để dẫn mắt đọc nhanh; chạy lại để khôi phục nguyên bản."
+  },
+  "helpExample_toggle_bionic_reading": {
+    "message": "Chạy trên tài liệu kỹ thuật hoặc bài báo tiếng Anh dài để đọc lướt nhanh hơn mà không cần tiện ích riêng."
+  },
+  "helpPurpose_toggle_auto_scroll": {
+    "message": "Cuộn trang mượt mà theo tốc độ đã chọn; chạy lại, lăn chuột hoặc nhấn Escape để dừng."
+  },
+  "helpExample_toggle_auto_scroll": {
+    "message": "Cuộn rảnh tay khi đọc truyện dài, lời bài hát, hợp âm hoặc công thức nấu ăn."
+  },
+  "helpPurpose_media_toggle_loop": {
+    "message": "Bật hoặc tắt chế độ phát lặp lại cho video hoặc âm thanh đang hoạt động trên trang."
+  },
+  "helpExample_media_toggle_loop": {
+    "message": "Lặp lại bản nhạc, đoạn luyện nghe hoặc video hướng dẫn mà không cần mở menu trình phát."
+  },
+  "helpPurpose_capture_video_frame": {
+    "message": "Chụp khung hình video đang phát ở độ phân giải gốc thành tệp PNG sạch không dính thanh điều khiển và lưu vào hotkey-chain."
+  },
+  "helpExample_capture_video_frame": {
+    "message": "Lấy ngay ảnh slide rõ nét từ video bài giảng mà không cần cắt bỏ thanh trình phát."
+  },
+  "helpPurpose_format_json_page": {
+    "message": "Định dạng JSON ngoại tuyến ngay trên trang. Chạy lại để khôi phục văn bản gốc."
+  },
+  "helpExample_format_json_page": {
+    "message": "Xem trực tiếp phản hồi API trên Chrome rồi truyền {output} sang bước sao chép để lấy JSON đã định dạng."
+  },
+  "helpPurpose_resize_window": {
+    "message": "Đổi kích thước cửa sổ trình duyệt theo chiều rộng và cao tính bằng pixel để kiểm thử giao diện đáp ứng."
+  },
+  "helpExample_resize_window": {
+    "message": "Chuyển sang 375×812 để xem bố cục di động, hoặc 1440×900 cho màn hình máy tính."
+  },
+  "helpPurpose_inspect_font": {
+    "message": "Di chuột lên văn bản để xem phông chữ, cỡ chữ, độ đậm, chiều cao dòng và màu sắc; nhấp để sao chép và xuất {output}."
+  },
+  "helpExample_inspect_font": {
+    "message": "Kiểm tra bộ phông tiêu đề của trang tham khảo rồi dán {output} thẳng vào ghi chú thiết kế."
+  },
+  "helpPurpose_measure_element": {
+    "message": "Di chuột lên phần tử bất kỳ để xem chiều rộng, chiều cao và tọa độ pixel; nhấp để sao chép và xuất {output}."
+  },
+  "helpExample_measure_element": {
+    "message": "Kiểm tra kích thước thẻ hoặc chiều cao biểu ngữ ngay trên trang mà không cần mở DevTools."
+  },
+  "helpPurpose_extract_page_seo": {
+    "message": "Trích xuất ngoại tuyến tiêu đề, mô tả meta, canonical, robots, Open Graph, số thẻ H1 đến H3, ảnh thiếu alt và liên kết."
+  },
+  "helpExample_extract_page_seo": {
+    "message": "Chạy trên trang đích trước khi ra mắt để sao chép ngay bảng kiểm tra SEO đầy đủ dạng Markdown."
+  },
+  "label_multiUrlsText": {
+    "message": "Văn bản nguồn chứa URL (mỗi dòng một liên kết hoặc văn bản hỗn hợp)"
+  },
+  "label_maxTabs": {
+    "message": "Số thẻ tối đa mỗi lần chạy"
+  },
+  "label_scrollSpeed": {
+    "message": "Tốc độ cuộn"
+  },
+  "option_scrollSpeed_slow": {
+    "message": "Chậm (đọc kỹ)"
+  },
+  "option_scrollSpeed_medium": {
+    "message": "Trung bình (tiêu chuẩn)"
+  },
+  "option_scrollSpeed_fast": {
+    "message": "Nhanh (đọc lướt)"
+  },
+  "viewportPresetGroup": {
+    "message": "Kích thước phổ biến"
+  },
+  "viewportPreset_mobile": {
+    "message": "Di động"
+  },
+  "viewportPreset_tablet": {
+    "message": "Máy tính bảng"
+  },
+  "viewportPreset_laptop": {
+    "message": "Laptop"
+  },
+  "viewportPreset_desktop": {
+    "message": "Máy tính bàn"
+  },
+  "label_windowWidth": {
+    "message": "Chiều rộng (px)"
+  },
+  "label_windowHeight": {
+    "message": "Chiều cao (px)"
+  },
+  "content_noUrlsFound": {
+    "message": "Không tìm thấy URL hợp lệ"
+  },
+  "content_textFragmentCopied": {
+    "message": "Đã sao chép liên kết định vị vào bộ nhớ tạm"
+  },
+  "content_wordStats": {
+    "message": "$1 từ · $2 ký tự · ~$3 phút đọc"
+  },
+  "content_bionicOn": {
+    "message": "Đã bật chế độ đọc sinh học"
+  },
+  "content_bionicOff": {
+    "message": "Đã tắt chế độ đọc sinh học"
+  },
+  "content_autoScrollStarted": {
+    "message": "Đã bật tự động cuộn (lăn chuột hoặc nhấn Esc để dừng)"
+  },
+  "content_autoScrollStopped": {
+    "message": "Đã dừng tự động cuộn"
+  },
+  "content_mediaLoopOn": {
+    "message": "Đã bật lặp lại video"
+  },
+  "content_mediaLoopOff": {
+    "message": "Đã tắt lặp lại video"
+  },
+  "content_videoFrameProtected": {
+    "message": "Video này bị bảo vệ DRM hoặc giới hạn nguồn chéo nên không thể chụp trực tiếp"
+  },
+  "content_invalidJson": {
+    "message": "Trang này không chứa JSON hợp lệ"
+  },
+  "content_fontCopied": {
+    "message": "Đã sao chép thông tin phông chữ"
+  },
+  "content_measureCopied": {
+    "message": "Đã sao chép kích thước: $1"
+  },
+  "content_seoCopied": {
+    "message": "Đã sao chép báo cáo SEO vào bộ nhớ tạm"
+  },
+  "inspector_fontHint": {
+    "message": "Nhấp vào chữ để sao chép phông · Esc để hủy"
+  },
+  "inspector_measureHint": {
+    "message": "Nhấp vào phần tử để sao chép kích thước · Esc để hủy"
+  },
+  "tmpl_warmNightFilter": {
+    "message": "Bộ lọc ánh sáng xanh dịu mắt"
+  },
+  "tmpl_warmNightFilter_desc": {
+    "message": "Phủ lớp màu hổ phách ấm dịu mắt mà không đảo màu ảnh; chạy lại để tắt"
+  },
+  "tmpl_unhookYoutube": {
+    "message": "YouTube tập trung (ẩn đề xuất & bình luận)"
+  },
+  "tmpl_unhookYoutube_desc": {
+    "message": "Ẩn trang chủ YouTube, video liên quan, Shorts và bình luận; chạy lại để khôi phục"
+  },
+  "tmpl_lookupDictionary": {
+    "message": "Tra từ trong từ điển"
+  },
+  "tmpl_lookupDictionary_desc": {
+    "message": "Khi đã chọn từ, mở Cambridge Dictionary ở thẻ mới để xem định nghĩa, phiên âm và ví dụ"
+  },
+  "tmpl_copyTextFragmentLink": {
+    "message": "Sao chép liên kết định vị đoạn chọn"
+  },
+  "tmpl_copyTextFragmentLink_desc": {
+    "message": "Xóa tham số theo dõi và sao chép liên kết #:~:text= nhảy thẳng và tô sáng đoạn đã chọn"
+  },
+  "tmpl_scholarSelectionSearch": {
+    "message": "Tìm đoạn chọn trên Google Scholar"
+  },
+  "tmpl_scholarSelectionSearch_desc": {
+    "message": "Khi đã chọn tiêu đề hoặc thuật ngữ, mở Google Scholar ở thẻ mới để tra bài báo và trích dẫn"
+  },
+  "tmpl_pesticideLayout": {
+    "message": "Hiển thị khung bố cục CSS"
+  },
+  "tmpl_pesticideLayout_desc": {
+    "message": "Vẽ viền quanh các phần tử để phát hiện lỗi căn chỉnh và tràn ngang; chạy lại để tắt"
+  },
+  "tmpl_mobileViewportResize": {
+    "message": "Khung nhìn di động (375×812)"
+  },
+  "tmpl_mobileViewportResize_desc": {
+    "message": "Đổi cửa sổ sang kích thước di động 375×812; có sẵn mẫu máy tính bảng, laptop và máy tính bàn trong trình chỉnh sửa"
+  },
+  "tmpl_virusTotalCheck": {
+    "message": "Kiểm tra an toàn URL bằng VirusTotal"
+  },
+  "tmpl_virusTotalCheck_desc": {
+    "message": "Xóa tham số theo dõi rồi mở VirusTotal ở thẻ mới để kiểm tra báo cáo lừa đảo và mã độc"
+  },
+  "varChip_host": {
+    "message": "Tên miền trang"
+  },
+  "actionName_toggle_cinema_dim": {
+    "message": "Bật/tắt chế độ rạp chiếu tối"
+  },
+  "actionName_media_transform": {
+    "message": "Lật gương hoặc xoay video"
+  },
+  "actionName_speed_read_rsvp": {
+    "message": "Trình đọc nhanh RSVP"
+  },
+  "actionName_toggle_reading_ruler": {
+    "message": "Bật/tắt thước tập trung đọc"
+  },
+  "actionName_toggle_page_draw": {
+    "message": "Bật/tắt vẽ ghi chú trên trang"
+  },
+  "actionName_pick_image_url": {
+    "message": "Chọn lấy URL ảnh trên trang"
+  },
+  "actionName_zap_element": {
+    "message": "Nhấp để xóa phần tử trang"
+  },
+  "actionName_extract_emails": {
+    "message": "Trích xuất địa chỉ email trên trang"
+  },
+  "actionName_detect_tech_stack": {
+    "message": "Phát hiện công nghệ trang web"
+  },
+  "actionName_extract_page_svgs": {
+    "message": "Trích xuất biểu tượng SVG trên trang"
+  },
+  "actionName_toggle_password_visibility": {
+    "message": "Hiện hoặc ẩn ô mật khẩu"
+  },
+  "actionName_merge_all_windows": {
+    "message": "Gộp tất cả cửa sổ vào cửa sổ hiện tại"
+  },
+  "actionName_enable_table_sort": {
+    "message": "Bật sắp xếp cho bảng HTML"
+  },
+  "helpPurpose_toggle_cinema_dim": {
+    "message": "Làm tối phần trang xung quanh video đang phát mà vẫn thao tác được trình phát; nhấp vùng tối hoặc nhấn Escape để thoát."
+  },
+  "helpExample_toggle_cinema_dim": {
+    "message": "Tập trung xem bài giảng hoặc phim mà không bị đảo màu video như chế độ tối."
+  },
+  "helpPurpose_media_transform": {
+    "message": "Lật gương ngang video đang phát, xoay 90 độ theo chiều kim đồng hồ hoặc đặt lại bình thường."
+  },
+  "helpExample_media_transform": {
+    "message": "Lật gương video tập nhảy hoặc học đàn, hoặc xoay 90 độ clip quay ngang."
+  },
+  "helpPurpose_speed_read_rsvp": {
+    "message": "Mở trình đọc nhanh từng từ ngoại tuyến cho đoạn đã chọn hoặc bài viết chính theo tốc độ đặt sẵn."
+  },
+  "helpExample_speed_read_rsvp": {
+    "message": "Đọc lướt bản tin dài ở tốc độ 350 từ mỗi phút, nhấn phím cách để tạm dừng và mũi tên để chỉnh tốc độ."
+  },
+  "helpPurpose_toggle_reading_ruler": {
+    "message": "Hiển thị dải tập trung đi theo con trỏ chuột và làm mờ dòng trên dưới; nhấn Escape hoặc chạy lại để tắt."
+  },
+  "helpExample_toggle_reading_ruler": {
+    "message": "Theo dõi bảng rộng hoặc tài liệu dày chữ mà không bị lạc dòng."
+  },
+  "helpPurpose_toggle_page_draw": {
+    "message": "Phủ bảng vẽ trong suốt với bút, bút nhớ, hoàn tác và xóa; nhấn Escape hoặc chạy lại để đóng."
+  },
+  "helpExample_toggle_page_draw": {
+    "message": "Khoanh tròn lỗi giao diện khi chia sẻ màn hình rồi chụp ảnh màn hình kèm chú thích."
+  },
+  "helpPurpose_pick_image_url": {
+    "message": "Nhấp vào bất kỳ ảnh nào trên trang để lấy URL đầy đủ, sao chép và truyền qua {output}."
+  },
+  "helpExample_pick_image_url": {
+    "message": "Kết hợp với mở URL dùng {output} để tìm kiếm hình ảnh ngược cho bất kỳ ảnh nào bạn nhấp."
+  },
+  "helpPurpose_zap_element": {
+    "message": "Bật chế độ tẩy phần tử để nhấp ẩn các khối gây phiền có hỗ trợ hoàn tác; nhấn Escape khi xong."
+  },
+  "helpExample_zap_element": {
+    "message": "Xóa nhanh khung chat nổi, thanh quảng cáo hoặc thanh bên trước khi đọc hoặc in."
+  },
+  "helpPurpose_extract_emails": {
+    "message": "Quét văn bản trang và liên kết mailto ngoại tuyến, lọc trùng email, sao chép và truyền qua {output}."
+  },
+  "helpExample_extract_emails": {
+    "message": "Thu thập toàn bộ địa chỉ liên hệ từ trang nhóm hoặc danh bạ chỉ bằng một cú nhấp."
+  },
+  "helpPurpose_detect_tech_stack": {
+    "message": "Kiểm tra cục bộ biến toàn cục, script và thẻ meta để nhận diện framework, CMS và công cụ rồi xuất {output}."
+  },
+  "helpExample_detect_tech_stack": {
+    "message": "Kiểm tra trang web dùng React, Vue, Next.js, Tailwind CSS, WordPress hay Shopify ngay cả trên localhost."
+  },
+  "helpPurpose_extract_page_svgs": {
+    "message": "Thu thập các đồ họa SVG nội tuyến trên trang vào lưới xem trước cục bộ để sao chép mã hoặc tải tệp SVG."
+  },
+  "helpExample_extract_page_svgs": {
+    "message": "Xem và xuất logo vector hoặc biểu tượng giao diện mà không cần lục tìm mã DOM."
+  },
+  "helpPurpose_toggle_password_visibility": {
+    "message": "Tạm thời hiện các ô mật khẩu dạng văn bản thuần trên trang hiện tại; chạy lại để ẩn đi."
+  },
+  "helpExample_toggle_password_visibility": {
+    "message": "Kiểm tra kỹ mật khẩu phức tạp trước khi gửi biểu mẫu đăng nhập không có nút hiển thị."
+  },
+  "helpPurpose_merge_all_windows": {
+    "message": "Chuyển toàn bộ thẻ từ các cửa sổ thường khác vào cửa sổ hiện tại mà vẫn giữ nguyên trạng thái ghim."
+  },
+  "helpExample_merge_all_windows": {
+    "message": "Gộp các cửa sổ rải rác về một cửa sổ sau khi chia đôi màn hình rồi nhóm theo tên miền."
+  },
+  "helpPurpose_enable_table_sort": {
+    "message": "Cho phép nhấp vào tiêu đề cột của bảng HTML tĩnh để sắp xếp tăng hoặc giảm theo số và chữ."
+  },
+  "helpExample_enable_table_sort": {
+    "message": "Sắp xếp bảng giá, bảng điểm chuẩn hoặc bảng Wikipedia ngay trên trang mà không cần xuất file."
+  },
+  "label_videoTransform": {
+    "message": "Biến đổi video"
+  },
+  "option_transform_mirror": {
+    "message": "Lật gương ngang"
+  },
+  "option_transform_rotate90": {
+    "message": "Xoay 90° theo chiều kim đồng hồ"
+  },
+  "option_transform_reset": {
+    "message": "Đặt lại bình thường"
+  },
+  "label_rsvpWpm": {
+    "message": "Tốc độ đọc (WPM)"
+  },
+  "content_cinemaOn": {
+    "message": "Đã bật chế độ rạp chiếu (nhấp vùng tối hoặc Esc để thoát)"
+  },
+  "content_cinemaOff": {
+    "message": "Đã tắt chế độ rạp chiếu"
+  },
+  "content_videoTransformed": {
+    "message": "Đã cập nhật khung hình video: $1"
+  },
+  "content_rulerOn": {
+    "message": "Đã bật thước tập trung đọc (Esc để thoát)"
+  },
+  "content_rulerOff": {
+    "message": "Đã tắt thước tập trung đọc"
+  },
+  "content_imageUrlCopied": {
+    "message": "Đã sao chép URL ảnh vào bộ nhớ tạm"
+  },
+  "content_noEmailsFound": {
+    "message": "Không tìm thấy địa chỉ email nào trên trang này"
+  },
+  "content_emailsCopied": {
+    "message": "Đã sao chép danh sách email"
+  },
+  "content_noTechDetected": {
+    "message": "Không phát hiện công nghệ phổ biến nào"
+  },
+  "content_techDetected": {
+    "message": "Đã sao chép công nghệ: $1"
+  },
+  "btn_copySvg": {
+    "message": "Sao chép SVG"
+  },
+  "content_noSvgsFound": {
+    "message": "Không tìm thấy SVG nội tuyến nào trên trang này"
+  },
+  "content_noPasswordsFound": {
+    "message": "Không tìm thấy ô mật khẩu nào trên trang này"
+  },
+  "content_passwordsShown": {
+    "message": "Đã hiển thị ô mật khẩu"
+  },
+  "content_passwordsHidden": {
+    "message": "Đã ẩn lại ô mật khẩu"
+  },
+  "content_windowsMerged": {
+    "message": "Đã gộp $1 thẻ vào cửa sổ hiện tại"
+  },
+  "content_noOtherWindows": {
+    "message": "Không có cửa sổ nào khác để gộp"
+  },
+  "content_noTablesFound": {
+    "message": "Không tìm thấy bảng nào trên trang này"
+  },
+  "content_tableSortEnabled": {
+    "message": "Đã bật sắp xếp cho $1 bảng (nhấp vào tiêu đề cột)"
+  },
+  "inspector_imageHint": {
+    "message": "Nhấp vào ảnh để lấy URL · Esc để hủy"
+  },
+  "inspector_zapHint": {
+    "message": "Nhấp phần tử bất kỳ để xóa · Esc để hoàn tất"
+  },
+  "tmpl_searchCurrentSite": {
+    "message": "Tìm kiếm trong trang web hiện tại"
+  },
+  "tmpl_searchCurrentSite_desc": {
+    "message": "Hỏi từ khóa và mở tìm kiếm Google site: giới hạn chính xác trong tên miền hiện tại"
+  },
+  "tmpl_searchCurrentSite_ask": {
+    "message": "Tìm trong trang web này:"
+  },
+  "tmpl_reverseImageSearch": {
+    "message": "Tìm kiếm hình ảnh ngược (Google Lens)"
+  },
+  "tmpl_reverseImageSearch_desc": {
+    "message": "Nhấp bất kỳ ảnh nào trên trang để lấy URL gốc và mở trực tiếp trên Google Lens"
+  },
+  "tmpl_whoisDomainLookup": {
+    "message": "Tra cứu WHOIS & tên miền"
+  },
+  "tmpl_whoisDomainLookup_desc": {
+    "message": "Mở thông tin đăng ký WHOIS, ngày hết hạn và bản ghi DNS của tên miền hiện tại trong thẻ mới"
+  },
+  "quick_pinWall": {
+    "message": "Nút nhanh"
+  },
+  "quick_pinLess": {
+    "message": "Thu gọn"
+  },
+  "dock_title": {
+    "message": "Thanh nổi trên trang web"
+  },
+  "dock_enable": {
+    "message": "Hiển thị biểu tượng chuỗi đã ghim ở cạnh trang web"
+  },
+  "dock_edgeLabel": {
+    "message": "Cạnh neo"
+  },
+  "dock_edgeRight": {
+    "message": "Phải"
+  },
+  "dock_edgeLeft": {
+    "message": "Trái"
+  },
+  "dock_edgeBottom": {
+    "message": "Dưới"
+  },
+  "dock_modeLabel": {
+    "message": "Kiểu hiển thị"
+  },
+  "dock_modeCollapsed": {
+    "message": "Tự thu gọn sát cạnh"
+  },
+  "dock_modeExpanded": {
+    "message": "Luôn mở rộng"
+  },
+  "dock_hiddenSites": {
+    "message": "Trang web đã ẩn"
+  },
+  "dock_unhideSite": {
+    "message": "Hiện lại"
+  },
+  "dock_filterPinned": {
+    "message": "Thanh nổi"
+  },
+  "dock_pinChain": {
+    "message": "Ghim vào thanh nổi"
+  },
+  "dock_unpinChain": {
+    "message": "Gỡ khỏi thanh nổi"
+  },
+  "dock_autoEnabledToast": {
+    "message": "Đã bật thanh nổi trên trang web. Bạn có thể đổi vị trí hoặc tắt trong Cài đặt."
+  },
+  "dock_expand": {
+    "message": "Mở thanh nhanh"
+  },
+  "dock_collapse": {
+    "message": "Thu gọn thanh nhanh"
+  },
+  "dock_pinOpen": {
+    "message": "Giữ luôn mở rộng"
+  },
+  "dock_autoHide": {
+    "message": "Tự thu gọn sát cạnh"
+  },
+  "dock_drag": {
+    "message": "Kéo để đổi vị trí"
+  },
+  "dock_hideSite": {
+    "message": "Ẩn trên trang web này"
+  },
+  "dock_hideTab": {
+    "message": "Ẩn trên thẻ này"
+  },
+  "dock_more": {
+    "message": "Tùy chọn thanh nổi"
+  },
+  "icon_pick": {
+    "message": "Chọn biểu tượng"
+  },
+  "icon_customPlaceholder": {
+    "message": "Emoji tùy chỉnh"
+  },
+  "icon_reset": {
+    "message": "Mặc định"
+  },
+  "quickAccess_title": {
+    "message": "Truy cập nhanh"
+  },
+  "quickAccess_pinMenu": {
+    "message": "Ghim vào lưới biểu tượng popup & menu chuột phải"
+  },
+  "quickAccess_pinDock": {
+    "message": "Ghim vào thanh nổi trên trang web"
+  },
+  "quickAccess_dockMatchOnly": {
+    "message": "Chỉ hiển thị trên trang khớp quy tắc URL"
+  },
+  "quickAccess_addBookmark": {
+    "message": "Thêm vào thanh dấu trang"
+  },
+  "quickAccess_bookmarkHint": {
+    "message": "Mẹo: Nhấp chuột giữa hoặc Ctrl+nhấp vào dấu trang để chạy mà không rời trang hiện tại."
+  },
+  "quickAccess_bookmarkAdded": {
+    "message": "Đã thêm vào thanh dấu trang: $1"
+  },
+  "quickAccess_bookmarkUpdated": {
+    "message": "Đã cập nhật nút thanh dấu trang: $1"
+  },
+  "launcher_running": {
+    "message": "Đang chạy…"
+  },
+  "launcher_done": {
+    "message": "Hoàn tất"
+  },
+  "launcher_notFound": {
+    "message": "Không tìm thấy chuỗi hành động"
+  },
+  "label_bypassCache": {
+    "message": "Tải lại trang (bỏ qua bộ nhớ đệm)"
+  },
+  "label_deduplicateTabs": {
+    "message": "Loại bỏ URL trùng lặp"
+  },
+  "dock_sizeLabel": {
+    "message": "Kích thước nút"
+  },
+  "dock_sizeSm": {
+    "message": "Gọn"
+  },
+  "dock_sizeMd": {
+    "message": "Tiêu chuẩn"
+  },
+  "dock_sizeLg": {
+    "message": "Lớn"
+  },
+  "dock_showLabels": {
+    "message": "Hiển thị tên chuỗi trên các nút thanh nổi"
+  },
+  "dock_toggleLabelsOn": {
+    "message": "Hiện tên"
+  },
+  "dock_toggleLabelsOff": {
+    "message": "Chỉ biểu tượng"
+  },
+  "defaultChain_fullScreenshot": {
+    "message": "Chụp ảnh toàn trang"
+  },
+  "defaultChain_mediaPip": {
+    "message": "Hình trong hình"
+  },
+  "defaultChain_darkMode": {
+    "message": "Chế độ tối"
+  },
+  "defaultChain_unlockCopy": {
+    "message": "Mở khóa sao chép"
+  },
+  "defaultChain_clipArticle": {
+    "message": "Lưu bài viết Markdown"
+  },
+  "error_discardActiveTab": { "message": "Chuyển sang một thẻ hiện có khác trước khi tạm ngưng thẻ này." },
+  "error_discardFailed": { "message": "Chrome chưa tạm ngưng thẻ này." }
 }

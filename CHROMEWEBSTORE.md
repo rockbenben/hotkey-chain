@@ -6,26 +6,26 @@
 Hotkey Chain
 
 **Short Description** [REQUIRED]
-Shortcuts for your browser: chain 111+ actions and run them by hotkey, address bar, right-click, schedule, or URL match.
+Shortcuts for your browser: chain 142+ actions and run them by hotkey, address bar, right-click, schedule, or URL match.
 
 **Detailed Description** [REQUIRED]
 Hotkey Chain turns everyday browsing into one-click automations. Compose a chain of browser actions, then run the whole chain from a single keystroke.
 
 Key Features:
-- Chain 111+ built-in actions spanning tabs, windows, pages, media, on-device AI, and extension control.
+- Chain 142+ built-in actions spanning tabs, windows, pages, media, on-device AI, and extension control.
 - Trigger a chain however suits you: a keyboard shortcut (Ctrl+Shift+H runs the default chain, Ctrl+Shift+1/2/3 run chains 1–3), the toolbar icon, the side panel, an address-bar command, the right-click menu, a recurring schedule, or automatically when a matching page or single-page-app route loads.
 - Dedicated side panel: browse any webpage while triggering and inspecting chains beside it.
 - On-device AI: summarize, explain, or translate page content and text selections with the browser's built-in model. Nothing is sent to a server.
 - Workflow automation pipeline: orchestrate multi-chain execution (Chain A ➔ Chain B) with automatic success transitions, failure fallback routes, and context data piping ({output}, {{output}}, {prev.output}).
 - Everyday automation: tidy and group your tabs, reclaim memory from inactive ones, wait for a page to finish loading, or adjust per-site permissions — each is one action in a chain.
 - In-page tools: edit a page in place, pull out every link or image URL, copy the page's HTML, or capture a clean MHTML snapshot.
-- 36 ready-made templates, grouped by category and searchable by name, so you can start from a working chain instead of an empty one.
+- 58 ready-made templates, grouped by category and searchable by name, so you can start from a working chain instead of an empty one.
 - Inter-extension automation: call commands and send messages to other installed extensions.
 - Full privacy: 100% offline, local configuration storage, zero tracking, zero analytics, zero data collection.
 
 How to Use:
 1. Click the Hotkey Chain toolbar icon or press Ctrl+Shift+H to open Settings or run your default chain.
-2. Start from one of the 36 ready-made templates, or create a blank chain.
+2. Start from one of the 58 ready-made templates, or create a blank chain.
 3. Add actions to your chain in sequence with optional delays and parameters.
 4. Assign a keyboard shortcut or trigger rule, and run it whenever you browse.
 
@@ -66,7 +66,7 @@ English
 ### Screenshot Notes
 - Screenshot 1: Options dashboard — chain cards with trigger badges, live step timeline, and quick-run controls.
 - Screenshot 2: Visual chain editor — drag-and-drop actions, per-step delays, and template variables.
-- Screenshot 3: Template gallery — 36 presets with category filters and instant search.
+- Screenshot 3: Template gallery — 58 presets with category filters and instant search.
 - Screenshot 4: Per-chain schedule and URL auto-run triggers.
 - Screenshot 5: Grouped action picker covering tab management, on-device AI actions, and in-page utilities.
 
@@ -86,7 +86,7 @@ English
 | `clipboardWrite` | permissions | Powers "Copy URL/Title/Selection", "Copy as Markdown link", "Copy page HTML", "Extract all links/images", and "Copy all tabs". |
 | `offscreen` | permissions | Copies the window's tab list in a private extension document so websites cannot access its contents. |
 | `clipboardRead` | permissions | Reads the clipboard only when a user-configured chain uses the {clipboard} template variable. |
-| `downloads` | permissions | Saves screenshots and MHTML page archives to the Downloads folder, and opens the downloads folder. |
+| `downloads` | permissions | Saves screenshots and MHTML archives, downloads file links selected and confirmed by the user, and opens the Downloads folder. |
 | `notifications` | permissions | Shows the "Show notification" action, AI summary results, and surfaces chain run execution feedback and error messages. |
 | `tts` | permissions | Powers "Read selection aloud", "Speak custom text", and "Stop reading" via `chrome.tts`. |
 | `alarms` | permissions | Runs chains on a user-set schedule (every N minutes) via `chrome.alarms`. |
@@ -102,23 +102,11 @@ English
 | `topSites` | permissions | Powers the "Open top sites" action to launch the user's most frequently visited work sites in background tabs (`chrome.topSites.get`). |
 | `<all_urls>` | host_permissions | Two things need this host permission. **(1) User-triggered page actions** — scroll, copy the selection, toggle dark mode or design mode, extract links/images, capture a screenshot, save as MHTML, translate, … must be able to run on whatever page the user is looking at, so the scope cannot be narrowed to a fixed list of sites. **(2) URL auto-run rules** the user configured must be matched against page URLs. The extension only executes on a page when the user triggers a chain, or when an auto-run rule they created matches. |
 
-### Why a content script is declared for all URLs
+### On-demand page actions
 
-The manifest also declares `content_scripts` for `<all_urls>` at `document_idle`, so a
-content script is loaded on every page. This is deliberate, and it is worth stating plainly
-because it is the broadest-looking thing in the manifest:
-
-- **It is a passive message listener.** On load it registers a `chrome.runtime.onMessage`
-  listener and reads the extension's own bundled locale file (via `chrome.runtime.getURL()`).
-  It reads nothing from the page and sends nothing anywhere.
-- **It only acts when the user acts.** Every handler is driven by a message the background
-  sends while a chain runs. No chain, no reads.
-- **Why it is declared rather than injected on demand.** The extension can inject on demand —
-  and does, as a fallback for tabs opened before install or update — but the in-page progress
-  HUD must be able to appear *while* a chain runs, and the HUD deliberately does **not** trigger
-  injection (spawning a whole content script just to draw a progress bar is not a trade worth
-  making). Declaring the script is what makes the HUD work on any page the user starts a chain
-  from.
+Chrome loads the bundled `content.js` on demand when a chain or the element picker needs it.
+The script handles subsequent requests in that document. Opening a page alone does not load it.
+The toolbar badge and extension views show progress without modifying the page.
 
 ## Privacy & Data Use
 
@@ -172,9 +160,10 @@ https://github.com/rockbenben/hotkey-chain
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.7.2 | 2026-12-29 | Expanded to 113 actions and 43 templates; delegated file downloads and built-in pages (including per-site Settings) directly to Chrome; scoped site data clearing to the current origin including HTTP cache; made per-site permission toggles incognito-aware; fixed reader, script-shield, and dev-reset presets (with safe automatic upgrades for unmodified saved copies); skipped tab lookup and focus for scope-none chains. | Draft |
 | 1.7.1 | 2026-12-02 | Redesigned the settings and side panel, added recent run history and new editor controls, expanded to 111 actions and 36 templates, and moved runtime input, archive confirmations, and tab-list copying into private extension pages. Tab exports keep tabs open, archive cleanup closes only bookmarked tabs after confirmation, and saved copies of the original templates are upgraded automatically. | Draft |
-| 1.7.0 | 2026-10-27 | The Side Panel companion is now two tabs — **My Chains** and **Curated Templates** — with instant category filters, run and add buttons on each row, search that also matches descriptions and action names, and arrow-key navigation between rows; templates run straight from the gallery without adding them first; the toolbar icon's click behavior is configurable (side panel / run default chain / settings); Omnibox `hc <keyword>` searches and launches chains from the address bar; each chain can also fire **once** after a countdown in seconds, for one-shot timers such as a Pomodoro, on top of the existing repeating schedule; a `mute_other_tabs` action keeps background audio audible while silencing everything else in the window, bringing the library to 104 actions and 31 templates. Reliability: editing a chain in one surface no longer overwrites changes made in another; a failure inside a chained or branched sub-chain now rolls up into the parent's error count instead of the run reporting success; scheduled and countdown runs target the last real web page rather than whichever tab happens to be focused; stopped runs are reported as stopped; glassmorphism in-page execution HUD, responsive gallery cards, keyboard focus states and high-contrast styling across 18 languages. | Draft |
-| 1.6.0 | 2026-10-04 | Live step progress in the toolbar badge and an in-page HUD that names the action being executed — with a **Stop** button, so a long chain can be ended from the page; the settings page now follows the OS light/dark theme instead of staying white next to a dark side panel; shortcut badges show the shortcut Chrome actually registered instead of assuming the suggested key; on-device AI failures stop the chain and say why instead of silently building an empty card; trimmed redundant system notifications from the templates; the editor shows a save receipt and offers undo on delete/remove; destructive prompts moved from the browser's native dialog into the page, in one localised sentence; empty chains open the editor instead of running nothing; placeholders substituted wherever a message is read; the side panel mirrors for RTL too; every store screenshot re-shot. | Draft |
+| 1.7.0 | 2026-10-27 | The Side Panel companion is now two tabs — **My Chains** and **Curated Templates** — with instant category filters, run and add buttons on each row, search that also matches descriptions and action names, and arrow-key navigation between rows; templates run straight from the gallery without adding them first; the toolbar icon's click behavior is configurable (side panel / run default chain / settings); Omnibox `hc <keyword>` searches and launches chains from the address bar; each chain can also fire **once** after a countdown in seconds, for one-shot timers such as a Pomodoro, on top of the existing repeating schedule; a `mute_other_tabs` action keeps background audio audible while silencing everything else in the window, bringing the library to 104 actions and 31 templates. Reliability: editing a chain in one surface no longer overwrites changes made in another; a failure inside a chained or branched sub-chain now rolls up into the parent's error count instead of the run reporting success; scheduled and countdown runs target the last real web page rather than whichever tab happens to be focused; stopped runs are reported as stopped; toolbar execution progress, responsive gallery cards, keyboard focus states and high-contrast styling across 18 languages. | Draft |
+| 1.6.0 | 2026-10-04 | Live step progress in the toolbar badge and a **Stop** button in extension views; the settings page now follows the OS light/dark theme instead of staying white next to a dark side panel; shortcut badges show the shortcut Chrome actually registered instead of assuming the suggested key; on-device AI failures stop the chain and say why instead of silently building an empty card; trimmed redundant system notifications from the templates; the editor shows a save receipt and offers undo on delete/remove; destructive prompts moved from the browser's native dialog into the page, in one localised sentence; empty chains open the editor instead of running nothing; placeholders substituted wherever a message is read; the side panel mirrors for RTL too; every store screenshot re-shot. | Draft |
 | 1.4.0 | 2026-09-11 | Full Chrome open APIs expansion (Side Panel companion, Prompt API / built-in AI summarize/explain/translate, tab discard, collapse/expand tab groups, close other windows, cookie/download cleanup, design mode, link/image extractors, speech TTS, and MV3 async/await compliance). | Draft |
 | 1.3.0 | 2026-06-20 | Added URL auto-run triggers and recurring alarm schedule execution. | Published |
 | 1.2.0 | 2026-03-15 | Added tab group by domain and Markdown link actions. | Published |
@@ -183,5 +172,5 @@ https://github.com/rockbenben/hotkey-chain
 ## Review Notes
 
 ### Known Issues / Limitations
-- Built-in Chrome AI Prompt API actions (`ai_summarize`, `ai_explain`, `ai_translate`) run on Chrome's on-device `LanguageModel` (Gemini Nano). No `chrome://flags` setting and no API key are required — the API ships with Chrome — but it is desktop-only (Windows 10/11, macOS 13+, Linux, Chromebook Plus; not Android/iOS) and needs about 22 GB free disk plus either over 4 GB VRAM or 16 GB RAM with 4+ cores. The model downloads on first use; progress is visible at `chrome://on-device-internals`. When the API is missing, the model is still downloading, or the hardware is unsupported, a system notification states which of those it is and the chain stops there — it does not silently continue and let later steps build a card out of stale output. 25 of the 31 templates never use AI, so they are unaffected.
+- Built-in Chrome AI Prompt API actions (`ai_summarize`, `ai_explain`, `ai_translate`) run on Chrome's on-device `LanguageModel` (Gemini Nano). No `chrome://flags` setting and no API key are required — the API ships with Chrome — but it is desktop-only (Windows 10/11, macOS 13+, Linux, Chromebook Plus; not Android/iOS) and needs about 22 GB free disk plus either over 4 GB VRAM or 16 GB RAM with 4+ cores. The model downloads on first use; progress is visible at `chrome://on-device-internals`. When the API is missing, the model is still downloading, or the hardware is unsupported, a system notification states which of those it is and the chain stops there — it does not silently continue and let later steps build a card out of stale output. 31 of the 34 templates never use AI, so they are unaffected.
 - Calling external extensions (`call_extension`) requires the target extension to have `externally_connectable` configured in its manifest.

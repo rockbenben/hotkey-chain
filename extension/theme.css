@@ -1,0 +1,83 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("./assets/fonts/plus-jakarta-sans.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --focus: var(--brand);
+  --bg-hover: #E3E8F3;
+  --line-3: var(--line-2);
+  --bg: #F3F5FA;
+  --bg-tint: #EDF0F7;
+  --card: #FFFFFF;
+  --ink: #17213A;
+  --ink-2: #45516B;
+  --ink-3: #57647D;
+  --ink-deco: #7A7A85;
+  --line: #DFE4EE;
+  --line-2: #CDD4E2;
+  --brand: #4338CA;
+  --brand-2: #4F46E5;
+  --brand-ink: #3730A3;
+  --brand-soft: #EEF2FF;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --kbd-bg: #FFFFFF;
+  --kbd-border: #CDD4E2;
+  --kbd-shadow: #BFC8DA;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  --maxw: clamp(1400px, 92vw, 1740px);
+}
+
+html[data-bs-theme="dark"] {
+  --focus: #A5B4FC;
+  --bg-hover: #262934;
+  --bg: #101217;
+  --bg-tint: #20242E;
+  --card: #191C24;
+  --surface-2: #262B37;
+  --ink: #F4F4F6;
+  --ink-2: #CBD2E1;
+  --ink-3: #B1BAD0;
+  --ink-deco: #929CB3;
+  --line: #303644;
+  --line-2: #41495C;
+  --line-3: #4A5366;
+  --brand: #4F46E5;
+  --brand-2: #6366F1;
+  --brand-soft: #292E56;
+  --brand-ink: #C7D2FE;
+  --danger: #EF4444;
+  --danger-soft: #3B1820;
+  --kbd-bg: #1E212B;
+  --kbd-border: #495268;
+  --kbd-shadow: #090A0D;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .chain-card:hover,
+  .btn:hover { transform: none !important; }
+}

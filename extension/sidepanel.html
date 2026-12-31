@@ -6,7 +6,9 @@
     <title>Hotkey Chain Side Panel</title>
     <link rel="stylesheet" href="assets/bootstrap.min.css" />
     <link rel="stylesheet" href="assets/bootstrap-icons.css" />
+    <link rel="stylesheet" href="theme.css" />
     <link rel="stylesheet" href="sidepanel.css" />
+    <link rel="stylesheet" href="run-feedback.css" />
     <script src="theme.js"></script>
   </head>
   <body>
@@ -29,14 +31,19 @@
         <div class="search-box">
           <label class="visually-hidden" for="searchInput" data-i18n="sidepanel_searchPlaceholder">Search chains…</label>
           <i class="bi bi-search search-icon" aria-hidden="true"></i>
-          <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Search chains..." data-i18n-placeholder="sidepanel_searchPlaceholder" autocomplete="off" />
-          <button id="clearSearchBtn" class="btn-clear d-none" data-i18n-aria="tmpl_gallery_empty_reset" aria-label="Clear search">&times;</button>
+          <input type="search" id="searchInput" class="form-control form-control-sm" placeholder="Search chains..." data-i18n-placeholder="sidepanel_searchPlaceholder" autocomplete="off" />
         </div>
-        <div class="sidepanel-nav-tabs mt-2" role="tablist">
-          <button type="button" class="nav-tab active" id="tabMyChains" role="tab" aria-selected="true" data-tab="chains">
+        <div class="sidepanel-nav-tabs mt-2" role="tablist" data-i18n-aria="sidepanel_title">
+          <button type="button" class="nav-tab active" id="tabMyChains" role="tab" aria-controls="panelResults" aria-selected="true" data-tab="chains">
             <i class="bi bi-link-45deg me-1" aria-hidden="true"></i><span data-i18n="sidepanel_tab_chains">我的动作链</span>
           </button>
-          <button type="button" class="nav-tab" id="tabTemplates" role="tab" aria-selected="false" data-tab="templates">
+          <button type="button" class="nav-tab popup-only" id="tabPinned" role="tab" aria-controls="panelResults" aria-selected="false" tabindex="-1" data-tab="pinned">
+            <i class="bi bi-pin-angle-fill" aria-hidden="true"></i><span data-i18n="quick_pinned">已固定</span>
+          </button>
+          <button type="button" class="nav-tab popup-only" id="tabRecent" role="tab" aria-controls="panelResults" aria-selected="false" tabindex="-1" data-tab="recent">
+            <i class="bi bi-clock-history" aria-hidden="true"></i><span data-i18n="quick_recent">最近</span>
+          </button>
+          <button type="button" class="nav-tab" id="tabTemplates" role="tab" aria-controls="panelResults" aria-selected="false" tabindex="-1" data-tab="templates">
             <i class="bi bi-stars me-1" aria-hidden="true"></i><span data-i18n="sidepanel_tab_templates">精选模板</span>
           </button>
         </div>
@@ -46,40 +53,63 @@
       </header>
 
       <main class="sidepanel-main">
-        <div id="chainsList" class="chains-list">
-          <!-- Populated by JavaScript -->
+        <div id="panelGuide" hidden>
+          <button type="button" id="startGuide">
+            <i class="bi bi-compass" aria-hidden="true"></i>
+            <span><strong data-i18n="guide_open">新手引导</strong><span data-i18n="guide_title">一次点击，按顺序完成多个动作</span></span>
+          </button>
+          <button type="button" class="btn-close" data-i18n-aria="content_close" aria-label="关闭"></button>
         </div>
-        <section id="suggestedTemplatesSection" class="suggested-templates d-none" data-i18n-aria="sidepanel_suggestedTemplates" aria-label="Suggested templates">
-          <div id="suggestedTemplatesTitle" class="suggested-templates-title" data-i18n="sidepanel_suggestedTemplates">推荐模板</div>
-          <div id="suggestedTemplatesList" class="templates-list">
+        <div id="panelResults" role="tabpanel" aria-labelledby="tabMyChains">
+          <section id="quickPinDock" class="quick-pin-dock d-none" data-i18n-aria="quick_pinWall" aria-label="Pinned buttons">
+            <div class="quick-pin-header">
+              <span class="quick-pin-title"><i class="bi bi-pin-angle-fill" aria-hidden="true"></i><span data-i18n="quick_pinWall">快捷按钮</span></span>
+              <button type="button" id="quickPinToggleMore" class="quick-pin-more d-none"></button>
+            </div>
+            <div id="quickPinGrid" class="quick-pin-grid"></div>
+          </section>
+          <div id="chainsList" class="chains-list">
             <!-- Populated by JavaScript -->
           </div>
-        </section>
-        <div id="templatesList" class="templates-list d-none">
-          <!-- Populated by JavaScript -->
-        </div>
-        <!-- Two different empties: nothing to search, and nothing found. -->
-        <div id="emptyState" class="empty-state d-none">
-          <i class="bi text-muted fs-1 mb-2" aria-hidden="true"></i>
-          <p class="text-muted small mb-0"></p>
-          <button id="emptyActionBtn" class="btn btn-link btn-sm p-0 mt-2 text-decoration-none d-none"></button>
+          <section id="suggestedTemplatesSection" class="suggested-templates d-none" data-i18n-aria="sidepanel_suggestedTemplates" aria-label="Suggested templates">
+            <div id="suggestedTemplatesTitle" class="suggested-templates-title" data-i18n="sidepanel_suggestedTemplates">推荐模板</div>
+            <div id="suggestedTemplatesList" class="templates-list">
+              <!-- Populated by JavaScript -->
+            </div>
+          </section>
+          <div id="templatesList" class="templates-list d-none">
+            <!-- Populated by JavaScript -->
+          </div>
+          <div id="emptyState" class="empty-state d-none">
+            <i class="bi text-muted fs-1 mb-2" aria-hidden="true"></i>
+            <p class="text-muted small mb-0" role="status"></p>
+            <button id="emptyActionBtn" type="button" class="btn btn-link btn-sm p-0 mt-2 text-decoration-none"></button>
+          </div>
         </div>
       </main>
 
       <footer class="sidepanel-footer">
-        <div id="statusToast" class="status-toast d-none">
+        <div id="statusToast" role="status" class="status-toast d-none">
           <span id="statusText"></span>
+          <button type="button" hidden class="btn btn-link btn-sm text-reset p-0" data-i18n="browserPage_downloads"></button>
         </div>
-        <div class="d-flex justify-content-between align-items-center text-muted small">
-          <span id="chainCount">0 chains</span>
-          <button id="addChainLink" class="btn btn-link btn-sm p-0 text-decoration-none" data-i18n="sidepanel_manageChains">+ Manage Chains</button>
+        <div class="d-flex flex-wrap gap-1 justify-content-between align-items-center text-muted small">
+          <span id="chainCount" aria-live="polite">0 chains</span>
+          <div class="popup-only launcher-keys">
+            <span><kbd>↑</kbd><kbd>↓</kbd><span data-i18n="quick_navigate">选择</span></span>
+            <span><kbd>Enter</kbd><span data-i18n="quick_runFirst">运行首项</span></span>
+            <span id="numberHint"><kbd dir="ltr">1–9</kbd><span data-i18n="sidepanel_runChain">运行</span></span>
+          </div>
+          <div id="quickHint" class="quick-hint" data-i18n="sidepanel_quickHint">点整行或按 1-9 直接运行</div>
         </div>
-        <div id="quickHint" class="quick-hint" data-i18n="sidepanel_quickHint">点整行或按 1-9 直接运行</div>
       </footer>
     </div>
+    <script src="i18n.js"></script>
     <script src="direction.js"></script>
     <script src="shortcuts.js"></script>
+    <script src="browser-pages.js"></script>
     <script src="chain-list.js"></script>
     <script src="sidepanel.js"></script>
+    <script src="run-feedback.js"></script>
   </body>
 </html>

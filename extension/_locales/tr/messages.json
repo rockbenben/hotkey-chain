@@ -1,9 +1,72 @@
 {
+  "actionName_extract_file_links": {
+    "message": "Dosya bağlantılarını çıkar"
+  },
+  "actionName_batch_download": {
+    "message": "Türe göre toplu indir"
+  },
+  "fileTypes": {
+    "message": "Virgülle ayrılmış uzantılar"
+  },
+  "tmpl_downloadFiles": {
+    "message": "Sayfa dosyalarını indir"
+  },
+  "tmpl_downloadFiles_desc": {
+    "message": "Bu sayfadaki PDF, görsel, arşiv ve diğer dosyaları Chrome ile toplu indirin. Sık kullanılan bir şablon seçin veya uzantıları düzenleyin."
+  },
+  "tmpl_pageOutline": {
+    "message": "Sayfa taslağını kopyala"
+  },
+  "tmpl_pageOutline_desc": {
+    "message": "Başlığı, URL’yi ve ilk üç düzeydeki başlıkları kopyalar."
+  },
+  "tmpl_readArticle": {
+    "message": "Makaleyi sesli oku"
+  },
+  "tmpl_readArticle_desc": {
+    "message": "Makalenin veya ana metnin ilk 10.000 karakterini okur."
+  },
+  "tmpl_bugReport": {
+    "message": "Hata kaydı oluştur"
+  },
+  "tmpl_bugReport_desc": {
+    "message": "Ekran görüntüsünü kaydeder, başlık, URL, saat ve seçimi kopyalar."
+  },
+  "filePresetHint": {
+    "message": "Çalıştırmadan önce dosya uzantılarını girin, örneğin pdf, zip."
+  },
+  "fileSourceHint": {
+    "message": "Önceki adım her satırda bir HTTP veya HTTPS bağlantısı döndürmelidir. Bu sayfadaki dosyaları bulmak için önce bağlantıları çıkarın."
+  },
+  "fileNoMatches": {
+    "message": "Eşleşen dosya yok. Başka bir uzantı deneyin."
+  },
+  "downloadsSubmitted": {
+    "message": "İndirilmek üzere Chrome’a gönderilen bağlantılar: $1 / $2"
+  },
+  "downloadsStop": {
+    "message": "Göndermeyi durdur"
+  },
+  "downloadsUnconfirmed": {
+    "message": "Chrome tarafından alındığı doğrulanan istek sayısı: $1 / $2. Son isteği İndirilenler’de kontrol edin."
+  },
+  "helpExample_extract_file_links": {
+    "message": "Sonraki adıma “Metni kopyala (özel biçim)” ekleyin ve bağlantı listesini kopyalamak için {output} yazın."
+  },
+  "helpExample_batch_download": {
+    "message": "Şablon PDF dosyalarını indirir. İki biçim için de alana pdf, zip yazın. İlerlemeyi Chrome’un İndirilenler sayfasında izleyin."
+  },
+  "helpPurpose_extract_file_links": {
+    "message": "Bu sayfada yolunda dosya uzantısı bulunan HTTP(S) bağlantılarını tekrarlamadan her satıra bir tane gelecek şekilde listeler."
+  },
+  "helpPurpose_batch_download": {
+    "message": "Önceki adımın çıktısında URL yolundaki dosya uzantısı seçilen uzantılardan biriyle eşleşen bağlantıları indirilmek üzere Chrome’a gönderir."
+  },
   "extName": {
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Tarayıcınız için kısayollar: 111+ eylemi zincirleyin; kısayol tuşu, adres çubuğu, sağ tık veya zamanlama ile çalıştırın."
+    "message": "Tarayıcınız için kısayollar: 142+ eylemi zincirleyin; kısayol tuşu, adres çubuğu, sağ tık veya zamanlama ile çalıştırın."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -20,32 +83,71 @@
   "toolbar_add": {
     "message": "Yeni Zincir"
   },
-  "toolbar_export": {
-    "message": "Dışa aktar"
+  "transfer_title": {
+    "message": "Yedekleme ve paylaşma"
+  },
+  "transfer_backup": {
+    "message": "Tam yedek"
+  },
+  "transfer_share": {
+    "message": "Zincir paylaş"
+  },
+  "transfer_scope": {
+    "message": "Tüm zincirleri, sıralarını ve kısayol atamalarını içerir. Tarayıcının tuş kombinasyonları ve çalıştırma geçmişi bu cihazda kalır."
+  },
+  "transfer_private": {
+    "message": "Paylaşmadan önce eylem parametrelerindeki URL’leri, metinleri ve özel bilgileri kontrol edin."
+  },
+  "transfer_linked": {
+    "message": "Bağlı zincirleri dahil et"
+  },
+  "transfer_download": {
+    "message": "JSON indir"
+  },
+  "transfer_copy": {
+    "message": "JSON kopyala"
+  },
+  "transfer_drop": {
+    "message": "JSON dosyası seçin veya buraya bırakın"
+  },
+  "transfer_paste": {
+    "message": "JSON yapıştır"
+  },
+  "transfer_preview": {
+    "message": "İçe aktarımı önizle"
+  },
+  "transfer_add": {
+    "message": "Kopya olarak ekle"
+  },
+  "transfer_keep": {
+    "message": "Mevcut zincirleri ve ayarları koru"
+  },
+  "transfer_replace": {
+    "message": "Tüm yapılandırmayı değiştir"
+  },
+  "transfer_triggers": {
+    "message": "İçe aktarılan zamanlamaları ve URL tetikleyicilerini etkinleştir"
+  },
+  "transfer_missing": {
+    "message": "Bağlı zincirler eksik. İçe aktardıktan sonra iş akışını kontrol edin."
+  },
+  "transfer_review": {
+    "message": "JSON görüntüle"
+  },
+  "transfer_retry": {
+    "message": "Yeniden seç"
+  },
+  "transfer_failed": {
+    "message": "İşlem başarısız oldu. Tekrar deneyin."
   },
   "toolbar_import": {
     "message": "İçe aktar"
-  },
-  "toolbar_restoreDefaults": {
-    "message": "Varsayılanları geri yükle"
   },
   "toolbar_shortcuts": {
     "message": "Klavye kısayolları"
   },
   "toolbar_templates": {
     "message": "Şablondan yeni"
-  },
-  "tmpl_focusMode": {
-    "message": "Odak modu"
-  },
-  "tmpl_tabCleanup": {
-    "message": "Sekme temizliği"
-  },
-  "tmpl_snapshot": {
-    "message": "Anlık görüntü ve kaydet"
-  },
-  "tmpl_wrapUp": {
-    "message": "Toparlama modu"
   },
   "extTmpl_genericName": {
     "message": "Genel uzantı"
@@ -116,6 +218,675 @@
   "extTmpl_reset": {
     "message": "Sıfırla"
   },
+  "helpPurpose_execute_command": {
+    "message": "Hotkey Chain komutunu çalıştırır veya başka bir uzantıyı yönetir."
+  },
+  "helpExample_execute_command": {
+    "message": "Varsayılan olmayan bir zincirde Hotkey Chain’i ve varsayılan zincir komutunu seçin. Diğer uzantıları etkinleştirebilir veya devre dışı bırakabilirsiniz."
+  },
+  "helpPurpose_if_url_matches": {
+    "message": "Yalnızca geçerli URL kuralla eşleşirse devam eder."
+  },
+  "helpExample_if_url_matches": {
+    "message": "Adımları belge sayfalarıyla sınırlamak için https://example.org/docs/* kullanın. Diğer sayfalara farklı bir zincir seçin."
+  },
+  "helpPurpose_if_has_selection": {
+    "message": "Seçim varsa seçili metni çıktı olarak aktarır."
+  },
+  "helpExample_if_has_selection": {
+    "message": "Sesli okumadan önce seçimi kontrol edin. Seçim yoksa metin isteyen bir zincire geçin."
+  },
+  "helpPurpose_if_output_matches": {
+    "message": "Devam etmeden önce önceki çıktıyı denetler."
+  },
+  "helpExample_if_output_matches": {
+    "message": "Stok durumunu aldıktan sonra “stokta,mevcut” yazıp iki ifadeden birini arayın. Yalnızca metin olup olmadığını denetlemek için boş bırakın."
+  },
+  "helpPurpose_prompt_input": {
+    "message": "Metin ister ve yanıtı sonraki adımlara iletir."
+  },
+  "helpExample_prompt_input": {
+    "message": "Proje adını sorarken varsayılan değer olarak {title} kullanın. Sonra {output} kullanın veya iptalde başka zincire geçin."
+  },
+  "helpPurpose_confirm": {
+    "message": "Devam etmeden veya başka bir dala geçmeden önce onay ister."
+  },
+  "helpExample_confirm": {
+    "message": "Diğer sekmeleri kapatmadan önce “Yalnızca bu sekme açık kalsın mı?” diye sorun."
+  },
+  "helpPurpose_run_chain": {
+    "message": "Başka bir zinciri çalıştırır ve bitince geri döner."
+  },
+  "helpExample_run_chain": {
+    "message": "Başlığı aldıktan sonra not zincirini çağırın. Başlığı {output} ile okuyabilmesi için çıktı paylaşımını açın."
+  },
+  "helpPurpose_wait": {
+    "message": "Adım gecikmesinde belirtilen milisaniye kadar bekler."
+  },
+  "helpExample_wait": {
+    "message": "Menüyü açtıktan 500 ms sonra öğeye tıklayın. Yükleme süresi değişiyorsa sayfanın yüklenmesini bekleyin."
+  },
+  "helpPurpose_wait_for_navigation": {
+    "message": "Sekme yüklenene veya süre dolana kadar bekler."
+  },
+  "helpExample_wait_for_navigation": {
+    "message": "URL açıldıktan sonra 10000 ms ayarlayın. Sayfa yüklüyse hemen, aksi halde en geç süre dolunca devam eder."
+  },
+  "helpPurpose_scroll_to_top": {
+    "message": "Sayfanın başına yumuşakça kaydırır."
+  },
+  "helpExample_scroll_to_top": {
+    "message": "Uzun bir yazıdan sonra başlığa ve içindekilere dönün."
+  },
+  "helpPurpose_scroll_to_bottom": {
+    "message": "Yüklenen içeriğin sonuna kaydırır."
+  },
+  "helpExample_scroll_to_bottom": {
+    "message": "Yazının altındaki yorumlara geçin. Sonsuz akışlarda yeni öğeler yüklenebilir."
+  },
+  "helpPurpose_scroll_page_up": {
+    "message": "Görünen yüksekliğin yaklaşık %90’ı kadar yukarı kaydırır."
+  },
+  "helpExample_scroll_page_up": {
+    "message": "Kılavuzun önceki ekranını birkaç satır örtüşmeyle inceleyin."
+  },
+  "helpPurpose_scroll_page_down": {
+    "message": "Görünen yüksekliğin yaklaşık %90’ı kadar aşağı kaydırır."
+  },
+  "helpExample_scroll_page_down": {
+    "message": "Önceki ekrandan birkaç satırı görünür tutan bir okuma kısayolu atayın."
+  },
+  "helpPurpose_reload_page": {
+    "message": "Geçerli sekmeyi yeniden yükler; isteğe bağlı olarak tarayıcı önbelleğini atlar."
+  },
+  "helpExample_reload_page": {
+    "message": "Raporu yenileyip yüklenmesini bekleyin ve yeni sayıları alın. Önce gönderilmemiş form verilerini kaydedin."
+  },
+  "helpPurpose_toggle_fullscreen": {
+    "message": "Geçerli Chrome penceresinde tam ekran modunu açın veya kapatın."
+  },
+  "helpExample_toggle_fullscreen": {
+    "message": "Sunum sırasında araç çubuğunu gizleyin. Tam ekrandan çıkmak için işlemi yeniden çalıştırın."
+  },
+  "helpPurpose_toggle_dark_mode": {
+    "message": "Bu sayfaya koyu stil uygular veya stili kaldırır."
+  },
+  "helpExample_toggle_dark_mode": {
+    "message": "Gece parlak bir sayfayı okuyun. İlk renklere dönmek için tekrar çalıştırın."
+  },
+  "helpPurpose_toggle_design_mode": {
+    "message": "Geçici sayfa düzenlemeyi açar veya kapatır."
+  },
+  "helpExample_toggle_design_mode": {
+    "message": "Ekran görüntüsünden önce başlığı değiştirin. Yerel düzenlemeleri silmek için sayfayı yenileyin. Yayımlanan metin değişmez."
+  },
+  "helpPurpose_toggle_site_javascript": {
+    "message": "Bu site için JavaScript’e izin verir veya engeller."
+  },
+  "helpExample_toggle_site_javascript": {
+    "message": "Sayfayı betiksiz sınamak için engelleyip yeniden yükleyin. Bitince geri açın."
+  },
+  "helpPurpose_toggle_site_images": {
+    "message": "Bu sitedeki resimlere izin verir veya resimleri engeller."
+  },
+  "helpExample_toggle_site_images": {
+    "message": "Sınırlı bağlantıda resimleri engelleyip sayfayı yenileyin. Geri açmak için tekrar çalıştırın."
+  },
+  "helpPurpose_toggle_site_popups": {
+    "message": "Bu sitenin açılır pencerelerine izin verir veya engeller."
+  },
+  "helpExample_toggle_site_popups": {
+    "message": "Güvendiğiniz sitenin yazdırma penceresini açmasına izin verin, ardından ayarı geri alın."
+  },
+  "helpPurpose_translate_page": {
+    "message": "Sayfayı Google Çeviri’de yeni sekmede açar."
+  },
+  "helpExample_translate_page": {
+    "message": "Herkese açık belgeler için hedef dil seçin. Otomatik ayar arayüz dilini kullanır. Sayfa URL’si Google’a gönderilir."
+  },
+  "helpPurpose_go_back": {
+    "message": "Sekme geçmişinde bir adım geri gider."
+  },
+  "helpExample_go_back": {
+    "message": "Diğer sonuçları karşılaştırmak için ürün sayfasından aramaya dönün."
+  },
+  "helpPurpose_go_forward": {
+    "message": "Sekme geçmişinde bir adım ileri gider."
+  },
+  "helpExample_go_forward": {
+    "message": "Sonuçlara döndükten sonra ürün sayfasına tekrar gidin."
+  },
+  "helpPurpose_print_page": {
+    "message": "Sayfanın yazdırma iletişim kutusunu açar."
+  },
+  "helpExample_print_page": {
+    "message": "Makbuzu yazdırın veya önizlemede PDF olarak kaydedin."
+  },
+  "helpPurpose_open_url": {
+    "message": "URL’yi bu sekmede veya yeni sekmede açar."
+  },
+  "helpExample_open_url": {
+    "message": "İlk sayfayı koruyarak seçili metni aramak için https://example.org/search?q={selection} adresini yeni sekmede açın."
+  },
+  "helpPurpose_click_element": {
+    "message": "İlk CSS eşleşmesine tıklar, gerekirse görünür metni arar."
+  },
+  "helpExample_click_element": {
+    "message": "Sayfaları ilerletmek için seçiciye #next ve yedek metne “İleri” yazın."
+  },
+  "helpPurpose_fill_input": {
+    "message": "Eşleşen giriş alanına verilen metni yazar."
+  },
+  "helpExample_fill_input": {
+    "message": "#search alanına önceki sonuç için {output} yazın. Formu göndermek gerekiyorsa tıklama adımı ekleyin."
+  },
+  "helpPurpose_inject_css": {
+    "message": "Bu adımın özel CSS stilini geçerli sekmede açar veya kapatır."
+  },
+  "helpExample_inject_css": {
+    "message": "Satır aralığını artırmak için article { line-height: 1.8 } girin. Stili kaldırmak için aynı adımı tekrarlayın."
+  },
+  "helpPurpose_new_tab": {
+    "message": "Yeni sekme açıp zinciri orada sürdürür."
+  },
+  "helpExample_new_tab": {
+    "message": "Form açık kalırken arama başlatın."
+  },
+  "helpPurpose_close_tab": {
+    "message": "Geçerli sekmeyi kapatır."
+  },
+  "helpExample_close_tab": {
+    "message": "Okuduğunuz yazıyı kapatmadan URL’sini kopyalayın."
+  },
+  "helpPurpose_close_other_tabs": {
+    "message": "Bu penceredeki diğer sabitlenmemiş sekmeleri kapatır."
+  },
+  "helpExample_close_other_tabs": {
+    "message": "Önce taslakları kaydedin, sonra yalnızca toplantıyı ve sabitlenmiş sekmeleri bırakın."
+  },
+  "helpPurpose_close_tabs_right": {
+    "message": "Sağdaki sabitlenmemiş sekmeleri kapatır."
+  },
+  "helpExample_close_tabs_right": {
+    "message": "Arama sonuçlarına dönüp sağda açılan yazıları kapatın."
+  },
+  "helpPurpose_close_left_tabs": {
+    "message": "Soldaki sabitlenmemiş sekmeleri kapatır."
+  },
+  "helpExample_close_left_tabs": {
+    "message": "Belgeleri soldan sağa inceleyip okuduklarınızı kapatın."
+  },
+  "helpPurpose_close_duplicate_tabs": {
+    "message": "Bu pencerede aynı URL’ye sahip sekmelerden birini tutar."
+  },
+  "helpExample_close_duplicate_tabs": {
+    "message": "Araştırma sonrası aynı yazının fazla kopyalarını kapatın."
+  },
+  "helpPurpose_sort_tabs_by_url": {
+    "message": "Bu penceredeki sabitlenmemiş sekmeleri sunucu adına ve URL’ye göre sıralar."
+  },
+  "helpExample_sort_tabs_by_url": {
+    "message": "İlgili belge sayfalarını karşılaştırmak için yan yana getirin."
+  },
+  "helpPurpose_group_tabs_by_domain": {
+    "message": "Aynı sunucudaki en az iki sabitlenmemiş, gruplandırılmamış sekmeyi gruplar."
+  },
+  "helpExample_group_tabs_by_domain": {
+    "message": "Araştırma sekmelerini site başına bir grupta toplayın."
+  },
+  "helpPurpose_ungroup_all_tabs": {
+    "message": "Bu penceredeki grupları kaldırıp sekmeleri açık tutar."
+  },
+  "helpExample_ungroup_all_tabs": {
+    "message": "Proje bitince kaynak sayfalarını yeniden düzenleyin."
+  },
+  "helpPurpose_collapse_all_groups": {
+    "message": "Bu penceredeki sekme gruplarını daraltır."
+  },
+  "helpExample_collapse_all_groups": {
+    "message": "Sunumdan önce araştırma gruplarını gizleyin."
+  },
+  "helpPurpose_expand_all_groups": {
+    "message": "Bu penceredeki tüm sekme gruplarını genişletir."
+  },
+  "helpExample_expand_all_groups": {
+    "message": "Bir belgeyi bulmak için tüm proje sekmelerini gösterin."
+  },
+  "helpPurpose_duplicate_tab": {
+    "message": "Sekmeyi çoğaltıp kopyasında devam eder."
+  },
+  "helpExample_duplicate_tab": {
+    "message": "İlk sonuçları koruyarak kopyada farklı filtreler deneyin."
+  },
+  "helpPurpose_pin_tab": {
+    "message": "Sekmeyi sabitler veya sabitlemeyi kaldırır."
+  },
+  "helpExample_pin_tab": {
+    "message": "Gelen kutunuzu gün boyunca sabitleyip akşam tekrar çalıştırın."
+  },
+  "helpPurpose_mute_tab": {
+    "message": "Sekmenin sesini kapatır veya açar."
+  },
+  "helpExample_mute_tab": {
+    "message": "Canlı yayını sessize alıp dinlemek için yeniden çalıştırın."
+  },
+  "helpPurpose_mute_all_tabs": {
+    "message": "Penceredeki tüm sekmelerin sesini kapatır."
+  },
+  "helpExample_mute_all_tabs": {
+    "message": "Ekranı paylaşmadan önce tarayıcıyı sessize alın."
+  },
+  "helpPurpose_mute_other_tabs": {
+    "message": "Bu pencerede ses çalan sekmeleri koruyup diğerlerini sessize alır."
+  },
+  "helpExample_mute_other_tabs": {
+    "message": "Önce dersi başlatın. Ses çalan sekme yoksa hiçbir şey değişmez."
+  },
+  "helpPurpose_unmute_all_tabs": {
+    "message": "Bu penceredeki tüm sekmelerin sesini açar."
+  },
+  "helpExample_unmute_all_tabs": {
+    "message": "Toplantıdan sonra tarayıcı sesini geri açın."
+  },
+  "helpPurpose_reload_all_tabs": {
+    "message": "Bu penceredeki tüm sekmeleri yeniler."
+  },
+  "helpExample_reload_all_tabs": {
+    "message": "Bağlantı geri geldiğinde panoları yenileyin. Önce taslakları kaydedin."
+  },
+  "helpPurpose_move_tab_left": {
+    "message": "Sekmeyi bir konum sola taşır."
+  },
+  "helpExample_move_tab_left": {
+    "message": "Kaynağı yazdığınız raporun yanına getirin."
+  },
+  "helpPurpose_move_tab_right": {
+    "message": "Sekmeyi bir konum sağa taşır."
+  },
+  "helpExample_move_tab_right": {
+    "message": "Sunumda demoyu girişin hemen arkasına koyun."
+  },
+  "helpPurpose_move_tab_first": {
+    "message": "Sekmeyi sekme çubuğunun başına taşır."
+  },
+  "helpExample_move_tab_first": {
+    "message": "Hızlı erişim için proje sayfasını sol kenarda tutun."
+  },
+  "helpPurpose_move_tab_last": {
+    "message": "Sekmeyi sekme çubuğunun sonuna taşır."
+  },
+  "helpExample_move_tab_last": {
+    "message": "Bir yazıyı okuma sıranızın sonuna gönderin."
+  },
+  "helpPurpose_prev_tab": {
+    "message": "Soldaki sekmeye, ilk sekmedeyseniz sonuncuya geçer."
+  },
+  "helpExample_prev_tab": {
+    "message": "Yan yana taslakları karşılaştırırken önceki sürüme dönün."
+  },
+  "helpPurpose_next_tab": {
+    "message": "Sağdaki sekmeye, son sekmedeyseniz ilkine geçer."
+  },
+  "helpExample_next_tab": {
+    "message": "Panolar arasında sırayla dolaşın."
+  },
+  "helpPurpose_reopen_closed_tab": {
+    "message": "Son kapatılan sekmeyi veya pencereyi geri getirir."
+  },
+  "helpExample_reopen_closed_tab": {
+    "message": "Yanlışlıkla kapattığınız kaynak sayfasını kurtarın."
+  },
+  "helpPurpose_discard_current_tab": {
+    "message": "Tarayıcıdan sekmeyi koruyarak sayfayı bellekten çıkarmasını ister."
+  },
+  "helpExample_discard_current_tab": {
+    "message": "Büyük belgedeki değişiklikleri önce kaydedin. Tarayıcı etkin sekmeyi atlayabilir."
+  },
+  "helpPurpose_discard_other_tabs": {
+    "message": "Bu penceredeki uygun, sabitlenmemiş arka plan sekmelerini askıya alarak bellek boşaltır."
+  },
+  "helpExample_discard_other_tabs": {
+    "message": "Kaynak sekmelerini kapatmadan büyük bir çevrimiçi düzenleyiciye yer açın."
+  },
+  "helpPurpose_goto_audible_tab": {
+    "message": "Ses çalan ilk sekmeye ve penceresine geçer."
+  },
+  "helpExample_goto_audible_tab": {
+    "message": "Başka pencerede beklenmedik şekilde oynayan videoyu bulun."
+  },
+  "helpPurpose_bookmark_all_tabs": {
+    "message": "Bu penceredeki HTTP ve HTTPS sayfalarını zaman damgalı yer imi klasörüne kaydeder."
+  },
+  "helpExample_bookmark_all_tabs": {
+    "message": "Araştırmayı bitirmeden kaynaklarınızı toplayın."
+  },
+  "helpPurpose_open_top_sites": {
+    "message": "Sık ziyaret ettiğiniz siteleri arka plan sekmelerinde açar."
+  },
+  "helpExample_open_top_sites": {
+    "message": "1 ile 20 arasında site seçin. Varsayılan 5’tir. Her sabah ilk üçü açmak için 3 girin."
+  },
+  "helpPurpose_new_window": {
+    "message": "Tarayıcı penceresi açar ve zinciri orada sürdürür."
+  },
+  "helpExample_new_window": {
+    "message": "Proje panoları için ayrı bir pencere açın."
+  },
+  "helpPurpose_close_window": {
+    "message": "Bu pencereyi tüm sekmeleriyle kapatır."
+  },
+  "helpExample_close_window": {
+    "message": "Çalışmanızı kaydedip geçici araştırma penceresini kapatın."
+  },
+  "helpPurpose_close_other_windows": {
+    "message": "Bu pencereyi açık tutup diğer tarayıcı pencerelerini kapatır."
+  },
+  "helpExample_close_other_windows": {
+    "message": "Yalnızca sunumu bırakmadan önce diğer pencerelerdeki işlerinizi kaydedin."
+  },
+  "helpPurpose_minimize_window": {
+    "message": "Geçerli tarayıcı penceresini simge durumuna küçültür."
+  },
+  "helpExample_minimize_window": {
+    "message": "Kaynağa baktıktan sonra tarayıcıyı gizleyin."
+  },
+  "helpPurpose_maximize_window": {
+    "message": "Geçerli tarayıcı penceresini büyütür."
+  },
+  "helpExample_maximize_window": {
+    "message": "Geniş tabloya yer açın."
+  },
+  "helpPurpose_open_incognito_window": {
+    "message": "İsteğe bağlı olarak geçerli sayfayla gizli pencere açar."
+  },
+  "helpExample_open_incognito_window": {
+    "message": "Oturum açmadan nasıl göründüğünü sınamak için geçerli sayfayı seçin. Boş pencere için işareti kaldırın."
+  },
+  "helpPurpose_open_side_panel": {
+    "message": "Zincir yan panelini bu pencerede açar."
+  },
+  "helpExample_open_side_panel": {
+    "message": "Zincirleri sayfanızın yanında tutmak için kısayola bağlı zincirin başına ekleyin."
+  },
+  "helpPurpose_move_tab_to_new_window": {
+    "message": "Sekmeyi yeni bir pencereye taşır."
+  },
+  "helpExample_move_tab_to_new_window": {
+    "message": "Görüntülü görüşmeyi başka ekrana taşımak için ayırın."
+  },
+  "helpPurpose_duplicate_tab_to_new_window": {
+    "message": "Chrome, geçerli sekmeyi geri ve ileri gezinme geçmişiyle birlikte yeni bir pencerede çoğaltır. İlk sekme açık kalır."
+  },
+  "helpExample_duplicate_tab_to_new_window": {
+    "message": "Aynı belgenin iki bölümünü yan yana karşılaştırın."
+  },
+  "helpPurpose_zoom_in": {
+    "message": "Yakınlaştırmayı 10 yüzde puanı artırır, üst sınır %300’dür."
+  },
+  "helpExample_zoom_in": {
+    "message": "Küçük yazılar için iki kez çalıştırarak %100’den %120’ye çıkın."
+  },
+  "helpPurpose_zoom_out": {
+    "message": "Yakınlaştırmayı 10 yüzde puanı azaltır, alt sınır %25’tir."
+  },
+  "helpExample_zoom_out": {
+    "message": "Daha fazla sütun görmek için %100’den %90’a inin."
+  },
+  "helpPurpose_zoom_reset": {
+    "message": "Chrome’un varsayılan sayfa yakınlaştırma düzeyini geri yükler."
+  },
+  "helpExample_zoom_reset": {
+    "message": "Sayfa düzenini incelemeden önce gerçek boyuta dönün."
+  },
+  "helpPurpose_media_play_pause": {
+    "message": "Oynayan medyayı duraklatır, tümü duraklatılmışsa oynatır."
+  },
+  "helpExample_media_play_pause": {
+    "message": "Dersi not almak için aynı kısayolla duraklatıp sürdürün."
+  },
+  "helpPurpose_media_play": {
+    "message": "Medyayı başlatır, oynayanları kesmez."
+  },
+  "helpExample_media_play": {
+    "message": "Tam ekrana geçmeden dersi yanlışlıkla duraklatmadan başlatın."
+  },
+  "helpPurpose_media_speed_up": {
+    "message": "Oynatma hızını 0,25× artırır, üst sınır 4× olur."
+  },
+  "helpExample_media_speed_up": {
+    "message": "Dersi 1,5× hızla izlemek için normal hızdan iki kez çalıştırın."
+  },
+  "helpPurpose_media_speed_down": {
+    "message": "Oynatma hızını 0,25× azaltır, alt sınır 0,25× olur."
+  },
+  "helpExample_media_speed_down": {
+    "message": "Telaffuzu duymak için normal hızdan 0,75× hızına inin."
+  },
+  "helpPurpose_media_speed_reset": {
+    "message": "Medyayı normal oynatma hızına döndürür."
+  },
+  "helpExample_media_speed_reset": {
+    "message": "Dersi hızlıca izledikten sonra gösterim için 1× hızına dönün."
+  },
+  "helpPurpose_speak_selection": {
+    "message": "Seçili metni okur, istenirse önceki sonuca öncelik verir."
+  },
+  "helpExample_speak_selection": {
+    "message": "Çeviriden sonra önceki çıktıyı tercih edin, hedef dili seçin ve hızı 0,8× yapın."
+  },
+  "helpPurpose_stop_speaking": {
+    "message": "Tarayıcının sesli okumasını durdurur."
+  },
+  "helpExample_stop_speaking": {
+    "message": "Uzun okumayı kesmek için bu eylemi ayrı zincire koyup kısayol atayın."
+  },
+  "helpPurpose_speak_text": {
+    "message": "Değişkenler içeren özel metni sesli okur."
+  },
+  "helpExample_speak_text": {
+    "message": "Başlığı duymak için “Şu an {title} açık” yazın, Türkçe seçin ve hızı 1,2× yapın."
+  },
+  "helpPurpose_copy_url": {
+    "message": "Sayfanın URL’sini panoya kopyalar."
+  },
+  "helpExample_copy_url": {
+    "message": "Yazı bağlantısını sohbete yapıştırın."
+  },
+  "helpPurpose_copy_title": {
+    "message": "Sayfa başlığını panoya kopyalar."
+  },
+  "helpExample_copy_title": {
+    "message": "Okuma notlarınızda başlık olarak kullanın."
+  },
+  "helpPurpose_copy_as_markdown": {
+    "message": "Başlık ve URL’yi Markdown bağlantısı olarak kopyalar."
+  },
+  "helpExample_copy_as_markdown": {
+    "message": "Tıklanabilir yazı başlığını README dosyasına yapıştırın."
+  },
+  "helpPurpose_copy_page_html": {
+    "message": "Dinamik değişikliklerle birlikte sayfa HTML’sini kopyalar."
+  },
+  "helpExample_copy_page_html": {
+    "message": "Sonradan yüklenen öğeleri de almak için önce bölümü genişletin."
+  },
+  "helpPurpose_copy_text": {
+    "message": "Değişkenleri doldurur ve oluşan metni kopyalar."
+  },
+  "helpExample_copy_text": {
+    "message": "Yazı başlığıyla kaynağını kopyalamak için “{title} — {url}” girin."
+  },
+  "helpPurpose_copy_selected_text": {
+    "message": "Seçili metni kopyalar ve sonraki adıma aktarır."
+  },
+  "helpExample_copy_selected_text": {
+    "message": "Zinciri çalıştırmadan önce alıntıyı seçin, sonra notlarınıza yapıştırın."
+  },
+  "helpPurpose_search_selection": {
+    "message": "Seçimi veya önceki sonucu varsayılan arama motoruyla yeni sekmede arar."
+  },
+  "helpExample_search_selection": {
+    "message": "Başlığı çıkardıktan sonra ilgili yazıları bulmak için önceki çıktıya öncelik verin."
+  },
+  "helpPurpose_bookmark_page": {
+    "message": "URL kayıtlı değilse sayfayı yer imlerine ekler."
+  },
+  "helpExample_bookmark_page": {
+    "message": "Kaynağı sonra bulmak için sekmeyi kapatmadan kaydedin."
+  },
+  "helpPurpose_read_later": {
+    "message": "Sayfayı okunmamış olarak okuma listesine ekler."
+  },
+  "helpExample_read_later": {
+    "message": "Uzun yazıyı kapatmadan önce sonraya saklayın."
+  },
+  "helpPurpose_ai_summarize": {
+    "message": "Yerleşik yapay zekâ sırasıyla seçimi, yoksa önceki çıktıyı veya sayfa metnini özetler."
+  },
+  "helpExample_ai_summarize": {
+    "message": "Türkçe ve madde işaretlerini seçin. Sonraki adım özeti biçimlendiriyorsa otomatik kopyalamayı kapatın."
+  },
+  "helpPurpose_ai_explain": {
+    "message": "Yerleşik yapay zekâ seçimi veya önceki çıktıyı açıklayıp açıklamayı kopyalar."
+  },
+  "helpExample_ai_explain": {
+    "message": "Bilmediğiniz terimi seçip Türkçe ve başlangıç düzeyinde anlatımı seçin."
+  },
+  "helpPurpose_ai_translate": {
+    "message": "Yerleşik yapay zekâ seçimi veya önceki çıktıyı çevirip çeviriyi kopyalar."
+  },
+  "helpExample_ai_translate": {
+    "message": "E-postada bir paragraf seçip Türkçe ve resmî üslup kullanın."
+  },
+  "helpPurpose_extract_all_links": {
+    "message": "Bağlantıları metinleriyle birlikte satır satır listeler ve tekrarları kaldırır."
+  },
+  "helpExample_extract_all_links": {
+    "message": "Okuma listesi için otomatik kopyalamayı kapatın, sonraki adımda kaynak başlığı ekleyin."
+  },
+  "helpPurpose_extract_all_images": {
+    "message": "Sayfadaki benzersiz HTTP ve HTTPS resim URL’lerini toplar."
+  },
+  "helpExample_extract_all_images": {
+    "message": "Galeri adreslerini tabloya yapıştırmak için otomatik kopyalamayı açık tutun."
+  },
+  "helpPurpose_copy_all_tabs": {
+    "message": "Penceredeki sekmeleri seçilen biçimde listeler, uzantı sayfalarını atlar."
+  },
+  "helpExample_copy_all_tabs": {
+    "message": "Araştırma notlarında Markdown seçin, yinelenen URL’leri kaldırın ve otomatik kopyalamayı açık tutun."
+  },
+  "helpPurpose_extract_selector": {
+    "message": "CSS seçicisiyle eşleşen öğelerin metnini çıkarır."
+  },
+  "helpExample_extract_selector": {
+    "message": "Ara başlıklar için article h2 girin. Sonraki adımda işlemek için otomatik kopyalamayı kapatın."
+  },
+  "helpPurpose_capture_screenshot": {
+    "message": "Görünür alanı veya kaydırılan tüm sayfayı PNG görüntüsü olarak kaydeder."
+  },
+  "helpExample_capture_screenshot": {
+    "message": "Önce grafiğe kaydırın. Görseli İndirilenler altındaki hotkey-chain klasöründe bulun."
+  },
+  "helpPurpose_save_page_mhtml": {
+    "message": "Sayfayı kaynaklarıyla birlikte tek bir MHTML dosyasına kaydeder."
+  },
+  "helpExample_save_page_mhtml": {
+    "message": "Seyahat planınızı yola çıkmadan kaydedip sonra İndirilenler altındaki hotkey-chain klasöründen açın."
+  },
+  "helpPurpose_show_notification": {
+    "message": "Sistem bildirimi gösterir, metin boşsa sayfa başlığını kullanır."
+  },
+  "helpExample_show_notification": {
+    "message": "Ekran görüntüsünden sonra sayfayı tanımak için “Kaydedildi · {title}” yazın."
+  },
+  "helpPurpose_open_browser_page": {
+    "message": "Seçilen Chrome sayfasını açar. Sayfa aynı pencerede zaten açıksa ilgili sekmeye geçer."
+  },
+  "helpExample_open_browser_page": {
+    "message": "Sayfayı kaydettikten sonra ilerlemeyi görmek için İndirilenler’i seçin."
+  },
+  "helpPurpose_show_downloads_folder": {
+    "message": "Varsayılan indirme klasörünü dosya yöneticisinde açar."
+  },
+  "helpExample_show_downloads_folder": {
+    "message": "Yeni indirdiğiniz raporu bulup yeniden adlandırın."
+  },
+  "helpPurpose_clear_browsing_cache": {
+    "message": "Tarayıcının tüm önbelleğe alınmış web kaynaklarını temizler."
+  },
+  "helpExample_clear_browsing_cache": {
+    "message": "Birkaç sitede eski içerik görünüyorsa kullanın. Sonraki yükleme yavaşlayabilir."
+  },
+  "helpPurpose_clear_site_data": {
+    "message": "Normal bir pencerede bu sitenin önbelleğini ve depoladığı verileri temizler. Chrome, alan adı ve alt alan adlarının çerezlerini de siler."
+  },
+  "helpExample_clear_site_data": {
+    "message": "İlk ziyareti sınayın. Önce taslakları kaydedin, yeniden oturum açmanız gerekebilir."
+  },
+  "helpPurpose_clear_cookies": {
+    "message": "Tüm sitelerin çerezlerini siler."
+  },
+  "helpExample_clear_cookies": {
+    "message": "Oturumları sıfırlamak için kullanın. Oturumlar kapanabileceğinden önce işinizi kaydedin."
+  },
+  "helpPurpose_clear_downloads_history": {
+    "message": "İndirme geçmişini temizler ve indirilen dosyaları korur."
+  },
+  "helpExample_clear_downloads_history": {
+    "message": "Listeyi temizlemeden önce gereken kaynak bağlantılarını kaydedin."
+  },
+  "helpPurpose_delete_url_from_history": {
+    "message": "Geçerli URL’ye yapılan tüm ziyaretleri geçmişten siler."
+  },
+  "helpExample_delete_url_from_history": {
+    "message": "Aynı sitenin diğer sayfalarını koruyarak deneme sayfasına yapılan ziyaretleri temizleyin."
+  },
+  "helpPurpose_toggle_keep_awake": {
+    "message": "Ekranı uyanık tutma ayarını değiştirir."
+  },
+  "helpExample_toggle_keep_awake": {
+    "message": "Sunumdan önce açın, ardından normal uykuya izin vermek için tekrar çalıştırın."
+  },
+  "helpPurpose_open_options_page": {
+    "message": "Hotkey Chain ayarlarını açar."
+  },
+  "helpExample_open_options_page": {
+    "message": "Zincirlerinizi inceleyip adımları sonraki çalıştırma için düzenleyin."
+  },
+  "helpPurpose_reload_extension": {
+    "message": "Sonraki adımları durdurup Hotkey Chain’i yeniden yükler."
+  },
+  "helpExample_reload_extension": {
+    "message": "Değişiklikleri sınarken önceki adımların tamamlanması için en sona koyun."
+  },
+  "helpPurpose_open_action_popup": {
+    "message": "Hotkey Chain hızlı başlatıcısını açar."
+  },
+  "helpExample_open_action_popup": {
+    "message": "Araç çubuğu simgesini önce açılır pencereye ayarlayın, sonra bu eylemle başka zincir seçin."
+  },
+  "helpPurpose_call_extension": {
+    "message": "Harici ileti kabul eden uzantıya JSON iletisi gönderir."
+  },
+  "helpExample_call_extension": {
+    "message": "Uzantıyı seçip ileti biçimine uyun. Yalnızca ping destekliyorsa {\"type\":\"ping\"} kullanın."
+  },
+  "help_search": {
+    "message": "Eylem, kullanım veya örnek ara"
+  },
+  "help_example": {
+    "message": "Örnek"
+  },
+  "help_parameters": {
+    "message": "Parametreler"
+  },
+  "help_delay": {
+    "message": "Bu adımdan önce milisaniye cinsinden bekleme süresi. Hemen başlatmak için 0 girin."
+  },
+  "help_create": {
+    "message": "Bu eylemle zincir oluştur"
+  },
   "help_title": {
     "message": "Kullanılabilir eylemler"
   },
@@ -134,8 +905,26 @@
   "info_triggers": {
     "message": "Otomatik tetikleyiciler"
   },
+  "trigger_minutes": {
+    "message": "dk"
+  },
+  "trigger_seconds": {
+    "message": "sn"
+  },
+  "trigger_off": {
+    "message": "Kapalı"
+  },
+  "trigger_testUrl": {
+    "message": "URL’yi test et"
+  },
+  "trigger_match": {
+    "message": "Eşleşiyor"
+  },
+  "trigger_noMatch": {
+    "message": "Eşleşmiyor"
+  },
   "info_schedule": {
-    "message": "Çalıştırma aralığı (dakika, 0 = kapalı)"
+    "message": "Tekrar aralığı"
   },
   "info_autoRun": {
     "message": "Sayfa yüklendiğinde otomatik çalıştır (URL desenleri)"
@@ -227,23 +1016,14 @@
   "menu_executeDefault": {
     "message": "Varsayılan eylem zincirini çalıştır"
   },
-  "menu_options": {
-    "message": "Ayarları aç"
-  },
   "settings_language": {
     "message": "Dil"
   },
   "language_auto": {
     "message": "Otomatik (Tarayıcı)"
   },
-  "defaultChain_reading": {
-    "message": "Okuma modu"
-  },
   "defaultChain_tidyTabs": {
     "message": "Sekmeleri düzenle"
-  },
-  "defaultChain_copyMarkdown": {
-    "message": "Markdown olarak kopyala"
   },
   "actionName_scroll_to_top": {
     "message": "En üste kaydır"
@@ -289,9 +1069,6 @@
   },
   "actionName_copy_as_markdown": {
     "message": "Markdown bağlantısı olarak kopyala"
-  },
-  "actionName_clear_cache": {
-    "message": "Önbelleği yoksayarak yenile"
   },
   "actionName_duplicate_tab": {
     "message": "Sekmeyi çoğalt"
@@ -417,7 +1194,7 @@
     "message": "Okumayı durdur"
   },
   "actionName_capture_screenshot": {
-    "message": "Ekran görüntüsü al (görünür alan)"
+    "message": "Ekran görüntüsü al"
   },
   "actionName_show_notification": {
     "message": "Bildirim göster"
@@ -566,6 +1343,9 @@
   "browserPage_clear_browsing_data": {
     "message": "Tarama verilerini temizle"
   },
+  "browserPage_site_settings": {
+    "message": "Site ayarları"
+  },
   "label_pattern": {
     "message": "URL desenleri"
   },
@@ -620,68 +1400,17 @@
   "newChain_defaultName": {
     "message": "Yeni zincir"
   },
-  "msg_extension_toggled": {
-    "message": "$1 artık $2"
-  },
-  "state_enabled": {
-    "message": "etkin"
-  },
-  "state_disabled": {
-    "message": "devre dışı"
-  },
   "label_extension": {
     "message": "Uzantı"
-  },
-  "error_toggle_extension_failed": {
-    "message": "Uzantı durumu değiştirilemedi"
-  },
-  "error_uninstall_extension_failed": {
-    "message": "Uzantı kaldırılamadı"
-  },
-  "label_extension_name": {
-    "message": "Uzantı adı"
-  },
-  "label_version": {
-    "message": "Sürüm"
-  },
-  "label_description": {
-    "message": "Açıklama"
-  },
-  "label_type": {
-    "message": "Tür"
-  },
-  "label_install_type": {
-    "message": "Yükleme türü"
-  },
-  "label_permissions": {
-    "message": "İzinler"
   },
   "label_none": {
     "message": "Yok"
   },
-  "label_homepage": {
-    "message": "Ana sayfa"
-  },
   "label_error": {
     "message": "Hata"
   },
-  "error_get_extension_info_failed": {
-    "message": "Uzantı bilgisi alınamadı"
-  },
-  "label_app": {
-    "message": "Uygulama"
-  },
-  "error_launch_app_failed": {
-    "message": "Uygulama başlatılamadı"
-  },
-  "label_command": {
-    "message": "Komut"
-  },
   "error_unknown_command": {
     "message": "Bilinmeyen komut: $1"
-  },
-  "error_execute_command_failed": {
-    "message": "Komut çalıştırılamadı"
   },
   "cmd_toggle_extension_name": {
     "message": "Uzantıyı etkinleştir/devre dışı bırak"
@@ -706,12 +1435,6 @@
   },
   "cmd_open_details_desc": {
     "message": "$1 öğesini uzantılar sayfasında görüntüle"
-  },
-  "cmd_show_info_name": {
-    "message": "Uzantı bilgisini göster"
-  },
-  "cmd_show_info_desc": {
-    "message": "$1 ayrıntılı bilgisini göster"
   },
   "cmd_open_homepage_name": {
     "message": "Ana sayfayı aç"
@@ -743,20 +1466,11 @@
   "msg_no_options_page": {
     "message": "$1 öğesinin seçenekler sayfası yok"
   },
-  "msg_check_console_for_details": {
-    "message": "$1 ayrıntıları: konsolu kontrol edin"
-  },
   "msg_no_homepage": {
     "message": "$1 öğesinde yapılandırılmış ana sayfa yok"
   },
-  "msg_dev_extension_reloaded": {
-    "message": "$1 geliştirme uzantısı yeniden yüklendi"
-  },
   "msg_not_dev_extension": {
     "message": "$1 bir geliştirme uzantısı değil; yeniden yüklenemez"
-  },
-  "msg_app_launched": {
-    "message": "$1 Chrome uygulaması başlatıldı"
   },
   "msg_not_chrome_app": {
     "message": "$1 bir Chrome uygulaması değil; başlatılamaz"
@@ -790,12 +1504,6 @@
   },
   "toast_refreshCommandsFailed": {
     "message": "Komut listesi yenilenemedi"
-  },
-  "toast_chainDuplicated": {
-    "message": "Zincir çoğaltıldı"
-  },
-  "toast_configExported": {
-    "message": "Yapılandırma dışa aktarıldı"
   },
   "toast_configImported": {
     "message": "Yapılandırma içe aktarıldı"
@@ -833,12 +1541,6 @@
   "content_copyFailed": {
     "message": "Kopyalama başarısız, lütfen elle kopyalayın"
   },
-  "content_bookmarkAdded": {
-    "message": "Sayfa yer imlerine eklendi"
-  },
-  "content_bookmarkExists": {
-    "message": "Zaten yer imlerinde"
-  },
   "content_selectionCopied": {
     "message": "Seçim panoya kopyalandı"
   },
@@ -847,6 +1549,9 @@
   },
   "content_noMedia": {
     "message": "Bu sayfada medya bulunamadı"
+  },
+  "content_playbackFailed": {
+    "message": "Oynatma başarısız oldu. Oynatmayı sayfadan başlatmayı deneyin."
   },
   "content_playbackRate": {
     "message": "Oynatma hızı: $1x"
@@ -863,29 +1568,17 @@
   "error_incognitoNotAllowed": {
     "message": "Önce bu uzantıya gizli modda izin verin (chrome://extensions)"
   },
+  "error_regularWindowRequired": {
+    "message": "Gizli moddayken normal tarama verilerini silmemek için temizliği normal bir pencerede çalıştırın."
+  },
   "msg_noAudibleTab": {
     "message": "Ses çalan sekme yok"
   },
   "msg_tabsBookmarked": {
     "message": "$1 sekme yer imlerine eklendi"
   },
-  "msg_readLaterAdded": {
-    "message": "Okuma listesine eklendi"
-  },
-  "msg_readLaterExists": {
-    "message": "Zaten okuma listesinde"
-  },
   "msg_readingListUnsupported": {
     "message": "Bu tarayıcıda okuma listesi yok"
-  },
-  "msg_cacheCleared": {
-    "message": "Tarayıcı önbelleği temizlendi"
-  },
-  "msg_siteDataCleared": {
-    "message": "Site verileri temizlendi"
-  },
-  "msg_historyDeleted": {
-    "message": "Geçmişten kaldırıldı"
   },
   "msg_keepAwakeOn": {
     "message": "Uyanık tutma açık"
@@ -899,17 +1592,11 @@
   "menu_pageParent": {
     "message": "Eylem zinciri çalıştır"
   },
-  "toast_chainExported": {
-    "message": "Zincir dışa aktarıldı"
-  },
   "toast_chainImported": {
     "message": "Zincir içe aktarıldı: $1"
   },
   "content_close": {
     "message": "Kapat"
-  },
-  "msg_uninstall_requested": {
-    "message": "Kaldırma istendi"
   },
   "actionName_copy_text": {
     "message": "Metni kopyala (özel biçim)"
@@ -929,9 +1616,6 @@
   "placeholder_confirmText": {
     "message": "örn. Diğer tüm sekmeler kapatılsın mı?"
   },
-  "hint_confirm": {
-    "message": "Sayfada bir iletişim kutusu gösterir. Zincir yalnızca Devam seçilirse sürer; İptal onu durdurur. İletişim kutusunun görünemeyeceği sayfalarda (chrome:// sayfaları) da durur."
-  },
   "confirm_defaultText": {
     "message": "Devam edilsin mi?"
   },
@@ -950,9 +1634,6 @@
   "tmpl_safeCloseOthers_ask": {
     "message": "Diğer tüm sekmeler kapatılsın mı?"
   },
-  "confirm_importChain": {
-    "message": "\"$1\" zinciri içe aktarılsın mı?"
-  },
   "actions_count_one": {
     "message": "eylem"
   },
@@ -965,11 +1646,32 @@
   "label_msValue": {
     "message": "$1 ms"
   },
+  "guide_title": {
+    "message": "Tek tıklamayla birden fazla eylemi sırayla çalıştırın"
+  },
+  "guide_body": {
+    "message": "Bir örnekle başlayın, adımları düzenleyin ve zinciri bir web sayfasında deneyin."
+  },
+  "guide_create": {
+    "message": "Örneği kullan"
+  },
+  "guide_example": {
+    "message": "Başa dön ve yakınlaştır"
+  },
+  "guide_firstStep": {
+    "message": "İlk eylemi seçin"
+  },
+  "guide_stepHint": {
+    "message": "Eylemler yukarıdan aşağıya çalışır. Sırayı değiştirmek için sürükleyin."
+  },
+  "guide_noMatch": {
+    "message": "Bir eylem adı deneyin veya tüm zincirleri görmek için aramayı temizleyin."
+  },
+  "guide_open": {
+    "message": "Hızlı başlangıç"
+  },
   "empty_title": {
     "message": "Henüz eylem zinciri yok"
-  },
-  "empty_body": {
-    "message": "En hızlısı bir şablonla başlamak — ya da boş bir zincir oluşturup kendi eylemlerini ekle."
   },
   "footer_source": {
     "message": "Kaynak kodu ve geri bildirim"
@@ -982,6 +1684,12 @@
   },
   "ai_modelDownloading": {
     "message": "Chrome AI modeli cihaza indiriliyor, lütfen birazdan tekrar deneyin"
+  },
+  "ai_modelDownloadable": {
+    "message": "Yapay zekâ modeli indirilebilir ancak henüz yüklenmedi."
+  },
+  "ai_modelUnavailable": {
+    "message": "Chrome’un yerleşik yapay zekâsı şu anda kullanılamıyor."
   },
   "ai_noTextToProcess": {
     "message": "Sayfada seçili metin yok veya bulunamadı"
@@ -997,12 +1705,6 @@
   },
   "ai_translationCopied": {
     "message": "Yapay Zeka Çevirisi (Kopyalandı)"
-  },
-  "msg_cookiesCleared": {
-    "message": "Tüm çerezler temizlendi"
-  },
-  "msg_downloadsCleared": {
-    "message": "İndirme geçmişi temizlendi"
   },
   "actionName_open_side_panel": {
     "message": "Yan paneli aç"
@@ -1033,9 +1735,6 @@
   },
   "actionName_open_options_page": {
     "message": "Uzantı seçenekleri sayfasını aç"
-  },
-  "actionName_open_shortcuts_page": {
-    "message": "Kısayol yönetimini aç"
   },
   "actionName_reload_extension": {
     "message": "Uzantıyı yeniden yükle"
@@ -1103,9 +1802,6 @@
   "sidepanel_noChainsFound": {
     "message": "Zincir bulunamadı"
   },
-  "sidepanel_manageChains": {
-    "message": "+ Zincirleri Yönet"
-  },
   "sidepanel_chainsSuffix": {
     "message": "zincir"
   },
@@ -1166,38 +1862,17 @@
   "tmpl_gallery_empty_reset": {
     "message": "Aramayı Sıfırla"
   },
-  "tmpl_aiExplain": {
-    "message": "Yapay Zeka ile Seçilen Metni Açıklama"
-  },
   "tmpl_aiTranslate": {
     "message": "Yapay Zeka Çeviri ve Sesli Okuma"
   },
   "tmpl_tabHibernateClean": {
     "message": "Bellek Boşalt ve Sekmeleri Düzenle"
   },
-  "tmpl_webEditor": {
-    "message": "Sayfa İçi Web Düzenleyici"
-  },
   "tmpl_extractMedia": {
     "message": "Sayfa Bağlantılarını ve Görselleri Çıkar"
   },
-  "tmpl_cinemaMode": {
-    "message": "Videoyu oynat ve tam ekran"
-  },
-  "tmpl_privacyWipe": {
-    "message": "Gizlilik Hızlı Temizleme"
-  },
-  "tmpl_focusMode_desc": {
-    "message": "Tüm sekmeleri sessize alın, koyu moda geçin ve tam ekran odaklanmaya başlayın"
-  },
-  "tmpl_tabCleanup_desc": {
-    "message": "Yinelenen sekmeleri kapatın, URL'ye göre sıralayın ve etki alanına göre gruplandırın"
-  },
   "tmpl_safeCloseOthers_desc": {
     "message": "Veri kaybını önlemek için diğer sekmeleri kapatmadan önce onay penceresi gösterin"
-  },
-  "tmpl_aiExplain_desc": {
-    "message": "Herhangi bir metni seçin; cihaz içi yapay zeka ile açıklansın ve otomatik olarak panoya kopyalansın"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Seçilen metni yapay zeka ile çevirin ve sesli okuma motoruyla dinleyin"
@@ -1205,26 +1880,8 @@
   "tmpl_tabHibernateClean_desc": {
     "message": "Yinelenenleri kapatın, RAM boşaltmak için boş sekmeleri uyutun ve gruplayın"
   },
-  "tmpl_webEditor_desc": {
-    "message": "Herhangi bir web sayfasının metnini ve düzenini doğrudan belge gibi düzenleyin; ekran görüntüleri için ideal"
-  },
   "tmpl_extractMedia_desc": {
     "message": "Mevcut sayfadaki tüm görselleri ve bağlantıları tek seferde çıkarın"
-  },
-  "tmpl_cinemaMode_desc": {
-    "message": "Sayfadaki videonun oynatıldığından emin olur, ardından kesintisiz izlemek için tam ekrana geçer"
-  },
-  "tmpl_privacyWipe_desc": {
-    "message": "Onay ister, ardından TÜM çerezleri ve TÜM indirme geçmişini siler — yalnızca geçerli site değil, tüm siteler"
-  },
-  "tmpl_snapshot_desc": {
-    "message": "Görünür alanın ekran görüntüsünü alın ve sayfayı yer işaretlerine ekleyin"
-  },
-  "tmpl_wrapUp_desc": {
-    "message": "Mevcut penceredeki tüm sekmeleri yer imlerine ekleyin, tüm sesi kapatın ve işi bitirirken pencereyi küçültün"
-  },
-  "tmpl_privacyWipe_ask": {
-    "message": "Bu işlem yalnızca bu sitenin değil, TÜM sitelerin çerezlerini ve indirme geçmişini siler. Devam edilsin mi?"
   },
   "tmpl_gallery_footer_hint": {
     "message": "“Doğrudan ekle” şablonu olduğu gibi ekler; “Ekle ve düzenle” ayrıca düzenleyiciyi açar."
@@ -1248,7 +1905,25 @@
     "message": "Çalıştırmak için adres çubuğuna 'hc' + boşluk + zincir adını yazın"
   },
   "shortcut_hint_click": {
-    "message": "Chrome kısayol ayarlarını açmak için tıklayın"
+    "message": "Kısayolları görüntüle veya ata"
+  },
+  "keys_help": {
+    "message": "Burada bir zincir seçin. İlgili komutun tuşlarını Chrome’da değiştirmek için kısayola tıklayın."
+  },
+  "keys_auto": {
+    "message": "Otomatik"
+  },
+  "keys_apply": {
+    "message": "Uygula"
+  },
+  "keys_reassign": {
+    "message": "“$1” yerine “$2” kullan"
+  },
+  "keys_open": {
+    "message": "Chrome kısayol ayarlarını aç"
+  },
+  "keys_unbound": {
+    "message": "Bu komuta kısayol atanmamış. Chrome’da bir kısayol atayın."
   },
   "empty_cta_templates": {
     "message": "Şablon Galerisine Göz At"
@@ -1265,11 +1940,17 @@
   "toast_chainAdded_actionRun": {
     "message": "Şimdi Çalıştır"
   },
+  "workflow_depthLimit": {
+    "message": "İşlem zincirleri en fazla $1 düzey iç içe çalışabilir."
+  },
+  "workflow_cycle": {
+    "message": "Döngü algılandı. Yinelenen zincir tekrar çalıştırılmayacak."
+  },
   "workflow_title": {
-    "message": "Sonraki zincire otomatik geç"
+    "message": "Bu zincirden sonra"
   },
   "workflow_subtitle": {
-    "message": "Çıktı verilerini aşağı aktararak bir sonraki aşamaya otomatik olarak bağlanın"
+    "message": "Yalnızca bir dal çalışır. Elle durdurursanız iki dal da atlanır."
   },
   "workflow_nextChain": {
     "message": "Başarılı olunca sonraki zinciri çalıştır"
@@ -1298,9 +1979,6 @@
   "workflow_incomingTooltip": {
     "message": "İş akışı alt düğümü: Başka bir zincir tarafından tetiklenir"
   },
-  "workflow_step_current": {
-    "message": "Mevcut zincir"
-  },
   "workflow_step_next": {
     "message": "Sonraki aşama: Düzenlemek için tıkla"
   },
@@ -1311,28 +1989,13 @@
     "message": "Yedek"
   },
   "workflow_pipeline_active": {
-    "message": "Ardışık düzen etkin: $1 bağlantılı düğüm"
+    "message": "Çalıştırma sırası ($1 zincir)"
   },
   "workflow_pipeline_single": {
-    "message": "Tek zincir (aşağı akış bağlantısı yok)"
-  },
-  "workflow_step_end": {
-    "message": "Bitiş"
+    "message": "Sonraki zincir yok"
   },
   "hint_hasSelection": {
     "message": "Yalnızca sayfada metin seçiliyse devam eder ve sonraki adımlara {output} olarak aktarır."
-  },
-  "tmpl_workflowAiResearch": {
-    "message": "Yapay Zeka Çıkarma ve Özetleme İş Akışı"
-  },
-  "tmpl_workflowAiResearch_desc": {
-    "message": "Bağlantıları çıkarın, yapay zeka ile özet oluşturun ve biçimlendirilmiş markdown'u panoya kopyalayın"
-  },
-  "tmpl_workflowReadLater": {
-    "message": "Daha Sonra Oku ve Arşivleme İş Akışı"
-  },
-  "tmpl_workflowReadLater_desc": {
-    "message": "Temiz Markdown'u panoya kopyalayın ve sekmeyi tek adımda yer imlerine ekleyin"
   },
   "tmpl_aiKnowledgeCard": {
     "message": "Yapay Zekâ Bilgi Kartı"
@@ -1344,7 +2007,7 @@
     "message": "Ön Uç Geliştirici Sıfırlama Hattı"
   },
   "tmpl_workflowDevClean_desc": {
-    "message": "Önbelleksiz hata ayıklama için site verilerini temizleyin, önbelleği boşaltın ve yenileyin"
+    "message": "Diğer sitelerin önbelleğini silmeden bu sitenin önbelleğini, çerezlerini ve depolamasını temizleyip zorla yenile"
   },
   "tmpl_workflowCleanWorkspace": {
     "message": "Yalıtılmış Odaklanma Alanı"
@@ -1409,44 +2072,17 @@
   "msg_noTopSites": {
     "message": "Tarama geçmişinde sık ziyaret edilen site bulunamadı"
   },
-  "msg_topSitesOpened": {
-    "message": "Arka plan sekmelerinde $1 sık ziyaret edilen site açıldı"
-  },
   "tmpl_pureReader": {
-    "message": "Dikkat Dağıtmayan Saf Okuyucu"
+    "message": "Görselleri aç/kapat (veri tasarrufu)"
   },
   "tmpl_pureReader_desc": {
-    "message": "Açılır pencereleri ve görselleri engelleyin, koyu modda sadece metne odaklanın"
+    "message": "Geçerli sitede görsel yüklemeyi açıp kapatır ve hemen yeniler; geri almak için tekrar çalıştırın"
   },
   "tmpl_siteScriptShield": {
-    "message": "Komut Dosyası ve Açılır Pencere Kalkanı"
+    "message": "Site Betik Koruması"
   },
   "tmpl_siteScriptShield_desc": {
-    "message": "İstenmeyen komutları engellemek için JavaScript ve pencereleri devre dışı bırakın"
-  },
-  "tmpl_workstationLaunch": {
-    "message": "Çalışma Alanı Başlatma Hattı"
-  },
-  "tmpl_workstationLaunch_desc": {
-    "message": "Sık ziyaret edilen siteleri arka planda açın, kopyaları temizleyin ve alan adına göre gruplayın"
-  },
-  "defaultChain_workstation": {
-    "message": "Sabah Çalışma Alanı"
-  },
-  "defaultChain_workstation_note": {
-    "message": "Çalışma alanı hazır: siteler açıldı ve düzenlendi"
-  },
-  "defaultChain_aiKnowledge": {
-    "message": "Yapay Zeka Bilgi Kartı"
-  },
-  "defaultChain_pureReader": {
-    "message": "Saf dikkat dağıtmayan okuma"
-  },
-  "defaultChain_devReset": {
-    "message": "Geliştirici sıfırlama hattı"
-  },
-  "defaultChain_focusSandbox": {
-    "message": "Odak kum havuzu"
+    "message": "Geçerli site için JavaScript'i aç/kapat ve sayfayı yenile; geri yüklemek için tekrar çalıştır"
   },
   "label_targetLang": {
     "message": "Hedef dil"
@@ -1476,7 +2112,7 @@
     "message": "Önceki adımın çıktısını önceliklendir (örn. Yapay Zeka çevirisi)"
   },
   "opt_lang_auto": {
-    "message": "Otomatik (tarayıcı arayüz dilini izle)"
+    "message": "Otomatik (önce uzantı dili, sonra tarayıcı dili)"
   },
   "opt_format_bullets": {
     "message": "Madde işaretleri (önerilen)"
@@ -1518,7 +2154,7 @@
     "message": "Geçerli sayfayı yeni pencerede aç"
   },
   "hint_incognitoCurrent": {
-    "message": "İşaretlenmezse yalnızca boş bir gizli pencere açılır. Devir zincirleri bunu gerektirir; aksi halde özgün sekme kapatılınca sayfa kaybolur."
+    "message": "Boş bir pencere açmak için kutuyu işaretlemeyin. Pencere açıldıktan sonra zincirin devam etmesi için uzantıya gizli modda çalışma izni verin."
   },
   "tmpl_pipelineSummarySpeak": {
     "message": "Uzun metin özeti ve sesli okuma hattı"
@@ -1532,32 +2168,8 @@
   "tmpl_pipelineSummarySpeak_next_desc": {
     "message": "İlk zincir tarafından otomatik tetiklenir: önceki adımın özetini sesli okur"
   },
-  "tmpl_selectionSearch": {
-    "message": "Seçimi ara (koşullu)"
-  },
-  "tmpl_selectionSearch_desc": {
-    "message": "Önce bir seçim olup olmadığını kontrol eder: varsa arar, yoksa ikinci zincir metin seçmenizi ister"
-  },
-  "tmpl_selectionSearch_else": {
-    "message": "Metin seçmeyi iste (dal)"
-  },
-  "tmpl_selectionSearch_else_desc": {
-    "message": "Koşul sağlanmadığında koşul eylemi tarafından tetiklenir: kullanıcıdan önce metin seçmesini ister"
-  },
-  "tmpl_selectionSearch_elseMsg": {
-    "message": "Önce sayfada bir metin seçin"
-  },
-  "tmpl_reloadThenExtract": {
-    "message": "Tam yüklemeden sonra bağlantıları çıkar"
-  },
-  "tmpl_reloadThenExtract_desc": {
-    "message": "Sayfayı yeniler ve yüklemenin gerçekten bitmesini bekler (SPA için uygundur), ardından tüm dış bağlantıları çıkarıp kopyalar"
-  },
   "ai_contentTooLong": {
     "message": "İçerik cihaz üstü model için çok uzun. Daha kısa bir bölüm seçip yeniden deneyin."
-  },
-  "progress_starting": {
-    "message": "Başlatılıyor…"
   },
   "progress_waitingClose": {
     "message": "Tarayıcı onayı bekleniyor…"
@@ -1570,12 +2182,6 @@
   },
   "actions_continueOnError": {
     "message": "Hata durumunda devam et"
-  },
-  "progress_done": {
-    "message": "Bitti"
-  },
-  "progress_failed": {
-    "message": "Hatalarla bitti"
   },
   "hud_stop": {
     "message": "Durdur"
@@ -1614,10 +2220,10 @@
     "message": "“$1” zinciri silinsin mi?"
   },
   "label_delayBefore": {
-    "message": "Önce bekle"
+    "message": "Ön bekleme"
   },
-  "label_delayAfter": {
-    "message": "Sonra bekle"
+  "label_navigationTimeout": {
+    "message": "Sayfa yükleme zaman aşımı"
   },
   "edit_autosave": {
     "message": "Değişiklikler otomatik kaydedilir"
@@ -1634,17 +2240,11 @@
   "sidepanel_noMatches": {
     "message": "Eşleşen zincir yok"
   },
-  "empty_restore_hint": {
-    "message": "Yanlışlıkla sildiniz mi? Yerleşik zincirleri geri getirin."
-  },
   "toast_removedAction": {
     "message": "“$1” adımı kaldırıldı"
   },
   "toast_defaultMoved": {
     "message": "Varsayılan zincir artık $1"
-  },
-  "sidepanel_openInSettings": {
-    "message": "Ayarlar'da aç"
   },
   "toast_noWebTarget": {
     "message": "Etkinilecek web sayfası yok — önce bir sekme açın"
@@ -1665,10 +2265,10 @@
     "message": "Bu penceredeki ses çalan sekmeler dışındaki tüm sekmeleri sessize alır; yalnızca arka plan müziği kalır"
   },
   "info_countdown": {
-    "message": "Geri sayım sonrası bir kez çalıştır (saniye, 0 = kapalı)"
+    "message": "Bir kez çalıştırma gecikmesi"
   },
   "info_countdown_hint": {
-    "message": "Süre dolunca yalnızca bir kez çalışır. Her 25 dakikada tekrarlamak için yukarıdaki 'Zamanla'yı kullanın."
+    "message": "İki zamanlayıcı aynı anda çalışabilir. Kapatmak istediğiniz zamanlayıcıyı 0 olarak ayarlayın."
   },
   "tooltip_pinToMenu": {
     "message": "Sağ tık menüsünde göster"
@@ -1690,9 +2290,6 @@
   },
   "tmpl_gallery_run_now": {
     "message": "Test Et"
-  },
-  "toast_templateTesting": {
-    "message": "Şablon test ediliyor: $1..."
   },
   "toast_templateSuccess": {
     "message": "Şablon başarıyla çalıştırıldı"
@@ -1723,6 +2320,24 @@
   },
   "omnibox_tagTemplate": {
     "message": "Şablon"
+  },
+  "settings_theme": {
+    "message": "Görünüm"
+  },
+  "settings_system": {
+    "message": "Sistem"
+  },
+  "settings_light": {
+    "message": "Açık"
+  },
+  "settings_dark": {
+    "message": "Koyu"
+  },
+  "settings_restoreChains": {
+    "message": "Varsayılan zincirleri geri yükle"
+  },
+  "settings_tools": {
+    "message": "Araçlar ve veriler"
   },
   "settings_actionClick": {
     "message": "Araç çubuğu simgesine tıklama"
@@ -1763,23 +2378,11 @@
   "tmpl_bossKey_desc": {
     "message": "Mevcut penceredeki tüm sekmeleri sessize alır ve pencereyi küçültür"
   },
-  "tmpl_bilingualSplit": {
-    "message": "Çift Dilli Yan Yana Okuma"
-  },
-  "tmpl_bilingualSplit_desc": {
-    "message": "Geçerli sayfanın çevrilmiş kopyasını açın ve yan yana okuma için sekmeyi yeni bir pencereye taşıyın"
-  },
   "tmpl_noteClipper": {
     "message": "Markdown Not Kırpıcı"
   },
   "tmpl_noteClipper_desc": {
-    "message": "Seçili metni kaynak ve tarihle Markdown alıntısı olarak kopyalar ve Okuma Listesine ekler"
-  },
-  "tmpl_courseSpeedRead": {
-    "message": "Video 1.5x Hızlı İzleme Modu"
-  },
-  "tmpl_courseSpeedRead_desc": {
-    "message": "Videoyu oynatır, 1.5x hıza çıkarır ve karanlık modu açar"
+    "message": "Seçili metin olduğunu doğrular; başlık, URL ve tarihle Markdown alıntısı olarak kopyalayıp Okuma Listesine ekler"
   },
   "tmpl_researchArchiveClean": {
     "message": "Tümünü Yer İmlerine Ekle ve Temizle"
@@ -1789,12 +2392,6 @@
   },
   "tmpl_researchArchiveClean_confirm": {
     "message": "Yalnızca yer imlerine kaydedilen diğer sekmeler kapatılsın mı?"
-  },
-  "tmpl_cleanPdfPrint": {
-    "message": "Temiz Sayfa Yazdır / PDF"
-  },
-  "tmpl_cleanPdfPrint_desc": {
-    "message": "Yakınlaştırmayı sıfırlar, başa döner ve yazdır / PDF kaydet penceresini açar"
   },
   "tmpl_exportAllTabsMarkdown": {
     "message": "Tüm Sekmeleri Markdown Olarak Kopyala"
@@ -1844,6 +2441,15 @@
   "content_cssRemoved": {
     "message": "Özel CSS kaldırıldı"
   },
+  "content_notClickable": {
+    "message": "Bu öğeye tıklanamıyor."
+  },
+  "content_fillFailed": {
+    "message": "Alan düzenlenemiyor veya değeri kabul etmedi."
+  },
+  "content_emptyCss": {
+    "message": "Önce CSS kurallarını girin."
+  },
   "content_elementNotFound": {
     "message": "Öğe bulunamadı"
   },
@@ -1865,6 +2471,9 @@
   "history_clear": {
     "message": "Geçmişi Temizle"
   },
+  "history_confirmClear": {
+    "message": "Filtrelerle gizlenen kayıtlar dahil tüm çalıştırma geçmişi temizlensin mi?"
+  },
   "history_status_success": {
     "message": "Tamamlandı"
   },
@@ -1874,8 +2483,11 @@
   "history_status_cancelled": {
     "message": "Durduruldu"
   },
+  "history_status_continued": {
+    "message": "Hatadan sonra devam edildi"
+  },
   "history_status_stopped": {
-    "message": "Atlandı / İptal edildi"
+    "message": "Erken sona erdi"
   },
   "label_buttonTextFallback": {
     "message": "Düğme metni yedeği (isteğe bağlı)"
@@ -1967,10 +2579,1134 @@
   "sidepanel_badge_recent": {
     "message": "Son kullanılan"
   },
+  "menu_moreChains": {
+    "message": "Diğer zincirler"
+  },
+  "quick_pinned": {
+    "message": "Sabitler"
+  },
+  "quick_recent": {
+    "message": "Son kullanılan"
+  },
+  "quick_templates": {
+    "message": "Şablonlar"
+  },
+  "quick_unpin": {
+    "message": "Sağ tık menüsünden kaldır"
+  },
+  "quick_pinHint": {
+    "message": "Zinciri buraya ve sağ tık menüsüne sabitlemek için raptiyeye tıklayın."
+  },
+  "quick_noRecent": {
+    "message": "Çalıştırdığınız zincirler burada görünür."
+  },
+  "quick_search": {
+    "message": "Zincir, eylem veya kısayol ara"
+  },
+  "quick_runFirst": {
+    "message": "İlkini çalıştır"
+  },
+  "quick_navigate": {
+    "message": "Seç"
+  },
   "sidepanel_quickHint": {
     "message": "Çalıştırmak için satıra tıklayın veya 1-9'a basın"
   },
   "sidepanel_suggestedTemplates": {
     "message": "Önerilen şablonlar"
-  }
+  },
+  "keyboard_chainNavigation": {
+    "message": "↑ ↓ ile zincirleri gez, ← → ile Çalıştır ve Düzenle arasında geçiş yap, Enter ile onayla, Esc ile aramaya dön."
+  },
+  "library_search": {
+    "message": "Zincir, eylem veya grup ara"
+  },
+  "library_group": {
+    "message": "Grup"
+  },
+  "library_allGroups": {
+    "message": "Tüm gruplar"
+  },
+  "library_ungrouped": {
+    "message": "Grupsuz"
+  },
+  "library_allChains": {
+    "message": "Tüm zincirler"
+  },
+  "library_groupHint": {
+    "message": "Grup adı seçin veya yazın"
+  },
+  "library_selectAll": {
+    "message": "Tüm sonuçları seç"
+  },
+  "library_reset": {
+    "message": "Filtreleri temizle"
+  },
+  "batch_start": {
+    "message": "Seç"
+  },
+  "batch_selected": {
+    "message": "Seçilen: $1"
+  },
+  "batch_clear": {
+    "message": "Seçimi temizle"
+  },
+  "batch_export": {
+    "message": "Seçilenleri dışa aktar"
+  },
+  "batch_deleteConfirm": {
+    "message": "Seçilen zincirler ($1) silinsin mi? Bu zincirlere yapılan başvurular da kaldırılacak."
+  },
+  "batch_deleted": {
+    "message": "Silinen: $1"
+  },
+  "batch_copied": {
+    "message": "Oluşturulan kopya sayısı: $1. Kopyalarda otomatik tetikleyiciler kapalıdır."
+  },
+  "batch_hidden": {
+    "message": "Filtrelerle gizlenen: $1"
+  },
+  "move_action": {
+    "message": "Taşı"
+  },
+  "move_handle": {
+    "message": "Sıralamak için sürükleyin veya taşımak için tıklayın"
+  },
+  "move_top": {
+    "message": "En başa taşı"
+  },
+  "move_bottom": {
+    "message": "En sona taşı"
+  },
+  "move_before": {
+    "message": "Öncesine"
+  },
+  "move_after": {
+    "message": "Sonrasına"
+  },
+  "move_position": {
+    "message": "Konum"
+  },
+  "move_keep": {
+    "message": "Mevcut konumu koru"
+  },
+  "move_keepGroup": {
+    "message": "Mevcut grupları koru"
+  },
+  "move_drop": {
+    "message": "Gruba bırak"
+  },
+  "move_done": {
+    "message": "Taşınan: $1"
+  },
+  "move_changed": {
+    "message": "Liste değişti. Lütfen tekrar deneyin."
+  },
+  "move_tip": {
+    "message": "Sıralamayı değiştirmek veya zinciri bir gruba bırakmak için tutamacı sürükleyin. Diğer seçenekler için tutamaca tıklayın."
+  },
+  "actionName_media_pip": {
+    "message": "Resim içinde resim (PiP) aç/kapat"
+  },
+  "actionName_unlock_copy": {
+    "message": "Kopyalama ve sağ tık kilidini aç"
+  },
+  "helpPurpose_media_pip": {
+    "message": "Etkin videoyu yüzen resim içinde resim penceresinde açar; zaten açıksa kapatır."
+  },
+  "helpExample_media_pip": {
+    "message": "Diğer sekmelerde çalışırken ders veya yayının ekranda yüzer kalması için medya oynatma ile birleştirin."
+  },
+  "helpPurpose_unlock_copy": {
+    "message": "Metin seçimi, kopyalama ve sağ tık menüsünü engelleyen sayfalarda bunları yeniden etkinleştirir."
+  },
+  "helpExample_unlock_copy": {
+    "message": "Seçimi engelleyen bir makalede bir kez çalıştırın, sonra normalce kopyalayın. Varsayılana dönmek için sayfayı yenileyin."
+  },
+  "label_stripTracking": {
+    "message": "İzleme parametrelerini temizle (utm_*, fbclid vb.)"
+  },
+  "content_pipEntered": {
+    "message": "Resim içinde resim etkinleştirildi"
+  },
+  "content_pipExited": {
+    "message": "Resim içinde resim kapatıldı"
+  },
+  "content_noVideo": {
+    "message": "Bu sayfada video bulunamadı"
+  },
+  "content_pipFailed": {
+    "message": "Resim içinde resim başlatılamadı. Sayfada videoyu başlatıp tekrar deneyin."
+  },
+  "content_copyUnlocked": {
+    "message": "Kopyalama ve metin seçimi kilidi açıldı"
+  },
+  "tmpl_mediaPip": {
+    "message": "Video resim içinde resim"
+  },
+  "tmpl_mediaPip_desc": {
+    "message": "Videoyu başlatır ve yüzen PiP penceresinde açar; çıkmak için tekrar çalıştırın"
+  },
+  "tmpl_videoSpeedBoost": {
+    "message": "Videoyu 1,5× hızlandır"
+  },
+  "tmpl_videoSpeedBoost_desc": {
+    "message": "Videonun oynadığından emin olur ve sayfa renklerini değiştirmeden hızı iki kademe (+0,5×) artırır"
+  },
+  "tmpl_removeOverlay": {
+    "message": "Kaplamayı kaldır ve kaydırmayı aç"
+  },
+  "tmpl_removeOverlay_desc": {
+    "message": "Sayfa kaydırmayı geri yükler ve yaygın açılır kaplamaları gizler; geri almak için tekrar çalıştırın"
+  },
+  "tmpl_cleanShareLink": {
+    "message": "Temiz Markdown bağlantısı kopyala"
+  },
+  "tmpl_cleanShareLink_desc": {
+    "message": "utm_* ve fbclid gibi izleme parametrelerini temizleyip sade bir Markdown bağlantısı kopyalar"
+  },
+  "tmpl_webArchiveSnapshot": {
+    "message": "Wayback Machine arşivini aç"
+  },
+  "tmpl_webArchiveSnapshot_desc": {
+    "message": "Kırık veya değişmiş sayfalar için geçerli adresin Wayback Machine arşivini yeni sekmede açar"
+  },
+  "tmpl_askAiSelection": {
+    "message": "Seçimi yapay zekaya sor (dal)"
+  },
+  "tmpl_askAiSelection_desc": {
+    "message": "Seçili metin varsa yeni sekmede Perplexity'ye sorar (yerel model gerekmez); yoksa uyarı gösterir"
+  },
+  "tmpl_askAiSelection_else": {
+    "message": "Metin seçme uyarısı (dal)"
+  },
+  "tmpl_askAiSelection_else_desc": {
+    "message": "Seçim olmadığında tetiklenir: yapay zekaya sormadan önce metin seçmeyi hatırlatır"
+  },
+  "tmpl_askAiSelection_elseMsg": {
+    "message": "Yapay zekaya sormak için önce sayfada metin seçin"
+  },
+  "filePresetGroup": {
+    "message": "Sık kullanılan tür şablonları"
+  },
+  "filePreset_pdf": {
+    "message": "PDF"
+  },
+  "filePreset_documents": {
+    "message": "Belgeler"
+  },
+  "filePreset_images": {
+    "message": "Görseller"
+  },
+  "filePreset_archives": {
+    "message": "Arşivler"
+  },
+  "filePreset_media": {
+    "message": "Ses ve video"
+  },
+  "cssPresetGroup": {
+    "message": "Sık kullanılan stiller"
+  },
+  "cssPreset_reader": {
+    "message": "Sade okuma"
+  },
+  "cssPreset_overlay": {
+    "message": "Katmanları kaldır"
+  },
+  "cssPreset_hideSticky": {
+    "message": "Sabit üst çubuğu çöz"
+  },
+  "cssPreset_grayscale": {
+    "message": "Gri tonlama"
+  },
+  "cssPreset_largeText": {
+    "message": "Daha büyük metin"
+  },
+  "selectorPresetGroup": {
+    "message": "Sık kullanılan alanlar"
+  },
+  "selectorPreset_article": {
+    "message": "Makale gövdesi"
+  },
+  "selectorPreset_headings": {
+    "message": "Başlık özeti"
+  },
+  "selectorPreset_code": {
+    "message": "Kod blokları"
+  },
+  "selectorPreset_tables": {
+    "message": "Tablolar"
+  },
+  "selectorPreset_body": {
+    "message": "Tüm sayfa metni"
+  },
+  "copyPresetGroup": {
+    "message": "Sık kullanılan biçimler"
+  },
+  "copyPreset_titleUrl": {
+    "message": "Başlık + URL"
+  },
+  "copyPreset_markdown": {
+    "message": "Markdown bağlantısı"
+  },
+  "copyPreset_quote": {
+    "message": "Alıntı kartı"
+  },
+  "copyPreset_issue": {
+    "message": "Sorun bilgileri"
+  },
+  "copyPreset_outputSource": {
+    "message": "Çıktı + kaynak"
+  },
+  "actionName_tile_window": {
+    "message": "Pencereyi ekran yarısına yasla"
+  },
+  "actionName_pick_color": {
+    "message": "Renk seç (Damlalık)"
+  },
+  "actionName_highlight_text": {
+    "message": "Sayfada anahtar kelimeleri vurgula"
+  },
+  "actionName_show_qrcode": {
+    "message": "QR kodu göster"
+  },
+  "helpPurpose_tile_window": {
+    "message": "Geçerli tarayıcı penceresini ekranın sol, sağ, üst veya alt yarısına yaslar."
+  },
+  "helpExample_tile_window": {
+    "message": "Mevcut pencereyi sola yaslayın, etkin sekmeyi yeni pencereye taşıyıp sağa yaslayarak yan yana görüntüleyin."
+  },
+  "helpPurpose_pick_color": {
+    "message": "Ekrandaki herhangi bir piksel rengini seçmek için tarayıcı damlalığını açar, hex değerini kopyalar ve {output} olarak aktarır."
+  },
+  "helpExample_pick_color": {
+    "message": "Bir tasarım referansından vurgu rengi seçip {output} değerini doğrudan stil dosyanıza yapıştırın."
+  },
+  "helpPurpose_highlight_text": {
+    "message": "Virgülle ayrılmış anahtar kelimeleri sayfada farklı renklerle vurgular; temizlemek için aynı veya boş metinle tekrar çalıştırın."
+  },
+  "helpExample_highlight_text": {
+    "message": "Uzun bir makalede birden çok terimi vurgulamak için metin istemiyle eşleştirip {output} değerini aktarın."
+  },
+  "helpPurpose_show_qrcode": {
+    "message": "Dış sunuculara veri göndermeden geçerli sayfa URL'si veya özel metin için yerel QR kodu katmanı gösterir."
+  },
+  "helpExample_show_qrcode": {
+    "message": "Mevcut sayfayı telefonunuzla taramak için boş bırakın veya temizlenmiş bağlantıyı kodlamak için {output} girin."
+  },
+  "label_extractFormat": {
+    "message": "Çıktı biçimi"
+  },
+  "option_extractFormat_text": {
+    "message": "Düz metin"
+  },
+  "option_extractFormat_markdown": {
+    "message": "Markdown (başlıklar, bağlantılar, kod ve tablolar)"
+  },
+  "label_fullPageScreenshot": {
+    "message": "Kaydırarak tam sayfa ekran görüntüsü al"
+  },
+  "error_captureChanged": {
+    "message": "Ekran görüntüsü alma durduruldu. Hedef sekmeyi etkin tutun ve sayfayı kaydırmayın."
+  },
+  "error_fullPageLimit": {
+    "message": "Sayfa tam ekran görüntüsü için çok büyük. Görünen kısmı yakalayın veya Yazdır menüsünden PDF olarak kaydedin."
+  },
+  "error_pageArchiveFailed": {
+    "message": "Chrome bu sayfayı MHTML olarak kaydedemedi. Sayfayı yeniden yükleyip tekrar deneyin."
+  },
+  "label_tilePosition": {
+    "message": "Ekran yarısı"
+  },
+  "option_tile_left": {
+    "message": "Sol yarı"
+  },
+  "option_tile_right": {
+    "message": "Sağ yarı"
+  },
+  "option_tile_top": {
+    "message": "Üst yarı"
+  },
+  "option_tile_bottom": {
+    "message": "Alt yarı"
+  },
+  "label_highlightKeywords": {
+    "message": "Vurgulanacak anahtar kelimeler (virgülle ayırın; temizlemek için boş bırakın)"
+  },
+  "placeholder_highlightKeywords": {
+    "message": "örn. ücretsiz, indirim veya {output}"
+  },
+  "label_qrText": {
+    "message": "QR kodu içeriği (geçerli sayfa URL'si için boş bırakın)"
+  },
+  "content_colorCopied": {
+    "message": "Renk kopyalandı: $1"
+  },
+  "content_eyeDropperUnsupported": {
+    "message": "Bu tarayıcıda damlalık kullanılamıyor"
+  },
+  "content_eyeDropperFailed": {
+    "message": "Renk seçici açılamadı. Önce sayfaya tıklayıp tekrar deneyin."
+  },
+  "content_highlightsCleared": {
+    "message": "Vurgular temizlendi"
+  },
+  "content_highlightsApplied": {
+    "message": "$1 eşleşme vurgulandı"
+  },
+  "content_noMatches": {
+    "message": "Eşleşen metin bulunamadı"
+  },
+  "content_qrTooLong": {
+    "message": "Metin QR kodu için çok uzun"
+  },
+  "tmpl_splitScreenTabs": {
+    "message": "Yan Yana Bölünmüş Ekran"
+  },
+  "tmpl_splitScreenTabs_desc": {
+    "message": "Mevcut pencereyi sola yaslar, etkin sekmeyi yeni pencereye ayırıp sağa yaslar"
+  },
+  "tmpl_smartTranslate": {
+    "message": "Seçimi veya Tüm Sayfayı Çevir"
+  },
+  "tmpl_smartTranslate_desc": {
+    "message": "Seçili metni Google Çeviri'de çevirir; seçim yoksa tüm sayfayı çevirir (yerel yapay zeka gerekmez)"
+  },
+  "tmpl_smartTranslate_else": {
+    "message": "Tüm Sayfayı Çevir (Dal)"
+  },
+  "tmpl_smartTranslate_else_desc": {
+    "message": "Seçim olmadığında çalışır: geçerli sayfanın tamamını Google Çeviri'de açar"
+  },
+  "tmpl_cleanPdfExport": {
+    "message": "Temiz Yazdır ve PDF Olarak Kaydet"
+  },
+  "tmpl_cleanPdfExport_desc": {
+    "message": "Kenar çubuklarını, menüleri ve altbilgiyi gizler, ardından Yazdır / PDF Kaydet penceresini açar"
+  },
+  "tmpl_grayscaleFocus": {
+    "message": "Gri Tonlamalı Odak Modu"
+  },
+  "tmpl_grayscaleFocus_desc": {
+    "message": "Görsel dikkati azaltmak için sayfayı gri tonlamaya çevirir; rengi geri getirmek için tekrar çalıştırın"
+  },
+  "tmpl_killStickyBar": {
+    "message": "Sabit Üst Çubukları Kaldır"
+  },
+  "tmpl_killStickyBar_desc": {
+    "message": "Ekranı kaplayan sabit üst çubukları serbest bırakır; geri almak için tekrar çalıştırın"
+  },
+  "tmpl_multiHighlight": {
+    "message": "Çoklu Anahtar Kelime Vurgulayıcı"
+  },
+  "tmpl_multiHighlight_desc": {
+    "message": "Virgülle ayrılmış anahtar kelimeleri sorar ve sayfada farklı renklerle vurgular; temizlemek için boş bırakın"
+  },
+  "tmpl_multiHighlight_ask": {
+    "message": "Vurgulanacak anahtar kelimeler (virgülle ayırın, temizlemek için boş bırakın):"
+  },
+  "tmpl_clipArticleMarkdown": {
+    "message": "Makaleyi Markdown Olarak Kırp"
+  },
+  "tmpl_clipArticleMarkdown_desc": {
+    "message": "Ana makaleyi çevrimdışı olarak başlık, bağlantı, kod, tablo ve kaynakla temiz Markdown'a dönüştürür"
+  },
+  "tmpl_pageQrCode": {
+    "message": "Telefon için Sayfa QR Kodu"
+  },
+  "tmpl_pageQrCode_desc": {
+    "message": "İzleme parametrelerini temizler ve harici istek olmadan telefonda açmak için yerel QR kodu gösterir"
+  },
+  "tmpl_siteBlockerGuard": {
+    "message": "Dikkat Dağıtıcı Site Engelleyici"
+  },
+  "tmpl_siteBlockerGuard_desc": {
+    "message": "Dikkat dağıtıcı sitelerde URL otomatik çalıştırmayla kullanın: onay ister, iptalde sekmeyi kapatır"
+  },
+  "tmpl_siteBlockerGuard_else": {
+    "message": "Dikkat Dağıtıcı Sekmeyi Kapat (Dal)"
+  },
+  "tmpl_siteBlockerGuard_else_desc": {
+    "message": "Kontrol iptal edildiğinde çalışır: geçerli sekmeyi anında kapatır"
+  },
+  "tmpl_siteBlockerGuard_ask": {
+    "message": "Odaklanma zamanı — bu site açık kalsın mı? Sekmeyi kapatmak için İptal'e basın."
+  },
+  "tmpl_pomodoroTimer": {
+    "message": "Pomodoro ve Mola Sesli Uyarı"
+  },
+  "tmpl_pomodoroTimer_desc": {
+    "message": "Pomodoro için 1500 sn geri sayım veya göz molası için 20 dk zamanlayıcı ayarlayarak sesli ve görsel uyarı alın"
+  },
+  "tmpl_pomodoroTimer_msg": {
+    "message": "Pomodoro bitti! 5 dakikalık mola zamanı."
+  },
+  "tmpl_communityDiscussions": {
+    "message": "HN ve Reddit Tartışmalarını Gör"
+  },
+  "tmpl_communityDiscussions_desc": {
+    "message": "Geçerli sayfa başlığıyla Hacker News ve Reddit tartışmalarını aynı anda arar"
+  },
+  "tmpl_fullPageScreenshot": {
+    "message": "Tam Sayfa Kaydırmalı Ekran Görüntüsü"
+  },
+  "tmpl_fullPageScreenshot_desc": {
+    "message": "Sayfayı kaydırır, sabit çubukları gizler ve tek bir tam sayfa PNG olarak kaydeder"
+  },
+  "tmpl_autoRefreshWatch": {
+    "message": "Zamanlanmış Otomatik Yenileme"
+  },
+  "tmpl_autoRefreshWatch_desc": {
+    "message": "Yenilemeden önce URL desenini kontrol eder; diğer sekmeleri yanlışlıkla yenilemeden dakika bazlı zamanlayıcı kurun"
+  },
+  "tmpl_extractPageTables": {
+    "message": "Tabloları Markdown Olarak Çıkar"
+  },
+  "tmpl_extractPageTables_desc": {
+    "message": "Sayfadaki HTML tablolarını çıkarır ve temiz Markdown tabloları olarak kopyalar"
+  },
+  "tmpl_quickFormFiller": {
+    "message": "Geliştirici Test Formu Doldurucu"
+  },
+  "tmpl_quickFormFiller_desc": {
+    "message": "localhost üzerinde tarih-saatli test e-posta ve ad alanlarını doldurur; seçicileri uygulamanıza göre düzenleyin"
+  },
+  "tmpl_pageSpeedAudit": {
+    "message": "PageSpeed Performans Testi"
+  },
+  "tmpl_pageSpeedAudit_desc": {
+    "message": "Lighthouse puanlarını ve Core Web Vitals metriklerini incelemek için geçerli URL'yi PageSpeed Insights'ta açar"
+  },
+  "tmpl_quickPrivacySweep": {
+    "message": "Hızlı Gizlilik Temizliği (Önce Onay)"
+  },
+  "tmpl_quickPrivacySweep_desc": {
+    "message": "Onay aldıktan sonra indirme geçmişini ve tarayıcı önbelleğini temizler, diğer sekmeleri kapatır"
+  },
+  "tmpl_quickPrivacySweep_ask": {
+    "message": "İndirme geçmişi ve tarayıcı önbelleği temizlenip diğer sekmeler kapatılsın mı?"
+  },
+  "actionName_open_multiple_urls": {
+    "message": "Birden çok URL aç"
+  },
+  "actionName_copy_text_fragment": {
+    "message": "Vurgulanan metin bağlantısını kopyala"
+  },
+  "actionName_count_words": {
+    "message": "Kelime sayısı ve okuma süresini hesapla"
+  },
+  "actionName_toggle_bionic_reading": {
+    "message": "Biyonik okumayı aç/kapat"
+  },
+  "actionName_toggle_auto_scroll": {
+    "message": "Otomatik kaydırmayı aç/kapat"
+  },
+  "actionName_media_toggle_loop": {
+    "message": "Video döngüsünü aç/kapat"
+  },
+  "actionName_capture_video_frame": {
+    "message": "Video karesi yakala (PNG)"
+  },
+  "actionName_format_json_page": {
+    "message": "JSON sayfasını biçimlendir"
+  },
+  "actionName_resize_window": {
+    "message": "Pencere boyutunu değiştir"
+  },
+  "actionName_inspect_font": {
+    "message": "Sayfa yazı tipini incele"
+  },
+  "actionName_measure_element": {
+    "message": "Öğe boyutunu ölç"
+  },
+  "actionName_extract_page_seo": {
+    "message": "Sayfa SEO raporunu çıkar"
+  },
+  "helpPurpose_open_multiple_urls": {
+    "message": "{clipboard} veya özel metinden benzersiz bağlantıları çıkarır ve sınır dahilinde arka plan sekmelerinde açar."
+  },
+  "helpExample_open_multiple_urls": {
+    "message": "Notlardan bir bağlantı listesi kopyalayıp {clipboard} ile tek seferde en fazla 20 sekme açın."
+  },
+  "helpPurpose_copy_text_fragment": {
+    "message": "Seçili metne doğrudan kaydırıp vurgulayan yerel metin parçası bağlantısı oluşturur."
+  },
+  "helpExample_copy_text_fragment": {
+    "message": "Uzun bir belgede önemli bir cümleyi seçin ve paylaşmak için doğrudan vurgulama bağlantısını kopyalayın."
+  },
+  "helpPurpose_count_words": {
+    "message": "Seçili metnin veya ana makalenin kelime, karakter ve tahmini okuma süresini hesaplayıp {output} olarak aktarır."
+  },
+  "helpExample_count_words": {
+    "message": "Okumaya başlamadan makale süresini görün veya {output} özetini not kartına ekleyin."
+  },
+  "helpPurpose_toggle_bionic_reading": {
+    "message": "Hızlı okumayı kolaylaştırmak için makaledeki kelimelerin baş harflerini kalınlaştırır; geri almak için tekrar çalıştırın."
+  },
+  "helpExample_toggle_bionic_reading": {
+    "message": "Uzun teknik belgeleri veya makaleleri ek uzantı kurmadan daha hızlı taramak için çalıştırın."
+  },
+  "helpPurpose_toggle_auto_scroll": {
+    "message": "Sayfayı seçilen hızda yumuşakça aşağı kaydırır; durdurmak için tekrar çalıştırın, tekerleği oynatın veya Escape tuşuna basın."
+  },
+  "helpExample_toggle_auto_scroll": {
+    "message": "Uzun yazıları, şarkı sözlerini, akorları veya tarifleri eller serbest okuyun."
+  },
+  "helpPurpose_media_toggle_loop": {
+    "message": "Sayfadaki etkin video veya ses öğesinde döngü oynatmayı açar veya kapatır."
+  },
+  "helpExample_media_toggle_loop": {
+    "message": "Oynatıcı menüsüne dokunmadan bir şarkıyı, dil klibini veya eğitim videosunu tekrarlayın."
+  },
+  "helpPurpose_capture_video_frame": {
+    "message": "Etkin videoyu oynatıcı kontrolleri olmadan doğal çözünürlüğünde temiz PNG olarak yakalayıp hotkey-chain klasörüne kaydeder."
+  },
+  "helpExample_capture_video_frame": {
+    "message": "Ders videosundan oynatıcı çubuğunu kırpmaya gerek kalmadan net bir slayt karesi alın."
+  },
+  "helpPurpose_format_json_page": {
+    "message": "JSON verilerini sayfada çevrimdışı biçimlendirir. Özgün metni geri yüklemek için tekrar çalıştırın."
+  },
+  "helpExample_format_json_page": {
+    "message": "Chrome'da bir API uç noktasını inceleyin ve biçimlendirilmiş JSON'u kopyalamak için {output} değerini aktarın."
+  },
+  "helpPurpose_resize_window": {
+    "message": "Duyarlı tasarım testi için geçerli tarayıcı penceresini belirtilen piksel genişlik ve yüksekliğine ayarlar."
+  },
+  "helpExample_resize_window": {
+    "message": "Mobil görünüm için 375×812, masaüstü için 1440×900 boyutuna geçin."
+  },
+  "helpPurpose_inspect_font": {
+    "message": "Yazı tipi, boyut, kalınlık, satır yüksekliği ve rengi görmek için metnin üzerine gelin; kopyalayıp {output} olarak almak için tıklayın."
+  },
+  "helpExample_inspect_font": {
+    "message": "Bir tasarım referans sitesindeki başlık yazı tipini kontrol edip {output} bilgisini stil notlarınıza yapıştırın."
+  },
+  "helpPurpose_measure_element": {
+    "message": "Piksel genişlik, yükseklik ve konumunu görmek için bir öğenin üzerine gelin; kopyalayıp {output} olarak almak için tıklayın."
+  },
+  "helpExample_measure_element": {
+    "message": "DevTools'u açmadan canlı sayfada kart boyutlarını veya afiş yüksekliğini doğrulayın."
+  },
+  "helpPurpose_extract_page_seo": {
+    "message": "Başlık, meta açıklama, canonical, robots, Open Graph, H1–H3 sayıları, alt etiketsiz görseller ve bağlantıları çevrimdışı çıkarır."
+  },
+  "helpExample_extract_page_seo": {
+    "message": "Yayına almadan önce bir açılış sayfasında çalıştırıp eksiksiz Markdown SEO kontrol listesini kopyalayın."
+  },
+  "label_multiUrlsText": {
+    "message": "URL'leri içeren kaynak metin (satır başına bir veya karışık metin)"
+  },
+  "label_maxTabs": {
+    "message": "Çalıştırma başına en fazla sekme"
+  },
+  "label_scrollSpeed": {
+    "message": "Kaydırma hızı"
+  },
+  "option_scrollSpeed_slow": {
+    "message": "Yavaş (dikkatli okuma)"
+  },
+  "option_scrollSpeed_medium": {
+    "message": "Orta (standart)"
+  },
+  "option_scrollSpeed_fast": {
+    "message": "Hızlı (göz gezdirme)"
+  },
+  "viewportPresetGroup": {
+    "message": "Yaygın boyutlar"
+  },
+  "viewportPreset_mobile": {
+    "message": "Mobil"
+  },
+  "viewportPreset_tablet": {
+    "message": "Tablet"
+  },
+  "viewportPreset_laptop": {
+    "message": "Dizüstü"
+  },
+  "viewportPreset_desktop": {
+    "message": "Masaüstü"
+  },
+  "label_windowWidth": {
+    "message": "Genişlik (px)"
+  },
+  "label_windowHeight": {
+    "message": "Yükseklik (px)"
+  },
+  "content_noUrlsFound": {
+    "message": "Geçerli URL bulunamadı"
+  },
+  "content_textFragmentCopied": {
+    "message": "Vurgulama bağlantısı panoya kopyalandı"
+  },
+  "content_wordStats": {
+    "message": "$1 kelime · $2 karakter · ~$3 dk okuma"
+  },
+  "content_bionicOn": {
+    "message": "Biyonik okuma açıldı"
+  },
+  "content_bionicOff": {
+    "message": "Biyonik okuma kapatıldı"
+  },
+  "content_autoScrollStarted": {
+    "message": "Otomatik kaydırma başladı (durdurmak için kaydırın veya Esc'ye basın)"
+  },
+  "content_autoScrollStopped": {
+    "message": "Otomatik kaydırma durduruldu"
+  },
+  "content_mediaLoopOn": {
+    "message": "Video döngüsü açıldı"
+  },
+  "content_mediaLoopOff": {
+    "message": "Video döngüsü kapatıldı"
+  },
+  "content_videoFrameProtected": {
+    "message": "Bu video DRM veya CORS kısıtlaması nedeniyle doğrudan yakalanamıyor"
+  },
+  "content_invalidJson": {
+    "message": "Bu sayfa geçerli JSON içermiyor"
+  },
+  "content_fontCopied": {
+    "message": "Yazı tipi bilgisi kopyalandı"
+  },
+  "content_measureCopied": {
+    "message": "Öğe boyutu kopyalandı: $1"
+  },
+  "content_seoCopied": {
+    "message": "SEO raporu panoya kopyalandı"
+  },
+  "inspector_fontHint": {
+    "message": "Yazı tipini kopyalamak için metne tıklayın · İptal için Esc"
+  },
+  "inspector_measureHint": {
+    "message": "Boyutu kopyalamak için öğeye tıklayın · İptal için Esc"
+  },
+  "tmpl_warmNightFilter": {
+    "message": "Sıcak Mavi Işık Filtresi"
+  },
+  "tmpl_warmNightFilter_desc": {
+    "message": "Görsel renklerini ters çevirmeden yumuşak sıcak kehribar filtre ekler; kapatmak için tekrar çalıştırın"
+  },
+  "tmpl_unhookYoutube": {
+    "message": "Dikkat Dağıtmayan YouTube (Önerileri Gizle)"
+  },
+  "tmpl_unhookYoutube_desc": {
+    "message": "YouTube ana akışını, ilgili videoları, Shorts'u ve yorumları gizler; geri getirmek için tekrar çalıştırın"
+  },
+  "tmpl_lookupDictionary": {
+    "message": "Kelimeyi Sözlükte Ara"
+  },
+  "tmpl_lookupDictionary_desc": {
+    "message": "Seçili kelime için yeni sekmede Cambridge Dictionary açarak tanım, telaffuz ve örnekleri gösterir"
+  },
+  "tmpl_copyTextFragmentLink": {
+    "message": "Vurgulanan Metin Bağlantısını Kopyala"
+  },
+  "tmpl_copyTextFragmentLink_desc": {
+    "message": "İzleme parametrelerini temizler ve doğrudan seçili bölüme atlayan #:~:text= bağlantısını kopyalar"
+  },
+  "tmpl_scholarSelectionSearch": {
+    "message": "Seçimi Google Akademik'te Ara"
+  },
+  "tmpl_scholarSelectionSearch_desc": {
+    "message": "Seçili metin için makale ve atıf aramak üzere yeni sekmede Google Akademik açar"
+  },
+  "tmpl_pesticideLayout": {
+    "message": "CSS Düzen Çerçeveleri (Pesticide)"
+  },
+  "tmpl_pesticideLayout_desc": {
+    "message": "Hizalama hatalarını ve taşmaları görmek için öğelerin etrafına çerçeve çizer; kapatmak için tekrar çalıştırın"
+  },
+  "tmpl_mobileViewportResize": {
+    "message": "Mobil Duyarlı Pencere (375×812)"
+  },
+  "tmpl_mobileViewportResize_desc": {
+    "message": "Pencereyi 375×812 mobil boyutuna ayarlar; düzenleyicide tablet, dizüstü veya masaüstü ön ayarlarını seçebilirsiniz"
+  },
+  "tmpl_virusTotalCheck": {
+    "message": "VirusTotal URL Güvenlik Kontrolü"
+  },
+  "tmpl_virusTotalCheck_desc": {
+    "message": "İzleme parametrelerini temizler ve kimlik avı ile kötü amaçlı yazılım raporları için VirusTotal'ı yeni sekmede açar"
+  },
+  "varChip_host": {
+    "message": "Site alan adı"
+  },
+  "actionName_toggle_cinema_dim": {
+    "message": "Sinema karartma modunu aç/kapat"
+  },
+  "actionName_media_transform": {
+    "message": "Videoyu aynala veya döndür"
+  },
+  "actionName_speed_read_rsvp": {
+    "message": "RSVP hızlı okuyucu"
+  },
+  "actionName_toggle_reading_ruler": {
+    "message": "Okuma odak cetvelini aç/kapat"
+  },
+  "actionName_toggle_page_draw": {
+    "message": "Sayfada çizim ve işaretlemeyi aç/kapat"
+  },
+  "actionName_pick_image_url": {
+    "message": "Sayfa görsel URL'sini seç"
+  },
+  "actionName_zap_element": {
+    "message": "Tıklayarak sayfa öğelerini kaldır"
+  },
+  "actionName_extract_emails": {
+    "message": "Sayfadaki e-posta adreslerini çıkar"
+  },
+  "actionName_detect_tech_stack": {
+    "message": "Web sitesi teknoloji yığınını tespit et"
+  },
+  "actionName_extract_page_svgs": {
+    "message": "Sayfadaki SVG simgelerini çıkar"
+  },
+  "actionName_toggle_password_visibility": {
+    "message": "Şifre alanlarını göster veya gizle"
+  },
+  "actionName_merge_all_windows": {
+    "message": "Tüm pencereleri mevcut pencerede birleştir"
+  },
+  "actionName_enable_table_sort": {
+    "message": "HTML tablolarında tıklayarak sıralamayı aç"
+  },
+  "helpPurpose_toggle_cinema_dim": {
+    "message": "Oynatıcıyı parlak ve etkileşimli tutarak videonun etrafını karartır; çıkmak için karanlık alana tıklayın veya Escape tuşuna basın."
+  },
+  "helpExample_toggle_cinema_dim": {
+    "message": "Video renklerini bozmadan bir derse veya filme odaklanın."
+  },
+  "helpPurpose_media_transform": {
+    "message": "Etkin videoyu yatay olarak aynalar, saat yönünde 90 derece döndürür veya sıfırlar."
+  },
+  "helpExample_media_transform": {
+    "message": "Dans veya gitar eğitim videosunu aynalayın ya da yan çekilmiş klibi 90 derece döndürün."
+  },
+  "helpPurpose_speed_read_rsvp": {
+    "message": "Seçili metin veya ana makale için seçtiğiniz hızda çevrimdışı kelime kelime hızlı okuyucu açar."
+  },
+  "helpExample_speed_read_rsvp": {
+    "message": "Uzun bir bülteni dakikada 350 kelime hızla okuyun; Boşluk ile duraklatın ve ok tuşlarıyla hızı ayarlayın."
+  },
+  "helpPurpose_toggle_reading_ruler": {
+    "message": "İmleci takip eden bir odak şeridi açar ve üst-alt satırları karartır; çıkmak için Escape tuşuna basın."
+  },
+  "helpExample_toggle_reading_ruler": {
+    "message": "Geniş tabloları veya yoğun makaleleri satır kaybetmeden takip edin."
+  },
+  "helpPurpose_toggle_page_draw": {
+    "message": "Kalem, fosforlu kalem, geri al ve temizle araçlarıyla şeffaf çizim katmanı açar; kapatmak için Escape tuşuna basın."
+  },
+  "helpExample_toggle_page_draw": {
+    "message": "Ekran paylaşırken bir arayüz hatasını daire içine alın ve açıklamalı ekran görüntüsü kaydedin."
+  },
+  "helpPurpose_pick_image_url": {
+    "message": "Sayfadaki herhangi bir görsele tıklayarak tam URL'sini çıkarır, kopyalar ve {output} olarak aktarır."
+  },
+  "helpExample_pick_image_url": {
+    "message": "Tıklanan herhangi bir görselde tersine görsel arama yapmak için {output} ile URL açmayı bağlayın."
+  },
+  "helpPurpose_zap_element": {
+    "message": "İstenmeyen sayfa bloklarını tıklayarak gizleyen silici modunu açar (geri al destekli); bitirmek için Escape tuşuna basın."
+  },
+  "helpExample_zap_element": {
+    "message": "Okumadan veya yazdırmadan önce yüzen sohbet kutusunu, afişi veya kenar çubuğunu hızla kaldırın."
+  },
+  "helpPurpose_extract_emails": {
+    "message": "Sayfa metnini ve mailto bağlantılarını çevrimdışı tarar, benzersiz e-postaları kopyalayıp {output} olarak aktarır."
+  },
+  "helpExample_extract_emails": {
+    "message": "Bir ekip veya rehber sayfasındaki tüm iletişim adreslerini tek tıkla alın."
+  },
+  "helpPurpose_detect_tech_stack": {
+    "message": "Çerçeveleri, CMS ve araçları belirlemek için sayfa betiklerini yerel olarak inceler ve {output} olarak aktarır."
+  },
+  "helpExample_detect_tech_stack": {
+    "message": "Bir sitenin localhost üzerinde bile React, Vue, Next.js, Tailwind CSS, WordPress veya Shopify kullanıp kullanmadığını görün."
+  },
+  "helpPurpose_extract_page_svgs": {
+    "message": "Sayfadaki satır içi SVG grafiklerini kod kopyalama veya SVG indirme için yerel bir önizleme ızgarasında toplar."
+  },
+  "helpExample_extract_page_svgs": {
+    "message": "DOM kodunu kurcalamadan tasarım sayfasındaki vektör logoları ve simgeleri dışa aktarın."
+  },
+  "helpPurpose_toggle_password_visibility": {
+    "message": "Geçerli sayfadaki şifre alanlarını geçici olarak düz metin gösterir; gizlemek için tekrar çalıştırın."
+  },
+  "helpExample_toggle_password_visibility": {
+    "message": "Göster düğmesi olmayan bir giriş formunu göndermeden önce karmaşık şifrenizi kontrol edin."
+  },
+  "helpPurpose_merge_all_windows": {
+    "message": "Sabitlenmiş sekmeleri koruyarak diğer tüm normal tarayıcı pencerelerindeki sekmeleri mevcut pencereye taşır."
+  },
+  "helpExample_merge_all_windows": {
+    "message": "Bölünmüş ekran çalışmasından sonra dağınık pencereleri tek pencerede toplayıp alan adına göre gruplayın."
+  },
+  "helpPurpose_enable_table_sort": {
+    "message": "Statik HTML tablolarının başlıklarını sayıya veya metne göre artan/azalan sıralamak için tıklanabilir yapar."
+  },
+  "helpExample_enable_table_sort": {
+    "message": "Fiyat tablolarını, karşılaştırmaları veya Vikipedi tablolarını dışa aktarmadan doğrudan sayfada sıralayın."
+  },
+  "label_videoTransform": {
+    "message": "Video dönüşümü"
+  },
+  "option_transform_mirror": {
+    "message": "Yatay aynala"
+  },
+  "option_transform_rotate90": {
+    "message": "Saat yönünde 90° döndür"
+  },
+  "option_transform_reset": {
+    "message": "Normale sıfırla"
+  },
+  "label_rsvpWpm": {
+    "message": "Okuma hızı (WPM)"
+  },
+  "content_cinemaOn": {
+    "message": "Sinema modu açık (çıkmak için karanlık alana tıklayın veya Esc)"
+  },
+  "content_cinemaOff": {
+    "message": "Sinema modu kapatıldı"
+  },
+  "content_videoTransformed": {
+    "message": "Video görünümü güncellendi: $1"
+  },
+  "content_rulerOn": {
+    "message": "Okuma cetveli açıldı (çıkmak için Esc)"
+  },
+  "content_rulerOff": {
+    "message": "Okuma cetveli kapatıldı"
+  },
+  "content_imageUrlCopied": {
+    "message": "Görsel URL'si panoya kopyalandı"
+  },
+  "content_noEmailsFound": {
+    "message": "Bu sayfada e-posta adresi bulunamadı"
+  },
+  "content_emailsCopied": {
+    "message": "E-posta adresleri panoya kopyalandı"
+  },
+  "content_noTechDetected": {
+    "message": "Bilinen bir teknoloji yığını tespit edilmedi"
+  },
+  "content_techDetected": {
+    "message": "Teknoloji yığını kopyalandı: $1"
+  },
+  "btn_copySvg": {
+    "message": "SVG’yi kopyala"
+  },
+  "content_noSvgsFound": {
+    "message": "Bu sayfada satır içi SVG bulunamadı"
+  },
+  "content_noPasswordsFound": {
+    "message": "Bu sayfada şifre alanı bulunamadı"
+  },
+  "content_passwordsShown": {
+    "message": "Şifre alanları gösterildi"
+  },
+  "content_passwordsHidden": {
+    "message": "Şifre alanları gizlendi"
+  },
+  "content_windowsMerged": {
+    "message": "$1 sekme mevcut pencerede birleştirildi"
+  },
+  "content_noOtherWindows": {
+    "message": "Birleştirilecek başka pencere yok"
+  },
+  "content_noTablesFound": {
+    "message": "Bu sayfada tablo bulunamadı"
+  },
+  "content_tableSortEnabled": {
+    "message": "$1 tabloda sıralama etkinleştirildi (başlıklara tıklayın)"
+  },
+  "inspector_imageHint": {
+    "message": "URL'sini almak için bir görsele tıklayın · İptal için Esc"
+  },
+  "inspector_zapHint": {
+    "message": "Kaldırmak için herhangi bir öğeye tıklayın · Bitirmek için Esc"
+  },
+  "tmpl_searchCurrentSite": {
+    "message": "Mevcut Site İçinde Ara"
+  },
+  "tmpl_searchCurrentSite_desc": {
+    "message": "Anahtar kelimeleri sorar ve yalnızca mevcut alan adına özel Google site: araması açar"
+  },
+  "tmpl_searchCurrentSite_ask": {
+    "message": "Bu site içinde ara:"
+  },
+  "tmpl_reverseImageSearch": {
+    "message": "Tersine Görsel Arama (Google Lens)"
+  },
+  "tmpl_reverseImageSearch_desc": {
+    "message": "Sayfadaki herhangi bir görsele tıklayarak tam URL'sini alın ve doğrudan Google Lens'te açın"
+  },
+  "tmpl_whoisDomainLookup": {
+    "message": "WHOIS ve Alan Adı Sorgulama"
+  },
+  "tmpl_whoisDomainLookup_desc": {
+    "message": "Mevcut alan adının WHOIS kayıt bilgilerini, bitiş tarihini ve DNS kayıtlarını yeni sekmede açar"
+  },
+  "quick_pinWall": {
+    "message": "Hızlı düğmeler"
+  },
+  "quick_pinLess": {
+    "message": "Daha az göster"
+  },
+  "dock_title": {
+    "message": "Yüzen sayfa çubuğu"
+  },
+  "dock_enable": {
+    "message": "Sabitlenen zincir simgelerini sayfa kenarında göster"
+  },
+  "dock_edgeLabel": {
+    "message": "Kenar konumu"
+  },
+  "dock_edgeRight": {
+    "message": "Sağ"
+  },
+  "dock_edgeLeft": {
+    "message": "Sol"
+  },
+  "dock_edgeBottom": {
+    "message": "Alt"
+  },
+  "dock_modeLabel": {
+    "message": "Görünüm"
+  },
+  "dock_modeCollapsed": {
+    "message": "Kenara otomatik gizle"
+  },
+  "dock_modeExpanded": {
+    "message": "Her zaman açık"
+  },
+  "dock_hiddenSites": {
+    "message": "Gizlenen siteler"
+  },
+  "dock_unhideSite": {
+    "message": "Tekrar göster"
+  },
+  "dock_filterPinned": {
+    "message": "Yüzen çubuk"
+  },
+  "dock_pinChain": {
+    "message": "Yüzen çubuğa sabitle"
+  },
+  "dock_unpinChain": {
+    "message": "Yüzen çubuktan kaldır"
+  },
+  "dock_autoEnabledToast": {
+    "message": "Yüzen sayfa çubuğu etkinleştirildi. Ayarlardan konumunu değiştirebilir veya kapatabilirsiniz."
+  },
+  "dock_expand": {
+    "message": "Hızlı çubuğu aç"
+  },
+  "dock_collapse": {
+    "message": "Hızlı çubuğu kapat"
+  },
+  "dock_pinOpen": {
+    "message": "Açık tut"
+  },
+  "dock_autoHide": {
+    "message": "Kenara otomatik gizle"
+  },
+  "dock_drag": {
+    "message": "Konumlandırmak için sürükleyin"
+  },
+  "dock_hideSite": {
+    "message": "Bu sitede gizle"
+  },
+  "dock_hideTab": {
+    "message": "Bu sekmede gizle"
+  },
+  "dock_more": {
+    "message": "Çubuk seçenekleri"
+  },
+  "icon_pick": {
+    "message": "Simge seç"
+  },
+  "icon_customPlaceholder": {
+    "message": "Özel emoji"
+  },
+  "icon_reset": {
+    "message": "Varsayılan"
+  },
+  "quickAccess_title": {
+    "message": "Hızlı erişim"
+  },
+  "quickAccess_pinMenu": {
+    "message": "Açılır simge alanına ve sağ tık menüsüne sabitle"
+  },
+  "quickAccess_pinDock": {
+    "message": "Yüzen sayfa çubuğuna sabitle"
+  },
+  "quickAccess_dockMatchOnly": {
+    "message": "Yalnızca URL kurallarıyla eşleşen sitelerde göster"
+  },
+  "quickAccess_addBookmark": {
+    "message": "Yer imleri çubuğuna ekle"
+  },
+  "quickAccess_bookmarkHint": {
+    "message": "İpucu: Mevcut sayfadan ayrılmadan çalıştırmak için yer imine orta tık veya Ctrl+tık yapın."
+  },
+  "quickAccess_bookmarkAdded": {
+    "message": "Yer imleri çubuğuna eklendi: $1"
+  },
+  "quickAccess_bookmarkUpdated": {
+    "message": "Yer imi düğmesi güncellendi: $1"
+  },
+  "launcher_running": {
+    "message": "Çalıştırılıyor…"
+  },
+  "launcher_done": {
+    "message": "Tamamlandı"
+  },
+  "launcher_notFound": {
+    "message": "Eylem zinciri bulunamadı"
+  },
+  "label_bypassCache": {
+    "message": "Önbelleği yoksayarak yenile"
+  },
+  "label_deduplicateTabs": {
+    "message": "Yinelenen URL'leri kaldır"
+  },
+  "dock_sizeLabel": {
+    "message": "Düğme boyutu"
+  },
+  "dock_sizeSm": {
+    "message": "Kompakt"
+  },
+  "dock_sizeMd": {
+    "message": "Standart"
+  },
+  "dock_sizeLg": {
+    "message": "Büyük"
+  },
+  "dock_showLabels": {
+    "message": "Çubuk düğmelerinde zincir adlarını göster"
+  },
+  "dock_toggleLabelsOn": {
+    "message": "Adları göster"
+  },
+  "dock_toggleLabelsOff": {
+    "message": "Yalnızca simgeler"
+  },
+  "defaultChain_fullScreenshot": {
+    "message": "Tam sayfa ekran görüntüsü"
+  },
+  "defaultChain_mediaPip": {
+    "message": "Pencere içinde pencere"
+  },
+  "defaultChain_darkMode": {
+    "message": "Karanlık mod"
+  },
+  "defaultChain_unlockCopy": {
+    "message": "Kopyalamayı aç"
+  },
+  "defaultChain_clipArticle": {
+    "message": "Makaleyi Markdown kırp"
+  },
+  "error_discardActiveTab": { "message": "Bu sekmeyi askıya almadan önce başka bir mevcut sekmeye geçin." },
+  "error_discardFailed": { "message": "Chrome sekmeyi askıya almadı." }
 }

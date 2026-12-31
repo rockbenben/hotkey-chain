@@ -1,9 +1,72 @@
 {
+  "actionName_extract_file_links": {
+    "message": "Извлечь ссылки на файлы"
+  },
+  "actionName_batch_download": {
+    "message": "Скачать группой по типу"
+  },
+  "fileTypes": {
+    "message": "Расширения через запятую"
+  },
+  "tmpl_downloadFiles": {
+    "message": "Скачать файлы страницы"
+  },
+  "tmpl_downloadFiles_desc": {
+    "message": "Скачивает PDF, изображения, архивы и другие файлы с этой страницы через Chrome. Выберите готовый набор типов или укажите расширения."
+  },
+  "tmpl_pageOutline": {
+    "message": "Копировать план страницы"
+  },
+  "tmpl_pageOutline_desc": {
+    "message": "Скопировать название, URL и заголовки первых трёх уровней."
+  },
+  "tmpl_readArticle": {
+    "message": "Прочитать статью вслух"
+  },
+  "tmpl_readArticle_desc": {
+    "message": "Озвучить до 10 000 символов статьи или основного текста."
+  },
+  "tmpl_bugReport": {
+    "message": "Зафиксировать ошибку"
+  },
+  "tmpl_bugReport_desc": {
+    "message": "Сохранить снимок и скопировать название, URL, время и выделение."
+  },
+  "filePresetHint": {
+    "message": "Перед запуском укажите расширения файлов, например pdf, zip."
+  },
+  "fileSourceHint": {
+    "message": "Предыдущий шаг должен вернуть по одной ссылке HTTP или HTTPS в строке. Чтобы найти файлы на странице, сначала извлеките ссылки."
+  },
+  "fileNoMatches": {
+    "message": "Подходящих файлов нет. Попробуйте другое расширение."
+  },
+  "downloadsSubmitted": {
+    "message": "Передано в Chrome для скачивания: $1 / $2"
+  },
+  "downloadsStop": {
+    "message": "Остановить отправку"
+  },
+  "downloadsUnconfirmed": {
+    "message": "Chrome подтвердил получение запросов: $1 / $2. Проверьте последний запрос в разделе «Загрузки»."
+  },
+  "helpExample_extract_file_links": {
+    "message": "Затем добавьте «Копировать текст (свой формат)» и введите {output}, чтобы скопировать список ссылок."
+  },
+  "helpExample_batch_download": {
+    "message": "Шаблон скачивает PDF. Для обоих форматов введите в поле pdf, zip. Следите за ходом скачивания на странице загрузок Chrome."
+  },
+  "helpPurpose_extract_file_links": {
+    "message": "Выводит HTTP(S)-ссылки с этой страницы, в пути которых есть расширение файла, по одной в строке без повторов."
+  },
+  "helpPurpose_batch_download": {
+    "message": "Передаёт в Chrome для скачивания ссылки из результата предыдущего шага, если расширение файла в пути URL совпадает с одним из выбранных."
+  },
   "extName": {
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Ярлыки для браузера: объедините 111+ действий и запускайте их горячей клавишей, адресной строкой или по расписанию."
+    "message": "Ярлыки для браузера: объедините 142+ действий и запускайте их горячей клавишей, адресной строкой или по расписанию."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -20,32 +83,71 @@
   "toolbar_add": {
     "message": "Новая цепочка"
   },
-  "toolbar_export": {
-    "message": "Экспорт"
+  "transfer_title": {
+    "message": "Копирование и обмен"
+  },
+  "transfer_backup": {
+    "message": "Полная резервная копия"
+  },
+  "transfer_share": {
+    "message": "Поделиться цепочкой"
+  },
+  "transfer_scope": {
+    "message": "Включает все цепочки, их порядок и привязки команд. Сочетания клавиш браузера и история запусков остаются на устройстве."
+  },
+  "transfer_private": {
+    "message": "Перед отправкой проверьте ссылки, текст и личные данные в параметрах действий."
+  },
+  "transfer_linked": {
+    "message": "Включить связанные цепочки"
+  },
+  "transfer_download": {
+    "message": "Скачать JSON"
+  },
+  "transfer_copy": {
+    "message": "Скопировать JSON"
+  },
+  "transfer_drop": {
+    "message": "Выберите или перетащите файл JSON"
+  },
+  "transfer_paste": {
+    "message": "Вставить JSON"
+  },
+  "transfer_preview": {
+    "message": "Просмотр перед импортом"
+  },
+  "transfer_add": {
+    "message": "Добавить копии"
+  },
+  "transfer_keep": {
+    "message": "Сохранить текущие цепочки и настройки"
+  },
+  "transfer_replace": {
+    "message": "Заменить всю конфигурацию"
+  },
+  "transfer_triggers": {
+    "message": "Включить импортированные расписания и запуск по URL"
+  },
+  "transfer_missing": {
+    "message": "Не хватает связанных цепочек. Проверьте рабочий процесс после импорта."
+  },
+  "transfer_review": {
+    "message": "Посмотреть JSON"
+  },
+  "transfer_retry": {
+    "message": "Выбрать заново"
+  },
+  "transfer_failed": {
+    "message": "Ошибка операции. Повторите попытку."
   },
   "toolbar_import": {
     "message": "Импорт"
-  },
-  "toolbar_restoreDefaults": {
-    "message": "Восстановить по умолчанию"
   },
   "toolbar_shortcuts": {
     "message": "Сочетания клавиш"
   },
   "toolbar_templates": {
     "message": "Создать из шаблона"
-  },
-  "tmpl_focusMode": {
-    "message": "Режим фокусировки"
-  },
-  "tmpl_tabCleanup": {
-    "message": "Очистка вкладок"
-  },
-  "tmpl_snapshot": {
-    "message": "Снимок и сохранение"
-  },
-  "tmpl_wrapUp": {
-    "message": "Режим завершения"
   },
   "extTmpl_genericName": {
     "message": "Универсальное расширение"
@@ -116,6 +218,675 @@
   "extTmpl_reset": {
     "message": "Сбросить"
   },
+  "helpPurpose_execute_command": {
+    "message": "Выполняет команду Hotkey Chain или управляет другим расширением."
+  },
+  "helpExample_execute_command": {
+    "message": "В другой цепочке выберите Hotkey Chain и запуск цепочки по умолчанию. Другие расширения можно, например, включать и отключать."
+  },
+  "helpPurpose_if_url_matches": {
+    "message": "Продолжает работу только при совпадении URL с правилом."
+  },
+  "helpExample_if_url_matches": {
+    "message": "Укажите https://example.org/docs/* для страниц документации. Для остальных страниц выберите другую цепочку."
+  },
+  "helpPurpose_if_has_selection": {
+    "message": "Если выделен текст, передаёт его дальше как результат."
+  },
+  "helpExample_if_has_selection": {
+    "message": "Перед чтением вслух проверьте выделение. Если его нет, вызовите цепочку с запросом текста."
+  },
+  "helpPurpose_if_output_matches": {
+    "message": "Проверяет предыдущий результат перед продолжением."
+  },
+  "helpExample_if_output_matches": {
+    "message": "Получив статус товара, введите «в наличии,доступен» для поиска любой из фраз. Пустое поле проверяет, есть ли текст."
+  },
+  "helpPurpose_prompt_input": {
+    "message": "Запрашивает текст и передаёт ответ следующим шагам."
+  },
+  "helpExample_prompt_input": {
+    "message": "Запросите название проекта, предложив {title}. Используйте {output} дальше или задайте ветку на случай отмены."
+  },
+  "helpPurpose_confirm": {
+    "message": "Запрашивает подтверждение перед продолжением или переходом к другой ветке."
+  },
+  "helpExample_confirm": {
+    "message": "Перед закрытием других вкладок спросите «Оставить только эту вкладку?»."
+  },
+  "helpPurpose_run_chain": {
+    "message": "Запускает другую цепочку и возвращается после её завершения."
+  },
+  "helpExample_run_chain": {
+    "message": "Получив заголовок, вызовите цепочку для заметок. Включите передачу результата, чтобы получить заголовок через {output}."
+  },
+  "helpPurpose_wait": {
+    "message": "Выдерживает указанную в шаге задержку в миллисекундах."
+  },
+  "helpExample_wait": {
+    "message": "После открытия меню подождите 500 мс перед нажатием. Если время загрузки меняется, используйте ожидание загрузки страницы."
+  },
+  "helpPurpose_wait_for_navigation": {
+    "message": "Ждёт завершения загрузки вкладки или истечения срока ожидания."
+  },
+  "helpExample_wait_for_navigation": {
+    "message": "После открытия URL задайте 10000 мс. Для уже загруженной страницы цепочка продолжится сразу, иначе не позднее заданного срока."
+  },
+  "helpPurpose_scroll_to_top": {
+    "message": "Плавно прокручивает страницу к началу."
+  },
+  "helpExample_scroll_to_top": {
+    "message": "После чтения длинной статьи вернитесь к заголовку и оглавлению."
+  },
+  "helpPurpose_scroll_to_bottom": {
+    "message": "Прокручивает до конца загруженной части страницы."
+  },
+  "helpExample_scroll_to_bottom": {
+    "message": "Перейдите к комментариям под статьёй. В бесконечной ленте могут появиться новые записи."
+  },
+  "helpPurpose_scroll_page_up": {
+    "message": "Прокручивает вверх примерно на 90% высоты видимой области."
+  },
+  "helpExample_scroll_page_up": {
+    "message": "Вернитесь к предыдущей части урока, сохранив несколько знакомых строк."
+  },
+  "helpPurpose_scroll_page_down": {
+    "message": "Прокручивает вниз примерно на 90% высоты видимой области."
+  },
+  "helpExample_scroll_page_down": {
+    "message": "Назначьте клавиши для чтения, чтобы несколько строк с прошлого экрана оставались видны."
+  },
+  "helpPurpose_reload_page": {
+    "message": "Перезагружает текущую вкладку, при необходимости в обход кеша браузера."
+  },
+  "helpExample_reload_page": {
+    "message": "Обновите отчёт, дождитесь загрузки и извлеките свежие данные. Сначала сохраните неотправленные формы."
+  },
+  "helpPurpose_toggle_fullscreen": {
+    "message": "Включите или выключите полноэкранный режим в текущем окне Chrome."
+  },
+  "helpExample_toggle_fullscreen": {
+    "message": "Скройте панель инструментов на время презентации. Повторите действие, чтобы выйти из полноэкранного режима."
+  },
+  "helpPurpose_toggle_dark_mode": {
+    "message": "Включает или отключает тёмное оформление страницы."
+  },
+  "helpExample_toggle_dark_mode": {
+    "message": "Читайте светлую страницу ночью. Повторите действие для возврата исходных цветов."
+  },
+  "helpPurpose_toggle_design_mode": {
+    "message": "Включает или отключает временное редактирование страницы."
+  },
+  "helpExample_toggle_design_mode": {
+    "message": "Измените заголовок перед снимком экрана. Обновление отменит местные правки. Опубликованный текст не изменится."
+  },
+  "helpPurpose_toggle_site_javascript": {
+    "message": "Разрешает или блокирует JavaScript для этого сайта."
+  },
+  "helpExample_toggle_site_javascript": {
+    "message": "После блокировки обновите страницу для проверки без скриптов. Затем включите их снова."
+  },
+  "helpPurpose_toggle_site_images": {
+    "message": "Разрешает или блокирует изображения на сайте."
+  },
+  "helpExample_toggle_site_images": {
+    "message": "При ограниченном трафике заблокируйте изображения и обновите страницу. Повторите действие для возврата загрузки."
+  },
+  "helpPurpose_toggle_site_popups": {
+    "message": "Разрешает или блокирует всплывающие окна сайта."
+  },
+  "helpExample_toggle_site_popups": {
+    "message": "Разрешите доверенному сайту открыть окно печати, затем верните прежнюю настройку."
+  },
+  "helpPurpose_translate_page": {
+    "message": "Открывает страницу в Google Переводчике в новой вкладке."
+  },
+  "helpExample_translate_page": {
+    "message": "Выберите язык для общедоступной документации. В авторежиме используется язык интерфейса. Google получит URL страницы."
+  },
+  "helpPurpose_go_back": {
+    "message": "Возвращается на шаг назад в истории вкладки."
+  },
+  "helpExample_go_back": {
+    "message": "Вернитесь от товара к результатам поиска, чтобы сравнить предложения."
+  },
+  "helpPurpose_go_forward": {
+    "message": "Переходит на шаг вперёд в истории вкладки."
+  },
+  "helpExample_go_forward": {
+    "message": "После возврата к результатам снова откройте страницу товара."
+  },
+  "helpPurpose_print_page": {
+    "message": "Открывает окно печати страницы."
+  },
+  "helpExample_print_page": {
+    "message": "Распечатайте чек или выберите сохранение в PDF при просмотре."
+  },
+  "helpPurpose_open_url": {
+    "message": "Открывает URL в текущей или новой вкладке."
+  },
+  "helpExample_open_url": {
+    "message": "Откройте https://example.org/search?q={selection} в новой вкладке для поиска выделенного текста с сохранением исходной страницы."
+  },
+  "helpPurpose_click_element": {
+    "message": "Нажимает первый элемент по селектору CSS, при необходимости ищет по видимому тексту."
+  },
+  "helpExample_click_element": {
+    "message": "Для перехода по страницам задайте селектор #next и запасной текст «Далее»."
+  },
+  "helpPurpose_fill_input": {
+    "message": "Вводит указанный текст в найденное поле."
+  },
+  "helpExample_fill_input": {
+    "message": "Укажите #search и введите {output} для подстановки предыдущего результата. Для отправки формы добавьте нажатие."
+  },
+  "helpPurpose_inject_css": {
+    "message": "Включает или отключает стиль CSS этого шага в текущей вкладке."
+  },
+  "helpExample_inject_css": {
+    "message": "Введите article { line-height: 1.8 } для увеличения межстрочного интервала. Повторите шаг для удаления стиля."
+  },
+  "helpPurpose_new_tab": {
+    "message": "Открывает новую вкладку и продолжает цепочку в ней."
+  },
+  "helpExample_new_tab": {
+    "message": "Начните поиск, оставив форму открытой."
+  },
+  "helpPurpose_close_tab": {
+    "message": "Закрывает текущую вкладку."
+  },
+  "helpExample_close_tab": {
+    "message": "Скопируйте URL прочитанной статьи перед закрытием."
+  },
+  "helpPurpose_close_other_tabs": {
+    "message": "Закрывает остальные незакреплённые вкладки окна."
+  },
+  "helpExample_close_other_tabs": {
+    "message": "Сохраните черновики и оставьте только встречу и закреплённые вкладки."
+  },
+  "helpPurpose_close_tabs_right": {
+    "message": "Закрывает незакреплённые вкладки справа от текущей."
+  },
+  "helpExample_close_tabs_right": {
+    "message": "Вернитесь к результатам поиска и закройте открытые справа статьи."
+  },
+  "helpPurpose_close_left_tabs": {
+    "message": "Закрывает незакреплённые вкладки слева от текущей."
+  },
+  "helpExample_close_left_tabs": {
+    "message": "Просматривайте документы слева направо и закрывайте уже проверенные."
+  },
+  "helpPurpose_close_duplicate_tabs": {
+    "message": "Оставляет в окне по одной вкладке для каждого точного URL."
+  },
+  "helpExample_close_duplicate_tabs": {
+    "message": "Завершив поиск, закройте лишние копии одной статьи."
+  },
+  "helpPurpose_sort_tabs_by_url": {
+    "message": "Сортирует незакреплённые вкладки окна по имени хоста и URL."
+  },
+  "helpExample_sort_tabs_by_url": {
+    "message": "Расположите рядом связанные страницы документации для сравнения."
+  },
+  "helpPurpose_group_tabs_by_domain": {
+    "message": "Объединяет от двух незакреплённых вкладок одного хоста, не входящих в группы."
+  },
+  "helpExample_group_tabs_by_domain": {
+    "message": "Сгруппируйте материалы по сайтам."
+  },
+  "helpPurpose_ungroup_all_tabs": {
+    "message": "Удаляет все группы окна, оставляя вкладки открытыми."
+  },
+  "helpExample_ungroup_all_tabs": {
+    "message": "После завершения проекта упорядочьте источники заново."
+  },
+  "helpPurpose_collapse_all_groups": {
+    "message": "Сворачивает группы вкладок в этом окне."
+  },
+  "helpExample_collapse_all_groups": {
+    "message": "Скройте группы с материалами перед презентацией."
+  },
+  "helpPurpose_expand_all_groups": {
+    "message": "Разворачивает все группы вкладок окна."
+  },
+  "helpExample_expand_all_groups": {
+    "message": "Покажите вкладки разных проектов, чтобы найти документ."
+  },
+  "helpPurpose_duplicate_tab": {
+    "message": "Дублирует вкладку и продолжает работу в копии."
+  },
+  "helpExample_duplicate_tab": {
+    "message": "Проверьте другие фильтры в копии, сохранив исходные результаты."
+  },
+  "helpPurpose_pin_tab": {
+    "message": "Закрепляет или открепляет текущую вкладку."
+  },
+  "helpExample_pin_tab": {
+    "message": "Закрепите почту на день и повторите действие вечером."
+  },
+  "helpPurpose_mute_tab": {
+    "message": "Выключает или включает звук текущей вкладки."
+  },
+  "helpExample_mute_tab": {
+    "message": "Заглушите трансляцию и повторите действие, чтобы снова её слышать."
+  },
+  "helpPurpose_mute_all_tabs": {
+    "message": "Выключает звук всех вкладок окна."
+  },
+  "helpExample_mute_all_tabs": {
+    "message": "Отключите звук браузера перед показом экрана."
+  },
+  "helpPurpose_mute_other_tabs": {
+    "message": "Выключает звук остальных вкладок окна, не меняя настройки звучащих."
+  },
+  "helpExample_mute_other_tabs": {
+    "message": "Сначала запустите лекцию. Если ни одна вкладка не звучит, ничего не изменится."
+  },
+  "helpPurpose_unmute_all_tabs": {
+    "message": "Включает звук всех вкладок окна."
+  },
+  "helpExample_unmute_all_tabs": {
+    "message": "Верните звук браузера после встречи."
+  },
+  "helpPurpose_reload_all_tabs": {
+    "message": "Обновляет все вкладки окна."
+  },
+  "helpExample_reload_all_tabs": {
+    "message": "После восстановления связи обновите все панели. Сначала сохраните черновики."
+  },
+  "helpPurpose_move_tab_left": {
+    "message": "Сдвигает вкладку на одну позицию влево."
+  },
+  "helpExample_move_tab_left": {
+    "message": "Поставьте источник рядом с отчётом, который пишете."
+  },
+  "helpPurpose_move_tab_right": {
+    "message": "Сдвигает вкладку на одну позицию вправо."
+  },
+  "helpExample_move_tab_right": {
+    "message": "Расположите демонстрацию сразу после введения."
+  },
+  "helpPurpose_move_tab_first": {
+    "message": "Переносит вкладку в начало панели вкладок."
+  },
+  "helpExample_move_tab_first": {
+    "message": "Держите главную страницу проекта слева для быстрого доступа."
+  },
+  "helpPurpose_move_tab_last": {
+    "message": "Переносит вкладку в конец панели вкладок."
+  },
+  "helpExample_move_tab_last": {
+    "message": "Поставьте статью в конец очереди на чтение."
+  },
+  "helpPurpose_prev_tab": {
+    "message": "Переходит на вкладку слева, с первой на последнюю."
+  },
+  "helpExample_prev_tab": {
+    "message": "При сравнении соседних вкладок вернитесь к прежнему черновику."
+  },
+  "helpPurpose_next_tab": {
+    "message": "Переходит на вкладку справа, с последней на первую."
+  },
+  "helpExample_next_tab": {
+    "message": "Просматривайте по кругу несколько информационных панелей."
+  },
+  "helpPurpose_reopen_closed_tab": {
+    "message": "Восстанавливает последнюю закрытую вкладку или окно."
+  },
+  "helpExample_reopen_closed_tab": {
+    "message": "Верните случайно закрытую страницу источника."
+  },
+  "helpPurpose_discard_current_tab": {
+    "message": "Просит браузер выгрузить страницу из памяти, сохранив вкладку."
+  },
+  "helpExample_discard_current_tab": {
+    "message": "Перед выгрузкой большого документа сохраните правки. Браузер может пропустить активную вкладку."
+  },
+  "helpPurpose_discard_other_tabs": {
+    "message": "Освобождает память, выгружая подходящие незакреплённые фоновые вкладки окна."
+  },
+  "helpExample_discard_other_tabs": {
+    "message": "Освободите место для онлайн-редактора, не закрывая источники."
+  },
+  "helpPurpose_goto_audible_tab": {
+    "message": "Активирует первую вкладку со звуком и её окно."
+  },
+  "helpExample_goto_audible_tab": {
+    "message": "Найдите неожиданно запустившееся видео в другом окне."
+  },
+  "helpPurpose_bookmark_all_tabs": {
+    "message": "Сохраняет страницы HTTP и HTTPS этого окна в папку закладок с датой и временем."
+  },
+  "helpExample_bookmark_all_tabs": {
+    "message": "Соберите источники перед завершением поиска."
+  },
+  "helpPurpose_open_top_sites": {
+    "message": "Открывает часто посещаемые сайты в фоновых вкладках."
+  },
+  "helpExample_open_top_sites": {
+    "message": "Выберите от 1 до 20 сайтов, по умолчанию 5. Укажите 3 для открытия трёх самых популярных утром."
+  },
+  "helpPurpose_new_window": {
+    "message": "Открывает окно браузера и продолжает цепочку в нём."
+  },
+  "helpExample_new_window": {
+    "message": "Создайте отдельное окно для панелей проекта."
+  },
+  "helpPurpose_close_window": {
+    "message": "Закрывает это окно со всеми вкладками."
+  },
+  "helpExample_close_window": {
+    "message": "Сохраните работу и закройте временное окно с материалами."
+  },
+  "helpPurpose_close_other_windows": {
+    "message": "Закрывает другие окна браузера, оставляя текущее."
+  },
+  "helpExample_close_other_windows": {
+    "message": "Сохраните работу в других окнах, прежде чем оставить только презентацию."
+  },
+  "helpPurpose_minimize_window": {
+    "message": "Сворачивает текущее окно браузера."
+  },
+  "helpExample_minimize_window": {
+    "message": "Уберите браузер после проверки источника."
+  },
+  "helpPurpose_maximize_window": {
+    "message": "Разворачивает текущее окно браузера."
+  },
+  "helpExample_maximize_window": {
+    "message": "Освободите место для широкой таблицы."
+  },
+  "helpPurpose_open_incognito_window": {
+    "message": "Открывает окно инкогнито, при желании с текущей страницей."
+  },
+  "helpExample_open_incognito_window": {
+    "message": "Выберите текущую страницу, чтобы проверить вид без входа. Без отметки окно будет пустым."
+  },
+  "helpPurpose_open_side_panel": {
+    "message": "Открывает боковую панель цепочек в этом окне."
+  },
+  "helpExample_open_side_panel": {
+    "message": "Поставьте первым шагом цепочки с горячей клавишей, чтобы видеть цепочки рядом со страницей."
+  },
+  "helpPurpose_move_tab_to_new_window": {
+    "message": "Переносит вкладку в новое окно."
+  },
+  "helpExample_move_tab_to_new_window": {
+    "message": "Отделите видеовстречу для переноса на другой экран."
+  },
+  "helpPurpose_duplicate_tab_to_new_window": {
+    "message": "Chrome создаёт копию текущей вкладки в новом окне, сохраняя историю переходов назад и вперёд. Исходная вкладка остаётся открытой."
+  },
+  "helpExample_duplicate_tab_to_new_window": {
+    "message": "Расположите окна рядом, чтобы сравнить два раздела одного документа."
+  },
+  "helpPurpose_zoom_in": {
+    "message": "Увеличивает масштаб на 10 процентных пунктов, максимум до 300%."
+  },
+  "helpExample_zoom_in": {
+    "message": "Для чтения мелкого текста перейдите со 100% на 120% за два шага."
+  },
+  "helpPurpose_zoom_out": {
+    "message": "Уменьшает масштаб на 10 процентных пунктов, минимум до 25%."
+  },
+  "helpExample_zoom_out": {
+    "message": "Перейдите со 100% на 90%, чтобы видеть больше столбцов."
+  },
+  "helpPurpose_zoom_reset": {
+    "message": "Возвращает масштаб страницы по умолчанию в Chrome."
+  },
+  "helpExample_zoom_reset": {
+    "message": "Проверьте вёрстку в исходном размере."
+  },
+  "helpPurpose_media_play_pause": {
+    "message": "Приостанавливает воспроизведение или запускает его, если всё на паузе."
+  },
+  "helpExample_media_play_pause": {
+    "message": "Одним сочетанием клавиш остановите урок для заметок и продолжите его."
+  },
+  "helpPurpose_media_play": {
+    "message": "Запускает медиа, не прерывая уже идущее воспроизведение."
+  },
+  "helpExample_media_play": {
+    "message": "Запустите урок перед переходом на полный экран без случайной паузы."
+  },
+  "helpPurpose_media_speed_up": {
+    "message": "Повышает скорость на 0,25×, максимум до 4×."
+  },
+  "helpExample_media_speed_up": {
+    "message": "При обычной скорости выполните дважды для просмотра лекции на скорости 1,5×."
+  },
+  "helpPurpose_media_speed_down": {
+    "message": "Снижает скорость на 0,25×, минимум до 0,25×."
+  },
+  "helpExample_media_speed_down": {
+    "message": "Замедлите речь с обычной скорости до 0,75×, чтобы расслышать произношение."
+  },
+  "helpPurpose_media_speed_reset": {
+    "message": "Возвращает обычную скорость воспроизведения."
+  },
+  "helpExample_media_speed_reset": {
+    "message": "После ускоренного просмотра лекции вернитесь к 1× для демонстрации."
+  },
+  "helpPurpose_speak_selection": {
+    "message": "Читает выделенный текст вслух, при желании отдавая приоритет предыдущему результату."
+  },
+  "helpExample_speak_selection": {
+    "message": "После перевода выберите предыдущий результат, язык перевода и скорость 0,8×."
+  },
+  "helpPurpose_stop_speaking": {
+    "message": "Останавливает чтение вслух в браузере."
+  },
+  "helpExample_stop_speaking": {
+    "message": "Назначьте этому действию отдельную цепочку с горячей клавишей для прерывания долгого чтения."
+  },
+  "helpPurpose_speak_text": {
+    "message": "Читает заданный текст с подстановкой переменных."
+  },
+  "helpExample_speak_text": {
+    "message": "Введите «Вы читаете {title}», выберите русский язык и скорость 1,2×, чтобы услышать заголовок."
+  },
+  "helpPurpose_copy_url": {
+    "message": "Копирует текущий URL в буфер обмена."
+  },
+  "helpExample_copy_url": {
+    "message": "Вставьте ссылку на статью в чат."
+  },
+  "helpPurpose_copy_title": {
+    "message": "Копирует заголовок страницы в буфер обмена."
+  },
+  "helpExample_copy_title": {
+    "message": "Используйте его как заголовок конспекта."
+  },
+  "helpPurpose_copy_as_markdown": {
+    "message": "Копирует заголовок и URL как ссылку Markdown."
+  },
+  "helpExample_copy_as_markdown": {
+    "message": "Вставьте в README, чтобы по заголовку можно было открыть статью."
+  },
+  "helpPurpose_copy_page_html": {
+    "message": "Копирует HTML страницы вместе с динамическими изменениями."
+  },
+  "helpExample_copy_page_html": {
+    "message": "Сначала разверните раздел, чтобы включить загруженные им элементы."
+  },
+  "helpPurpose_copy_text": {
+    "message": "Подставляет переменные и копирует полученный текст."
+  },
+  "helpExample_copy_text": {
+    "message": "Введите «{title} — {url}», чтобы скопировать заголовок статьи вместе с источником."
+  },
+  "helpPurpose_copy_selected_text": {
+    "message": "Копирует выделенный текст и передаёт его дальше."
+  },
+  "helpExample_copy_selected_text": {
+    "message": "Перед запуском выделите цитату и затем вставьте её в заметки."
+  },
+  "helpPurpose_search_selection": {
+    "message": "Ищет выделение или предыдущий результат в новой вкладке через поисковик по умолчанию."
+  },
+  "helpExample_search_selection": {
+    "message": "После извлечения заголовка выберите предыдущий результат для поиска похожих статей."
+  },
+  "helpPurpose_bookmark_page": {
+    "message": "Добавляет страницу в закладки, если URL ещё не сохранён."
+  },
+  "helpExample_bookmark_page": {
+    "message": "Сохраните источник перед закрытием вкладки, чтобы найти его позже."
+  },
+  "helpPurpose_read_later": {
+    "message": "Добавляет страницу в список для чтения как непрочитанную."
+  },
+  "helpExample_read_later": {
+    "message": "Перед закрытием вкладки отложите длинную статью на потом."
+  },
+  "helpPurpose_ai_summarize": {
+    "message": "Встроенный ИИ делает сводку по выделению, а при его отсутствии по предыдущему результату или тексту страницы."
+  },
+  "helpExample_ai_summarize": {
+    "message": "Выберите русский язык и список пунктов. Отключите автокопирование, если следующий шаг оформляет сводку."
+  },
+  "helpPurpose_ai_explain": {
+    "message": "Встроенный ИИ объясняет выделение или предыдущий результат и копирует объяснение."
+  },
+  "helpExample_ai_explain": {
+    "message": "Выделите незнакомый термин и выберите русский язык и стиль для начинающих."
+  },
+  "helpPurpose_ai_translate": {
+    "message": "Встроенный ИИ переводит выделение или предыдущий результат и копирует перевод."
+  },
+  "helpExample_ai_translate": {
+    "message": "Выделите абзац письма, выберите русский язык и официальный стиль."
+  },
+  "helpPurpose_extract_all_links": {
+    "message": "Выводит ссылки с текстом по одной на строку, удаляя повторы."
+  },
+  "helpExample_extract_all_links": {
+    "message": "Для списка чтения выключите автокопирование и добавьте заголовок источника на следующем шаге."
+  },
+  "helpPurpose_extract_all_images": {
+    "message": "Собирает уникальные URL изображений HTTP и HTTPS со страницы."
+  },
+  "helpExample_extract_all_images": {
+    "message": "Оставьте автокопирование включённым, чтобы вставить адреса из галереи в таблицу."
+  },
+  "helpPurpose_copy_all_tabs": {
+    "message": "Перечисляет вкладки окна в выбранном формате, пропуская страницы расширений."
+  },
+  "helpExample_copy_all_tabs": {
+    "message": "Для заметок выберите Markdown, удалите повторы URL и оставьте автокопирование."
+  },
+  "helpPurpose_extract_selector": {
+    "message": "Извлекает текст элементов по селектору CSS."
+  },
+  "helpExample_extract_selector": {
+    "message": "Для подзаголовков статьи введите article h2. Отключите автокопирование для обработки на следующем шаге."
+  },
+  "helpPurpose_capture_screenshot": {
+    "message": "Сохраняет видимую область или всю прокрученную страницу в формате PNG."
+  },
+  "helpExample_capture_screenshot": {
+    "message": "Перед снимком прокрутите до диаграммы. Ищите изображение в папке hotkey-chain внутри «Загрузок»."
+  },
+  "helpPurpose_save_page_mhtml": {
+    "message": "Сохраняет страницу и ресурсы в одном файле MHTML."
+  },
+  "helpExample_save_page_mhtml": {
+    "message": "Перед поездкой сохраните маршрут и откройте его позже из папки hotkey-chain в «Загрузках»."
+  },
+  "helpPurpose_show_notification": {
+    "message": "Показывает системное уведомление. При пустом сообщении использует заголовок страницы."
+  },
+  "helpExample_show_notification": {
+    "message": "После снимка укажите «Снимок · {title}», чтобы узнать страницу."
+  },
+  "helpPurpose_open_browser_page": {
+    "message": "Открывает выбранную страницу Chrome. Если она уже открыта в этом окне, переключается на её вкладку."
+  },
+  "helpExample_open_browser_page": {
+    "message": "Выберите «Загрузки» для проверки хода сохранения страницы."
+  },
+  "helpPurpose_show_downloads_folder": {
+    "message": "Открывает папку загрузок браузера в файловом менеджере."
+  },
+  "helpExample_show_downloads_folder": {
+    "message": "Найдите и переименуйте только что загруженный отчёт."
+  },
+  "helpPurpose_clear_browsing_cache": {
+    "message": "Очищает кеш веб-ресурсов во всём браузере."
+  },
+  "helpExample_clear_browsing_cache": {
+    "message": "Используйте, когда несколько сайтов показывают старые данные. Следующая загрузка может занять больше времени."
+  },
+  "helpPurpose_clear_site_data": {
+    "message": "Очищает кеш и хранилище сайта в обычном окне. Chrome также удаляет файлы cookie домена и его поддоменов."
+  },
+  "helpExample_clear_site_data": {
+    "message": "Проверьте первый визит. Сначала сохраните черновики и будьте готовы войти снова."
+  },
+  "helpPurpose_clear_cookies": {
+    "message": "Удаляет файлы cookie всех сайтов браузера."
+  },
+  "helpExample_clear_cookies": {
+    "message": "Сбросьте сеансы на всех сайтах. Сохраните работу заранее, так как возможен выход из аккаунтов."
+  },
+  "helpPurpose_clear_downloads_history": {
+    "message": "Очищает историю загрузок, сохраняя файлы."
+  },
+  "helpExample_clear_downloads_history": {
+    "message": "Перед очисткой сохраните нужные ссылки на источники."
+  },
+  "helpPurpose_delete_url_from_history": {
+    "message": "Удаляет все посещения текущего URL из истории."
+  },
+  "helpExample_delete_url_from_history": {
+    "message": "Уберите повторные визиты на тестовую страницу, сохранив историю других страниц сайта."
+  },
+  "helpPurpose_toggle_keep_awake": {
+    "message": "Включает или отключает запрет перехода экрана в спящий режим."
+  },
+  "helpExample_toggle_keep_awake": {
+    "message": "Включите перед презентацией и повторите после неё для возврата обычного режима сна."
+  },
+  "helpPurpose_open_options_page": {
+    "message": "Открывает настройки Hotkey Chain."
+  },
+  "helpExample_open_options_page": {
+    "message": "Просмотрите цепочки и измените шаги перед следующим запуском."
+  },
+  "helpPurpose_reload_extension": {
+    "message": "Пропускает последующие шаги и перезагружает Hotkey Chain."
+  },
+  "helpExample_reload_extension": {
+    "message": "При тестировании изменений поставьте в конец, чтобы остальные шаги успели завершиться."
+  },
+  "helpPurpose_open_action_popup": {
+    "message": "Открывает панель быстрого запуска Hotkey Chain."
+  },
+  "helpExample_open_action_popup": {
+    "message": "Сначала настройте значок на открытие всплывающего окна, затем выберите другую цепочку этим действием."
+  },
+  "helpPurpose_call_extension": {
+    "message": "Отправляет сообщение JSON расширению, принимающему внешние сообщения."
+  },
+  "helpExample_call_extension": {
+    "message": "Выберите расширение и соблюдайте его формат. Используйте {\"type\":\"ping\"} только при поддержке ping."
+  },
+  "help_search": {
+    "message": "Поиск действий и примеров"
+  },
+  "help_example": {
+    "message": "Пример"
+  },
+  "help_parameters": {
+    "message": "Параметры"
+  },
+  "help_delay": {
+    "message": "Задержка перед шагом в миллисекундах. Для немедленного запуска укажите 0."
+  },
+  "help_create": {
+    "message": "Создать цепочку с этим действием"
+  },
   "help_title": {
     "message": "Доступные действия"
   },
@@ -134,8 +905,26 @@
   "info_triggers": {
     "message": "Автоматические триггеры"
   },
+  "trigger_minutes": {
+    "message": "мин"
+  },
+  "trigger_seconds": {
+    "message": "с"
+  },
+  "trigger_off": {
+    "message": "Выкл."
+  },
+  "trigger_testUrl": {
+    "message": "Проверить URL"
+  },
+  "trigger_match": {
+    "message": "Совпадает"
+  },
+  "trigger_noMatch": {
+    "message": "Не совпадает"
+  },
   "info_schedule": {
-    "message": "Запускать каждые (минут, 0 = выкл.)"
+    "message": "Интервал повтора"
   },
   "info_autoRun": {
     "message": "Автозапуск при загрузке страницы (шаблоны URL)"
@@ -227,23 +1016,14 @@
   "menu_executeDefault": {
     "message": "Выполнить цепочку действий по умолчанию"
   },
-  "menu_options": {
-    "message": "Открыть настройки"
-  },
   "settings_language": {
     "message": "Язык"
   },
   "language_auto": {
     "message": "Авто (браузер)"
   },
-  "defaultChain_reading": {
-    "message": "Режим чтения"
-  },
   "defaultChain_tidyTabs": {
     "message": "Упорядочить вкладки"
-  },
-  "defaultChain_copyMarkdown": {
-    "message": "Копировать как Markdown"
   },
   "actionName_scroll_to_top": {
     "message": "Прокрутить вверх"
@@ -289,9 +1069,6 @@
   },
   "actionName_copy_as_markdown": {
     "message": "Копировать как ссылку Markdown"
-  },
-  "actionName_clear_cache": {
-    "message": "Обновить без кэша"
   },
   "actionName_duplicate_tab": {
     "message": "Дублировать вкладку"
@@ -417,7 +1194,7 @@
     "message": "Остановить чтение"
   },
   "actionName_capture_screenshot": {
-    "message": "Сделать скриншот (видимая область)"
+    "message": "Сделать скриншот"
   },
   "actionName_show_notification": {
     "message": "Показать уведомление"
@@ -566,6 +1343,9 @@
   "browserPage_clear_browsing_data": {
     "message": "Очистить данные просмотра"
   },
+  "browserPage_site_settings": {
+    "message": "Настройки сайтов"
+  },
   "label_pattern": {
     "message": "Шаблоны URL"
   },
@@ -620,68 +1400,17 @@
   "newChain_defaultName": {
     "message": "Новая цепочка"
   },
-  "msg_extension_toggled": {
-    "message": "$1 теперь $2"
-  },
-  "state_enabled": {
-    "message": "включено"
-  },
-  "state_disabled": {
-    "message": "отключено"
-  },
   "label_extension": {
     "message": "Расширение"
-  },
-  "error_toggle_extension_failed": {
-    "message": "Не удалось переключить расширение"
-  },
-  "error_uninstall_extension_failed": {
-    "message": "Не удалось удалить расширение"
-  },
-  "label_extension_name": {
-    "message": "Название расширения"
-  },
-  "label_version": {
-    "message": "Версия"
-  },
-  "label_description": {
-    "message": "Описание"
-  },
-  "label_type": {
-    "message": "Тип"
-  },
-  "label_install_type": {
-    "message": "Тип установки"
-  },
-  "label_permissions": {
-    "message": "Разрешения"
   },
   "label_none": {
     "message": "Нет"
   },
-  "label_homepage": {
-    "message": "Домашняя страница"
-  },
   "label_error": {
     "message": "Ошибка"
   },
-  "error_get_extension_info_failed": {
-    "message": "Не удалось получить сведения о расширении"
-  },
-  "label_app": {
-    "message": "Приложение"
-  },
-  "error_launch_app_failed": {
-    "message": "Не удалось запустить приложение"
-  },
-  "label_command": {
-    "message": "Команда"
-  },
   "error_unknown_command": {
     "message": "Неизвестная команда: $1"
-  },
-  "error_execute_command_failed": {
-    "message": "Не удалось выполнить команду"
   },
   "cmd_toggle_extension_name": {
     "message": "Включить/отключить расширение"
@@ -706,12 +1435,6 @@
   },
   "cmd_open_details_desc": {
     "message": "Просмотреть $1 на странице расширений"
-  },
-  "cmd_show_info_name": {
-    "message": "Показать сведения о расширении"
-  },
-  "cmd_show_info_desc": {
-    "message": "Показать подробные сведения о $1"
   },
   "cmd_open_homepage_name": {
     "message": "Открыть домашнюю страницу"
@@ -743,20 +1466,11 @@
   "msg_no_options_page": {
     "message": "У $1 нет страницы параметров"
   },
-  "msg_check_console_for_details": {
-    "message": "Сведения о $1: смотрите консоль"
-  },
   "msg_no_homepage": {
     "message": "У $1 не указана домашняя страница"
   },
-  "msg_dev_extension_reloaded": {
-    "message": "Расширение разработчика $1 перезагружено"
-  },
   "msg_not_dev_extension": {
     "message": "$1 не является расширением разработчика; перезагрузка невозможна"
-  },
-  "msg_app_launched": {
-    "message": "Приложение Chrome $1 запущено"
   },
   "msg_not_chrome_app": {
     "message": "$1 не является приложением Chrome; запуск невозможен"
@@ -790,12 +1504,6 @@
   },
   "toast_refreshCommandsFailed": {
     "message": "Не удалось обновить список команд"
-  },
-  "toast_chainDuplicated": {
-    "message": "Цепочка продублирована"
-  },
-  "toast_configExported": {
-    "message": "Конфигурация экспортирована"
   },
   "toast_configImported": {
     "message": "Конфигурация импортирована"
@@ -833,12 +1541,6 @@
   "content_copyFailed": {
     "message": "Не удалось скопировать, скопируйте вручную"
   },
-  "content_bookmarkAdded": {
-    "message": "Страница добавлена в закладки"
-  },
-  "content_bookmarkExists": {
-    "message": "Уже в закладках"
-  },
   "content_selectionCopied": {
     "message": "Выделение скопировано в буфер обмена"
   },
@@ -847,6 +1549,9 @@
   },
   "content_noMedia": {
     "message": "На этой странице нет медиа"
+  },
+  "content_playbackFailed": {
+    "message": "Не удалось начать воспроизведение. Попробуйте запустить его на странице."
   },
   "content_playbackRate": {
     "message": "Скорость воспроизведения: $1x"
@@ -863,29 +1568,17 @@
   "error_incognitoNotAllowed": {
     "message": "Сначала разрешите это расширение в режиме инкогнито (chrome://extensions)"
   },
+  "error_regularWindowRequired": {
+    "message": "Запустите очистку в обычном окне, чтобы не удалить данные обычного просмотра из режима инкогнито."
+  },
   "msg_noAudibleTab": {
     "message": "Нет вкладки со звуком"
   },
   "msg_tabsBookmarked": {
     "message": "Добавлено в закладки вкладок: $1"
   },
-  "msg_readLaterAdded": {
-    "message": "Добавлено в список для чтения"
-  },
-  "msg_readLaterExists": {
-    "message": "Уже в списке для чтения"
-  },
   "msg_readingListUnsupported": {
     "message": "В этом браузере нет списка для чтения"
-  },
-  "msg_cacheCleared": {
-    "message": "Кэш браузера очищен"
-  },
-  "msg_siteDataCleared": {
-    "message": "Данные сайта очищены"
-  },
-  "msg_historyDeleted": {
-    "message": "Удалено из истории"
   },
   "msg_keepAwakeOn": {
     "message": "Запрет на засыпание включён"
@@ -899,17 +1592,11 @@
   "menu_pageParent": {
     "message": "Выполнить цепочку действий"
   },
-  "toast_chainExported": {
-    "message": "Цепочка экспортирована"
-  },
   "toast_chainImported": {
     "message": "Цепочка импортирована: $1"
   },
   "content_close": {
     "message": "Закрыть"
-  },
-  "msg_uninstall_requested": {
-    "message": "Запрошено удаление"
   },
   "actionName_copy_text": {
     "message": "Копировать текст (свой формат)"
@@ -929,9 +1616,6 @@
   "placeholder_confirmText": {
     "message": "напр. Закрыть все другие вкладки?"
   },
-  "hint_confirm": {
-    "message": "Показывает диалог на странице. Цепочка продолжится, только если выбрать «Продолжить»; «Отмена» останавливает её. На страницах, где диалог невозможен (страницы chrome://), цепочка тоже останавливается."
-  },
   "confirm_defaultText": {
     "message": "Продолжить?"
   },
@@ -950,9 +1634,6 @@
   "tmpl_safeCloseOthers_ask": {
     "message": "Закрыть все другие вкладки?"
   },
-  "confirm_importChain": {
-    "message": "Импортировать цепочку действий «$1»?"
-  },
   "actions_count_one": {
     "message": "действие"
   },
@@ -965,11 +1646,32 @@
   "label_msValue": {
     "message": "$1 мс"
   },
+  "guide_title": {
+    "message": "Запускайте несколько действий по порядку одним кликом"
+  },
+  "guide_body": {
+    "message": "Начните с примера, измените шаги и попробуйте цепочку на веб-странице."
+  },
+  "guide_create": {
+    "message": "Взять за основу"
+  },
+  "guide_example": {
+    "message": "Вернуться наверх и увеличить масштаб"
+  },
+  "guide_firstStep": {
+    "message": "Выберите первое действие"
+  },
+  "guide_stepHint": {
+    "message": "Действия выполняются сверху вниз. Перетаскивайте их, чтобы изменить порядок."
+  },
+  "guide_noMatch": {
+    "message": "Введите название действия или очистите поиск, чтобы увидеть все цепочки."
+  },
+  "guide_open": {
+    "message": "Быстрый старт"
+  },
   "empty_title": {
     "message": "Цепочек действий пока нет"
-  },
-  "empty_body": {
-    "message": "Быстрее всего начать с шаблона — или создайте пустую цепочку и добавьте свои действия."
   },
   "footer_source": {
     "message": "Исходный код и обратная связь"
@@ -982,6 +1684,12 @@
   },
   "ai_modelDownloading": {
     "message": "Модель Chrome AI загружается на устройство, повторите попытку через минуту"
+  },
+  "ai_modelDownloadable": {
+    "message": "Модель ИИ доступна для скачивания, но пока не установлена."
+  },
+  "ai_modelUnavailable": {
+    "message": "Встроенный ИИ Chrome сейчас недоступен."
   },
   "ai_noTextToProcess": {
     "message": "Текст не выбран или не найден на странице"
@@ -997,12 +1705,6 @@
   },
   "ai_translationCopied": {
     "message": "ИИ-перевод (скопирован)"
-  },
-  "msg_cookiesCleared": {
-    "message": "Все файлы cookie очищены"
-  },
-  "msg_downloadsCleared": {
-    "message": "История загрузок очищена"
   },
   "actionName_open_side_panel": {
     "message": "Открыть боковую панель"
@@ -1033,9 +1735,6 @@
   },
   "actionName_open_options_page": {
     "message": "Открыть страницу настроек расширения"
-  },
-  "actionName_open_shortcuts_page": {
-    "message": "Открыть управление горячими клавишами"
   },
   "actionName_reload_extension": {
     "message": "Перезагрузить расширение"
@@ -1103,9 +1802,6 @@
   "sidepanel_noChainsFound": {
     "message": "Цепочки не найдены"
   },
-  "sidepanel_manageChains": {
-    "message": "+ Управление цепочками"
-  },
   "sidepanel_chainsSuffix": {
     "message": "цепочек"
   },
@@ -1166,38 +1862,17 @@
   "tmpl_gallery_empty_reset": {
     "message": "Сбросить поиск"
   },
-  "tmpl_aiExplain": {
-    "message": "Глубокий разбор выделения через ИИ"
-  },
   "tmpl_aiTranslate": {
     "message": "ИИ-перевод и чтение вслух"
   },
   "tmpl_tabHibernateClean": {
     "message": "Освобождение памяти и организация вкладок"
   },
-  "tmpl_webEditor": {
-    "message": "Прямое редактирование веб-страницы"
-  },
   "tmpl_extractMedia": {
     "message": "Извлечение ссылок и изображений страницы"
   },
-  "tmpl_cinemaMode": {
-    "message": "Воспроизвести видео и полный экран"
-  },
-  "tmpl_privacyWipe": {
-    "message": "Быстрая очистка конфиденциальных данных"
-  },
-  "tmpl_focusMode_desc": {
-    "message": "Отключите звук во всех вкладках, включите темную тему и перейдите в полноэкранный режим"
-  },
-  "tmpl_tabCleanup_desc": {
-    "message": "Закройте дубликаты, отсортируйте вкладки по URL и сгруппируйте по домену"
-  },
   "tmpl_safeCloseOthers_desc": {
     "message": "Показывает окно подтверждения перед закрытием всех остальных вкладок"
-  },
-  "tmpl_aiExplain_desc": {
-    "message": "Выделите текст, чтобы получить подробное объяснение от локального ИИ с автокопированием в буфер обмена"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Переводите выделенный текст с помощью локального ИИ и слушайте вслух"
@@ -1205,26 +1880,8 @@
   "tmpl_tabHibernateClean_desc": {
     "message": "Закройте дубликаты, усыпите неактивные вкладки для освобождения RAM и сгруппируйте их"
   },
-  "tmpl_webEditor_desc": {
-    "message": "Редактируйте текст и вёрстку любой веб-страницы прямо как документ — удобно для скриншотов и макетов"
-  },
   "tmpl_extractMedia_desc": {
     "message": "Просканируйте страницу и извлеките все изображения и ссылки в один клик"
-  },
-  "tmpl_cinemaMode_desc": {
-    "message": "Убеждается, что видео на странице воспроизводится, и включает полный экран для просмотра без помех"
-  },
-  "tmpl_privacyWipe_desc": {
-    "message": "Запрашивает подтверждение, затем удаляет ВСЕ cookie и ВСЮ историю загрузок — для всех сайтов, а не только текущего"
-  },
-  "tmpl_snapshot_desc": {
-    "message": "Сделайте снимок видимой области и добавьте страницу в закладки"
-  },
-  "tmpl_wrapUp_desc": {
-    "message": "Сохранить все вкладки окна в закладки, отключить весь звук и свернуть окно в конце рабочего дня"
-  },
-  "tmpl_privacyWipe_ask": {
-    "message": "Будут удалены cookie и история загрузок ВСЕХ сайтов, а не только этого. Продолжить?"
   },
   "tmpl_gallery_footer_hint": {
     "message": "«Добавить сразу” добавляет шаблон как есть; «Добавить и изменить” ещё открывает редактор."
@@ -1248,7 +1905,25 @@
     "message": "Введите «hc» + пробел + название в адресной строке для запуска"
   },
   "shortcut_hint_click": {
-    "message": "Нажмите, чтобы открыть настройки горячих клавиш Chrome"
+    "message": "Просмотр и назначение сочетаний клавиш"
+  },
+  "keys_help": {
+    "message": "Выберите цепочку здесь. Нажмите на сочетание клавиш, чтобы изменить его для нужной команды в Chrome."
+  },
+  "keys_auto": {
+    "message": "Авто"
+  },
+  "keys_apply": {
+    "message": "Применить"
+  },
+  "keys_reassign": {
+    "message": "Заменить «$1» на «$2»"
+  },
+  "keys_open": {
+    "message": "Открыть настройки сочетаний клавиш Chrome"
+  },
+  "keys_unbound": {
+    "message": "У команды нет сочетания клавиш. Назначьте его в Chrome."
   },
   "empty_cta_templates": {
     "message": "Выбрать из галереи шаблонов"
@@ -1265,11 +1940,17 @@
   "toast_chainAdded_actionRun": {
     "message": "Запустить сейчас"
   },
+  "workflow_depthLimit": {
+    "message": "Достигнут предел вложенности цепочек действий ($1)."
+  },
+  "workflow_cycle": {
+    "message": "Обнаружен цикл. Повторяющаяся цепочка не запустится снова."
+  },
   "workflow_title": {
-    "message": "Автопереход к следующей цепочке"
+    "message": "После этой цепочки"
   },
   "workflow_subtitle": {
-    "message": "Автоматический переход к следующему этапу с передачей контекста дальше"
+    "message": "Выполняется только одна ветвь. При ручной остановке обе ветви пропускаются."
   },
   "workflow_nextChain": {
     "message": "Запустить следом при успехе"
@@ -1298,9 +1979,6 @@
   "workflow_incomingTooltip": {
     "message": "Следующий узел процесса: Запускается другой цепочкой"
   },
-  "workflow_step_current": {
-    "message": "Текущая цепочка"
-  },
   "workflow_step_next": {
     "message": "Следующий этап: Нажмите для редактирования"
   },
@@ -1311,28 +1989,13 @@
     "message": "Резерв"
   },
   "workflow_pipeline_active": {
-    "message": "Конвейер активен: $1 связных узлов"
+    "message": "Порядок выполнения (всего цепочек $1)"
   },
   "workflow_pipeline_single": {
-    "message": "Одиночная цепочка (без продолжения)"
-  },
-  "workflow_step_end": {
-    "message": "Конец"
+    "message": "Нет следующей цепочки"
   },
   "hint_hasSelection": {
     "message": "Продолжает только при наличии выделенного текста, передавая его следующим шагам как {output}."
-  },
-  "tmpl_workflowAiResearch": {
-    "message": "Рабочий процесс извлечения и обобщения с ИИ"
-  },
-  "tmpl_workflowAiResearch_desc": {
-    "message": "Извлекает ссылки, генерирует сводку с помощью ИИ и копирует форматированный Markdown в буфер обмена"
-  },
-  "tmpl_workflowReadLater": {
-    "message": "Конвейер отложенного чтения и архивации"
-  },
-  "tmpl_workflowReadLater_desc": {
-    "message": "Извлекает чистый Markdown в буфер обмена и добавляет страницу в закладки"
   },
   "tmpl_aiKnowledgeCard": {
     "message": "AI-карточка знаний"
@@ -1344,7 +2007,7 @@
     "message": "Сброс для веб-разработки"
   },
   "tmpl_workflowDevClean_desc": {
-    "message": "Очищает данные сайта, сбрасывает кэш и делает жесткую перезагрузку для чистой отладки"
+    "message": "Очистить кэш, cookie и хранилище этого сайта и принудительно перезагрузить страницу, не затрагивая кэш других сайтов"
   },
   "tmpl_workflowCleanWorkspace": {
     "message": "Изолированное рабочее пространство"
@@ -1409,44 +2072,17 @@
   "msg_noTopSites": {
     "message": "В истории браузера не найдено часто посещаемых сайтов"
   },
-  "msg_topSitesOpened": {
-    "message": "Открыто $1 часто посещаемых сайтов в фоновых вкладках"
-  },
   "tmpl_pureReader": {
-    "message": "Чистое чтение без отвлечений"
+    "message": "Вкл./выкл. изображения на сайте"
   },
   "tmpl_pureReader_desc": {
-    "message": "Блокировка всплывающих окон и картинок, темная тема для погружения в текст"
+    "message": "Переключает загрузку изображений для текущего сайта и сразу обновляет страницу; повторный запуск возвращает"
   },
   "tmpl_siteScriptShield": {
-    "message": "Защита от скриптов и всплывающих окон"
+    "message": "Защита скриптов сайта"
   },
   "tmpl_siteScriptShield_desc": {
-    "message": "Отключение JavaScript и блокировка окон для защиты от навязчивых скриптов"
-  },
-  "tmpl_workstationLaunch": {
-    "message": "Запуск рабочей станции"
-  },
-  "tmpl_workstationLaunch_desc": {
-    "message": "Массовое открытие частых сайтов в фоне, удаление дубликатов и группировка по домену"
-  },
-  "defaultChain_workstation": {
-    "message": "Утренняя станция"
-  },
-  "defaultChain_workstation_note": {
-    "message": "Рабочая станция готова: сайты открыты и упорядочены"
-  },
-  "defaultChain_aiKnowledge": {
-    "message": "Карточка знаний ИИ"
-  },
-  "defaultChain_pureReader": {
-    "message": "Чистое чтение без помех"
-  },
-  "defaultChain_devReset": {
-    "message": "Сброс для разработчиков"
-  },
-  "defaultChain_focusSandbox": {
-    "message": "Песочница фокуса"
+    "message": "Переключить JavaScript для текущего сайта и перезагрузить страницу; запустите снова для восстановления"
   },
   "label_targetLang": {
     "message": "Целевой язык"
@@ -1476,7 +2112,7 @@
     "message": "Приоритет выводу предыдущего действия (напр. перевод ИИ)"
   },
   "opt_lang_auto": {
-    "message": "Авто (следовать языку интерфейса браузера)"
+    "message": "Авто (язык расширения, затем браузера)"
   },
   "opt_format_bullets": {
     "message": "Список ключевых пунктов (рекомендуется)"
@@ -1518,7 +2154,7 @@
     "message": "Открыть текущую страницу в новом окне"
   },
   "hint_incognitoCurrent": {
-    "message": "Без галочки откроется только пустое окно инкогнито. Цепочкам передачи нужен этот флаг, иначе при закрытии исходной вкладки страница потеряется."
+    "message": "Снимите флажок, чтобы открыть пустое окно. Чтобы цепочка продолжилась после открытия, разрешите расширению работать в режиме инкогнито."
   },
   "tmpl_pipelineSummarySpeak": {
     "message": "Конвейер: сводка длинного текста и озвучивание"
@@ -1532,32 +2168,8 @@
   "tmpl_pipelineSummarySpeak_next_desc": {
     "message": "Запускается автоматически первой цепочкой: озвучивает сводку предыдущего шага"
   },
-  "tmpl_selectionSearch": {
-    "message": "Поиск выделенного (с условием)"
-  },
-  "tmpl_selectionSearch_desc": {
-    "message": "Сначала проверяет, есть ли выделение: если да — ищет, если нет — вторая цепочка просит выделить текст"
-  },
-  "tmpl_selectionSearch_else": {
-    "message": "Попросить выделить текст (ветка)"
-  },
-  "tmpl_selectionSearch_else_desc": {
-    "message": "Запускается действием-условием при невыполнении: просит пользователя сначала выделить текст"
-  },
-  "tmpl_selectionSearch_elseMsg": {
-    "message": "Сначала выделите текст на странице"
-  },
-  "tmpl_reloadThenExtract": {
-    "message": "Извлечь ссылки после полной загрузки"
-  },
-  "tmpl_reloadThenExtract_desc": {
-    "message": "Перезагружает страницу и ждёт реального завершения загрузки (подходит для SPA), затем извлекает и копирует все внешние ссылки"
-  },
   "ai_contentTooLong": {
     "message": "Содержимое слишком велико для локальной модели. Выделите фрагмент покороче и повторите."
-  },
-  "progress_starting": {
-    "message": "Запуск…"
   },
   "progress_waitingClose": {
     "message": "Ожидание подтверждения браузера…"
@@ -1570,12 +2182,6 @@
   },
   "actions_continueOnError": {
     "message": "Продолжать при ошибке"
-  },
-  "progress_done": {
-    "message": "Готово"
-  },
-  "progress_failed": {
-    "message": "Завершено с ошибками"
   },
   "hud_stop": {
     "message": "Остановить"
@@ -1614,10 +2220,10 @@
     "message": "Удалить цепочку «$1»?"
   },
   "label_delayBefore": {
-    "message": "Подождать сначала"
+    "message": "До действия"
   },
-  "label_delayAfter": {
-    "message": "Подождать после"
+  "label_navigationTimeout": {
+    "message": "Максимальное время загрузки страницы"
   },
   "edit_autosave": {
     "message": "Изменения сохраняются автоматически"
@@ -1634,17 +2240,11 @@
   "sidepanel_noMatches": {
     "message": "Нет цепочек по запросу"
   },
-  "empty_restore_hint": {
-    "message": "Удалили случайно? Восстановите встроенные цепочки."
-  },
   "toast_removedAction": {
     "message": "Шаг «$1» удалён"
   },
   "toast_defaultMoved": {
     "message": "Цепочка по умолчанию — $1"
-  },
-  "sidepanel_openInSettings": {
-    "message": "Открыть в настройках"
   },
   "toast_noWebTarget": {
     "message": "Нет веб-страницы для действий — сначала откройте вкладку"
@@ -1665,10 +2265,10 @@
     "message": "Заглушает все вкладки окна, кроме тех, что воспроизводят звук — остаётся только фоновая музыка"
   },
   "info_countdown": {
-    "message": "Запустить один раз по таймеру (секунды, 0 = выкл.)"
+    "message": "Запустить один раз через"
   },
   "info_countdown_hint": {
-    "message": "Срабатывает один раз по истечении времени. Для повтора каждые 25 минут используйте «Расписание»."
+    "message": "Оба таймера могут работать одновременно. Чтобы отключить таймер, задайте для него 0."
   },
   "tooltip_pinToMenu": {
     "message": "Показывать в контекстном меню"
@@ -1690,9 +2290,6 @@
   },
   "tmpl_gallery_run_now": {
     "message": "Пробный запуск"
-  },
-  "toast_templateTesting": {
-    "message": "Тестирование шаблона: $1..."
   },
   "toast_templateSuccess": {
     "message": "Шаблон успешно выполнен"
@@ -1723,6 +2320,24 @@
   },
   "omnibox_tagTemplate": {
     "message": "Шаблон"
+  },
+  "settings_theme": {
+    "message": "Оформление"
+  },
+  "settings_system": {
+    "message": "Как в системе"
+  },
+  "settings_light": {
+    "message": "Светлое"
+  },
+  "settings_dark": {
+    "message": "Тёмное"
+  },
+  "settings_restoreChains": {
+    "message": "Восстановить стандартные цепочки"
+  },
+  "settings_tools": {
+    "message": "Инструменты и данные"
   },
   "settings_actionClick": {
     "message": "Клик по значку панели"
@@ -1763,23 +2378,11 @@
   "tmpl_bossKey_desc": {
     "message": "Отключает звук во всех вкладках окна и сворачивает его"
   },
-  "tmpl_bilingualSplit": {
-    "message": "Чтение с переводом в новом окне"
-  },
-  "tmpl_bilingualSplit_desc": {
-    "message": "Открывает перевод текущей страницы и выносит вкладку в новое окно для удобного параллельного чтения"
-  },
   "tmpl_noteClipper": {
     "message": "Заметка Markdown из выделения"
   },
   "tmpl_noteClipper_desc": {
-    "message": "Копирует цитату в Markdown с источником и датой и добавляет в список для чтения"
-  },
-  "tmpl_courseSpeedRead": {
-    "message": "Просмотр видео на 1.5x в тёмной теме"
-  },
-  "tmpl_courseSpeedRead_desc": {
-    "message": "Запускает видео, ускоряет до 1.5x и включает тёмный режим"
+    "message": "Проверяет наличие выделенного текста, копирует его как Markdown-цитату с заголовком, URL и датой и добавляет в список для чтения"
   },
   "tmpl_researchArchiveClean": {
     "message": "Сохранить все вкладки и закрыть лишние"
@@ -1789,12 +2392,6 @@
   },
   "tmpl_researchArchiveClean_confirm": {
     "message": "Закрыть только остальные вкладки, сохранённые в закладках?"
-  },
-  "tmpl_cleanPdfPrint": {
-    "message": "Чистая печать страницы в PDF"
-  },
-  "tmpl_cleanPdfPrint_desc": {
-    "message": "Сбрасывает масштаб, прокручивает вверх и открывает диалог печати / PDF"
   },
   "tmpl_exportAllTabsMarkdown": {
     "message": "Скопировать все вкладки в Markdown"
@@ -1844,6 +2441,15 @@
   "content_cssRemoved": {
     "message": "Свой CSS удалён"
   },
+  "content_notClickable": {
+    "message": "На этот элемент нельзя нажать."
+  },
+  "content_fillFailed": {
+    "message": "Поле недоступно для редактирования или не приняло значение."
+  },
+  "content_emptyCss": {
+    "message": "Сначала введите правила CSS."
+  },
   "content_elementNotFound": {
     "message": "Элемент не найден"
   },
@@ -1865,6 +2471,9 @@
   "history_clear": {
     "message": "Очистить историю"
   },
+  "history_confirmClear": {
+    "message": "Очистить всю историю запусков, включая записи, скрытые фильтрами?"
+  },
   "history_status_success": {
     "message": "Готово"
   },
@@ -1874,8 +2483,11 @@
   "history_status_cancelled": {
     "message": "Остановлено"
   },
+  "history_status_continued": {
+    "message": "Продолжено после ошибки"
+  },
   "history_status_stopped": {
-    "message": "Пропущено / Отменено"
+    "message": "Завершено досрочно"
   },
   "label_buttonTextFallback": {
     "message": "Запасной текст кнопки (опционально)"
@@ -1967,10 +2579,1134 @@
   "sidepanel_badge_recent": {
     "message": "Недавнее"
   },
+  "menu_moreChains": {
+    "message": "Другие цепочки"
+  },
+  "quick_pinned": {
+    "message": "Закреплено"
+  },
+  "quick_recent": {
+    "message": "Недавние"
+  },
+  "quick_templates": {
+    "message": "Шаблоны"
+  },
+  "quick_unpin": {
+    "message": "Открепить из контекстного меню"
+  },
+  "quick_pinHint": {
+    "message": "Нажмите на значок булавки, чтобы закрепить цепочку здесь и в контекстном меню."
+  },
+  "quick_noRecent": {
+    "message": "Здесь появятся цепочки, которые вы запускали."
+  },
+  "quick_search": {
+    "message": "Найти цепочку, действие или сочетание клавиш"
+  },
+  "quick_runFirst": {
+    "message": "Запустить первую"
+  },
+  "quick_navigate": {
+    "message": "Выбрать"
+  },
   "sidepanel_quickHint": {
     "message": "Нажмите строку или клавишу 1-9"
   },
   "sidepanel_suggestedTemplates": {
     "message": "Рекомендуемые шаблоны"
-  }
+  },
+  "keyboard_chainNavigation": {
+    "message": "↑ ↓ выбор цепочки, ← → переключение между «Выполнить» и «Изменить», Enter для подтверждения, Esc для возврата к поиску."
+  },
+  "library_search": {
+    "message": "Поиск по цепочке, действию или группе"
+  },
+  "library_group": {
+    "message": "Группа"
+  },
+  "library_allGroups": {
+    "message": "Все группы"
+  },
+  "library_ungrouped": {
+    "message": "Без группы"
+  },
+  "library_allChains": {
+    "message": "Все цепочки"
+  },
+  "library_groupHint": {
+    "message": "Выберите или введите название группы"
+  },
+  "library_selectAll": {
+    "message": "Выбрать все результаты"
+  },
+  "library_reset": {
+    "message": "Сбросить фильтры"
+  },
+  "batch_start": {
+    "message": "Выбрать"
+  },
+  "batch_selected": {
+    "message": "Выбрано: $1"
+  },
+  "batch_clear": {
+    "message": "Снять выделение"
+  },
+  "batch_export": {
+    "message": "Экспортировать выбранное"
+  },
+  "batch_deleteConfirm": {
+    "message": "Удалить выбранные цепочки ($1)? Ссылки на них из других цепочек тоже будут удалены."
+  },
+  "batch_deleted": {
+    "message": "Удалено: $1"
+  },
+  "batch_copied": {
+    "message": "Создано копий: $1. Автоматические триггеры для копий отключены."
+  },
+  "batch_hidden": {
+    "message": "Скрыто фильтрами: $1"
+  },
+  "move_action": {
+    "message": "Переместить"
+  },
+  "move_handle": {
+    "message": "Перетащите для изменения порядка или нажмите для перемещения"
+  },
+  "move_top": {
+    "message": "В начало"
+  },
+  "move_bottom": {
+    "message": "В конец"
+  },
+  "move_before": {
+    "message": "Перед"
+  },
+  "move_after": {
+    "message": "После"
+  },
+  "move_position": {
+    "message": "Позиция"
+  },
+  "move_keep": {
+    "message": "Сохранить позицию"
+  },
+  "move_keepGroup": {
+    "message": "Сохранить текущие группы"
+  },
+  "move_drop": {
+    "message": "Перетащите в группу"
+  },
+  "move_done": {
+    "message": "Перемещено: $1"
+  },
+  "move_changed": {
+    "message": "Список изменился. Повторите попытку."
+  },
+  "move_tip": {
+    "message": "Потяните за маркер, чтобы изменить порядок или переместить цепочку в группу. Нажмите на маркер, чтобы увидеть другие варианты."
+  },
+  "actionName_media_pip": {
+    "message": "Картинка в картинке (PiP)"
+  },
+  "actionName_unlock_copy": {
+    "message": "Разблокировать копирование и ПКМ"
+  },
+  "helpPurpose_media_pip": {
+    "message": "Открывает активное видео в плавающем окне «Картинка в картинке» или закрывает его."
+  },
+  "helpExample_media_pip": {
+    "message": "Сочетайте с воспроизведением медиа, чтобы лекция или трансляция оставалась поверх других вкладок."
+  },
+  "helpPurpose_unlock_copy": {
+    "message": "Восстанавливает выделение текста, копирование и контекстное меню на страницах с запретом."
+  },
+  "helpExample_unlock_copy": {
+    "message": "Запустите один раз на заблокированной статье, затем выделяйте и копируйте как обычно. Обновление вернёт всё обратно."
+  },
+  "label_stripTracking": {
+    "message": "Удалять параметры отслеживания (utm_*, fbclid и др.)"
+  },
+  "content_pipEntered": {
+    "message": "Режим «Картинка в картинке» включён"
+  },
+  "content_pipExited": {
+    "message": "Режим «Картинка в картинке» выключен"
+  },
+  "content_noVideo": {
+    "message": "На этой странице видео не найдено"
+  },
+  "content_pipFailed": {
+    "message": "Не удалось включить «Картинку в картинке». Запустите видео на странице и повторите попытку."
+  },
+  "content_copyUnlocked": {
+    "message": "Копирование и выделение разблокированы"
+  },
+  "tmpl_mediaPip": {
+    "message": "Видео: картинка в картинке"
+  },
+  "tmpl_mediaPip_desc": {
+    "message": "Запускает видео и открывает его в плавающем окне PiP; повторный запуск закрывает окно"
+  },
+  "tmpl_videoSpeedBoost": {
+    "message": "Ускорить видео до 1,5×"
+  },
+  "tmpl_videoSpeedBoost_desc": {
+    "message": "Запускает видео и повышает скорость на два шага (+0,5×), не меняя цвета страницы"
+  },
+  "tmpl_removeOverlay": {
+    "message": "Убрать оверлей и разблокировать прокрутку"
+  },
+  "tmpl_removeOverlay_desc": {
+    "message": "Восстанавливает прокрутку и скрывает типовые всплывающие перекрытия; повторный запуск отменяет"
+  },
+  "tmpl_cleanShareLink": {
+    "message": "Копировать чистую Markdown-ссылку"
+  },
+  "tmpl_cleanShareLink_desc": {
+    "message": "Удаляет параметры отслеживания (utm_*, fbclid и др.) и копирует чистую ссылку в Markdown"
+  },
+  "tmpl_webArchiveSnapshot": {
+    "message": "Открыть снимок в Wayback Machine"
+  },
+  "tmpl_webArchiveSnapshot_desc": {
+    "message": "Открывает архивные копии текущего адреса в Wayback Machine на случай битых или изменившихся страниц"
+  },
+  "tmpl_askAiSelection": {
+    "message": "Спросить ИИ о выделенном (ветвление)"
+  },
+  "tmpl_askAiSelection_desc": {
+    "message": "Если выделен текст, задаёт вопрос Perplexity в новой вкладке (локальная модель не нужна); иначе напоминает выделить текст"
+  },
+  "tmpl_askAiSelection_else": {
+    "message": "Напомнить выделить текст (ветка)"
+  },
+  "tmpl_askAiSelection_else_desc": {
+    "message": "Срабатывает, если текст не выделен: напоминает сначала выделить фрагмент для вопроса ИИ"
+  },
+  "tmpl_askAiSelection_elseMsg": {
+    "message": "Сначала выделите текст на странице, чтобы спросить ИИ"
+  },
+  "filePresetGroup": {
+    "message": "Частые наборы форматов"
+  },
+  "filePreset_pdf": {
+    "message": "PDF"
+  },
+  "filePreset_documents": {
+    "message": "Документы"
+  },
+  "filePreset_images": {
+    "message": "Изображения"
+  },
+  "filePreset_archives": {
+    "message": "Архивы"
+  },
+  "filePreset_media": {
+    "message": "Аудио и видео"
+  },
+  "cssPresetGroup": {
+    "message": "Частые шаблоны стилей"
+  },
+  "cssPreset_reader": {
+    "message": "Чистое чтение"
+  },
+  "cssPreset_overlay": {
+    "message": "Убрать оверлеи"
+  },
+  "cssPreset_hideSticky": {
+    "message": "Открепить шапку"
+  },
+  "cssPreset_grayscale": {
+    "message": "Оттенки серого"
+  },
+  "cssPreset_largeText": {
+    "message": "Крупный текст"
+  },
+  "selectorPresetGroup": {
+    "message": "Частые области страницы"
+  },
+  "selectorPreset_article": {
+    "message": "Текст статьи"
+  },
+  "selectorPreset_headings": {
+    "message": "Заголовки"
+  },
+  "selectorPreset_code": {
+    "message": "Блоки кода"
+  },
+  "selectorPreset_tables": {
+    "message": "Таблицы"
+  },
+  "selectorPreset_body": {
+    "message": "Вся страница"
+  },
+  "copyPresetGroup": {
+    "message": "Частые форматы копирования"
+  },
+  "copyPreset_titleUrl": {
+    "message": "Заголовок + URL"
+  },
+  "copyPreset_markdown": {
+    "message": "Ссылка Markdown"
+  },
+  "copyPreset_quote": {
+    "message": "Карточка цитаты"
+  },
+  "copyPreset_issue": {
+    "message": "Данные об ошибке"
+  },
+  "copyPreset_outputSource": {
+    "message": "Результат + источник"
+  },
+  "actionName_tile_window": {
+    "message": "Закрепить окно на половине экрана"
+  },
+  "actionName_pick_color": {
+    "message": "Пипетка для выбора цвета"
+  },
+  "actionName_highlight_text": {
+    "message": "Подсветить ключевые слова на странице"
+  },
+  "actionName_show_qrcode": {
+    "message": "Показать QR-код"
+  },
+  "helpPurpose_tile_window": {
+    "message": "Размещает текущее окно браузера в левой, правой, верхней или нижней половине экрана."
+  },
+  "helpExample_tile_window": {
+    "message": "Закрепите окно слева, перенесите вкладку в новое окно и закрепите его справа для сравнения рядом."
+  },
+  "helpPurpose_pick_color": {
+    "message": "Открывает пипетку браузера для захвата цвета пикселя, копирует HEX-код и передаёт его в {output}."
+  },
+  "helpExample_pick_color": {
+    "message": "Захватите акцентный цвет с макета и сразу вставьте {output} в таблицу стилей."
+  },
+  "helpPurpose_highlight_text": {
+    "message": "Подсвечивает ключевые слова через запятую разными цветами; повторный запуск с тем же или пустым текстом снимает выделение."
+  },
+  "helpExample_highlight_text": {
+    "message": "Свяжите с окном ввода и передайте {output}, чтобы подсветить сразу несколько терминов в длинной статье."
+  },
+  "helpPurpose_show_qrcode": {
+    "message": "Показывает локально сгенерированный QR-код для текущего URL или текста без отправки данных на внешние серверы."
+  },
+  "helpExample_show_qrcode": {
+    "message": "Оставьте пустым, чтобы открыть текущую страницу на телефоне, или введите {output} для кодирования очищенной ссылки."
+  },
+  "label_extractFormat": {
+    "message": "Формат вывода"
+  },
+  "option_extractFormat_text": {
+    "message": "Обычный текст"
+  },
+  "option_extractFormat_markdown": {
+    "message": "Markdown (заголовки, ссылки, код и таблицы)"
+  },
+  "label_fullPageScreenshot": {
+    "message": "Снять всю страницу с прокруткой"
+  },
+  "error_captureChanged": {
+    "message": "Создание снимка прервано. Оставьте нужную вкладку активной и не прокручивайте страницу."
+  },
+  "error_fullPageLimit": {
+    "message": "Страница слишком велика для полного снимка. Сделайте снимок видимой области или сохраните страницу в PDF через меню «Печать»."
+  },
+  "error_pageArchiveFailed": {
+    "message": "Chrome не смог сохранить страницу в формате MHTML. Обновите страницу и повторите попытку."
+  },
+  "label_tilePosition": {
+    "message": "Половина экрана"
+  },
+  "option_tile_left": {
+    "message": "Левая половина"
+  },
+  "option_tile_right": {
+    "message": "Правая половина"
+  },
+  "option_tile_top": {
+    "message": "Верхняя половина"
+  },
+  "option_tile_bottom": {
+    "message": "Нижняя половина"
+  },
+  "label_highlightKeywords": {
+    "message": "Ключевые слова для подсветки (через запятую; пусто — снять)"
+  },
+  "placeholder_highlightKeywords": {
+    "message": "напр. скидка, бесплатно или {output}"
+  },
+  "label_qrText": {
+    "message": "Содержимое QR-кода (пусто — текущий URL страницы)"
+  },
+  "content_colorCopied": {
+    "message": "Цвет скопирован: $1"
+  },
+  "content_eyeDropperUnsupported": {
+    "message": "Инструмент пипетки недоступен в этом браузере"
+  },
+  "content_eyeDropperFailed": {
+    "message": "Не удалось открыть пипетку. Сначала кликните по странице."
+  },
+  "content_highlightsCleared": {
+    "message": "Подсветка снята"
+  },
+  "content_highlightsApplied": {
+    "message": "Подсвечено совпадений: $1"
+  },
+  "content_noMatches": {
+    "message": "Совпадений на странице не найдено"
+  },
+  "content_qrTooLong": {
+    "message": "Текст слишком длинный для QR-кода"
+  },
+  "tmpl_splitScreenTabs": {
+    "message": "Разделить экран пополам"
+  },
+  "tmpl_splitScreenTabs_desc": {
+    "message": "Закрепляет текущее окно слева, выносит активную вкладку в новое окно и закрепляет его справа"
+  },
+  "tmpl_smartTranslate": {
+    "message": "Перевести выделение или всю страницу"
+  },
+  "tmpl_smartTranslate_desc": {
+    "message": "Переводит выделенный текст в Google Переводчике или всю страницу, если ничего не выделено (без локального ИИ)"
+  },
+  "tmpl_smartTranslate_else": {
+    "message": "Перевести всю страницу (ветка)"
+  },
+  "tmpl_smartTranslate_else_desc": {
+    "message": "Срабатывает без выделения: открывает всю страницу в Google Переводчике"
+  },
+  "tmpl_cleanPdfExport": {
+    "message": "Чистая печать и экспорт в PDF"
+  },
+  "tmpl_cleanPdfExport_desc": {
+    "message": "Скрывает боковые панели, меню и подвал, затем открывает диалог печати / сохранения в PDF"
+  },
+  "tmpl_grayscaleFocus": {
+    "message": "Оттенки серого для фокуса"
+  },
+  "tmpl_grayscaleFocus_desc": {
+    "message": "Переводит страницу в чёрно-белый режим для снижения отвлечения; повторный запуск возвращает цвета"
+  },
+  "tmpl_killStickyBar": {
+    "message": "Убрать липкие шапки"
+  },
+  "tmpl_killStickyBar_desc": {
+    "message": "Открепляет фиксированные и липкие шапки, мешающие чтению; повторный запуск всё возвращает"
+  },
+  "tmpl_multiHighlight": {
+    "message": "Мультиподсветка ключевых слов"
+  },
+  "tmpl_multiHighlight_desc": {
+    "message": "Запрашивает ключевые слова через запятую и подсвечивает их разными цветами; пустой ввод снимает подсветку"
+  },
+  "tmpl_multiHighlight_ask": {
+    "message": "Ключевые слова для подсветки (через запятую, пусто — снять):"
+  },
+  "tmpl_clipArticleMarkdown": {
+    "message": "Сохранить статью в Markdown"
+  },
+  "tmpl_clipArticleMarkdown_desc": {
+    "message": "Офлайн преобразует статью в чистый Markdown с заголовками, ссылками, кодом, таблицами и источником"
+  },
+  "tmpl_pageQrCode": {
+    "message": "QR-код страницы для телефона"
+  },
+  "tmpl_pageQrCode_desc": {
+    "message": "Удаляет параметры отслеживания и показывает локальный QR-код для телефона без внешних запросов"
+  },
+  "tmpl_siteBlockerGuard": {
+    "message": "Блокировщик отвлекающих сайтов"
+  },
+  "tmpl_siteBlockerGuard_desc": {
+    "message": "Настройте автозапуск по URL для отвлекающих сайтов: при открытии спросит подтверждение и закроет вкладку при отмене"
+  },
+  "tmpl_siteBlockerGuard_else": {
+    "message": "Закрыть отвлекающую вкладку (ветка)"
+  },
+  "tmpl_siteBlockerGuard_else_desc": {
+    "message": "Срабатывает при отмене проверки: мгновенно закрывает текущую вкладку"
+  },
+  "tmpl_siteBlockerGuard_ask": {
+    "message": "Время фокуса — оставить этот сайт открытым? Нажмите «Отмена», чтобы закрыть вкладку."
+  },
+  "tmpl_pomodoroTimer": {
+    "message": "Голосовой таймер Помодоро"
+  },
+  "tmpl_pomodoroTimer_desc": {
+    "message": "Настройте таймер на 1500 с (Помодоро) или цикл каждые 20 мин для уведомления и голосового напоминания о перерыве"
+  },
+  "tmpl_pomodoroTimer_msg": {
+    "message": "Помодоро завершён! Время сделать 5-минутный перерыв."
+  },
+  "tmpl_communityDiscussions": {
+    "message": "Обсуждения на HN и Reddit"
+  },
+  "tmpl_communityDiscussions_desc": {
+    "message": "Ищет обсуждения текущей статьи по её заголовку одновременно на Hacker News и Reddit"
+  },
+  "tmpl_fullPageScreenshot": {
+    "message": "Скриншот всей страницы"
+  },
+  "tmpl_fullPageScreenshot_desc": {
+    "message": "Прокручивает страницу, скрывает липкие панели и сохраняет один склеенный PNG-файл"
+  },
+  "tmpl_autoRefreshWatch": {
+    "message": "Автообновление страницы по расписанию"
+  },
+  "tmpl_autoRefreshWatch_desc": {
+    "message": "Проверяет шаблон URL перед обновлением; задайте интервал в минутах для автообновления нужной страницы"
+  },
+  "tmpl_extractPageTables": {
+    "message": "Извлечь таблицы в Markdown"
+  },
+  "tmpl_extractPageTables_desc": {
+    "message": "Извлекает HTML-таблицы со страницы и копирует их как аккуратные таблицы Markdown"
+  },
+  "tmpl_quickFormFiller": {
+    "message": "Быстрое заполнение тестовой формы"
+  },
+  "tmpl_quickFormFiller_desc": {
+    "message": "Заполняет тестовые поля email и имени с меткой времени на localhost; селекторы легко настроить"
+  },
+  "tmpl_pageSpeedAudit": {
+    "message": "Проверка скорости PageSpeed"
+  },
+  "tmpl_pageSpeedAudit_desc": {
+    "message": "Открывает текущий URL в Google PageSpeed Insights для проверки Lighthouse и Core Web Vitals"
+  },
+  "tmpl_quickPrivacySweep": {
+    "message": "Быстрая очистка приватности (с подтверждением)"
+  },
+  "tmpl_quickPrivacySweep_desc": {
+    "message": "После подтверждения очищает историю загрузок и кэш браузера, затем закрывает остальные вкладки"
+  },
+  "tmpl_quickPrivacySweep_ask": {
+    "message": "Очистить историю загрузок и кэш браузера и закрыть остальные вкладки?"
+  },
+  "actionName_open_multiple_urls": {
+    "message": "Открыть несколько URL"
+  },
+  "actionName_copy_text_fragment": {
+    "message": "Копировать ссылку на выделенный фрагмент"
+  },
+  "actionName_count_words": {
+    "message": "Подсчитать слова и время чтения"
+  },
+  "actionName_toggle_bionic_reading": {
+    "message": "Бионическое чтение вкл/выкл"
+  },
+  "actionName_toggle_auto_scroll": {
+    "message": "Автопрокрутка вкл/выкл"
+  },
+  "actionName_media_toggle_loop": {
+    "message": "Повтор видео вкл/выкл"
+  },
+  "actionName_capture_video_frame": {
+    "message": "Сохранить кадр видео (PNG)"
+  },
+  "actionName_format_json_page": {
+    "message": "Отформатировать JSON-страницу"
+  },
+  "actionName_resize_window": {
+    "message": "Изменить размер окна"
+  },
+  "actionName_inspect_font": {
+    "message": "Проверить шрифт на странице"
+  },
+  "actionName_measure_element": {
+    "message": "Измерить размер элемента"
+  },
+  "actionName_extract_page_seo": {
+    "message": "Извлечь SEO-отчёт страницы"
+  },
+  "helpPurpose_open_multiple_urls": {
+    "message": "Извлекает уникальные ссылки из {clipboard} или текста и открывает их в фоновых вкладках в пределах лимита."
+  },
+  "helpExample_open_multiple_urls": {
+    "message": "Скопируйте список ссылок из заметок и запустите с {clipboard}, чтобы открыть до 20 вкладок сразу."
+  },
+  "helpPurpose_copy_text_fragment": {
+    "message": "Создаёт ссылку на выделенный фрагмент текста, при открытии которой страница прокрутится прямо к нему."
+  },
+  "helpExample_copy_text_fragment": {
+    "message": "Выделите ключевую фразу в длинной документации и скопируйте прямую ссылку для отправки коллеге."
+  },
+  "helpPurpose_count_words": {
+    "message": "Подсчитывает слова, символы и время чтения выделения или основной статьи и передаёт итог в {output}."
+  },
+  "helpExample_count_words": {
+    "message": "Оцените время чтения статьи заранее или добавьте {output} в карточку заметки."
+  },
+  "helpPurpose_toggle_bionic_reading": {
+    "message": "Выделяет жирным начало слов в статье для ускорения чтения; повторный запуск возвращает исходный текст."
+  },
+  "helpExample_toggle_bionic_reading": {
+    "message": "Запускайте на длинных технических статьях, чтобы быстрее сканировать текст без отдельных расширений."
+  },
+  "helpPurpose_toggle_auto_scroll": {
+    "message": "Плавно прокручивает страницу с выбранной скоростью; повторный запуск, колесо мыши или Escape останавливают прокрутку."
+  },
+  "helpExample_toggle_auto_scroll": {
+    "message": "Прокрутка без рук при чтении длинных текстов, аккордов или рецептов."
+  },
+  "helpPurpose_media_toggle_loop": {
+    "message": "Включает или выключает зацикливание активного видео или аудио на странице."
+  },
+  "helpExample_media_toggle_loop": {
+    "message": "Повторяйте трек, языковой ролик или обучающее видео одним нажатием без меню плеера."
+  },
+  "helpPurpose_capture_video_frame": {
+    "message": "Сохраняет текущий кадр видео в исходном разрешении в чистый PNG без элементов управления в папку hotkey-chain."
+  },
+  "helpExample_capture_video_frame": {
+    "message": "Сохраните чёткий слайд из видеолекции без обрезки интерфейса плеера."
+  },
+  "helpPurpose_format_json_page": {
+    "message": "Форматирует JSON прямо на странице без подключения к сети. Повторный запуск восстанавливает исходный текст."
+  },
+  "helpExample_format_json_page": {
+    "message": "Откройте ответ API в Chrome и передайте {output} в шаг копирования, чтобы получить отформатированный JSON."
+  },
+  "helpPurpose_resize_window": {
+    "message": "Меняет размер текущего окна браузера до заданной ширины и высоты в пикселях для проверки вёрстки."
+  },
+  "helpExample_resize_window": {
+    "message": "Переключайтесь на 375×812 для мобильного макета или 1440×900 для десктопа."
+  },
+  "helpPurpose_inspect_font": {
+    "message": "Наведите курсор на текст, чтобы увидеть шрифт, размер, начертание, высоту строки и цвет; клик копирует в {output}."
+  },
+  "helpExample_inspect_font": {
+    "message": "Узнайте параметры шрифта заголовка на референс-сайте и вставьте {output} в дизайн-заметки."
+  },
+  "helpPurpose_measure_element": {
+    "message": "Наведите курсор на элемент, чтобы увидеть его ширину, высоту и координаты в пикселях; клик копирует в {output}."
+  },
+  "helpExample_measure_element": {
+    "message": "Проверяйте размеры карточек и высоту баннеров прямо на странице, не открывая DevTools."
+  },
+  "helpPurpose_extract_page_seo": {
+    "message": "Офлайн собирает title, meta description, canonical, robots, Open Graph, число H1–H3, картинки без alt и ссылки."
+  },
+  "helpExample_extract_page_seo": {
+    "message": "Запустите на лендинге перед релизом, чтобы скопировать готовый SEO-отчёт в Markdown."
+  },
+  "label_multiUrlsText": {
+    "message": "Исходный текст со ссылками (по одной в строке или произвольный текст)"
+  },
+  "label_maxTabs": {
+    "message": "Макс. вкладок за запуск"
+  },
+  "label_scrollSpeed": {
+    "message": "Скорость прокрутки"
+  },
+  "option_scrollSpeed_slow": {
+    "message": "Медленная (вдумчивое чтение)"
+  },
+  "option_scrollSpeed_medium": {
+    "message": "Средняя (стандарт)"
+  },
+  "option_scrollSpeed_fast": {
+    "message": "Быстрая (беглый просмотр)"
+  },
+  "viewportPresetGroup": {
+    "message": "Частые размеры"
+  },
+  "viewportPreset_mobile": {
+    "message": "Телефон"
+  },
+  "viewportPreset_tablet": {
+    "message": "Планшет"
+  },
+  "viewportPreset_laptop": {
+    "message": "Ноутбук"
+  },
+  "viewportPreset_desktop": {
+    "message": "Десктоп"
+  },
+  "label_windowWidth": {
+    "message": "Ширина (px)"
+  },
+  "label_windowHeight": {
+    "message": "Высота (px)"
+  },
+  "content_noUrlsFound": {
+    "message": "Подходящие URL не найдены"
+  },
+  "content_textFragmentCopied": {
+    "message": "Ссылка на фрагмент скопирована"
+  },
+  "content_wordStats": {
+    "message": "$1 слов · $2 симв. · ~$3 мин чтения"
+  },
+  "content_bionicOn": {
+    "message": "Бионическое чтение включено"
+  },
+  "content_bionicOff": {
+    "message": "Бионическое чтение выключено"
+  },
+  "content_autoScrollStarted": {
+    "message": "Автопрокрутка запущена (прокрутите или нажмите Esc для остановки)"
+  },
+  "content_autoScrollStopped": {
+    "message": "Автопрокрутка остановлена"
+  },
+  "content_mediaLoopOn": {
+    "message": "Повтор видео включён"
+  },
+  "content_mediaLoopOff": {
+    "message": "Повтор видео выключен"
+  },
+  "content_videoFrameProtected": {
+    "message": "Невозможно захватить кадр этого видео из-за DRM или ограничений CORS"
+  },
+  "content_invalidJson": {
+    "message": "Эта страница не содержит корректный JSON"
+  },
+  "content_fontCopied": {
+    "message": "Данные шрифта скопированы"
+  },
+  "content_measureCopied": {
+    "message": "Размер элемента скопирован: $1"
+  },
+  "content_seoCopied": {
+    "message": "SEO-отчёт скопирован в буфер"
+  },
+  "inspector_fontHint": {
+    "message": "Кликните по тексту, чтобы скопировать шрифт · Esc — отмена"
+  },
+  "inspector_measureHint": {
+    "message": "Кликните по элементу, чтобы скопировать размер · Esc — отмена"
+  },
+  "tmpl_warmNightFilter": {
+    "message": "Тёплый фильтр синего света"
+  },
+  "tmpl_warmNightFilter_desc": {
+    "message": "Накладывает мягкий тёплый фильтр без инверсии картинок; повторный запуск отключает его"
+  },
+  "tmpl_unhookYoutube": {
+    "message": "YouTube без отвлечений (скрыть рекомендации)"
+  },
+  "tmpl_unhookYoutube_desc": {
+    "message": "Скрывает главную ленту YouTube, рекомендации, Shorts и комментарии; повторный запуск всё возвращает"
+  },
+  "tmpl_lookupDictionary": {
+    "message": "Найти слово в словаре"
+  },
+  "tmpl_lookupDictionary_desc": {
+    "message": "При выделенном слове открывает Cambridge Dictionary в новой вкладке с определениями и примерами"
+  },
+  "tmpl_copyTextFragmentLink": {
+    "message": "Ссылка на выделенный фрагмент"
+  },
+  "tmpl_copyTextFragmentLink_desc": {
+    "message": "Удаляет трекеры и копирует ссылку #:~:text=, открывающуюся прямо на выделенной фразе"
+  },
+  "tmpl_scholarSelectionSearch": {
+    "message": "Поиск выделения в Google Академии"
+  },
+  "tmpl_scholarSelectionSearch_desc": {
+    "message": "При выделенном тексте открывает Google Академию в новой вкладке для поиска статей и цитирований"
+  },
+  "tmpl_pesticideLayout": {
+    "message": "Контуры CSS-блоков для отладки"
+  },
+  "tmpl_pesticideLayout_desc": {
+    "message": "Рисует контуры элементов для поиска сбоев выравнивания и переполнения; повторный запуск убирает их"
+  },
+  "tmpl_mobileViewportResize": {
+    "message": "Мобильный размер окна (375×812)"
+  },
+  "tmpl_mobileViewportResize_desc": {
+    "message": "Меняет окно на мобильный размер 375×812; в редакторе доступны пресеты планшета, ноутбука и десктопа"
+  },
+  "tmpl_virusTotalCheck": {
+    "message": "Проверка URL в VirusTotal"
+  },
+  "tmpl_virusTotalCheck_desc": {
+    "message": "Удаляет трекеры и открывает VirusTotal в новой вкладке для проверки сайта на фишинг и вредоносное ПО"
+  },
+  "varChip_host": {
+    "message": "Домен сайта"
+  },
+  "actionName_toggle_cinema_dim": {
+    "message": "Кинорежим затемнения вкл/выкл"
+  },
+  "actionName_media_transform": {
+    "message": "Отразить или повернуть видео"
+  },
+  "actionName_speed_read_rsvp": {
+    "message": "RSVP-скорочиталка"
+  },
+  "actionName_toggle_reading_ruler": {
+    "message": "Линейка фокуса чтения вкл/выкл"
+  },
+  "actionName_toggle_page_draw": {
+    "message": "Рисование на странице вкл/выкл"
+  },
+  "actionName_pick_image_url": {
+    "message": "Выбрать URL изображения на странице"
+  },
+  "actionName_zap_element": {
+    "message": "Удалять элементы кликом"
+  },
+  "actionName_extract_emails": {
+    "message": "Извлечь email-адреса со страницы"
+  },
+  "actionName_detect_tech_stack": {
+    "message": "Определить стек технологий сайта"
+  },
+  "actionName_extract_page_svgs": {
+    "message": "Извлечь SVG-иконки со страницы"
+  },
+  "actionName_toggle_password_visibility": {
+    "message": "Показать или скрыть пароли"
+  },
+  "actionName_merge_all_windows": {
+    "message": "Объединить все окна в текущее"
+  },
+  "actionName_enable_table_sort": {
+    "message": "Включить сортировку таблиц по клику"
+  },
+  "helpPurpose_toggle_cinema_dim": {
+    "message": "Затемняет страницу вокруг активного видео, сохраняя управление плеером; клик по фону или Escape снимает затемнение."
+  },
+  "helpExample_toggle_cinema_dim": {
+    "message": "Смотрите фильм или лекцию в фокусе без искажения цветов плеера."
+  },
+  "helpPurpose_media_transform": {
+    "message": "Отражает активное видео по горизонтали, поворачивает на 90 градусов по часовой стрелке или сбрасывает вид."
+  },
+  "helpExample_media_transform": {
+    "message": "Отзеркальте урок танцев или гитары либо поверните видео с телефона на 90 градусов."
+  },
+  "helpPurpose_speed_read_rsvp": {
+    "message": "Открывает офлайн-читалку с быстрым пословным показом выделения или статьи на выбранной скорости."
+  },
+  "helpExample_speed_read_rsvp": {
+    "message": "Прочитайте длинную рассылку со скоростью 350 слов в минуту, используя пробел для паузы."
+  },
+  "helpPurpose_toggle_reading_ruler": {
+    "message": "Накладывает светлую полосу чтения, следующую за курсором, затемняя остальной текст; Escape закрывает."
+  },
+  "helpExample_toggle_reading_ruler": {
+    "message": "Читайте широкие таблицы и плотные статьи, не теряя нужную строку."
+  },
+  "helpPurpose_toggle_page_draw": {
+    "message": "Накладывает прозрачный холст с ручкой, маркером, отменой и очисткой; Escape закрывает панель."
+  },
+  "helpExample_toggle_page_draw": {
+    "message": "Обведите баг интерфейса во время показа экрана, а затем сохраните скриншот с пометками."
+  },
+  "helpPurpose_pick_image_url": {
+    "message": "Кликните по изображению на странице, чтобы получить его URL, скопировать и передать в {output}."
+  },
+  "helpExample_pick_image_url": {
+    "message": "Свяжите с открытием URL и {output} для обратного поиска по выбранной картинке."
+  },
+  "helpPurpose_zap_element": {
+    "message": "Включает режим удаления элементов кликом с поддержкой отмены; нажмите Escape для завершения."
+  },
+  "helpExample_zap_element": {
+    "message": "Быстро уберите всплывающий чат, баннер или боковую панель перед чтением или печатью."
+  },
+  "helpPurpose_extract_emails": {
+    "message": "Офлайн находит все email на странице и в ссылках mailto, убирает дубли, копирует и передаёт в {output}."
+  },
+  "helpExample_extract_emails": {
+    "message": "Соберите все контактные адреса со страницы команды или каталога за один клик."
+  },
+  "helpPurpose_detect_tech_stack": {
+    "message": "Локально анализирует скрипты, метатеги и глобальные объекты для определения фреймворков и CMS, выводя {output}."
+  },
+  "helpExample_detect_tech_stack": {
+    "message": "Узнайте, использует ли сайт React, Vue, Next.js, Tailwind CSS, WordPress или Shopify, даже на localhost."
+  },
+  "helpPurpose_extract_page_svgs": {
+    "message": "Собирает встроенные SVG со страницы в локальную галерею с копированием кода и скачиванием файлов SVG."
+  },
+  "helpExample_extract_page_svgs": {
+    "message": "Просматривайте и скачивайте векторные логотипы и иконки без поиска в дереве DOM."
+  },
+  "helpPurpose_toggle_password_visibility": {
+    "message": "Временно показывает поля пароля открытым текстом на текущей странице; повторный запуск скрывает их."
+  },
+  "helpExample_toggle_password_visibility": {
+    "message": "Проверьте сложный пароль перед отправкой формы входа без кнопки показа."
+  },
+  "helpPurpose_merge_all_windows": {
+    "message": "Переносит все вкладки из остальных обычных окон в текущее, сохраняя закреплённые вкладки."
+  },
+  "helpExample_merge_all_windows": {
+    "message": "Соберите разбросанные окна обратно в одно после работы на разделённом экране."
+  },
+  "helpPurpose_enable_table_sort": {
+    "message": "Делает заголовки статических HTML-таблиц кликабельными для сортировки строк по числам и тексту."
+  },
+  "helpExample_enable_table_sort": {
+    "message": "Сортируйте прайс-листы, таблицы тестов и таблицы Википедии прямо на странице без экспорта."
+  },
+  "label_videoTransform": {
+    "message": "Преобразование видео"
+  },
+  "option_transform_mirror": {
+    "message": "Отразить по горизонтали"
+  },
+  "option_transform_rotate90": {
+    "message": "Повернуть на 90° вправо"
+  },
+  "option_transform_reset": {
+    "message": "Сбросить"
+  },
+  "label_rsvpWpm": {
+    "message": "Скорость чтения (слов/мин)"
+  },
+  "content_cinemaOn": {
+    "message": "Кинорежим включён (клик по фону или Esc для выхода)"
+  },
+  "content_cinemaOff": {
+    "message": "Кинорежим выключен"
+  },
+  "content_videoTransformed": {
+    "message": "Вид видео обновлён: $1"
+  },
+  "content_rulerOn": {
+    "message": "Линейка чтения включена (Esc для выхода)"
+  },
+  "content_rulerOff": {
+    "message": "Линейка чтения выключена"
+  },
+  "content_imageUrlCopied": {
+    "message": "URL изображения скопирован"
+  },
+  "content_noEmailsFound": {
+    "message": "На этой странице не найдено email-адресов"
+  },
+  "content_emailsCopied": {
+    "message": "Email-адреса скопированы"
+  },
+  "content_noTechDetected": {
+    "message": "Известные технологии не обнаружены"
+  },
+  "content_techDetected": {
+    "message": "Стек технологий скопирован: $1"
+  },
+  "btn_copySvg": {
+    "message": "Копировать SVG"
+  },
+  "content_noSvgsFound": {
+    "message": "На этой странице не найдено встроенных SVG"
+  },
+  "content_noPasswordsFound": {
+    "message": "На странице нет полей для пароля"
+  },
+  "content_passwordsShown": {
+    "message": "Поля пароля показаны"
+  },
+  "content_passwordsHidden": {
+    "message": "Поля пароля снова скрыты"
+  },
+  "content_windowsMerged": {
+    "message": "Перенесено вкладок в текущее окно: $1"
+  },
+  "content_noOtherWindows": {
+    "message": "Нет других окон для объединения"
+  },
+  "content_noTablesFound": {
+    "message": "На этой странице не найдено таблиц"
+  },
+  "content_tableSortEnabled": {
+    "message": "Сортировка включена для $1 таблиц (кликните по заголовкам)"
+  },
+  "inspector_imageHint": {
+    "message": "Кликните по картинке, чтобы взять URL · Esc — отмена"
+  },
+  "inspector_zapHint": {
+    "message": "Кликните по элементу, чтобы убрать его · Esc — готово"
+  },
+  "tmpl_searchCurrentSite": {
+    "message": "Поиск внутри текущего сайта"
+  },
+  "tmpl_searchCurrentSite_desc": {
+    "message": "Запрашивает ключевые слова и открывает поиск Google site: строго по текущему домену"
+  },
+  "tmpl_searchCurrentSite_ask": {
+    "message": "Поиск на этом сайте:"
+  },
+  "tmpl_reverseImageSearch": {
+    "message": "Обратный поиск по картинке (Google Lens)"
+  },
+  "tmpl_reverseImageSearch_desc": {
+    "message": "Кликните по любой картинке на странице, чтобы открыть её прямую ссылку в Google Lens"
+  },
+  "tmpl_whoisDomainLookup": {
+    "message": "Проверка WHOIS и домена"
+  },
+  "tmpl_whoisDomainLookup_desc": {
+    "message": "Открывает WHOIS-данные регистрации, срок действия и DNS-записи текущего домена в новой вкладке"
+  },
+  "quick_pinWall": {
+    "message": "Быстрые кнопки"
+  },
+  "quick_pinLess": {
+    "message": "Свернуть"
+  },
+  "dock_title": {
+    "message": "Плавающая панель на странице"
+  },
+  "dock_enable": {
+    "message": "Показывать закреплённые значки цепочек у края страницы"
+  },
+  "dock_edgeLabel": {
+    "message": "Край экрана"
+  },
+  "dock_edgeRight": {
+    "message": "Справа"
+  },
+  "dock_edgeLeft": {
+    "message": "Слева"
+  },
+  "dock_edgeBottom": {
+    "message": "Снизу"
+  },
+  "dock_modeLabel": {
+    "message": "Режим отображения"
+  },
+  "dock_modeCollapsed": {
+    "message": "Автосворачивание"
+  },
+  "dock_modeExpanded": {
+    "message": "Всегда развёрнута"
+  },
+  "dock_hiddenSites": {
+    "message": "Скрыто на сайтах"
+  },
+  "dock_unhideSite": {
+    "message": "Показать снова"
+  },
+  "dock_filterPinned": {
+    "message": "Плавающая панель"
+  },
+  "dock_pinChain": {
+    "message": "Закрепить на плавающей панели"
+  },
+  "dock_unpinChain": {
+    "message": "Убрать с плавающей панели"
+  },
+  "dock_autoEnabledToast": {
+    "message": "Плавающая панель включена. Измените её расположение или отключите в настройках."
+  },
+  "dock_expand": {
+    "message": "Развернуть панель"
+  },
+  "dock_collapse": {
+    "message": "Свернуть панель"
+  },
+  "dock_pinOpen": {
+    "message": "Держать развёрнутой"
+  },
+  "dock_autoHide": {
+    "message": "Сворачивать к краю"
+  },
+  "dock_drag": {
+    "message": "Перетащите для перемещения"
+  },
+  "dock_hideSite": {
+    "message": "Скрыть на этом сайте"
+  },
+  "dock_hideTab": {
+    "message": "Скрыть на этой вкладке"
+  },
+  "dock_more": {
+    "message": "Параметры панели"
+  },
+  "icon_pick": {
+    "message": "Выбрать значок"
+  },
+  "icon_customPlaceholder": {
+    "message": "Свой эмодзи"
+  },
+  "icon_reset": {
+    "message": "Сброс"
+  },
+  "quickAccess_title": {
+    "message": "Быстрый доступ"
+  },
+  "quickAccess_pinMenu": {
+    "message": "Закрепить в быстрых кнопках и контекстном меню"
+  },
+  "quickAccess_pinDock": {
+    "message": "Закрепить на плавающей панели страницы"
+  },
+  "quickAccess_dockMatchOnly": {
+    "message": "Показывать только на сайтах по правилам URL"
+  },
+  "quickAccess_addBookmark": {
+    "message": "Добавить на панель закладок"
+  },
+  "quickAccess_bookmarkHint": {
+    "message": "Совет: нажмите на закладку средней кнопкой мыши или Ctrl+клик, чтобы не покидать текущую страницу."
+  },
+  "quickAccess_bookmarkAdded": {
+    "message": "Добавлено на панель закладок: $1"
+  },
+  "quickAccess_bookmarkUpdated": {
+    "message": "Кнопка на панели закладок обновлена: $1"
+  },
+  "launcher_running": {
+    "message": "Выполнение…"
+  },
+  "launcher_done": {
+    "message": "Готово"
+  },
+  "launcher_notFound": {
+    "message": "Цепочка действий не найдена"
+  },
+  "label_bypassCache": {
+    "message": "Обновить без кэша"
+  },
+  "label_deduplicateTabs": {
+    "message": "Удалять повторяющиеся URL"
+  },
+  "dock_sizeLabel": {
+    "message": "Размер кнопок"
+  },
+  "dock_sizeSm": {
+    "message": "Компактный"
+  },
+  "dock_sizeMd": {
+    "message": "Стандартный"
+  },
+  "dock_sizeLg": {
+    "message": "Крупный"
+  },
+  "dock_showLabels": {
+    "message": "Показывать названия цепочек на кнопках панели"
+  },
+  "dock_toggleLabelsOn": {
+    "message": "Показать названия"
+  },
+  "dock_toggleLabelsOff": {
+    "message": "Только значки"
+  },
+  "defaultChain_fullScreenshot": {
+    "message": "Скриншот всей страницы"
+  },
+  "defaultChain_mediaPip": {
+    "message": "Картинка в картинке"
+  },
+  "defaultChain_darkMode": {
+    "message": "Тёмная тема"
+  },
+  "defaultChain_unlockCopy": {
+    "message": "Разблокировать копирование"
+  },
+  "defaultChain_clipArticle": {
+    "message": "Статья в Markdown"
+  },
+  "error_discardActiveTab": { "message": "Переключитесь на другую существующую вкладку, прежде чем выгрузить эту." },
+  "error_discardFailed": { "message": "Chrome не выгрузил вкладку." }
 }

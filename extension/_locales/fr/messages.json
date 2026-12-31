@@ -1,9 +1,72 @@
 {
+  "actionName_extract_file_links": {
+    "message": "Extraire les liens de fichiers"
+  },
+  "actionName_batch_download": {
+    "message": "Télécharger par type"
+  },
+  "fileTypes": {
+    "message": "Extensions séparées par des virgules"
+  },
+  "tmpl_downloadFiles": {
+    "message": "Télécharger les fichiers de la page"
+  },
+  "tmpl_downloadFiles_desc": {
+    "message": "Télécharger les PDF, images, archives et autres fichiers de cette page avec Chrome. Choisissez un préréglage ou modifiez les extensions."
+  },
+  "tmpl_pageOutline": {
+    "message": "Copier le plan"
+  },
+  "tmpl_pageOutline_desc": {
+    "message": "Copier le titre, l’URL et les trois premiers niveaux de titres."
+  },
+  "tmpl_readArticle": {
+    "message": "Lire l’article à voix haute"
+  },
+  "tmpl_readArticle_desc": {
+    "message": "Lire jusqu’à 10 000 caractères de l’article ou du contenu principal."
+  },
+  "tmpl_bugReport": {
+    "message": "Documenter un bug"
+  },
+  "tmpl_bugReport_desc": {
+    "message": "Enregistrer une capture et copier titre, URL, heure et sélection."
+  },
+  "filePresetHint": {
+    "message": "Avant l’exécution, saisissez les extensions de fichier, par exemple pdf, zip."
+  },
+  "fileSourceHint": {
+    "message": "L’étape précédente doit fournir un lien HTTP ou HTTPS par ligne. Pour trouver les fichiers de cette page, extrayez d’abord les liens."
+  },
+  "fileNoMatches": {
+    "message": "Aucun fichier correspondant. Essayez une autre extension."
+  },
+  "downloadsSubmitted": {
+    "message": "Liens transmis à Chrome pour téléchargement : $1 / $2"
+  },
+  "downloadsStop": {
+    "message": "Arrêter l’envoi"
+  },
+  "downloadsUnconfirmed": {
+    "message": "Chrome a confirmé la réception de $1 / $2 demandes. Vérifiez la dernière dans Téléchargements."
+  },
+  "helpExample_extract_file_links": {
+    "message": "Ajoutez ensuite « Copier un texte (format libre) » et saisissez {output} pour copier la liste des liens."
+  },
+  "helpExample_batch_download": {
+    "message": "Le modèle télécharge les PDF. Saisissez pdf, zip dans le champ pour les deux formats. Suivez la progression dans les téléchargements de Chrome."
+  },
+  "helpPurpose_extract_file_links": {
+    "message": "Liste les URL HTTP(S) de cette page dont le chemin contient une extension de fichier, une par ligne et sans doublons."
+  },
+  "helpPurpose_batch_download": {
+    "message": "Transmet à Chrome les liens issus de l’étape précédente pour télécharger les fichiers dont l’extension dans le chemin de l’URL correspond à la sélection."
+  },
   "extName": {
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Raccourcis pour votre navigateur : enchaînez 111+ actions et lancez-les par raccourci, barre d'adresse, clic droit ou planning."
+    "message": "Raccourcis pour votre navigateur : enchaînez 142+ actions et lancez-les par raccourci, barre d'adresse, clic droit ou planning."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -20,32 +83,71 @@
   "toolbar_add": {
     "message": "Nouvelle chaîne"
   },
-  "toolbar_export": {
-    "message": "Exporter"
+  "transfer_title": {
+    "message": "Sauvegarde et partage"
+  },
+  "transfer_backup": {
+    "message": "Sauvegarde complète"
+  },
+  "transfer_share": {
+    "message": "Partager une chaîne"
+  },
+  "transfer_scope": {
+    "message": "Inclut toutes les chaînes, leur ordre et les raccourcis associés. Les combinaisons de touches du navigateur et l’historique restent sur cet appareil."
+  },
+  "transfer_private": {
+    "message": "Avant le partage, vérifiez les URL, le texte et les données privées dans les paramètres des actions."
+  },
+  "transfer_linked": {
+    "message": "Inclure les chaînes liées"
+  },
+  "transfer_download": {
+    "message": "Télécharger le JSON"
+  },
+  "transfer_copy": {
+    "message": "Copier le JSON"
+  },
+  "transfer_drop": {
+    "message": "Choisir ou déposer un fichier JSON"
+  },
+  "transfer_paste": {
+    "message": "Coller le JSON"
+  },
+  "transfer_preview": {
+    "message": "Aperçu de l’importation"
+  },
+  "transfer_add": {
+    "message": "Ajouter des copies"
+  },
+  "transfer_keep": {
+    "message": "Conserver les chaînes et réglages actuels"
+  },
+  "transfer_replace": {
+    "message": "Remplacer toute la configuration"
+  },
+  "transfer_triggers": {
+    "message": "Activer les horaires et les déclencheurs par URL importés"
+  },
+  "transfer_missing": {
+    "message": "Des chaînes liées manquent. Vérifiez le flux de travail après l’importation."
+  },
+  "transfer_review": {
+    "message": "Voir le JSON"
+  },
+  "transfer_retry": {
+    "message": "Choisir à nouveau"
+  },
+  "transfer_failed": {
+    "message": "Échec de l’opération. Réessayez."
   },
   "toolbar_import": {
     "message": "Importer"
-  },
-  "toolbar_restoreDefaults": {
-    "message": "Rétablir les valeurs par défaut"
   },
   "toolbar_shortcuts": {
     "message": "Raccourcis clavier"
   },
   "toolbar_templates": {
     "message": "Nouvelle à partir d'un modèle"
-  },
-  "tmpl_focusMode": {
-    "message": "Mode concentration"
-  },
-  "tmpl_tabCleanup": {
-    "message": "Nettoyage des onglets"
-  },
-  "tmpl_snapshot": {
-    "message": "Capturer et enregistrer"
-  },
-  "tmpl_wrapUp": {
-    "message": "Mode fin de session"
   },
   "extTmpl_genericName": {
     "message": "Extension générique"
@@ -116,6 +218,675 @@
   "extTmpl_reset": {
     "message": "Réinitialiser"
   },
+  "helpPurpose_execute_command": {
+    "message": "Exécute une commande Hotkey Chain ou gère une autre extension."
+  },
+  "helpExample_execute_command": {
+    "message": "Dans une chaîne autre que celle par défaut, choisissez Hotkey Chain puis la commande de la chaîne par défaut. Vous pouvez activer ou désactiver les autres extensions."
+  },
+  "helpPurpose_if_url_matches": {
+    "message": "Continue uniquement si l’URL actuelle correspond à une règle."
+  },
+  "helpExample_if_url_matches": {
+    "message": "Utilisez https://example.org/docs/* pour cibler la documentation. Choisissez une autre chaîne pour les autres pages."
+  },
+  "helpPurpose_if_has_selection": {
+    "message": "Continue avec le texte sélectionné comme résultat s’il existe."
+  },
+  "helpExample_if_has_selection": {
+    "message": "Vérifiez la sélection avant la lecture à voix haute. Sans sélection, passez à une chaîne qui demande le texte."
+  },
+  "helpPurpose_if_output_matches": {
+    "message": "Vérifie le résultat précédent avant de poursuivre."
+  },
+  "helpExample_if_output_matches": {
+    "message": "Après extraction du stock, saisissez « en stock,disponible » pour accepter l’un ou l’autre. Laissez vide pour vérifier la présence de texte."
+  },
+  "helpPurpose_prompt_input": {
+    "message": "Demande un texte et transmet la réponse aux étapes suivantes."
+  },
+  "helpExample_prompt_input": {
+    "message": "Proposez {title} comme nom de projet. Utilisez {output} ensuite ou changez de chaîne en cas d’annulation."
+  },
+  "helpPurpose_confirm": {
+    "message": "Demande confirmation avant de poursuivre ou de changer de chaîne."
+  },
+  "helpExample_confirm": {
+    "message": "Avant de fermer les autres onglets, demandez « Garder uniquement cet onglet ? »."
+  },
+  "helpPurpose_run_chain": {
+    "message": "Exécute une autre chaîne puis reprend à son retour."
+  },
+  "helpExample_run_chain": {
+    "message": "Après extraction du titre, appelez une chaîne de notes. Partagez le résultat pour qu’elle lise le titre via {output}."
+  },
+  "helpPurpose_wait": {
+    "message": "Attend le nombre de millisecondes défini pour cette étape."
+  },
+  "helpExample_wait": {
+    "message": "Attendez 500 ms après ouverture du menu avant de cliquer. Pour les chargements variables, attendez la fin de la navigation."
+  },
+  "helpPurpose_wait_for_navigation": {
+    "message": "Attend la fin du chargement de l’onglet ou l’expiration du délai."
+  },
+  "helpExample_wait_for_navigation": {
+    "message": "Réglez le délai sur 10000 ms après ouverture d’une URL. La chaîne reprend aussitôt si la page est chargée, ou à l’expiration du délai."
+  },
+  "helpPurpose_scroll_to_top": {
+    "message": "Remonte progressivement en haut de la page."
+  },
+  "helpExample_scroll_to_top": {
+    "message": "Retrouvez le titre et le sommaire après un long article."
+  },
+  "helpPurpose_scroll_to_bottom": {
+    "message": "Atteint la fin du contenu chargé."
+  },
+  "helpExample_scroll_to_bottom": {
+    "message": "Accédez aux commentaires. Un fil infini peut charger d’autres éléments."
+  },
+  "helpPurpose_scroll_page_up": {
+    "message": "Remonte d’environ 90% de la hauteur visible."
+  },
+  "helpExample_scroll_page_up": {
+    "message": "Revoyez l’écran précédent du tutoriel avec un léger chevauchement."
+  },
+  "helpPurpose_scroll_page_down": {
+    "message": "Descend d’environ 90% de la hauteur visible."
+  },
+  "helpExample_scroll_page_down": {
+    "message": "Créez un raccourci de lecture qui conserve quelques lignes de l’écran précédent."
+  },
+  "helpPurpose_reload_page": {
+    "message": "Recharge l'onglet actif, éventuellement en ignorant le cache du navigateur."
+  },
+  "helpExample_reload_page": {
+    "message": "Enregistrez les formulaires en cours. Actualisez un rapport, attendez son chargement et extrayez les chiffres."
+  },
+  "helpPurpose_toggle_fullscreen": {
+    "message": "Activez ou désactivez le mode plein écran de la fenêtre Chrome actuelle."
+  },
+  "helpExample_toggle_fullscreen": {
+    "message": "Masquez la barre d’outils pendant une présentation. Relancez l’action pour quitter le mode plein écran."
+  },
+  "helpPurpose_toggle_dark_mode": {
+    "message": "Applique ou retire un style sombre sur la page."
+  },
+  "helpExample_toggle_dark_mode": {
+    "message": "Lisez un article le soir. Répétez pour rétablir les couleurs."
+  },
+  "helpPurpose_toggle_design_mode": {
+    "message": "Active ou désactive la modification temporaire de la page."
+  },
+  "helpExample_toggle_design_mode": {
+    "message": "Modifiez un titre avant une capture. Rechargez pour annuler vos retouches locales. Le texte publié reste intact."
+  },
+  "helpPurpose_toggle_site_javascript": {
+    "message": "Autorise ou bloque JavaScript pour ce site."
+  },
+  "helpExample_toggle_site_javascript": {
+    "message": "Rechargez pour tester sans scripts. Répétez une fois le test terminé."
+  },
+  "helpPurpose_toggle_site_images": {
+    "message": "Autorise ou bloque les images de ce site."
+  },
+  "helpExample_toggle_site_images": {
+    "message": "Bloquez les images puis rechargez pour économiser des données. Répétez pour les rétablir."
+  },
+  "helpPurpose_toggle_site_popups": {
+    "message": "Autorise ou bloque les fenêtres pop-up de ce site."
+  },
+  "helpExample_toggle_site_popups": {
+    "message": "Autorisez l’impression sur un site fiable puis répétez pour restaurer le réglage."
+  },
+  "helpPurpose_translate_page": {
+    "message": "Ouvre la page dans Google Traduction dans un nouvel onglet."
+  },
+  "helpExample_translate_page": {
+    "message": "Choisissez une langue pour la documentation publique. Le mode automatique suit la langue de l’interface. Google reçoit l’URL."
+  },
+  "helpPurpose_go_back": {
+    "message": "Recule d’une page dans l’historique de l’onglet."
+  },
+  "helpExample_go_back": {
+    "message": "Revenez d’une fiche produit pour comparer les résultats."
+  },
+  "helpPurpose_go_forward": {
+    "message": "Avance d’une page dans l’historique de l’onglet."
+  },
+  "helpExample_go_forward": {
+    "message": "Retrouvez la fiche produit après un retour aux résultats."
+  },
+  "helpPurpose_print_page": {
+    "message": "Ouvre la boîte de dialogue d’impression."
+  },
+  "helpExample_print_page": {
+    "message": "Imprimez un reçu ou choisissez Enregistrer au format PDF dans l’aperçu."
+  },
+  "helpPurpose_open_url": {
+    "message": "Ouvre une URL dans cet onglet ou un nouveau."
+  },
+  "helpExample_open_url": {
+    "message": "Ouvrez https://example.org/search?q={selection} dans un nouvel onglet pour chercher la sélection sans quitter la page d’origine."
+  },
+  "helpPurpose_click_element": {
+    "message": "Clique sur le premier élément correspondant au sélecteur CSS ou cherche le texte visible."
+  },
+  "helpExample_click_element": {
+    "message": "Pour changer de page, indiquez #next comme sélecteur et « Suivant » comme texte de secours."
+  },
+  "helpPurpose_fill_input": {
+    "message": "Remplit le champ ciblé avec le texte fourni."
+  },
+  "helpExample_fill_input": {
+    "message": "Ciblez #search et saisissez {output} pour reprendre le résultat précédent. Ajoutez un clic pour envoyer le formulaire."
+  },
+  "helpPurpose_inject_css": {
+    "message": "Applique ou retire le CSS de cette étape dans l’onglet actif."
+  },
+  "helpExample_inject_css": {
+    "message": "Saisissez article { line-height: 1.8 } pour augmenter l’interligne. Répétez l’étape pour retirer le style."
+  },
+  "helpPurpose_new_tab": {
+    "message": "Ouvre un onglet et y poursuit la chaîne."
+  },
+  "helpExample_new_tab": {
+    "message": "Lancez une recherche en gardant un formulaire ouvert."
+  },
+  "helpPurpose_close_tab": {
+    "message": "Ferme l’onglet actif."
+  },
+  "helpExample_close_tab": {
+    "message": "Copiez l’URL avant de fermer un article lu."
+  },
+  "helpPurpose_close_other_tabs": {
+    "message": "Ferme les autres onglets non épinglés de cette fenêtre."
+  },
+  "helpExample_close_other_tabs": {
+    "message": "Enregistrez vos brouillons puis gardez seulement la réunion et les onglets épinglés."
+  },
+  "helpPurpose_close_tabs_right": {
+    "message": "Ferme les onglets non épinglés à droite de l’onglet actif."
+  },
+  "helpExample_close_tabs_right": {
+    "message": "Revenez aux résultats et fermez les articles ouverts à droite."
+  },
+  "helpPurpose_close_left_tabs": {
+    "message": "Ferme les onglets non épinglés à gauche de l’onglet actif."
+  },
+  "helpExample_close_left_tabs": {
+    "message": "Parcourez les documents de gauche à droite et fermez ceux déjà lus."
+  },
+  "helpPurpose_close_duplicate_tabs": {
+    "message": "Garde un onglet par URL identique dans cette fenêtre."
+  },
+  "helpExample_close_duplicate_tabs": {
+    "message": "Supprimez les copies du même article après vos recherches."
+  },
+  "helpPurpose_sort_tabs_by_url": {
+    "message": "Trie les onglets non épinglés de cette fenêtre par hôte puis URL."
+  },
+  "helpExample_sort_tabs_by_url": {
+    "message": "Rapprochez les pages de documentation pour les comparer."
+  },
+  "helpPurpose_group_tabs_by_domain": {
+    "message": "Regroupe au moins deux onglets du même hôte, non épinglés et hors groupe."
+  },
+  "helpExample_group_tabs_by_domain": {
+    "message": "Classez vos sources par site."
+  },
+  "helpPurpose_ungroup_all_tabs": {
+    "message": "Dissout les groupes de cette fenêtre sans fermer les onglets."
+  },
+  "helpExample_ungroup_all_tabs": {
+    "message": "Réorganisez vos références en fin de projet."
+  },
+  "helpPurpose_collapse_all_groups": {
+    "message": "Réduit les groupes d’onglets de cette fenêtre."
+  },
+  "helpExample_collapse_all_groups": {
+    "message": "Masquez vos recherches avant une présentation."
+  },
+  "helpPurpose_expand_all_groups": {
+    "message": "Développe tous les groupes d’onglets de cette fenêtre."
+  },
+  "helpExample_expand_all_groups": {
+    "message": "Affichez tous les projets pour retrouver un document."
+  },
+  "helpPurpose_duplicate_tab": {
+    "message": "Duplique l’onglet et poursuit dans la copie."
+  },
+  "helpExample_duplicate_tab": {
+    "message": "Testez des filtres dans la copie en conservant les résultats initiaux."
+  },
+  "helpPurpose_pin_tab": {
+    "message": "Épingle ou détache l’onglet actif."
+  },
+  "helpExample_pin_tab": {
+    "message": "Épinglez votre messagerie pour la journée puis répétez pour la détacher."
+  },
+  "helpPurpose_mute_tab": {
+    "message": "Coupe ou rétablit le son de l’onglet actif."
+  },
+  "helpExample_mute_tab": {
+    "message": "Coupez le son d’un direct puis répétez pour l’entendre."
+  },
+  "helpPurpose_mute_all_tabs": {
+    "message": "Coupe le son de tous les onglets de cette fenêtre."
+  },
+  "helpExample_mute_all_tabs": {
+    "message": "Coupez le son avant de partager votre écran."
+  },
+  "helpPurpose_mute_other_tabs": {
+    "message": "Préserve les onglets qui émettent du son dans cette fenêtre et coupe les autres."
+  },
+  "helpExample_mute_other_tabs": {
+    "message": "Lancez d’abord le cours. Si aucun onglet n’émet de son, rien ne change."
+  },
+  "helpPurpose_unmute_all_tabs": {
+    "message": "Rétablit le son de tous les onglets de cette fenêtre."
+  },
+  "helpExample_unmute_all_tabs": {
+    "message": "Réactivez le son après une réunion."
+  },
+  "helpPurpose_reload_all_tabs": {
+    "message": "Recharge tous les onglets de cette fenêtre."
+  },
+  "helpExample_reload_all_tabs": {
+    "message": "Enregistrez vos brouillons avant d’actualiser les tableaux de bord après reconnexion."
+  },
+  "helpPurpose_move_tab_left": {
+    "message": "Décale l’onglet d’un cran vers la gauche."
+  },
+  "helpExample_move_tab_left": {
+    "message": "Placez une source près du rapport en cours."
+  },
+  "helpPurpose_move_tab_right": {
+    "message": "Décale l’onglet d’un cran vers la droite."
+  },
+  "helpExample_move_tab_right": {
+    "message": "Placez la démonstration après l’introduction."
+  },
+  "helpPurpose_move_tab_first": {
+    "message": "Place l’onglet en début de barre."
+  },
+  "helpExample_move_tab_first": {
+    "message": "Gardez l’accueil du projet à gauche pour y accéder rapidement."
+  },
+  "helpPurpose_move_tab_last": {
+    "message": "Place l’onglet en fin de barre."
+  },
+  "helpExample_move_tab_last": {
+    "message": "Reportez un article à la fin de vos lectures."
+  },
+  "helpPurpose_prev_tab": {
+    "message": "Passe à gauche, du premier onglet au dernier."
+  },
+  "helpExample_prev_tab": {
+    "message": "Revenez au brouillon précédent pour comparer deux onglets voisins."
+  },
+  "helpPurpose_next_tab": {
+    "message": "Passe à droite, du dernier onglet au premier."
+  },
+  "helpExample_next_tab": {
+    "message": "Parcourez plusieurs tableaux de bord en boucle."
+  },
+  "helpPurpose_reopen_closed_tab": {
+    "message": "Restaure le dernier onglet ou la dernière fenêtre fermée."
+  },
+  "helpExample_reopen_closed_tab": {
+    "message": "Récupérez une référence fermée par erreur."
+  },
+  "helpPurpose_discard_current_tab": {
+    "message": "Demande au navigateur de décharger la page sans fermer l’onglet."
+  },
+  "helpExample_discard_current_tab": {
+    "message": "Enregistrez vos modifications avant de décharger un gros document. Le navigateur peut ignorer l’onglet actif."
+  },
+  "helpPurpose_discard_other_tabs": {
+    "message": "Libère la mémoire des onglets éligibles non épinglés en arrière-plan dans cette fenêtre."
+  },
+  "helpExample_discard_other_tabs": {
+    "message": "Faites de la place pour un éditeur en ligne sans fermer vos sources."
+  },
+  "helpPurpose_goto_audible_tab": {
+    "message": "Active le premier onglet qui émet du son et sa fenêtre."
+  },
+  "helpExample_goto_audible_tab": {
+    "message": "Repérez une vidéo lancée dans une autre fenêtre."
+  },
+  "helpPurpose_bookmark_all_tabs": {
+    "message": "Enregistre les pages HTTP et HTTPS de cette fenêtre dans un dossier de favoris horodaté."
+  },
+  "helpExample_bookmark_all_tabs": {
+    "message": "Regroupez vos sources avant de terminer vos recherches."
+  },
+  "helpPurpose_open_top_sites": {
+    "message": "Ouvre les sites les plus visités dans des onglets en arrière-plan."
+  },
+  "helpExample_open_top_sites": {
+    "message": "Choisissez de 1 à 20 sites, 5 par défaut. Indiquez 3 pour ouvrir les trois premiers chaque matin."
+  },
+  "helpPurpose_new_window": {
+    "message": "Ouvre une fenêtre et y poursuit la chaîne."
+  },
+  "helpExample_new_window": {
+    "message": "Isolez les tableaux de bord d’un projet."
+  },
+  "helpPurpose_close_window": {
+    "message": "Ferme cette fenêtre et tous ses onglets."
+  },
+  "helpExample_close_window": {
+    "message": "Enregistrez votre travail avant de fermer la fenêtre de recherche."
+  },
+  "helpPurpose_close_other_windows": {
+    "message": "Ferme les autres fenêtres du navigateur et garde celle-ci."
+  },
+  "helpExample_close_other_windows": {
+    "message": "Enregistrez votre travail ailleurs avant de garder uniquement la présentation."
+  },
+  "helpPurpose_minimize_window": {
+    "message": "Réduit la fenêtre active du navigateur."
+  },
+  "helpExample_minimize_window": {
+    "message": "Masquez le navigateur après consultation d’une source."
+  },
+  "helpPurpose_maximize_window": {
+    "message": "Agrandit la fenêtre active du navigateur."
+  },
+  "helpExample_maximize_window": {
+    "message": "Affichez davantage de colonnes d’un grand tableau."
+  },
+  "helpPurpose_open_incognito_window": {
+    "message": "Ouvre une fenêtre privée, éventuellement avec la page actuelle."
+  },
+  "helpExample_open_incognito_window": {
+    "message": "Cochez l’option pour voir la page sans connexion au compte. Sinon, la fenêtre sera vide."
+  },
+  "helpPurpose_open_side_panel": {
+    "message": "Ouvre le panneau latéral des chaînes dans cette fenêtre."
+  },
+  "helpExample_open_side_panel": {
+    "message": "Placez cette action en tête d’une chaîne avec raccourci pour afficher les chaînes à côté de la page."
+  },
+  "helpPurpose_move_tab_to_new_window": {
+    "message": "Déplace l’onglet actif dans une nouvelle fenêtre."
+  },
+  "helpExample_move_tab_to_new_window": {
+    "message": "Isolez une visioconférence pour la déplacer sur un autre écran."
+  },
+  "helpPurpose_duplicate_tab_to_new_window": {
+    "message": "Chrome duplique l’onglet actif dans une nouvelle fenêtre avec son historique de navigation arrière et avant. L’onglet d’origine reste ouvert."
+  },
+  "helpExample_duplicate_tab_to_new_window": {
+    "message": "Comparez deux passages du même document côte à côte."
+  },
+  "helpPurpose_zoom_in": {
+    "message": "Augmente le zoom de 10 points, jusqu’à 300%."
+  },
+  "helpExample_zoom_in": {
+    "message": "À partir de 100%, répétez deux fois pour lire à 120%."
+  },
+  "helpPurpose_zoom_out": {
+    "message": "Réduit le zoom de 10 points, jusqu’à 25%."
+  },
+  "helpExample_zoom_out": {
+    "message": "Passez de 100% à 90% pour afficher davantage de colonnes."
+  },
+  "helpPurpose_zoom_reset": {
+    "message": "Rétablit le niveau de zoom par défaut de Chrome."
+  },
+  "helpExample_zoom_reset": {
+    "message": "Vérifiez la mise en page en taille réelle."
+  },
+  "helpPurpose_media_play_pause": {
+    "message": "Met les médias en pause ou lance la lecture si tout est en pause."
+  },
+  "helpExample_media_play_pause": {
+    "message": "Utilisez un seul raccourci pour prendre des notes puis reprendre le cours."
+  },
+  "helpPurpose_media_play": {
+    "message": "Lance les médias sans interrompre ceux en cours."
+  },
+  "helpExample_media_play": {
+    "message": "Démarrez le cours avant le plein écran sans risquer de le suspendre."
+  },
+  "helpPurpose_media_speed_up": {
+    "message": "Accélère la lecture de 0.25×, jusqu’à 4×."
+  },
+  "helpExample_media_speed_up": {
+    "message": "À vitesse normale, répétez deux fois pour réviser un cours à 1.5×."
+  },
+  "helpPurpose_media_speed_down": {
+    "message": "Ralentit la lecture de 0.25×, jusqu’à 0.25×."
+  },
+  "helpExample_media_speed_down": {
+    "message": "Passez de la vitesse normale à 0.75× pour écouter la prononciation."
+  },
+  "helpPurpose_media_speed_reset": {
+    "message": "Rétablit la vitesse normale de lecture."
+  },
+  "helpExample_media_speed_reset": {
+    "message": "Revenez à 1× pour une démonstration après un cours en accéléré."
+  },
+  "helpPurpose_speak_selection": {
+    "message": "Lit la sélection à voix haute, avec priorité possible au résultat précédent."
+  },
+  "helpExample_speak_selection": {
+    "message": "Après traduction, privilégiez le résultat, choisissez la langue cible et réglez la vitesse à 0.8×."
+  },
+  "helpPurpose_stop_speaking": {
+    "message": "Arrête la synthèse vocale du navigateur."
+  },
+  "helpExample_stop_speaking": {
+    "message": "Créez une chaîne dédiée avec raccourci pour interrompre une longue lecture."
+  },
+  "helpPurpose_speak_text": {
+    "message": "Lit à voix haute un texte contenant des variables."
+  },
+  "helpExample_speak_text": {
+    "message": "Saisissez « Vous consultez {title} », choisissez le français et la vitesse 1.2× pour entendre le titre."
+  },
+  "helpPurpose_copy_url": {
+    "message": "Copie l’URL de la page dans le presse-papiers."
+  },
+  "helpExample_copy_url": {
+    "message": "Collez le lien dans une discussion."
+  },
+  "helpPurpose_copy_title": {
+    "message": "Copie le titre de la page dans le presse-papiers."
+  },
+  "helpExample_copy_title": {
+    "message": "Utilisez le titre comme en-tête de vos notes."
+  },
+  "helpPurpose_copy_as_markdown": {
+    "message": "Copie le titre et l’URL sous forme de lien Markdown."
+  },
+  "helpExample_copy_as_markdown": {
+    "message": "Collez le lien dans un README pour rendre le titre cliquable."
+  },
+  "helpPurpose_copy_page_html": {
+    "message": "Copie le HTML de la page avec ses modifications dynamiques."
+  },
+  "helpExample_copy_page_html": {
+    "message": "Développez d’abord une section pour inclure les éléments chargés."
+  },
+  "helpPurpose_copy_text": {
+    "message": "Remplace les variables puis copie le texte obtenu."
+  },
+  "helpExample_copy_text": {
+    "message": "Saisissez « {title} — {url} » pour copier le titre et la source."
+  },
+  "helpPurpose_copy_selected_text": {
+    "message": "Copie la sélection et la transmet à l’étape suivante."
+  },
+  "helpExample_copy_selected_text": {
+    "message": "Sélectionnez une citation avant de lancer la chaîne puis collez-la dans vos notes."
+  },
+  "helpPurpose_search_selection": {
+    "message": "Recherche la sélection ou le résultat précédent dans un nouvel onglet avec votre moteur par défaut."
+  },
+  "helpExample_search_selection": {
+    "message": "Après extraction du titre, privilégiez le résultat pour trouver des articles similaires."
+  },
+  "helpPurpose_bookmark_page": {
+    "message": "Ajoute la page aux favoris si son URL n’y figure pas déjà."
+  },
+  "helpExample_bookmark_page": {
+    "message": "Enregistrez une référence avant de fermer son onglet."
+  },
+  "helpPurpose_read_later": {
+    "message": "Ajoute la page à la liste de lecture comme non lue."
+  },
+  "helpExample_read_later": {
+    "message": "Gardez un long article pour plus tard avant de fermer l’onglet."
+  },
+  "helpPurpose_ai_summarize": {
+    "message": "L’IA intégrée résume par priorité la sélection, le résultat précédent ou le texte de la page."
+  },
+  "helpExample_ai_summarize": {
+    "message": "Choisissez le français et une liste à puces. Désactivez la copie automatique si l’étape suivante met le résumé en forme."
+  },
+  "helpPurpose_ai_explain": {
+    "message": "L’IA intégrée explique la sélection ou le résultat précédent et copie l’explication."
+  },
+  "helpExample_ai_explain": {
+    "message": "Sélectionnez un terme inconnu et choisissez le français et un style pour débutants."
+  },
+  "helpPurpose_ai_translate": {
+    "message": "L’IA intégrée traduit la sélection ou le résultat précédent et copie la traduction."
+  },
+  "helpExample_ai_translate": {
+    "message": "Sélectionnez un paragraphe de courriel, l’anglais et un style formel."
+  },
+  "helpPurpose_extract_all_links": {
+    "message": "Liste les liens avec leur texte, un par ligne et sans doublons."
+  },
+  "helpExample_extract_all_links": {
+    "message": "Désactivez la copie automatique pour ajouter un en-tête aux sources à l’étape suivante."
+  },
+  "helpPurpose_extract_all_images": {
+    "message": "Recueille les URL uniques des images HTTP et HTTPS."
+  },
+  "helpExample_extract_all_images": {
+    "message": "Gardez la copie automatique pour coller les URL d’une galerie dans un tableur."
+  },
+  "helpPurpose_copy_all_tabs": {
+    "message": "Liste les onglets de cette fenêtre au format choisi, sauf les pages d’extension."
+  },
+  "helpExample_copy_all_tabs": {
+    "message": "Pour vos notes, choisissez Markdown, éliminez les URL en double et gardez la copie automatique."
+  },
+  "helpPurpose_extract_selector": {
+    "message": "Extrait le texte des éléments correspondant au sélecteur CSS."
+  },
+  "helpExample_extract_selector": {
+    "message": "Utilisez article h2 pour les sous-titres. Désactivez la copie automatique pour les traiter ensuite."
+  },
+  "helpPurpose_capture_screenshot": {
+    "message": "Enregistre la zone visible ou la page complète par défilement en image PNG."
+  },
+  "helpExample_capture_screenshot": {
+    "message": "Affichez le graphique avant la capture. Retrouvez l’image dans le dossier hotkey-chain des téléchargements."
+  },
+  "helpPurpose_save_page_mhtml": {
+    "message": "Enregistre la page et ses ressources dans un fichier MHTML."
+  },
+  "helpExample_save_page_mhtml": {
+    "message": "Archivez votre itinéraire et retrouvez-le dans le dossier hotkey-chain des téléchargements."
+  },
+  "helpPurpose_show_notification": {
+    "message": "Affiche une notification système avec le titre de la page si le message est vide."
+  },
+  "helpExample_show_notification": {
+    "message": "Après une capture, saisissez « Capture · {title} » pour identifier la page."
+  },
+  "helpPurpose_open_browser_page": {
+    "message": "Ouvre la page Chrome choisie ou passe à son onglet si elle est déjà ouverte dans cette fenêtre."
+  },
+  "helpExample_open_browser_page": {
+    "message": "Choisissez Téléchargements pour suivre l’enregistrement d’une page."
+  },
+  "helpPurpose_show_downloads_folder": {
+    "message": "Ouvre le dossier de téléchargement par défaut dans le gestionnaire de fichiers."
+  },
+  "helpExample_show_downloads_folder": {
+    "message": "Retrouvez et renommez un rapport téléchargé."
+  },
+  "helpPurpose_clear_browsing_cache": {
+    "message": "Vide le cache des ressources web du navigateur."
+  },
+  "helpExample_clear_browsing_cache": {
+    "message": "Utilisez cette action si plusieurs sites semblent obsolètes. Le prochain chargement peut être plus lent."
+  },
+  "helpPurpose_clear_site_data": {
+    "message": "Efface le cache et les données stockées par ce site dans une fenêtre normale. Chrome supprime aussi les cookies du domaine et de ses sous-domaines."
+  },
+  "helpExample_clear_site_data": {
+    "message": "Simulez une première visite. Enregistrez vos brouillons et prévoyez de vous reconnecter."
+  },
+  "helpPurpose_clear_cookies": {
+    "message": "Efface les cookies de tous les sites du navigateur."
+  },
+  "helpExample_clear_cookies": {
+    "message": "Réinitialisez les sessions. Enregistrez votre travail avant une éventuelle déconnexion."
+  },
+  "helpPurpose_clear_downloads_history": {
+    "message": "Efface l’historique des téléchargements en conservant les fichiers."
+  },
+  "helpExample_clear_downloads_history": {
+    "message": "Gardez les liens sources utiles avant de vider la liste."
+  },
+  "helpPurpose_delete_url_from_history": {
+    "message": "Supprime toutes les visites de cette URL dans l’historique."
+  },
+  "helpExample_delete_url_from_history": {
+    "message": "Effacez les visites d’une page de test sans toucher aux autres pages du site."
+  },
+  "helpPurpose_toggle_keep_awake": {
+    "message": "Active ou désactive le maintien de l’écran allumé."
+  },
+  "helpExample_toggle_keep_awake": {
+    "message": "Activez-le avant une présentation puis répétez pour autoriser la veille."
+  },
+  "helpPurpose_open_options_page": {
+    "message": "Ouvre les paramètres de Hotkey Chain."
+  },
+  "helpExample_open_options_page": {
+    "message": "Vérifiez les chaînes et ajustez vos prochaines étapes."
+  },
+  "helpPurpose_reload_extension": {
+    "message": "Interrompt les étapes suivantes et recharge Hotkey Chain."
+  },
+  "helpExample_reload_extension": {
+    "message": "Pour tester vos modifications, placez cette action en dernier."
+  },
+  "helpPurpose_open_action_popup": {
+    "message": "Ouvre le lanceur rapide de Hotkey Chain."
+  },
+  "helpExample_open_action_popup": {
+    "message": "Configurez l’icône pour ouvrir la fenêtre contextuelle puis utilisez cette action pour choisir une autre chaîne."
+  },
+  "helpPurpose_call_extension": {
+    "message": "Envoie un message JSON à une extension qui accepte les messages externes."
+  },
+  "helpExample_call_extension": {
+    "message": "Choisissez l’extension et respectez son format. Utilisez {\"type\":\"ping\"} uniquement si elle accepte ping."
+  },
+  "help_search": {
+    "message": "Rechercher une action, un usage ou un exemple"
+  },
+  "help_example": {
+    "message": "Exemple"
+  },
+  "help_parameters": {
+    "message": "Paramètres"
+  },
+  "help_delay": {
+    "message": "Attente en millisecondes avant cette étape. Saisissez 0 pour démarrer immédiatement."
+  },
+  "help_create": {
+    "message": "Créer une chaîne avec cette action"
+  },
   "help_title": {
     "message": "Actions disponibles"
   },
@@ -134,8 +905,26 @@
   "info_triggers": {
     "message": "Déclencheurs automatiques"
   },
+  "trigger_minutes": {
+    "message": "min"
+  },
+  "trigger_seconds": {
+    "message": "s"
+  },
+  "trigger_off": {
+    "message": "Désactiver"
+  },
+  "trigger_testUrl": {
+    "message": "Tester une URL"
+  },
+  "trigger_match": {
+    "message": "Correspond"
+  },
+  "trigger_noMatch": {
+    "message": "Ne correspond pas"
+  },
   "info_schedule": {
-    "message": "Exécuter toutes les (minutes, 0 = désactivé)"
+    "message": "Répéter toutes les"
   },
   "info_autoRun": {
     "message": "Exécution automatique au chargement de la page (modèles d'URL)"
@@ -227,23 +1016,14 @@
   "menu_executeDefault": {
     "message": "Exécuter la chaîne d'actions par défaut"
   },
-  "menu_options": {
-    "message": "Ouvrir les paramètres"
-  },
   "settings_language": {
     "message": "Langue"
   },
   "language_auto": {
     "message": "Automatique (navigateur)"
   },
-  "defaultChain_reading": {
-    "message": "Mode lecture"
-  },
   "defaultChain_tidyTabs": {
     "message": "Ranger les onglets"
-  },
-  "defaultChain_copyMarkdown": {
-    "message": "Copier au format Markdown"
   },
   "actionName_scroll_to_top": {
     "message": "Faire défiler vers le haut"
@@ -289,9 +1069,6 @@
   },
   "actionName_copy_as_markdown": {
     "message": "Copier comme lien Markdown"
-  },
-  "actionName_clear_cache": {
-    "message": "Rechargement forcé (sans cache)"
   },
   "actionName_duplicate_tab": {
     "message": "Dupliquer l'onglet"
@@ -417,7 +1194,7 @@
     "message": "Arrêter la lecture"
   },
   "actionName_capture_screenshot": {
-    "message": "Prendre une capture d'écran (zone visible)"
+    "message": "Capture d'écran"
   },
   "actionName_show_notification": {
     "message": "Afficher une notification"
@@ -566,6 +1343,9 @@
   "browserPage_clear_browsing_data": {
     "message": "Effacer les données de navigation"
   },
+  "browserPage_site_settings": {
+    "message": "Paramètres du site"
+  },
   "label_pattern": {
     "message": "Modèles d'URL"
   },
@@ -620,68 +1400,17 @@
   "newChain_defaultName": {
     "message": "Nouvelle chaîne"
   },
-  "msg_extension_toggled": {
-    "message": "$1 est maintenant $2"
-  },
-  "state_enabled": {
-    "message": "activée"
-  },
-  "state_disabled": {
-    "message": "désactivée"
-  },
   "label_extension": {
     "message": "Extension"
-  },
-  "error_toggle_extension_failed": {
-    "message": "Échec de l'activation/désactivation de l'extension"
-  },
-  "error_uninstall_extension_failed": {
-    "message": "Échec de la désinstallation de l'extension"
-  },
-  "label_extension_name": {
-    "message": "Nom de l'extension"
-  },
-  "label_version": {
-    "message": "Version"
-  },
-  "label_description": {
-    "message": "Description"
-  },
-  "label_type": {
-    "message": "Type"
-  },
-  "label_install_type": {
-    "message": "Type d'installation"
-  },
-  "label_permissions": {
-    "message": "Autorisations"
   },
   "label_none": {
     "message": "Aucune"
   },
-  "label_homepage": {
-    "message": "Page d'accueil"
-  },
   "label_error": {
     "message": "Erreur"
   },
-  "error_get_extension_info_failed": {
-    "message": "Échec de la récupération des informations de l'extension"
-  },
-  "label_app": {
-    "message": "Application"
-  },
-  "error_launch_app_failed": {
-    "message": "Échec du lancement de l'application"
-  },
-  "label_command": {
-    "message": "Commande"
-  },
   "error_unknown_command": {
     "message": "Commande inconnue : $1"
-  },
-  "error_execute_command_failed": {
-    "message": "Échec de l'exécution de la commande"
   },
   "cmd_toggle_extension_name": {
     "message": "Activer/Désactiver l'extension"
@@ -706,12 +1435,6 @@
   },
   "cmd_open_details_desc": {
     "message": "Afficher $1 dans la page des extensions"
-  },
-  "cmd_show_info_name": {
-    "message": "Afficher les informations de l'extension"
-  },
-  "cmd_show_info_desc": {
-    "message": "Afficher les informations détaillées de $1"
   },
   "cmd_open_homepage_name": {
     "message": "Ouvrir la page d'accueil"
@@ -743,20 +1466,11 @@
   "msg_no_options_page": {
     "message": "$1 n'a pas de page d'options"
   },
-  "msg_check_console_for_details": {
-    "message": "Détails de $1 : consultez la console"
-  },
   "msg_no_homepage": {
     "message": "$1 n'a pas de page d'accueil configurée"
   },
-  "msg_dev_extension_reloaded": {
-    "message": "Extension de développement $1 rechargée"
-  },
   "msg_not_dev_extension": {
     "message": "$1 n'est pas une extension de développement ; rechargement impossible"
-  },
-  "msg_app_launched": {
-    "message": "Application Chrome $1 lancée"
   },
   "msg_not_chrome_app": {
     "message": "$1 n'est pas une application Chrome ; lancement impossible"
@@ -790,12 +1504,6 @@
   },
   "toast_refreshCommandsFailed": {
     "message": "Échec de l'actualisation de la liste des commandes"
-  },
-  "toast_chainDuplicated": {
-    "message": "Chaîne dupliquée"
-  },
-  "toast_configExported": {
-    "message": "Configuration exportée"
   },
   "toast_configImported": {
     "message": "Configuration importée"
@@ -833,12 +1541,6 @@
   "content_copyFailed": {
     "message": "Échec de la copie, veuillez copier manuellement"
   },
-  "content_bookmarkAdded": {
-    "message": "Page ajoutée aux favoris"
-  },
-  "content_bookmarkExists": {
-    "message": "Déjà dans les favoris"
-  },
   "content_selectionCopied": {
     "message": "Sélection copiée dans le presse-papiers"
   },
@@ -847,6 +1549,9 @@
   },
   "content_noMedia": {
     "message": "Aucun média trouvé sur cette page"
+  },
+  "content_playbackFailed": {
+    "message": "Échec de la lecture. Essayez de lancer la lecture sur la page."
   },
   "content_playbackRate": {
     "message": "Vitesse de lecture : $1x"
@@ -863,29 +1568,17 @@
   "error_incognitoNotAllowed": {
     "message": "Autorisez d'abord cette extension en navigation privée (chrome://extensions)"
   },
+  "error_regularWindowRequired": {
+    "message": "Lancez le nettoyage dans une fenêtre normale pour éviter d’effacer les données de navigation habituelles depuis le mode privé."
+  },
   "msg_noAudibleTab": {
     "message": "Aucun onglet audio"
   },
   "msg_tabsBookmarked": {
     "message": "$1 onglet(s) ajouté(s) aux favoris"
   },
-  "msg_readLaterAdded": {
-    "message": "Ajouté à la liste de lecture"
-  },
-  "msg_readLaterExists": {
-    "message": "Déjà dans la liste de lecture"
-  },
   "msg_readingListUnsupported": {
     "message": "Ce navigateur n'a pas de liste de lecture"
-  },
-  "msg_cacheCleared": {
-    "message": "Cache du navigateur vidé"
-  },
-  "msg_siteDataCleared": {
-    "message": "Données du site effacées"
-  },
-  "msg_historyDeleted": {
-    "message": "Supprimé de l'historique"
   },
   "msg_keepAwakeOn": {
     "message": "Maintien en éveil activé"
@@ -899,17 +1592,11 @@
   "menu_pageParent": {
     "message": "Exécuter la chaîne d'actions"
   },
-  "toast_chainExported": {
-    "message": "Chaîne exportée"
-  },
   "toast_chainImported": {
     "message": "Chaîne importée : $1"
   },
   "content_close": {
     "message": "Fermer"
-  },
-  "msg_uninstall_requested": {
-    "message": "Désinstallation demandée"
   },
   "actionName_copy_text": {
     "message": "Copier un texte (format libre)"
@@ -929,9 +1616,6 @@
   "placeholder_confirmText": {
     "message": "ex. Fermer tous les autres onglets ?"
   },
-  "hint_confirm": {
-    "message": "Affiche une boîte de dialogue sur la page. La chaîne ne continue que si vous choisissez Continuer ; Annuler l'arrête. Les pages où la boîte de dialogue ne peut pas s'afficher (pages chrome://) l'arrêtent aussi."
-  },
   "confirm_defaultText": {
     "message": "Continuer ?"
   },
@@ -950,9 +1634,6 @@
   "tmpl_safeCloseOthers_ask": {
     "message": "Fermer tous les autres onglets ?"
   },
-  "confirm_importChain": {
-    "message": "Importer la chaîne d'actions « $1 » ?"
-  },
   "actions_count_one": {
     "message": "action"
   },
@@ -965,11 +1646,32 @@
   "label_msValue": {
     "message": "$1 ms"
   },
+  "guide_title": {
+    "message": "Lancez plusieurs actions à la suite en un clic"
+  },
+  "guide_body": {
+    "message": "Partez d’un exemple, modifiez les étapes et testez la chaîne sur une page web."
+  },
+  "guide_create": {
+    "message": "Utiliser l’exemple"
+  },
+  "guide_example": {
+    "message": "Remonter en haut et zoomer"
+  },
+  "guide_firstStep": {
+    "message": "Choisissez la première action"
+  },
+  "guide_stepHint": {
+    "message": "Les actions s’exécutent de haut en bas. Faites-les glisser pour changer leur ordre."
+  },
+  "guide_noMatch": {
+    "message": "Essayez le nom d’une action ou effacez la recherche pour voir toutes les chaînes."
+  },
+  "guide_open": {
+    "message": "Démarrage rapide"
+  },
   "empty_title": {
     "message": "Aucune chaîne d'actions"
-  },
-  "empty_body": {
-    "message": "Partir d'un modèle est le plus rapide, ou créez une chaîne vide et ajoutez vos actions."
   },
   "footer_source": {
     "message": "Code source et retours"
@@ -982,6 +1684,12 @@
   },
   "ai_modelDownloading": {
     "message": "Le modèle Chrome AI est en cours de téléchargement sur l'appareil, veuillez réessayer sous peu"
+  },
+  "ai_modelDownloadable": {
+    "message": "Le modèle d’IA est disponible au téléchargement, mais il n’est pas encore installé."
+  },
+  "ai_modelUnavailable": {
+    "message": "L’IA intégrée à Chrome est actuellement indisponible."
   },
   "ai_noTextToProcess": {
     "message": "Aucun texte sélectionné ou trouvé sur la page"
@@ -997,12 +1705,6 @@
   },
   "ai_translationCopied": {
     "message": "Traduction IA (Copiée)"
-  },
-  "msg_cookiesCleared": {
-    "message": "Tous les cookies ont été effacés"
-  },
-  "msg_downloadsCleared": {
-    "message": "Historique des téléchargements effacé"
   },
   "actionName_open_side_panel": {
     "message": "Ouvrir le panneau latéral"
@@ -1033,9 +1735,6 @@
   },
   "actionName_open_options_page": {
     "message": "Ouvrir la page des options de l'extension"
-  },
-  "actionName_open_shortcuts_page": {
-    "message": "Ouvrir la gestion des raccourcis"
   },
   "actionName_reload_extension": {
     "message": "Recharger l'extension"
@@ -1103,9 +1802,6 @@
   "sidepanel_noChainsFound": {
     "message": "Aucune chaîne trouvée"
   },
-  "sidepanel_manageChains": {
-    "message": "+ Gérer les chaînes"
-  },
   "sidepanel_chainsSuffix": {
     "message": "chaînes"
   },
@@ -1166,38 +1862,17 @@
   "tmpl_gallery_empty_reset": {
     "message": "Réinitialiser la recherche"
   },
-  "tmpl_aiExplain": {
-    "message": "Explication approfondie de sélection par IA"
-  },
   "tmpl_aiTranslate": {
     "message": "Traduction et lecture vocale par IA"
   },
   "tmpl_tabHibernateClean": {
     "message": "Libérer la mémoire et organiser les onglets"
   },
-  "tmpl_webEditor": {
-    "message": "Édition directe de page Web"
-  },
   "tmpl_extractMedia": {
     "message": "Extraire les liens et images de la page"
   },
-  "tmpl_cinemaMode": {
-    "message": "Lire la vidéo et plein écran"
-  },
-  "tmpl_privacyWipe": {
-    "message": "Nettoyage rapide de confidentialité"
-  },
-  "tmpl_focusMode_desc": {
-    "message": "Coupez le son de tous les onglets, passez en mode sombre et entrez en plein écran"
-  },
-  "tmpl_tabCleanup_desc": {
-    "message": "Fermez les doublons, triez par URL et regroupez proprement par domaine"
-  },
   "tmpl_safeCloseOthers_desc": {
     "message": "Affiche une confirmation avant de fermer les autres onglets pour éviter toute perte"
-  },
-  "tmpl_aiExplain_desc": {
-    "message": "Sélectionnez un passage pour obtenir une explication IA locale copiée dans le presse-papiers"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Traduisez le texte sélectionné par l'IA et lisez-le à voix haute"
@@ -1205,26 +1880,8 @@
   "tmpl_tabHibernateClean_desc": {
     "message": "Fermez les doublons, mettez en veille les onglets inactifs pour libérer la RAM et regroupez-les"
   },
-  "tmpl_webEditor_desc": {
-    "message": "Modifiez directement le texte et la mise en page comme dans un document, idéal pour les captures"
-  },
   "tmpl_extractMedia_desc": {
     "message": "Analysez la page actuelle pour extraire tous les liens et images d'un coup"
-  },
-  "tmpl_cinemaMode_desc": {
-    "message": "S'assure que la vidéo de la page est en lecture, puis passe en plein écran pour un visionnage sans interruption"
-  },
-  "tmpl_privacyWipe_desc": {
-    "message": "Demande confirmation, puis efface TOUS les cookies et TOUT l'historique de téléchargement — tous les sites, pas seulement l'actuel"
-  },
-  "tmpl_snapshot_desc": {
-    "message": "Capturez la zone visible et ajoutez la page aux favoris pour plus tard"
-  },
-  "tmpl_wrapUp_desc": {
-    "message": "Enregistre tous les onglets de la fenêtre en favoris, coupe tout le son et réduit la fenêtre en fin de journée"
-  },
-  "tmpl_privacyWipe_ask": {
-    "message": "Cela efface les cookies et l'historique de téléchargement de TOUS les sites, pas seulement celui-ci. Continuer ?"
   },
   "tmpl_gallery_footer_hint": {
     "message": "« Ajouter directement » insère le modèle tel quel ; « Ajouter et modifier » ouvre aussi l'éditeur."
@@ -1248,7 +1905,25 @@
     "message": "Tapez « hc » + espace + nom dans la barre d'adresse pour exécuter"
   },
   "shortcut_hint_click": {
-    "message": "Cliquez pour ouvrir les paramètres des raccourcis Chrome"
+    "message": "Voir ou attribuer des raccourcis"
+  },
+  "keys_help": {
+    "message": "Choisissez une chaîne ici. Cliquez sur un raccourci pour modifier la commande correspondante dans Chrome."
+  },
+  "keys_auto": {
+    "message": "Auto"
+  },
+  "keys_apply": {
+    "message": "Appliquer"
+  },
+  "keys_reassign": {
+    "message": "Remplacer « $1 » par « $2 »"
+  },
+  "keys_open": {
+    "message": "Ouvrir les paramètres des raccourcis Chrome"
+  },
+  "keys_unbound": {
+    "message": "Cette commande n’a pas de raccourci. Ajoutez-en un dans Chrome."
   },
   "empty_cta_templates": {
     "message": "Parcourir la galerie de modèles"
@@ -1265,11 +1940,17 @@
   "toast_chainAdded_actionRun": {
     "message": "Exécuter maintenant"
   },
+  "workflow_depthLimit": {
+    "message": "La limite de $1 niveaux de chaînes imbriquées est atteinte."
+  },
+  "workflow_cycle": {
+    "message": "Boucle détectée. La chaîne répétée ne sera pas relancée."
+  },
   "workflow_title": {
-    "message": "Enchaîner sur la chaîne suivante"
+    "message": "Après cette chaîne"
   },
   "workflow_subtitle": {
-    "message": "Enchaînez automatiquement avec l'étape suivante en transmettant les données en aval"
+    "message": "Une seule branche s’exécute. Un arrêt manuel ignore les deux branches."
   },
   "workflow_nextChain": {
     "message": "Exécuter ensuite en cas de succès"
@@ -1298,9 +1979,6 @@
   "workflow_incomingTooltip": {
     "message": "Nœud aval du workflow : Déclenché par une autre chaîne"
   },
-  "workflow_step_current": {
-    "message": "Chaîne actuelle"
-  },
   "workflow_step_next": {
     "message": "Étape suivante : Cliquer pour modifier"
   },
@@ -1311,28 +1989,13 @@
     "message": "Secours"
   },
   "workflow_pipeline_active": {
-    "message": "Pipeline actif : $1 nœud(s) lié(s)"
+    "message": "Ordre d’exécution ($1 chaînes)"
   },
   "workflow_pipeline_single": {
-    "message": "Chaîne unique (pas de lien en aval)"
-  },
-  "workflow_step_end": {
-    "message": "Fin"
+    "message": "Aucune chaîne suivante"
   },
   "hint_hasSelection": {
     "message": "Continue uniquement si du texte est sélectionné et le transmet comme {output} aux étapes suivantes."
-  },
-  "tmpl_workflowAiResearch": {
-    "message": "Workflow d'extraction et de résumé IA"
-  },
-  "tmpl_workflowAiResearch_desc": {
-    "message": "Extrait les liens, génère un résumé IA et copie le markdown formaté dans le presse-papiers"
-  },
-  "tmpl_workflowReadLater": {
-    "message": "Pipeline de lecture ultérieure et archivage"
-  },
-  "tmpl_workflowReadLater_desc": {
-    "message": "Extrait le contenu en Markdown propre dans le presse-papiers et ajoute la page aux favoris"
   },
   "tmpl_aiKnowledgeCard": {
     "message": "Fiche de connaissances IA"
@@ -1344,7 +2007,7 @@
     "message": "Réinitialisation dev frontend"
   },
   "tmpl_workflowDevClean_desc": {
-    "message": "Effacez les données du site, videz le cache et forcez l'actualisation pour déboguer proprement"
+    "message": "Effacer le cache, les cookies et le stockage de ce site, puis forcer l'actualisation sans vider le cache des autres sites"
   },
   "tmpl_workflowCleanWorkspace": {
     "message": "Espace de concentration isolé"
@@ -1409,44 +2072,17 @@
   "msg_noTopSites": {
     "message": "Aucun site fréquemment visité trouvé dans l'historique"
   },
-  "msg_topSitesOpened": {
-    "message": "$1 sites fréquents ouverts dans des onglets en arrière-plan"
-  },
   "tmpl_pureReader": {
-    "message": "Lecteur épuré sans distraction"
+    "message": "Images activées/désactivées"
   },
   "tmpl_pureReader_desc": {
-    "message": "Bloque les popups, désactive les images et passe en mode sombre pour une lecture texte pure"
+    "message": "Active ou bloque les images sur le site actuel puis recharge la page ; relancez pour restaurer"
   },
   "tmpl_siteScriptShield": {
-    "message": "Bouclier de scripts et popups"
+    "message": "Protection script du site"
   },
   "tmpl_siteScriptShield_desc": {
-    "message": "Désactive JavaScript et bloque les popups pour éliminer les scripts intrusifs"
-  },
-  "tmpl_workstationLaunch": {
-    "message": "Pipeline de lancement de poste de travail"
-  },
-  "tmpl_workstationLaunch_desc": {
-    "message": "Ouvre vos sites fréquents en arrière-plan, supprime les doublons et les regroupe par domaine"
-  },
-  "defaultChain_workstation": {
-    "message": "Poste de travail du matin"
-  },
-  "defaultChain_workstation_note": {
-    "message": "Poste prêt : sites fréquents ouverts et organisés"
-  },
-  "defaultChain_aiKnowledge": {
-    "message": "Fiche de connaissance IA"
-  },
-  "defaultChain_pureReader": {
-    "message": "Lecture pure sans distraction"
-  },
-  "defaultChain_devReset": {
-    "message": "Pipeline de réinitialisation dev"
-  },
-  "defaultChain_focusSandbox": {
-    "message": "Bac à sable de concentration"
+    "message": "Basculer JavaScript pour le site actuel et recharger la page ; relancer pour restaurer"
   },
   "label_targetLang": {
     "message": "Langue cible"
@@ -1476,7 +2112,7 @@
     "message": "Prioriser la sortie de l'étape précédente (ex. traduction IA)"
   },
   "opt_lang_auto": {
-    "message": "Auto (suivre la langue de l'interface du navigateur)"
+    "message": "Auto (langue de l’extension, puis du navigateur)"
   },
   "opt_format_bullets": {
     "message": "Points clés (recommandé)"
@@ -1518,7 +2154,7 @@
     "message": "Ouvrir la page actuelle dans la nouvelle fenêtre"
   },
   "hint_incognitoCurrent": {
-    "message": "Décoché, ouvre seulement une fenêtre de navigation privée vide. Les chaînes de transfert ont besoin de cette option, sinon fermer l'onglet d'origine fait perdre la page."
+    "message": "Décochez cette case pour ouvrir une fenêtre vide. Pour poursuivre la chaîne après l’ouverture, autorisez l’extension en navigation privée."
   },
   "tmpl_pipelineSummarySpeak": {
     "message": "Pipeline de résumé et lecture à voix haute"
@@ -1532,32 +2168,8 @@
   "tmpl_pipelineSummarySpeak_next_desc": {
     "message": "Déclenchée automatiquement par la première chaîne : lit à voix haute le résumé de l'étape précédente"
   },
-  "tmpl_selectionSearch": {
-    "message": "Rechercher la sélection (conditionnel)"
-  },
-  "tmpl_selectionSearch_desc": {
-    "message": "Vérifie d'abord si du texte est sélectionné : si oui, il recherche ; sinon une seconde chaîne vous invite à sélectionner"
-  },
-  "tmpl_selectionSearch_else": {
-    "message": "Demander une sélection (branche)"
-  },
-  "tmpl_selectionSearch_else_desc": {
-    "message": "Déclenchée par l'action de condition en cas d'échec : invite l'utilisateur à sélectionner du texte d'abord"
-  },
-  "tmpl_selectionSearch_elseMsg": {
-    "message": "Sélectionnez d'abord du texte sur la page"
-  },
-  "tmpl_reloadThenExtract": {
-    "message": "Extraire les liens après chargement complet"
-  },
-  "tmpl_reloadThenExtract_desc": {
-    "message": "Recharge la page et attend la fin réelle du chargement (idéal pour les SPA), puis extrait et copie tous les liens sortants"
-  },
   "ai_contentTooLong": {
     "message": "Le contenu est trop long pour le modèle local. Sélectionnez un passage plus court et réessayez."
-  },
-  "progress_starting": {
-    "message": "Démarrage…"
   },
   "progress_waitingClose": {
     "message": "En attente de confirmation du navigateur…"
@@ -1570,12 +2182,6 @@
   },
   "actions_continueOnError": {
     "message": "Continuer en cas d'erreur"
-  },
-  "progress_done": {
-    "message": "Terminé"
-  },
-  "progress_failed": {
-    "message": "Terminé avec des erreurs"
   },
   "hud_stop": {
     "message": "Arrêter"
@@ -1614,10 +2220,10 @@
     "message": "Supprimer la chaîne « $1 » ?"
   },
   "label_delayBefore": {
-    "message": "Attendre d'abord"
+    "message": "Attente avant"
   },
-  "label_delayAfter": {
-    "message": "Attendre ensuite"
+  "label_navigationTimeout": {
+    "message": "Durée maximale de chargement"
   },
   "edit_autosave": {
     "message": "Les modifications sont enregistrées automatiquement"
@@ -1634,17 +2240,11 @@
   "sidepanel_noMatches": {
     "message": "Aucune chaîne ne correspond"
   },
-  "empty_restore_hint": {
-    "message": "Supprimée par erreur ? Restaurez les chaînes intégrées."
-  },
   "toast_removedAction": {
     "message": "Étape « $1 » supprimé"
   },
   "toast_defaultMoved": {
     "message": "La chaîne par défaut est désormais $1"
-  },
-  "sidepanel_openInSettings": {
-    "message": "Ouvrir dans les réglages"
   },
   "toast_noWebTarget": {
     "message": "Aucune page web sur laquelle agir — ouvrez d'abord un onglet"
@@ -1665,10 +2265,10 @@
     "message": "Coupe le son de tous les onglets de cette fenêtre sauf ceux qui lisent du son, pour ne laisser que la musique de fond"
   },
   "info_countdown": {
-    "message": "Exécuter une fois après un compte à rebours (secondes, 0 = désactivé)"
+    "message": "Exécuter une fois après"
   },
   "info_countdown_hint": {
-    "message": "S'exécute une seule fois à l'échéance. Pour une répétition toutes les 25 minutes, utilisez « Planifier »."
+    "message": "Les deux minuteurs peuvent fonctionner en même temps. Réglez un minuteur sur 0 pour le désactiver."
   },
   "tooltip_pinToMenu": {
     "message": "Afficher dans le menu contextuel"
@@ -1690,9 +2290,6 @@
   },
   "tmpl_gallery_run_now": {
     "message": "Tester"
-  },
-  "toast_templateTesting": {
-    "message": "Test du modèle : $1..."
   },
   "toast_templateSuccess": {
     "message": "Modèle exécuté avec succès"
@@ -1723,6 +2320,24 @@
   },
   "omnibox_tagTemplate": {
     "message": "Modèle"
+  },
+  "settings_theme": {
+    "message": "Apparence"
+  },
+  "settings_system": {
+    "message": "Système"
+  },
+  "settings_light": {
+    "message": "Clair"
+  },
+  "settings_dark": {
+    "message": "Sombre"
+  },
+  "settings_restoreChains": {
+    "message": "Rétablir les chaînes par défaut"
+  },
+  "settings_tools": {
+    "message": "Outils et données"
   },
   "settings_actionClick": {
     "message": "Clic sur l'icône"
@@ -1763,23 +2378,11 @@
   "tmpl_bossKey_desc": {
     "message": "Coupe le son de tous les onglets de la fenêtre active et la réduit"
   },
-  "tmpl_bilingualSplit": {
-    "message": "Lecture côte à côte traduite"
-  },
-  "tmpl_bilingualSplit_desc": {
-    "message": "Ouvre une version traduite de la page actuelle et la sépare dans une nouvelle fenêtre pour une lecture côte à côte"
-  },
   "tmpl_noteClipper": {
     "message": "Capture de note Markdown"
   },
   "tmpl_noteClipper_desc": {
-    "message": "Copie la sélection avec titre, URL et date en Markdown et l'ajoute à la liste de lecture"
-  },
-  "tmpl_courseSpeedRead": {
-    "message": "Mode cours vidéo 1.5x"
-  },
-  "tmpl_courseSpeedRead_desc": {
-    "message": "Lance la vidéo, passe à 1.5x et active le mode sombre"
+    "message": "Vérifie qu'un texte est sélectionné, le copie en citation Markdown avec titre, URL et date, puis ajoute la page à la liste de lecture"
   },
   "tmpl_researchArchiveClean": {
     "message": "Tout mettre en favoris et fermer le reste"
@@ -1789,12 +2392,6 @@
   },
   "tmpl_researchArchiveClean_confirm": {
     "message": "Fermer uniquement les autres onglets ajoutés aux favoris ?"
-  },
-  "tmpl_cleanPdfPrint": {
-    "message": "Imprimer / Exporter en PDF propre"
-  },
-  "tmpl_cleanPdfPrint_desc": {
-    "message": "Réinitialise le zoom, remonte en haut et ouvre la fenêtre d'impression / PDF"
   },
   "tmpl_exportAllTabsMarkdown": {
     "message": "Copier tous les onglets en Markdown"
@@ -1844,6 +2441,15 @@
   "content_cssRemoved": {
     "message": "CSS personnalisé retiré"
   },
+  "content_notClickable": {
+    "message": "Impossible de cliquer sur cet élément."
+  },
+  "content_fillFailed": {
+    "message": "Le champ n’est pas modifiable ou a refusé la valeur."
+  },
+  "content_emptyCss": {
+    "message": "Saisissez d’abord des règles CSS."
+  },
   "content_elementNotFound": {
     "message": "Élément introuvable"
   },
@@ -1865,6 +2471,9 @@
   "history_clear": {
     "message": "Effacer l'historique"
   },
+  "history_confirmClear": {
+    "message": "Effacer tout l’historique des exécutions, y compris les entrées masquées par les filtres ?"
+  },
   "history_status_success": {
     "message": "Terminé"
   },
@@ -1874,8 +2483,11 @@
   "history_status_cancelled": {
     "message": "Arrêté"
   },
+  "history_status_continued": {
+    "message": "Poursuite après erreur"
+  },
   "history_status_stopped": {
-    "message": "Ignoré / Annulé"
+    "message": "Arrêt anticipé"
   },
   "label_buttonTextFallback": {
     "message": "Texte du bouton (optionnel)"
@@ -1967,10 +2579,1134 @@
   "sidepanel_badge_recent": {
     "message": "Récent"
   },
+  "menu_moreChains": {
+    "message": "Autres chaînes"
+  },
+  "quick_pinned": {
+    "message": "Épinglées"
+  },
+  "quick_recent": {
+    "message": "Récentes"
+  },
+  "quick_templates": {
+    "message": "Modèles"
+  },
+  "quick_unpin": {
+    "message": "Détacher du menu contextuel"
+  },
+  "quick_pinHint": {
+    "message": "Cliquez sur l’épingle pour ajouter une chaîne ici et dans le menu contextuel."
+  },
+  "quick_noRecent": {
+    "message": "Les chaînes que vous exécutez apparaîtront ici."
+  },
+  "quick_search": {
+    "message": "Chercher une chaîne, une action ou un raccourci"
+  },
+  "quick_runFirst": {
+    "message": "Lancer la première"
+  },
+  "quick_navigate": {
+    "message": "Naviguer"
+  },
   "sidepanel_quickHint": {
     "message": "Cliquez une ligne ou appuyez sur 1-9"
   },
   "sidepanel_suggestedTemplates": {
     "message": "Modèles suggérés"
-  }
+  },
+  "keyboard_chainNavigation": {
+    "message": "↑ ↓ parcourir les chaînes, ← → choisir entre Exécuter et Modifier, Entrée pour valider, Échap pour revenir à la recherche."
+  },
+  "library_search": {
+    "message": "Chercher par chaîne, action ou groupe"
+  },
+  "library_group": {
+    "message": "Groupe"
+  },
+  "library_allGroups": {
+    "message": "Tous les groupes"
+  },
+  "library_ungrouped": {
+    "message": "Sans groupe"
+  },
+  "library_allChains": {
+    "message": "Toutes les chaînes"
+  },
+  "library_groupHint": {
+    "message": "Choisissez ou saisissez un nom de groupe"
+  },
+  "library_selectAll": {
+    "message": "Sélectionner tous les résultats"
+  },
+  "library_reset": {
+    "message": "Effacer les filtres"
+  },
+  "batch_start": {
+    "message": "Sélectionner"
+  },
+  "batch_selected": {
+    "message": "Sélection : $1"
+  },
+  "batch_clear": {
+    "message": "Désélectionner tout"
+  },
+  "batch_export": {
+    "message": "Exporter la sélection"
+  },
+  "batch_deleteConfirm": {
+    "message": "Supprimer les chaînes sélectionnées ($1) ? Les références à ces chaînes seront également supprimées."
+  },
+  "batch_deleted": {
+    "message": "Chaînes supprimées : $1"
+  },
+  "batch_copied": {
+    "message": "Copies créées : $1. Les déclencheurs automatiques sont désactivés pour les copies."
+  },
+  "batch_hidden": {
+    "message": "Masquées par les filtres : $1"
+  },
+  "move_action": {
+    "message": "Déplacer"
+  },
+  "move_handle": {
+    "message": "Faites glisser pour réordonner ou cliquez pour déplacer"
+  },
+  "move_top": {
+    "message": "Placer en tête"
+  },
+  "move_bottom": {
+    "message": "Placer à la fin"
+  },
+  "move_before": {
+    "message": "Avant"
+  },
+  "move_after": {
+    "message": "Après"
+  },
+  "move_position": {
+    "message": "Position"
+  },
+  "move_keep": {
+    "message": "Conserver la position"
+  },
+  "move_keepGroup": {
+    "message": "Conserver les groupes"
+  },
+  "move_drop": {
+    "message": "Déposer dans un groupe"
+  },
+  "move_done": {
+    "message": "Chaînes déplacées : $1"
+  },
+  "move_changed": {
+    "message": "La liste a changé. Réessayez."
+  },
+  "move_tip": {
+    "message": "Faites glisser la poignée pour modifier l’ordre ou déposer la chaîne dans un groupe. Cliquez sur la poignée pour plus d’options."
+  },
+  "actionName_media_pip": {
+    "message": "Basculer l'image dans l'image (PiP)"
+  },
+  "actionName_unlock_copy": {
+    "message": "Débloquer la copie et le clic droit"
+  },
+  "helpPurpose_media_pip": {
+    "message": "Ouvre la vidéo active dans une fenêtre flottante Picture-in-Picture ou la ferme si elle est déjà ouverte."
+  },
+  "helpExample_media_pip": {
+    "message": "Associez-le à la lecture média pour garder un cours ou un direct flottant pendant que vous travaillez ailleurs."
+  },
+  "helpPurpose_unlock_copy": {
+    "message": "Réactive la sélection de texte, la copie et le menu contextuel sur les pages qui les bloquent."
+  },
+  "helpExample_unlock_copy": {
+    "message": "Lancez-le une fois sur un article bloqué, puis sélectionnez et copiez normalement. Rechargez la page pour rétablir."
+  },
+  "label_stripTracking": {
+    "message": "Supprimer les paramètres de suivi (utm_*, fbclid, etc.)"
+  },
+  "content_pipEntered": {
+    "message": "Image dans l'image activée"
+  },
+  "content_pipExited": {
+    "message": "Image dans l'image quittée"
+  },
+  "content_noVideo": {
+    "message": "Aucune vidéo trouvée sur cette page"
+  },
+  "content_pipFailed": {
+    "message": "Échec de l'image dans l'image. Lancez la vidéo sur la page puis réessayez."
+  },
+  "content_copyUnlocked": {
+    "message": "Copie et sélection débloquées"
+  },
+  "tmpl_mediaPip": {
+    "message": "Vidéo en image dans l'image (PiP)"
+  },
+  "tmpl_mediaPip_desc": {
+    "message": "Lance la vidéo et l'ouvre dans une fenêtre flottante PiP ; relancez pour quitter"
+  },
+  "tmpl_videoSpeedBoost": {
+    "message": "Accélérer la vidéo à 1,5×"
+  },
+  "tmpl_videoSpeedBoost_desc": {
+    "message": "Démarre la vidéo et augmente la vitesse de deux crans (+0,5×) sans modifier les couleurs"
+  },
+  "tmpl_removeOverlay": {
+    "message": "Supprimer les bandeaux et débloquer le défilement"
+  },
+  "tmpl_removeOverlay_desc": {
+    "message": "Rétablit le défilement et masque les arrière-plans modaux courants ; relancez pour annuler"
+  },
+  "tmpl_cleanShareLink": {
+    "message": "Copier le lien Markdown nettoyé"
+  },
+  "tmpl_cleanShareLink_desc": {
+    "message": "Supprime les paramètres de suivi comme utm_* et fbclid avant de copier un lien Markdown propre"
+  },
+  "tmpl_webArchiveSnapshot": {
+    "message": "Voir l'archive Wayback Machine"
+  },
+  "tmpl_webArchiveSnapshot_desc": {
+    "message": "Ouvre les archives de l'URL actuelle sur Wayback Machine pour consulter une page supprimée ou modifiée"
+  },
+  "tmpl_askAiSelection": {
+    "message": "Interroger l'IA sur la sélection (branche)"
+  },
+  "tmpl_askAiSelection_desc": {
+    "message": "Si du texte est sélectionné, interroge Perplexity dans un nouvel onglet (sans modèle local) ; sinon avertit l'utilisateur"
+  },
+  "tmpl_askAiSelection_else": {
+    "message": "Inviter à sélectionner du texte (branche)"
+  },
+  "tmpl_askAiSelection_else_desc": {
+    "message": "Déclenchée sans sélection : rappelle de surligner le texte avant d'interroger l'IA"
+  },
+  "tmpl_askAiSelection_elseMsg": {
+    "message": "Sélectionnez d'abord du texte sur la page pour interroger l'IA"
+  },
+  "filePresetGroup": {
+    "message": "Modèles de types courants"
+  },
+  "filePreset_pdf": {
+    "message": "PDF"
+  },
+  "filePreset_documents": {
+    "message": "Documents"
+  },
+  "filePreset_images": {
+    "message": "Images"
+  },
+  "filePreset_archives": {
+    "message": "Archives"
+  },
+  "filePreset_media": {
+    "message": "Audio et vidéo"
+  },
+  "cssPresetGroup": {
+    "message": "Modèles de styles courants"
+  },
+  "cssPreset_reader": {
+    "message": "Lecture épurée"
+  },
+  "cssPreset_overlay": {
+    "message": "Retirer les masques"
+  },
+  "cssPreset_hideSticky": {
+    "message": "Débloquer les en-têtes"
+  },
+  "cssPreset_grayscale": {
+    "message": "Niveaux de gris"
+  },
+  "cssPreset_largeText": {
+    "message": "Texte agrandi"
+  },
+  "selectorPresetGroup": {
+    "message": "Modèles de zones courantes"
+  },
+  "selectorPreset_article": {
+    "message": "Corps de l'article"
+  },
+  "selectorPreset_headings": {
+    "message": "Plan des titres"
+  },
+  "selectorPreset_code": {
+    "message": "Blocs de code"
+  },
+  "selectorPreset_tables": {
+    "message": "Tableaux"
+  },
+  "selectorPreset_body": {
+    "message": "Toute la page"
+  },
+  "copyPresetGroup": {
+    "message": "Modèles de formats courants"
+  },
+  "copyPreset_titleUrl": {
+    "message": "Titre + URL"
+  },
+  "copyPreset_markdown": {
+    "message": "Lien Markdown"
+  },
+  "copyPreset_quote": {
+    "message": "Fiche citation"
+  },
+  "copyPreset_issue": {
+    "message": "Rapport de bug"
+  },
+  "copyPreset_outputSource": {
+    "message": "Résultat + source"
+  },
+  "actionName_tile_window": {
+    "message": "Ancrer la fenêtre sur une moitié d'écran"
+  },
+  "actionName_pick_color": {
+    "message": "Pipette à couleurs"
+  },
+  "actionName_highlight_text": {
+    "message": "Surligner des mots-clés sur la page"
+  },
+  "actionName_show_qrcode": {
+    "message": "Afficher un code QR"
+  },
+  "helpPurpose_tile_window": {
+    "message": "Ancre la fenêtre active du navigateur sur la moitié gauche, droite, haute ou basse de l'écran."
+  },
+  "helpExample_tile_window": {
+    "message": "Ancrez la fenêtre à gauche, déplacez l'onglet actif dans une nouvelle fenêtre puis ancrez-la à droite pour comparer côte à côte."
+  },
+  "helpPurpose_pick_color": {
+    "message": "Ouvre la pipette du navigateur pour prélever une couleur à l'écran, copier son code hexadécimal et le transmettre via {output}."
+  },
+  "helpExample_pick_color": {
+    "message": "Prélevez une couleur d'accent sur une maquette et collez immédiatement {output} dans votre feuille de style."
+  },
+  "helpPurpose_highlight_text": {
+    "message": "Surligne des mots-clés séparés par des virgules en plusieurs couleurs ; relancez avec le même texte ou vide pour effacer."
+  },
+  "helpExample_highlight_text": {
+    "message": "Associez-le à une saisie contextuelle avec {output} pour surligner plusieurs termes dans un long article."
+  },
+  "helpPurpose_show_qrcode": {
+    "message": "Affiche un code QR généré localement pour l'URL active ou un texte personnalisé sans envoyer de données à un serveur externe."
+  },
+  "helpExample_show_qrcode": {
+    "message": "Laissez vide pour scanner la page actuelle sur votre téléphone, ou saisissez {output} pour encoder un lien nettoyé."
+  },
+  "label_extractFormat": {
+    "message": "Format de sortie"
+  },
+  "option_extractFormat_text": {
+    "message": "Texte brut"
+  },
+  "option_extractFormat_markdown": {
+    "message": "Markdown (titres, liens, code et tableaux)"
+  },
+  "label_fullPageScreenshot": {
+    "message": "Capturer toute la page avec défilement"
+  },
+  "error_captureChanged": {
+    "message": "Capture interrompue. Gardez l’onglet cible actif et ne faites pas défiler la page."
+  },
+  "error_fullPageLimit": {
+    "message": "La page est trop grande pour une capture complète. Capturez la zone visible ou enregistrez la page au format PDF via « Imprimer »."
+  },
+  "error_pageArchiveFailed": {
+    "message": "Chrome n’a pas pu enregistrer cette page au format MHTML. Rechargez-la et réessayez."
+  },
+  "label_tilePosition": {
+    "message": "Moitié d'écran"
+  },
+  "option_tile_left": {
+    "message": "Moitié gauche"
+  },
+  "option_tile_right": {
+    "message": "Moitié droite"
+  },
+  "option_tile_top": {
+    "message": "Moitié haute"
+  },
+  "option_tile_bottom": {
+    "message": "Moitié basse"
+  },
+  "label_highlightKeywords": {
+    "message": "Mots-clés à surligner (séparés par des virgules ; vide pour effacer)"
+  },
+  "placeholder_highlightKeywords": {
+    "message": "ex. gratuit, remise ou {output}"
+  },
+  "label_qrText": {
+    "message": "Contenu du code QR (vide pour l'URL de la page)"
+  },
+  "content_colorCopied": {
+    "message": "Couleur copiée : $1"
+  },
+  "content_eyeDropperUnsupported": {
+    "message": "La pipette n'est pas disponible dans ce navigateur"
+  },
+  "content_eyeDropperFailed": {
+    "message": "Impossible d'ouvrir la pipette. Cliquez d'abord sur la page."
+  },
+  "content_highlightsCleared": {
+    "message": "Surlignages effacés"
+  },
+  "content_highlightsApplied": {
+    "message": "$1 correspondances surlignées"
+  },
+  "content_noMatches": {
+    "message": "Aucun texte correspondant trouvé"
+  },
+  "content_qrTooLong": {
+    "message": "Le texte est trop long pour être encodé en code QR"
+  },
+  "tmpl_splitScreenTabs": {
+    "message": "Écran partagé côte à côte"
+  },
+  "tmpl_splitScreenTabs_desc": {
+    "message": "Ancre la fenêtre actuelle à gauche, détache l'onglet actif dans une nouvelle fenêtre et l'ancre à droite"
+  },
+  "tmpl_smartTranslate": {
+    "message": "Traduire la sélection ou toute la page"
+  },
+  "tmpl_smartTranslate_desc": {
+    "message": "Traduit la sélection dans Google Traduction, ou la page entière si rien n'est sélectionné (sans IA locale)"
+  },
+  "tmpl_smartTranslate_else": {
+    "message": "Traduire toute la page (branche)"
+  },
+  "tmpl_smartTranslate_else_desc": {
+    "message": "S'exécute sans sélection : ouvre la page entière dans Google Traduction"
+  },
+  "tmpl_cleanPdfExport": {
+    "message": "Impression épurée et export PDF"
+  },
+  "tmpl_cleanPdfExport_desc": {
+    "message": "Masque les barres latérales, menus et pieds de page puis ouvre la boîte Imprimer / Enregistrer en PDF"
+  },
+  "tmpl_grayscaleFocus": {
+    "message": "Niveaux de gris anti-distraction"
+  },
+  "tmpl_grayscaleFocus_desc": {
+    "message": "Passe la page en niveaux de gris pour limiter les distractions ; relancez pour restaurer les couleurs"
+  },
+  "tmpl_killStickyBar": {
+    "message": "Supprimer les barres fixes"
+  },
+  "tmpl_killStickyBar_desc": {
+    "message": "Détache les en-têtes fixes ou collants qui gênent la lecture ; relancez pour restaurer"
+  },
+  "tmpl_multiHighlight": {
+    "message": "Surligneur multi-mots-clés"
+  },
+  "tmpl_multiHighlight_desc": {
+    "message": "Demande des mots-clés séparés par des virgules et les surligne en plusieurs couleurs ; vide pour effacer"
+  },
+  "tmpl_multiHighlight_ask": {
+    "message": "Mots-clés à surligner (séparés par des virgules, vide pour effacer) :"
+  },
+  "tmpl_clipArticleMarkdown": {
+    "message": "Capturer l'article en Markdown"
+  },
+  "tmpl_clipArticleMarkdown_desc": {
+    "message": "Convertit l'article principal hors ligne en Markdown propre avec titres, liens, code, tableaux et source"
+  },
+  "tmpl_pageQrCode": {
+    "message": "Code QR de la page pour mobile"
+  },
+  "tmpl_pageQrCode_desc": {
+    "message": "Nettoie les paramètres de suivi et affiche un code QR local pour ouvrir la page sur mobile sans serveur externe"
+  },
+  "tmpl_siteBlockerGuard": {
+    "message": "Bloqueur de sites distrayants"
+  },
+  "tmpl_siteBlockerGuard_desc": {
+    "message": "Associez-le à l'exécution auto par URL sur les sites distrayants : demande confirmation et ferme l'onglet si vous annulez"
+  },
+  "tmpl_siteBlockerGuard_else": {
+    "message": "Fermer l'onglet distrayant (branche)"
+  },
+  "tmpl_siteBlockerGuard_else_desc": {
+    "message": "S'exécute lorsque vous annulez la vérification : ferme immédiatement l'onglet actif"
+  },
+  "tmpl_siteBlockerGuard_ask": {
+    "message": "Temps de concentration : garder ce site ouvert ? Annulez pour fermer cet onglet."
+  },
+  "tmpl_pomodoroTimer": {
+    "message": "Alerte vocale Pomodoro et pause"
+  },
+  "tmpl_pomodoroTimer_desc": {
+    "message": "Définissez un compte à rebours de 1500 s (Pomodoro) ou un rappel toutes les 20 min pour notifier et annoncer la pause"
+  },
+  "tmpl_pomodoroTimer_msg": {
+    "message": "Pomodoro terminé ! Prenez une pause de 5 minutes."
+  },
+  "tmpl_communityDiscussions": {
+    "message": "Voir les discussions HN et Reddit"
+  },
+  "tmpl_communityDiscussions_desc": {
+    "message": "Recherche en parallèle sur Hacker News et Reddit les discussions liées au titre de la page"
+  },
+  "tmpl_fullPageScreenshot": {
+    "message": "Capture d'écran de page entière"
+  },
+  "tmpl_fullPageScreenshot_desc": {
+    "message": "Fait défiler la page en masquant les barres fixes et enregistre un seul PNG complet"
+  },
+  "tmpl_autoRefreshWatch": {
+    "message": "Actualisation auto avec filtre URL"
+  },
+  "tmpl_autoRefreshWatch_desc": {
+    "message": "Vérifie l'URL avant d'actualiser ; ajoutez un minuteur en minutes pour rafraîchir vos tableaux de bord"
+  },
+  "tmpl_extractPageTables": {
+    "message": "Extraire les tableaux en Markdown"
+  },
+  "tmpl_extractPageTables_desc": {
+    "message": "Extrait les tableaux HTML de la page et les copie au format Markdown"
+  },
+  "tmpl_quickFormFiller": {
+    "message": "Remplissage rapide de formulaire de test"
+  },
+  "tmpl_quickFormFiller_desc": {
+    "message": "Remplit les champs e-mail et nom de test horodatés sur localhost ; adaptez les sélecteurs à votre application"
+  },
+  "tmpl_pageSpeedAudit": {
+    "message": "Audit de performance PageSpeed"
+  },
+  "tmpl_pageSpeedAudit_desc": {
+    "message": "Ouvre l'URL active dans Google PageSpeed Insights pour inspecter Lighthouse et les Core Web Vitals"
+  },
+  "tmpl_quickPrivacySweep": {
+    "message": "Nettoyage vie privée rapide (avec confirmation)"
+  },
+  "tmpl_quickPrivacySweep_desc": {
+    "message": "Demande confirmation puis efface l'historique des téléchargements, le cache et ferme les autres onglets"
+  },
+  "tmpl_quickPrivacySweep_ask": {
+    "message": "Effacer l'historique des téléchargements et le cache, et fermer les autres onglets ?"
+  },
+  "actionName_open_multiple_urls": {
+    "message": "Ouvrir plusieurs URL"
+  },
+  "actionName_copy_text_fragment": {
+    "message": "Copier le lien vers le texte sélectionné"
+  },
+  "actionName_count_words": {
+    "message": "Compter les mots et le temps de lecture"
+  },
+  "actionName_toggle_bionic_reading": {
+    "message": "Basculer la lecture bionique"
+  },
+  "actionName_toggle_auto_scroll": {
+    "message": "Basculer le défilement automatique"
+  },
+  "actionName_media_toggle_loop": {
+    "message": "Basculer la lecture en boucle"
+  },
+  "actionName_capture_video_frame": {
+    "message": "Capturer une image vidéo (PNG)"
+  },
+  "actionName_format_json_page": {
+    "message": "Formater la page JSON"
+  },
+  "actionName_resize_window": {
+    "message": "Redimensionner la fenêtre"
+  },
+  "actionName_inspect_font": {
+    "message": "Inspecter la police de la page"
+  },
+  "actionName_measure_element": {
+    "message": "Mesurer la taille d'un élément"
+  },
+  "actionName_extract_page_seo": {
+    "message": "Extraire le rapport SEO de la page"
+  },
+  "helpPurpose_open_multiple_urls": {
+    "message": "Extrait les liens uniques depuis {clipboard} ou un texte personnalisé et les ouvre dans des onglets en arrière-plan."
+  },
+  "helpExample_open_multiple_urls": {
+    "message": "Copiez une liste de liens depuis une note et lancez avec {clipboard} pour ouvrir jusqu'à 20 onglets d'un coup."
+  },
+  "helpPurpose_copy_text_fragment": {
+    "message": "Crée un lien natif vers le texte sélectionné afin qu'il s'ouvre directement sur ce passage surligné."
+  },
+  "helpExample_copy_text_fragment": {
+    "message": "Sélectionnez une phrase clé dans une longue documentation et copiez un lien direct à partager."
+  },
+  "helpPurpose_count_words": {
+    "message": "Compte les mots, caractères et minutes de lecture de la sélection ou de l'article principal, puis renvoie {output}."
+  },
+  "helpExample_count_words": {
+    "message": "Estimez la durée de lecture d'un article ou ajoutez {output} dans votre fiche de notes."
+  },
+  "helpPurpose_toggle_bionic_reading": {
+    "message": "Met en gras le début des mots dans l'article pour guider le regard ; relancez pour restaurer le texte d'origine."
+  },
+  "helpExample_toggle_bionic_reading": {
+    "message": "Activez-le sur de longues documentations techniques ou articles pour lire plus vite sans autre extension."
+  },
+  "helpPurpose_toggle_auto_scroll": {
+    "message": "Fait défiler la page en douceur à la vitesse choisie ; relancez, utilisez la molette ou appuyez sur Escape pour arrêter."
+  },
+  "helpExample_toggle_auto_scroll": {
+    "message": "Défilement mains libres pour lire des romans, paroles, partitions ou recettes."
+  },
+  "helpPurpose_media_toggle_loop": {
+    "message": "Active ou désactive la lecture en boucle de la vidéo ou de l'audio actif sur la page."
+  },
+  "helpExample_media_toggle_loop": {
+    "message": "Répétez une musique, un extrait audio ou un tutoriel sans ouvrir les menus du lecteur."
+  },
+  "helpPurpose_capture_video_frame": {
+    "message": "Capture la vidéo active à sa résolution native en PNG propre sans contrôles et l'enregistre dans hotkey-chain."
+  },
+  "helpExample_capture_video_frame": {
+    "message": "Récupérez une diapositive nette d'un cours vidéo sans avoir à recadrer le lecteur."
+  },
+  "helpPurpose_format_json_page": {
+    "message": "Met en forme le JSON hors ligne dans la page. Relancez l’action pour rétablir le texte original."
+  },
+  "helpExample_format_json_page": {
+    "message": "Inspectez un point de terminaison API dans Chrome, puis copiez {output} pour récupérer le JSON indenté."
+  },
+  "helpPurpose_resize_window": {
+    "message": "Redimensionne la fenêtre active aux dimensions en pixels choisies pour tester le responsive."
+  },
+  "helpExample_resize_window": {
+    "message": "Passez en 375 par 812 pour l'aperçu mobile, ou en 1440 par 900 pour le bureau."
+  },
+  "helpPurpose_inspect_font": {
+    "message": "Survolez un texte pour voir sa police, taille, graisse, hauteur de ligne et couleur ; cliquez pour copier dans {output}."
+  },
+  "helpExample_inspect_font": {
+    "message": "Vérifiez la police des titres sur un site de référence et collez {output} dans vos notes de style."
+  },
+  "helpPurpose_measure_element": {
+    "message": "Survolez un élément pour afficher sa largeur, hauteur et position en pixels ; cliquez pour copier dans {output}."
+  },
+  "helpExample_measure_element": {
+    "message": "Vérifiez la taille d'une carte ou la hauteur d'une bannière sans ouvrir les outils de développement."
+  },
+  "helpPurpose_extract_page_seo": {
+    "message": "Extrait hors ligne le titre, la meta description, canonical, robots, Open Graph, le nombre de H1 à H3, les images sans alt et les liens."
+  },
+  "helpExample_extract_page_seo": {
+    "message": "Lancez-le sur une page avant sa mise en ligne pour copier une checklist SEO complète en Markdown."
+  },
+  "label_multiUrlsText": {
+    "message": "Texte source contenant les URL (une par ligne ou texte libre)"
+  },
+  "label_maxTabs": {
+    "message": "Nombre max d'onglets par exécution"
+  },
+  "label_scrollSpeed": {
+    "message": "Vitesse de défilement"
+  },
+  "option_scrollSpeed_slow": {
+    "message": "Lente (lecture attentive)"
+  },
+  "option_scrollSpeed_medium": {
+    "message": "Moyenne (standard)"
+  },
+  "option_scrollSpeed_fast": {
+    "message": "Rapide (survol)"
+  },
+  "viewportPresetGroup": {
+    "message": "Tailles courantes"
+  },
+  "viewportPreset_mobile": {
+    "message": "Mobile"
+  },
+  "viewportPreset_tablet": {
+    "message": "Tablette"
+  },
+  "viewportPreset_laptop": {
+    "message": "Ordinateur portable"
+  },
+  "viewportPreset_desktop": {
+    "message": "Bureau"
+  },
+  "label_windowWidth": {
+    "message": "Largeur (px)"
+  },
+  "label_windowHeight": {
+    "message": "Hauteur (px)"
+  },
+  "content_noUrlsFound": {
+    "message": "Aucune URL valide trouvée"
+  },
+  "content_textFragmentCopied": {
+    "message": "Lien vers le passage copié"
+  },
+  "content_wordStats": {
+    "message": "$1 mots · $2 caractères · ~$3 min de lecture"
+  },
+  "content_bionicOn": {
+    "message": "Lecture bionique activée"
+  },
+  "content_bionicOff": {
+    "message": "Lecture bionique désactivée"
+  },
+  "content_autoScrollStarted": {
+    "message": "Défilement auto démarré (molette ou Échap pour arrêter)"
+  },
+  "content_autoScrollStopped": {
+    "message": "Défilement automatique arrêté"
+  },
+  "content_mediaLoopOn": {
+    "message": "Lecture en boucle activée"
+  },
+  "content_mediaLoopOff": {
+    "message": "Lecture en boucle désactivée"
+  },
+  "content_videoFrameProtected": {
+    "message": "Impossible de capturer cette vidéo directement (protection DRM ou CORS)"
+  },
+  "content_invalidJson": {
+    "message": "Cette page ne contient pas de JSON valide"
+  },
+  "content_fontCopied": {
+    "message": "Informations de police copiées"
+  },
+  "content_measureCopied": {
+    "message": "Taille copiée : $1"
+  },
+  "content_seoCopied": {
+    "message": "Rapport SEO copié dans le presse-papiers"
+  },
+  "inspector_fontHint": {
+    "message": "Cliquez sur le texte pour copier la police · Échap pour annuler"
+  },
+  "inspector_measureHint": {
+    "message": "Cliquez sur l'élément pour copier sa taille · Échap pour annuler"
+  },
+  "tmpl_warmNightFilter": {
+    "message": "Filtre chaud anti-lumière bleue"
+  },
+  "tmpl_warmNightFilter_desc": {
+    "message": "Ajoute une teinte ambrée douce sans inverser les images ; relancez pour désactiver"
+  },
+  "tmpl_unhookYoutube": {
+    "message": "YouTube sans distractions (masquer les suggestions)"
+  },
+  "tmpl_unhookYoutube_desc": {
+    "message": "Masque l'accueil YouTube, les vidéos liées, Shorts et commentaires ; relancez pour restaurer"
+  },
+  "tmpl_lookupDictionary": {
+    "message": "Chercher le mot dans le dictionnaire"
+  },
+  "tmpl_lookupDictionary_desc": {
+    "message": "Avec une sélection, ouvre Cambridge Dictionary dans un nouvel onglet pour les définitions et exemples"
+  },
+  "tmpl_copyTextFragmentLink": {
+    "message": "Copier le lien vers le passage sélectionné"
+  },
+  "tmpl_copyTextFragmentLink_desc": {
+    "message": "Nettoie le suivi et copie un lien #:~:text= qui pointe directement sur le passage sélectionné"
+  },
+  "tmpl_scholarSelectionSearch": {
+    "message": "Chercher la sélection sur Google Scholar"
+  },
+  "tmpl_scholarSelectionSearch_desc": {
+    "message": "Avec une sélection, ouvre Google Scholar dans un nouvel onglet pour trouver articles et citations"
+  },
+  "tmpl_pesticideLayout": {
+    "message": "Contours de mise en page CSS"
+  },
+  "tmpl_pesticideLayout_desc": {
+    "message": "Trace des contours autour des éléments pour repérer les défauts d'alignement ; relancez pour désactiver"
+  },
+  "tmpl_mobileViewportResize": {
+    "message": "Fenêtre responsive mobile (375×812)"
+  },
+  "tmpl_mobileViewportResize_desc": {
+    "message": "Redimensionne la fenêtre en 375×812 mobile ; basculez vers tablette, portable ou bureau dans l'éditeur"
+  },
+  "tmpl_virusTotalCheck": {
+    "message": "Vérifier l'URL sur VirusTotal"
+  },
+  "tmpl_virusTotalCheck_desc": {
+    "message": "Nettoie les paramètres de suivi et ouvre VirusTotal dans un nouvel onglet pour vérifier phishing et malwares"
+  },
+  "varChip_host": {
+    "message": "Domaine du site"
+  },
+  "actionName_toggle_cinema_dim": {
+    "message": "Basculer le mode cinéma sombre"
+  },
+  "actionName_media_transform": {
+    "message": "Retourner ou pivoter la vidéo"
+  },
+  "actionName_speed_read_rsvp": {
+    "message": "Lecteur rapide RSVP"
+  },
+  "actionName_toggle_reading_ruler": {
+    "message": "Basculer la règle de lecture"
+  },
+  "actionName_toggle_page_draw": {
+    "message": "Basculer le dessin sur la page"
+  },
+  "actionName_pick_image_url": {
+    "message": "Sélectionner l'URL d'une image"
+  },
+  "actionName_zap_element": {
+    "message": "Cliquer pour supprimer des éléments"
+  },
+  "actionName_extract_emails": {
+    "message": "Extraire les adresses e-mail de la page"
+  },
+  "actionName_detect_tech_stack": {
+    "message": "Détecter la stack technique du site"
+  },
+  "actionName_extract_page_svgs": {
+    "message": "Extraire les icônes SVG de la page"
+  },
+  "actionName_toggle_password_visibility": {
+    "message": "Afficher ou masquer les mots de passe"
+  },
+  "actionName_merge_all_windows": {
+    "message": "Fusionner toutes les fenêtres"
+  },
+  "actionName_enable_table_sort": {
+    "message": "Activer le tri sur les tableaux HTML"
+  },
+  "helpPurpose_toggle_cinema_dim": {
+    "message": "Assombrit la page autour de la vidéo tout en gardant le lecteur actif ; cliquez sur la zone sombre ou appuyez sur Escape."
+  },
+  "helpExample_toggle_cinema_dim": {
+    "message": "Concentrez-vous sur un film ou un cours sans altérer les couleurs de la vidéo."
+  },
+  "helpPurpose_media_transform": {
+    "message": "Retourne la vidéo horizontalement, la fait pivoter de 90 degrés ou réinitialise l'orientation."
+  },
+  "helpExample_media_transform": {
+    "message": "Mettez en miroir un tutoriel de danse ou faites pivoter de 90 degrés une vidéo filmée de côté."
+  },
+  "helpPurpose_speed_read_rsvp": {
+    "message": "Ouvre un lecteur rapide mot à mot hors ligne pour la sélection ou l'article principal à la vitesse choisie."
+  },
+  "helpExample_speed_read_rsvp": {
+    "message": "Parcourez une longue newsletter à 350 mots par minute avec Espace pour mettre en pause."
+  },
+  "helpPurpose_toggle_reading_ruler": {
+    "message": "Affiche une bande de lecture qui suit le pointeur en atténuant le reste ; appuyez sur Escape pour quitter."
+  },
+  "helpExample_toggle_reading_ruler": {
+    "message": "Suivez de grands tableaux ou des articles denses sans perdre votre ligne."
+  },
+  "helpPurpose_toggle_page_draw": {
+    "message": "Superpose un canevas transparent avec stylo, surligneur, annuler et effacer ; appuyez sur Escape pour fermer."
+  },
+  "helpExample_toggle_page_draw": {
+    "message": "Entourez un bug lors d'un partage d'écran puis prenez une capture annotée."
+  },
+  "helpPurpose_pick_image_url": {
+    "message": "Cliquez sur n'importe quelle image de la page pour extraire son URL absolue, la copier et la transmettre via {output}."
+  },
+  "helpExample_pick_image_url": {
+    "message": "Enchaînez avec ouvrir une URL utilisant {output} pour lancer une recherche d'image inversée."
+  },
+  "helpPurpose_zap_element": {
+    "message": "Active le mode gomme pour masquer d'un clic les blocs gênants avec annulation ; appuyez sur Escape pour finir."
+  },
+  "helpExample_zap_element": {
+    "message": "Supprimez rapidement un widget de chat, une bannière ou une barre latérale avant d'imprimer."
+  },
+  "helpPurpose_extract_emails": {
+    "message": "Analyse le texte et les liens mailto hors ligne, dédoublonne les e-mails, les copie et renvoie {output}."
+  },
+  "helpExample_extract_emails": {
+    "message": "Récupérez toutes les adresses de contact d'une page d'annuaire en un clic."
+  },
+  "helpPurpose_detect_tech_stack": {
+    "message": "Analyse localement les scripts, balises et objets globaux pour identifier frameworks et CMS, puis renvoie {output}."
+  },
+  "helpExample_detect_tech_stack": {
+    "message": "Vérifiez si un site utilise React, Vue, Next.js, Tailwind CSS, WordPress ou Shopify, même sur localhost."
+  },
+  "helpPurpose_extract_page_svgs": {
+    "message": "Rassemble les SVG intégrés de la page dans une grille locale pour copier leur code ou les télécharger."
+  },
+  "helpExample_extract_page_svgs": {
+    "message": "Inspectez et exportez des logos vectoriels ou icônes sans fouiller dans le code DOM."
+  },
+  "helpPurpose_toggle_password_visibility": {
+    "message": "Affiche temporairement les champs de mot de passe en clair sur la page ; relancez pour les masquer."
+  },
+  "helpExample_toggle_password_visibility": {
+    "message": "Vérifiez un mot de passe complexe avant d'envoyer un formulaire dépourvu d'icône d'affichage."
+  },
+  "helpPurpose_merge_all_windows": {
+    "message": "Déplace tous les onglets des autres fenêtres normales dans la fenêtre actuelle en conservant les onglets épinglés."
+  },
+  "helpExample_merge_all_windows": {
+    "message": "Rassemblez vos fenêtres dispersées après un travail en écran partagé, puis groupez-les par domaine."
+  },
+  "helpPurpose_enable_table_sort": {
+    "message": "Rend cliquables les en-têtes des tableaux HTML statiques pour trier les lignes par nombre ou texte."
+  },
+  "helpExample_enable_table_sort": {
+    "message": "Triez des grilles tarifaires, comparatifs ou tableaux Wikipédia directement sur la page."
+  },
+  "label_videoTransform": {
+    "message": "Transformation vidéo"
+  },
+  "option_transform_mirror": {
+    "message": "Miroir horizontal"
+  },
+  "option_transform_rotate90": {
+    "message": "Pivoter de 90° (horaire)"
+  },
+  "option_transform_reset": {
+    "message": "Réinitialiser"
+  },
+  "label_rsvpWpm": {
+    "message": "Vitesse de lecture (MPM)"
+  },
+  "content_cinemaOn": {
+    "message": "Mode cinéma activé (cliquez hors vidéo ou Échap pour sortir)"
+  },
+  "content_cinemaOff": {
+    "message": "Mode cinéma désactivé"
+  },
+  "content_videoTransformed": {
+    "message": "Affichage vidéo mis à jour : $1"
+  },
+  "content_rulerOn": {
+    "message": "Règle de lecture activée (Échap pour quitter)"
+  },
+  "content_rulerOff": {
+    "message": "Règle de lecture désactivée"
+  },
+  "content_imageUrlCopied": {
+    "message": "URL de l'image copiée"
+  },
+  "content_noEmailsFound": {
+    "message": "Aucune adresse e-mail trouvée sur cette page"
+  },
+  "content_emailsCopied": {
+    "message": "Adresses e-mail copiées"
+  },
+  "content_noTechDetected": {
+    "message": "Aucune technologie connue détectée"
+  },
+  "content_techDetected": {
+    "message": "Stack technique copiée : $1"
+  },
+  "btn_copySvg": {
+    "message": "Copier SVG"
+  },
+  "content_noSvgsFound": {
+    "message": "Aucun SVG intégré trouvé sur cette page"
+  },
+  "content_noPasswordsFound": {
+    "message": "Aucun champ de mot de passe trouvé sur cette page"
+  },
+  "content_passwordsShown": {
+    "message": "Champs de mot de passe affichés"
+  },
+  "content_passwordsHidden": {
+    "message": "Champs de mot de passe masqués"
+  },
+  "content_windowsMerged": {
+    "message": "$1 onglets fusionnés dans la fenêtre active"
+  },
+  "content_noOtherWindows": {
+    "message": "Aucune autre fenêtre à fusionner"
+  },
+  "content_noTablesFound": {
+    "message": "Aucun tableau trouvé sur cette page"
+  },
+  "content_tableSortEnabled": {
+    "message": "Tri activé sur $1 tableaux (cliquez sur les en-têtes)"
+  },
+  "inspector_imageHint": {
+    "message": "Cliquez sur une image pour prendre son URL · Échap pour annuler"
+  },
+  "inspector_zapHint": {
+    "message": "Cliquez sur un élément pour le masquer · Échap pour terminer"
+  },
+  "tmpl_searchCurrentSite": {
+    "message": "Rechercher dans le site actuel"
+  },
+  "tmpl_searchCurrentSite_desc": {
+    "message": "Demande des mots-clés et ouvre une recherche Google site: limitée au domaine actuel"
+  },
+  "tmpl_searchCurrentSite_ask": {
+    "message": "Rechercher sur ce site :"
+  },
+  "tmpl_reverseImageSearch": {
+    "message": "Recherche d'image inversée (Google Lens)"
+  },
+  "tmpl_reverseImageSearch_desc": {
+    "message": "Cliquez sur n'importe quelle image de la page pour récupérer son URL et l'ouvrir dans Google Lens"
+  },
+  "tmpl_whoisDomainLookup": {
+    "message": "Recherche WHOIS et domaine"
+  },
+  "tmpl_whoisDomainLookup_desc": {
+    "message": "Ouvre les informations WHOIS, la date d'expiration et les enregistrements DNS du domaine actuel"
+  },
+  "quick_pinWall": {
+    "message": "Boutons rapides"
+  },
+  "quick_pinLess": {
+    "message": "Réduire"
+  },
+  "dock_title": {
+    "message": "Barre flottante sur les pages"
+  },
+  "dock_enable": {
+    "message": "Afficher les icônes épinglées au bord de la page"
+  },
+  "dock_edgeLabel": {
+    "message": "Bord d’ancrage"
+  },
+  "dock_edgeRight": {
+    "message": "Droite"
+  },
+  "dock_edgeLeft": {
+    "message": "Gauche"
+  },
+  "dock_edgeBottom": {
+    "message": "Bas"
+  },
+  "dock_modeLabel": {
+    "message": "Affichage"
+  },
+  "dock_modeCollapsed": {
+    "message": "Poignée rétractable"
+  },
+  "dock_modeExpanded": {
+    "message": "Toujours dépliée"
+  },
+  "dock_hiddenSites": {
+    "message": "Masquée sur ces sites"
+  },
+  "dock_unhideSite": {
+    "message": "Réafficher"
+  },
+  "dock_filterPinned": {
+    "message": "Barre flottante"
+  },
+  "dock_pinChain": {
+    "message": "Épingler à la barre flottante"
+  },
+  "dock_unpinChain": {
+    "message": "Retirer de la barre flottante"
+  },
+  "dock_autoEnabledToast": {
+    "message": "Barre flottante activée. Modifiez sa position ou désactivez-la dans les paramètres."
+  },
+  "dock_expand": {
+    "message": "Déplier la barre rapide"
+  },
+  "dock_collapse": {
+    "message": "Replier la barre rapide"
+  },
+  "dock_pinOpen": {
+    "message": "Garder toujours ouverte"
+  },
+  "dock_autoHide": {
+    "message": "Replier sur le bord"
+  },
+  "dock_drag": {
+    "message": "Glisser pour déplacer"
+  },
+  "dock_hideSite": {
+    "message": "Masquer sur ce site"
+  },
+  "dock_hideTab": {
+    "message": "Masquer dans cet onglet"
+  },
+  "dock_more": {
+    "message": "Options de la barre"
+  },
+  "icon_pick": {
+    "message": "Choisir une icône"
+  },
+  "icon_customPlaceholder": {
+    "message": "Emoji personnalisé"
+  },
+  "icon_reset": {
+    "message": "Réinitialiser"
+  },
+  "quickAccess_title": {
+    "message": "Accès rapide"
+  },
+  "quickAccess_pinMenu": {
+    "message": "Épingler aux boutons rapides et au menu contextuel"
+  },
+  "quickAccess_pinDock": {
+    "message": "Épingler à la barre flottante des pages"
+  },
+  "quickAccess_dockMatchOnly": {
+    "message": "Afficher uniquement sur les sites correspondant aux règles URL"
+  },
+  "quickAccess_addBookmark": {
+    "message": "Ajouter à la barre de favoris"
+  },
+  "quickAccess_bookmarkHint": {
+    "message": "Astuce : clic central ou Ctrl+clic sur le favori pour exécuter sans quitter la page actuelle."
+  },
+  "quickAccess_bookmarkAdded": {
+    "message": "Ajouté à la barre de favoris : $1"
+  },
+  "quickAccess_bookmarkUpdated": {
+    "message": "Bouton de favoris mis à jour : $1"
+  },
+  "launcher_running": {
+    "message": "Exécution…"
+  },
+  "launcher_done": {
+    "message": "Terminé"
+  },
+  "launcher_notFound": {
+    "message": "Chaîne d’actions introuvable"
+  },
+  "label_bypassCache": {
+    "message": "Rechargement forcé (sans cache)"
+  },
+  "label_deduplicateTabs": {
+    "message": "Supprimer les URL en double"
+  },
+  "dock_sizeLabel": {
+    "message": "Taille des boutons"
+  },
+  "dock_sizeSm": {
+    "message": "Compact"
+  },
+  "dock_sizeMd": {
+    "message": "Standard"
+  },
+  "dock_sizeLg": {
+    "message": "Grand"
+  },
+  "dock_showLabels": {
+    "message": "Afficher le nom des chaînes sur les boutons"
+  },
+  "dock_toggleLabelsOn": {
+    "message": "Afficher les noms"
+  },
+  "dock_toggleLabelsOff": {
+    "message": "Icônes seules"
+  },
+  "defaultChain_fullScreenshot": {
+    "message": "Capture pleine page"
+  },
+  "defaultChain_mediaPip": {
+    "message": "Image dans l'image"
+  },
+  "defaultChain_darkMode": {
+    "message": "Mode sombre"
+  },
+  "defaultChain_unlockCopy": {
+    "message": "Débloquer la copie"
+  },
+  "defaultChain_clipArticle": {
+    "message": "Capturer l'article"
+  },
+  "error_discardActiveTab": { "message": "Passez à un autre onglet existant avant de décharger celui-ci." },
+  "error_discardFailed": { "message": "Chrome n’a pas déchargé cet onglet." }
 }

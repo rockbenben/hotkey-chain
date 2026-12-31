@@ -1,9 +1,72 @@
 {
+  "actionName_extract_file_links": {
+    "message": "擷取網頁檔案連結"
+  },
+  "actionName_batch_download": {
+    "message": "依類型批次下載"
+  },
+  "fileTypes": {
+    "message": "副檔名（以逗號分隔）"
+  },
+  "tmpl_downloadFiles": {
+    "message": "批次下載網頁檔案"
+  },
+  "tmpl_downloadFiles_desc": {
+    "message": "使用 Chrome 批次下載本頁的 PDF、圖片、壓縮檔等檔案。可切換常用類型或自訂副檔名。"
+  },
+  "tmpl_pageOutline": {
+    "message": "複製網頁大綱"
+  },
+  "tmpl_pageOutline_desc": {
+    "message": "複製頁名、網址與前三層標題。"
+  },
+  "tmpl_readArticle": {
+    "message": "朗讀文章正文"
+  },
+  "tmpl_readArticle_desc": {
+    "message": "朗讀文章或主要內容，最多一萬字。"
+  },
+  "tmpl_bugReport": {
+    "message": "截圖並複製問題資訊"
+  },
+  "tmpl_bugReport_desc": {
+    "message": "儲存截圖並複製頁名、網址、時間和選取文字。"
+  },
+  "filePresetHint": {
+    "message": "執行前請輸入副檔名，例如 pdf, zip。"
+  },
+  "fileSourceHint": {
+    "message": "上一步應輸出 HTTP 或 HTTPS 連結，每行一個。要下載本頁檔案，請先擷取檔案連結。"
+  },
+  "fileNoMatches": {
+    "message": "沒有符合的檔案，請試試其他副檔名。"
+  },
+  "downloadsSubmitted": {
+    "message": "已交由 Chrome 下載：$1 / $2"
+  },
+  "downloadsStop": {
+    "message": "停止傳送"
+  },
+  "downloadsUnconfirmed": {
+    "message": "Chrome 已確認收到 $1 / $2 個要求，請在下載記錄中核對最後一項。"
+  },
+  "helpExample_extract_file_links": {
+    "message": "下一步加入「依格式複製文字」，輸入 {output} 即可複製連結清單。"
+  },
+  "helpExample_batch_download": {
+    "message": "範本預設下載 PDF。改為 pdf, zip 即可下載兩種格式。在 Chrome 下載記錄中查看進度。"
+  },
+  "helpPurpose_extract_file_links": {
+    "message": "擷取本頁中路徑含有副檔名的 HTTP(S) 連結，移除重複項目後每行列出一筆。"
+  },
+  "helpPurpose_batch_download": {
+    "message": "從上一步的輸出中篩選網址路徑符合指定副檔名的連結，交由 Chrome 下載。"
+  },
   "extName": {
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "瀏覽器快捷工具：串接 111+ 種動作，透過快速鍵、網址列、右鍵選單、排程或網址比對來執行。"
+    "message": "瀏覽器快捷工具：串接 142+ 種動作，透過快速鍵、網址列、右鍵選單、排程或網址比對來執行。"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -20,32 +83,71 @@
   "toolbar_add": {
     "message": "新增動作鏈"
   },
-  "toolbar_export": {
-    "message": "匯出"
+  "transfer_title": {
+    "message": "備份與分享"
+  },
+  "transfer_backup": {
+    "message": "完整備份"
+  },
+  "transfer_share": {
+    "message": "分享動作鏈"
+  },
+  "transfer_scope": {
+    "message": "包含所有動作鏈、順序和快速鍵指派。瀏覽器按鍵組合與執行記錄不會隨檔案移轉。"
+  },
+  "transfer_private": {
+    "message": "分享前請檢查動作參數中的網址、文字與私人資訊。"
+  },
+  "transfer_linked": {
+    "message": "包含關聯動作鏈"
+  },
+  "transfer_download": {
+    "message": "下載 JSON"
+  },
+  "transfer_copy": {
+    "message": "複製 JSON"
+  },
+  "transfer_drop": {
+    "message": "選取或拖入 JSON 檔案"
+  },
+  "transfer_paste": {
+    "message": "貼上 JSON"
+  },
+  "transfer_preview": {
+    "message": "預覽匯入內容"
+  },
+  "transfer_add": {
+    "message": "新增為副本"
+  },
+  "transfer_keep": {
+    "message": "保留現有動作鏈與設定"
+  },
+  "transfer_replace": {
+    "message": "取代所有設定"
+  },
+  "transfer_triggers": {
+    "message": "啟用匯入的排程與網址觸發規則"
+  },
+  "transfer_missing": {
+    "message": "缺少相關動作鏈，請在匯入後檢查工作流程。"
+  },
+  "transfer_review": {
+    "message": "檢視 JSON"
+  },
+  "transfer_retry": {
+    "message": "重新選取"
+  },
+  "transfer_failed": {
+    "message": "操作失敗，請再試一次。"
   },
   "toolbar_import": {
     "message": "匯入"
-  },
-  "toolbar_restoreDefaults": {
-    "message": "還原預設值"
   },
   "toolbar_shortcuts": {
     "message": "鍵盤快速鍵"
   },
   "toolbar_templates": {
     "message": "從範本新增"
-  },
-  "tmpl_focusMode": {
-    "message": "專注模式"
-  },
-  "tmpl_tabCleanup": {
-    "message": "分頁清理"
-  },
-  "tmpl_snapshot": {
-    "message": "擷取並儲存"
-  },
-  "tmpl_wrapUp": {
-    "message": "收尾模式"
   },
   "extTmpl_genericName": {
     "message": "通用擴充功能"
@@ -116,6 +218,675 @@
   "extTmpl_reset": {
     "message": "重設"
   },
+  "helpPurpose_execute_command": {
+    "message": "執行本擴充套件的動作鏈命令，或管理其他擴充套件。"
+  },
+  "helpExample_execute_command": {
+    "message": "在非預設動作鏈中選擇 Hotkey Chain，再選執行預設鏈。其他擴充套件可選擇啟用或停用等管理操作。"
+  },
+  "helpPurpose_if_url_matches": {
+    "message": "當前網址符合任一規則時才繼續。"
+  },
+  "helpExample_if_url_matches": {
+    "message": "填入 https://example.org/docs/*，只在文件頁執行後續動作。其他頁面可轉到備用鏈。"
+  },
+  "helpPurpose_if_has_selection": {
+    "message": "有選中文字時繼續，並將選區作為輸出。"
+  },
+  "helpExample_if_has_selection": {
+    "message": "在朗讀前檢查選區。未選中文字時可改走提示輸入的動作鏈。"
+  },
+  "helpPurpose_if_output_matches": {
+    "message": "檢查上一步的輸出，匹配後繼續。"
+  },
+  "helpExample_if_output_matches": {
+    "message": "提取庫存文字後填入“有貨,可預訂”，命中任一詞就繼續。留空可檢查輸出是否非空。"
+  },
+  "helpPurpose_prompt_input": {
+    "message": "彈窗收集輸入，作為後續動作的輸出。"
+  },
+  "helpExample_prompt_input": {
+    "message": "提示填寫專案名，預設值設為 {title}。下一步用 {output} 引用輸入，取消時可轉到另一條鏈。"
+  },
+  "helpPurpose_confirm": {
+    "message": "確認後繼續，取消時停止或執行指定分支。"
+  },
+  "helpExample_confirm": {
+    "message": "關閉其他分頁前詢問「只保留目前的分頁嗎？」"
+  },
+  "helpPurpose_run_chain": {
+    "message": "呼叫另一條動作鏈，執行完再返回。"
+  },
+  "helpExample_run_chain": {
+    "message": "提取標題後呼叫整理筆記的動作鏈。開啟傳遞輸出，讓子鏈用 {output} 讀取標題。"
+  },
+  "helpPurpose_wait": {
+    "message": "按“執行前等”設定的毫秒數暫停。"
+  },
+  "helpExample_wait": {
+    "message": "展開選單後等待 500 毫秒，再點選選單項。頁面載入時間不固定時可用等待頁面載入。"
+  },
+  "helpPurpose_wait_for_navigation": {
+    "message": "等到當前標籤頁載入完成或達到超時上限再繼續。"
+  },
+  "helpExample_wait_for_navigation": {
+    "message": "開啟網址後設為 10000 毫秒。頁面已載入時立即繼續，超時後也會繼續。"
+  },
+  "helpPurpose_scroll_to_top": {
+    "message": "平滑滾動到網頁頂部。"
+  },
+  "helpExample_scroll_to_top": {
+    "message": "閱讀長文後回到開頭，重新檢視標題和目錄。"
+  },
+  "helpPurpose_scroll_to_bottom": {
+    "message": "平滑滾動到當前頁面底部。"
+  },
+  "helpExample_scroll_to_bottom": {
+    "message": "檢視文章末尾的評論。無限滾動頁面可能會繼續載入內容。"
+  },
+  "helpPurpose_scroll_page_up": {
+    "message": "向上滾動約 90% 螢幕高度。"
+  },
+  "helpExample_scroll_page_up": {
+    "message": "閱讀教程時回看上一屏，保留一小段重疊內容。"
+  },
+  "helpPurpose_scroll_page_down": {
+    "message": "向下滾動約 90% 螢幕高度。"
+  },
+  "helpExample_scroll_page_down": {
+    "message": "給長文翻頁繫結快捷鍵，每次保留上一屏末尾幾行。"
+  },
+  "helpPurpose_reload_page": {
+    "message": "重新載入目前標籤頁，可選忽略快取強制重新整理。"
+  },
+  "helpExample_reload_page": {
+    "message": "重新整理報表後等待頁面載入，再提取最新資料。先儲存未提交的表單。"
+  },
+  "helpPurpose_toggle_fullscreen": {
+    "message": "切換目前 Chrome 視窗的全螢幕模式。"
+  },
+  "helpExample_toggle_fullscreen": {
+    "message": "簡報時隱藏工具列，再次執行即可退出全螢幕。"
+  },
+  "helpPurpose_toggle_dark_mode": {
+    "message": "為當前網頁新增或移除深色樣式。"
+  },
+  "helpExample_toggle_dark_mode": {
+    "message": "夜間閱讀淺色文章時開啟。若顏色不合適，再執行一次即可恢復。"
+  },
+  "helpPurpose_toggle_design_mode": {
+    "message": "開啟或關閉網頁的臨時編輯模式。"
+  },
+  "helpExample_toggle_design_mode": {
+    "message": "截圖前臨時改寫標題。重新整理後改動消失，網站原文保持不變。"
+  },
+  "helpPurpose_toggle_site_javascript": {
+    "message": "切換當前網站的 JavaScript 許可權。"
+  },
+  "helpExample_toggle_site_javascript": {
+    "message": "測試網頁在禁用指令碼時的表現。切換後重新載入，測試結束後再切換一次。"
+  },
+  "helpPurpose_toggle_site_images": {
+    "message": "切換當前網站的圖片載入許可權。"
+  },
+  "helpExample_toggle_site_images": {
+    "message": "在流量有限時阻止圖片並重新整理頁面。再次切換可恢復載入。"
+  },
+  "helpPurpose_toggle_site_popups": {
+    "message": "切換當前網站的彈窗許可權。"
+  },
+  "helpExample_toggle_site_popups": {
+    "message": "允許可信網站開啟列印視窗，完成後再次切換以恢復原設定。"
+  },
+  "helpPurpose_translate_page": {
+    "message": "在新標籤頁用 Google 翻譯開啟當前網頁。"
+  },
+  "helpExample_translate_page": {
+    "message": "閱讀公開文件時選擇目標語言。自動模式跟隨介面語言，網頁地址會傳送給 Google。"
+  },
+  "helpPurpose_go_back": {
+    "message": "返回當前標籤頁歷史記錄中的上一頁。"
+  },
+  "helpExample_go_back": {
+    "message": "從商品詳情返回搜尋結果，繼續比較其他商品。"
+  },
+  "helpPurpose_go_forward": {
+    "message": "前往當前標籤頁歷史記錄中的下一頁。"
+  },
+  "helpExample_go_forward": {
+    "message": "返回搜尋結果後，重新開啟剛才瀏覽的詳情頁。"
+  },
+  "helpPurpose_print_page": {
+    "message": "開啟當前網頁的列印對話方塊。"
+  },
+  "helpExample_print_page": {
+    "message": "列印訂單收據，或在列印預覽中選擇另存為 PDF。"
+  },
+  "helpPurpose_open_url": {
+    "message": "在當前標籤頁或新標籤頁開啟指定網址。"
+  },
+  "helpExample_open_url": {
+    "message": "輸入 https://example.org/search?q={selection} 並選擇新標籤頁，用選中文字搜尋且保留原頁。"
+  },
+  "helpPurpose_click_element": {
+    "message": "先用 CSS 選擇器定位並點選，找不到時可按文字查詢。"
+  },
+  "helpExample_click_element": {
+    "message": "選擇器填 #next，備用文字填“下一頁”。多個元素匹配時點選第一個。"
+  },
+  "helpPurpose_fill_input": {
+    "message": "將指定文字填入匹配的輸入框。"
+  },
+  "helpExample_fill_input": {
+    "message": "用 #search 定位搜尋框，填入 {output} 引用上一步結果。需要提交時再新增點選動作。"
+  },
+  "helpPurpose_inject_css": {
+    "message": "在當前標籤頁新增或移除這一步的自定義樣式。"
+  },
+  "helpExample_inject_css": {
+    "message": "填入 article { line-height: 1.8 } 增大文章行距。再次執行同一步驟可移除樣式。"
+  },
+  "helpPurpose_new_tab": {
+    "message": "新建標籤頁，後續動作在新標籤頁中繼續。"
+  },
+  "helpExample_new_tab": {
+    "message": "查資料前先開新標籤頁，保留正在填寫的表單。"
+  },
+  "helpPurpose_close_tab": {
+    "message": "關閉當前標籤頁。"
+  },
+  "helpExample_close_tab": {
+    "message": "先複製網址，再關閉讀完的文章。"
+  },
+  "helpPurpose_close_other_tabs": {
+    "message": "關閉當前視窗中的其他未固定標籤頁。"
+  },
+  "helpExample_close_other_tabs": {
+    "message": "儲存草稿後，只留下會議頁面和固定標籤頁。"
+  },
+  "helpPurpose_close_tabs_right": {
+    "message": "關閉當前標籤頁右側所有未固定的標籤頁。"
+  },
+  "helpExample_close_tabs_right": {
+    "message": "回到搜尋結果頁，清理右側已看完的資料。"
+  },
+  "helpPurpose_close_left_tabs": {
+    "message": "關閉當前標籤頁左側所有未固定的標籤頁。"
+  },
+  "helpExample_close_left_tabs": {
+    "message": "從左到右審閱文件時，關閉已審閱的頁面。"
+  },
+  "helpPurpose_close_duplicate_tabs": {
+    "message": "在當前視窗中，每個完全相同的網址只保留一個標籤頁。"
+  },
+  "helpExample_close_duplicate_tabs": {
+    "message": "整理資料時，清理重複開啟的同一篇文章。"
+  },
+  "helpPurpose_sort_tabs_by_url": {
+    "message": "按網站域名和完整網址排列當前視窗的未固定標籤頁。"
+  },
+  "helpExample_sort_tabs_by_url": {
+    "message": "把同一網站的文件排在一起，方便逐頁對照。"
+  },
+  "helpPurpose_group_tabs_by_domain": {
+    "message": "將同一網站至少兩個未固定、未分組的標籤頁歸為一組。"
+  },
+  "helpExample_group_tabs_by_domain": {
+    "message": "同時查閱多個網站時，按域名整理資料。"
+  },
+  "helpPurpose_ungroup_all_tabs": {
+    "message": "解除當前視窗的所有標籤組，保留開啟的頁面。"
+  },
+  "helpExample_ungroup_all_tabs": {
+    "message": "專案結束後，把不同組的資料重新排列。"
+  },
+  "helpPurpose_collapse_all_groups": {
+    "message": "摺疊當前視窗中的標籤組。"
+  },
+  "helpExample_collapse_all_groups": {
+    "message": "演示前收起分組，為演示頁面騰出位置。"
+  },
+  "helpPurpose_expand_all_groups": {
+    "message": "展開當前視窗中的所有標籤組。"
+  },
+  "helpExample_expand_all_groups": {
+    "message": "跨專案查詢文件時，一次檢視各組的標籤頁。"
+  },
+  "helpPurpose_duplicate_tab": {
+    "message": "複製當前標籤頁，後續動作在副本中繼續。"
+  },
+  "helpExample_duplicate_tab": {
+    "message": "在副本中嘗試另一組篩選條件，保留原結果。"
+  },
+  "helpPurpose_pin_tab": {
+    "message": "切換當前標籤頁的固定狀態。"
+  },
+  "helpExample_pin_tab": {
+    "message": "固定常用郵箱，再次執行可取消固定。"
+  },
+  "helpPurpose_mute_tab": {
+    "message": "切換當前標籤頁的靜音狀態。"
+  },
+  "helpExample_mute_tab": {
+    "message": "臨時關閉直播聲音，再次執行恢復聲音。"
+  },
+  "helpPurpose_mute_all_tabs": {
+    "message": "將當前視窗的所有標籤頁靜音。"
+  },
+  "helpExample_mute_all_tabs": {
+    "message": "共享螢幕前，關閉這個視窗中所有網頁的聲音。"
+  },
+  "helpPurpose_mute_other_tabs": {
+    "message": "保留當前視窗正在發聲的標籤頁，將其餘標籤頁靜音。"
+  },
+  "helpExample_mute_other_tabs": {
+    "message": "先播放課程，再執行此動作。沒有標籤頁發聲時不會改變靜音狀態。"
+  },
+  "helpPurpose_unmute_all_tabs": {
+    "message": "取消當前視窗所有標籤頁的靜音。"
+  },
+  "helpExample_unmute_all_tabs": {
+    "message": "會議結束後，恢復之前批次關閉的網頁聲音。"
+  },
+  "helpPurpose_reload_all_tabs": {
+    "message": "重新整理當前視窗中的所有標籤頁。"
+  },
+  "helpExample_reload_all_tabs": {
+    "message": "網路恢復後，重新載入各個看板。先儲存未提交的內容。"
+  },
+  "helpPurpose_move_tab_left": {
+    "message": "將當前標籤頁向左移動一位。"
+  },
+  "helpExample_move_tab_left": {
+    "message": "把參考資料移到報告旁邊，便於來回檢視。"
+  },
+  "helpPurpose_move_tab_right": {
+    "message": "將當前標籤頁向右移動一位。"
+  },
+  "helpExample_move_tab_right": {
+    "message": "按講解順序，把示例頁移到介紹頁之後。"
+  },
+  "helpPurpose_move_tab_first": {
+    "message": "將當前標籤頁移到標籤欄開頭。"
+  },
+  "helpExample_move_tab_first": {
+    "message": "把專案首頁放在最左側，方便隨時返回。"
+  },
+  "helpPurpose_move_tab_last": {
+    "message": "將當前標籤頁移到標籤欄末尾。"
+  },
+  "helpExample_move_tab_last": {
+    "message": "把稍後閱讀的文章放到右側隊尾。"
+  },
+  "helpPurpose_prev_tab": {
+    "message": "切換到左側標籤頁，在首個標籤頁時跳到末尾。"
+  },
+  "helpExample_prev_tab": {
+    "message": "對照相鄰兩版文稿時，返回上一版。"
+  },
+  "helpPurpose_next_tab": {
+    "message": "切換到右側標籤頁，在末尾時回到第一個。"
+  },
+  "helpExample_next_tab": {
+    "message": "按順序瀏覽多個看板，再回到第一個。"
+  },
+  "helpPurpose_reopen_closed_tab": {
+    "message": "恢復最近關閉的標籤頁或視窗。"
+  },
+  "helpExample_reopen_closed_tab": {
+    "message": "誤關資料頁後，用快捷鍵找回它。"
+  },
+  "helpPurpose_discard_current_tab": {
+    "message": "嘗試解除安裝當前頁面以釋放記憶體，標籤頁仍會保留。"
+  },
+  "helpExample_discard_current_tab": {
+    "message": "暫時擱置大型文件前先儲存改動。瀏覽器可能跳過活動標籤頁。"
+  },
+  "helpPurpose_discard_other_tabs": {
+    "message": "嘗試解除安裝當前視窗中未固定的後臺標籤頁以釋放記憶體。"
+  },
+  "helpExample_discard_other_tabs": {
+    "message": "使用大型線上編輯器前，釋放其他資料頁佔用的記憶體。"
+  },
+  "helpPurpose_goto_audible_tab": {
+    "message": "切換到瀏覽器找到的第一個正在發聲的標籤頁並聚焦其視窗。"
+  },
+  "helpExample_goto_audible_tab": {
+    "message": "找出其他視窗裡自動播放的影片。"
+  },
+  "helpPurpose_bookmark_all_tabs": {
+    "message": "將當前視窗的 HTTP 和 HTTPS 網頁儲存到帶時間戳的書籤資料夾。"
+  },
+  "helpExample_bookmark_all_tabs": {
+    "message": "結束調研前，先把開啟的資料頁集中收藏。"
+  },
+  "helpPurpose_open_top_sites": {
+    "message": "在後臺標籤頁開啟瀏覽器列出的常訪網站。"
+  },
+  "helpExample_open_top_sites": {
+    "message": "數量可設為 1 至 20，預設 5。設為 3 可在開工時開啟前三個網站。"
+  },
+  "helpPurpose_new_window": {
+    "message": "開啟新的瀏覽器視窗，後續動作在其中繼續。"
+  },
+  "helpExample_new_window": {
+    "message": "新建視窗後開啟專案看板，和日常瀏覽分開。"
+  },
+  "helpPurpose_close_window": {
+    "message": "關閉當前視窗及其中的所有標籤頁。"
+  },
+  "helpExample_close_window": {
+    "message": "儲存工作後，一次關閉整個臨時調研視窗。"
+  },
+  "helpPurpose_close_other_windows": {
+    "message": "保留當前視窗，關閉其他瀏覽器視窗。"
+  },
+  "helpExample_close_other_windows": {
+    "message": "演示前先儲存其他視窗中的工作，再只留下演示視窗。"
+  },
+  "helpPurpose_minimize_window": {
+    "message": "將當前瀏覽器視窗最小化。"
+  },
+  "helpExample_minimize_window": {
+    "message": "查完資料後收起瀏覽器，回到桌面工作。"
+  },
+  "helpPurpose_maximize_window": {
+    "message": "將當前瀏覽器視窗最大化。"
+  },
+  "helpExample_maximize_window": {
+    "message": "檢視寬表格前，先擴大可用空間。"
+  },
+  "helpPurpose_open_incognito_window": {
+    "message": "新建無痕視窗，可同時開啟當前網頁。"
+  },
+  "helpExample_open_incognito_window": {
+    "message": "勾選開啟當前網頁，檢視訪客看到的公開頁面。不勾選則開啟空白視窗。"
+  },
+  "helpPurpose_open_side_panel": {
+    "message": "在當前視窗開啟動作鏈側邊欄。"
+  },
+  "helpExample_open_side_panel": {
+    "message": "把它放在快捷鍵觸發的第一步，邊瀏覽邊選擇其他動作鏈。"
+  },
+  "helpPurpose_move_tab_to_new_window": {
+    "message": "將當前標籤頁從原視窗移到新視窗。"
+  },
+  "helpExample_move_tab_to_new_window": {
+    "message": "把視訊會議移到獨立視窗，方便放到第二塊螢幕。"
+  },
+  "helpPurpose_duplicate_tab_to_new_window": {
+    "message": "Chrome 會將目前分頁連同上一頁和下一頁的瀏覽記錄複製到新視窗，原分頁會保持開啟。"
+  },
+  "helpExample_duplicate_tab_to_new_window": {
+    "message": "並排比較同一份文件的不同段落。"
+  },
+  "helpPurpose_zoom_in": {
+    "message": "將網頁縮放比例提高 10 個百分點，最高 300%。"
+  },
+  "helpExample_zoom_in": {
+    "message": "從 100% 連續放大兩次，以 120% 閱讀小字。"
+  },
+  "helpPurpose_zoom_out": {
+    "message": "將網頁縮放比例降低 10 個百分點，最低 25%。"
+  },
+  "helpExample_zoom_out": {
+    "message": "從 100% 縮小到 90%，讓表格顯示更多列。"
+  },
+  "helpPurpose_zoom_reset": {
+    "message": "還原 Chrome 設定的預設網頁縮放比例。"
+  },
+  "helpExample_zoom_reset": {
+    "message": "檢查頁面佈局前，恢復原始顯示比例。"
+  },
+  "helpPurpose_media_play_pause": {
+    "message": "暫停頁面中正在播放的音影片，若都已暫停則嘗試播放。"
+  },
+  "helpExample_media_play_pause": {
+    "message": "聽課時用同一快捷鍵暫停記筆記，再繼續播放。"
+  },
+  "helpPurpose_media_play": {
+    "message": "嘗試播放頁面中的音影片，已在播放的內容會繼續。"
+  },
+  "helpExample_media_play": {
+    "message": "先播放再切換全屏，避免暫停已經開始的課程。"
+  },
+  "helpPurpose_media_speed_up": {
+    "message": "將頁面音影片的播放速度提高 0.25 倍速，最高 4 倍速。"
+  },
+  "helpExample_media_speed_up": {
+    "message": "從正常速度連續加速兩次，以 1.5 倍速複習課程。"
+  },
+  "helpPurpose_media_speed_down": {
+    "message": "將頁面音影片的播放速度降低 0.25 倍速，最低 0.25 倍速。"
+  },
+  "helpExample_media_speed_down": {
+    "message": "從正常速度降到 0.75 倍速，聽清外語發音。"
+  },
+  "helpPurpose_media_speed_reset": {
+    "message": "將頁面音影片恢復到正常播放速度。"
+  },
+  "helpExample_media_speed_reset": {
+    "message": "快速瀏覽課程後，切回 1 倍速觀看演示。"
+  },
+  "helpPurpose_speak_selection": {
+    "message": "朗讀選中文字，也可優先朗讀上一步的輸出。"
+  },
+  "helpExample_speak_selection": {
+    "message": "接在翻譯動作後，勾選優先朗讀上一步輸出，選擇譯文語言並將語速設為 0.8 倍。"
+  },
+  "helpPurpose_stop_speaking": {
+    "message": "停止瀏覽器當前的文字朗讀。"
+  },
+  "helpExample_stop_speaking": {
+    "message": "用單獨的動作鏈繫結快捷鍵，隨時中斷長文朗讀。"
+  },
+  "helpPurpose_speak_text": {
+    "message": "朗讀指定文字，支援插入變數。"
+  },
+  "helpExample_speak_text": {
+    "message": "填寫「正在檢視 {title}」，選擇中文和 1.2 倍語速，聽取網頁標題。"
+  },
+  "helpPurpose_copy_url": {
+    "message": "將當前網頁的網址複製到剪貼簿。"
+  },
+  "helpExample_copy_url": {
+    "message": "分享文章時，直接把網址貼上到聊天框。"
+  },
+  "helpPurpose_copy_title": {
+    "message": "將當前網頁的標題複製到剪貼簿。"
+  },
+  "helpExample_copy_title": {
+    "message": "整理閱讀筆記時，用網頁標題作為小節標題。"
+  },
+  "helpPurpose_copy_as_markdown": {
+    "message": "將網頁標題和網址複製為 Markdown 連結。"
+  },
+  "helpExample_copy_as_markdown": {
+    "message": "在專案文件中貼上連結，讓讀者看到文章標題。"
+  },
+  "helpPurpose_copy_page_html": {
+    "message": "複製當前網頁的完整 HTML 結構。"
+  },
+  "helpExample_copy_page_html": {
+    "message": "展開摺疊內容後再複製，檢查動態載入的頁面結構。"
+  },
+  "helpPurpose_copy_text": {
+    "message": "把變數替換成實際內容，再複製整段文字。"
+  },
+  "helpExample_copy_text": {
+    "message": "填入「{title} — {url}」，一次複製文章標題和出處。"
+  },
+  "helpPurpose_copy_selected_text": {
+    "message": "複製網頁上選中的文字並傳給下一步。"
+  },
+  "helpExample_copy_selected_text": {
+    "message": "先選中一句引文，再執行此動作並貼上到筆記中。"
+  },
+  "helpPurpose_search_selection": {
+    "message": "用預設搜尋引擎在新標籤頁搜尋選中文字或上一步的輸出。"
+  },
+  "helpExample_search_selection": {
+    "message": "在提取標題後勾選優先使用上一步輸出，按標題搜尋相關資料。"
+  },
+  "helpPurpose_bookmark_page": {
+    "message": "收藏當前網頁，已有相同網址時跳過。"
+  },
+  "helpExample_bookmark_page": {
+    "message": "在關閉參考資料前先加書籤，方便下次查閱。"
+  },
+  "helpPurpose_read_later": {
+    "message": "將當前網頁作為未讀條目新增到閱讀清單。"
+  },
+  "helpExample_read_later": {
+    "message": "遇到暫時沒空讀的長文，先加入清單再關閉標籤頁。"
+  },
+  "helpPurpose_ai_summarize": {
+    "message": "用瀏覽器內建 AI 摘要選中文字、上一步輸出或網頁正文，按此順序取材。"
+  },
+  "helpExample_ai_summarize": {
+    "message": "選擇中文和要點列表。若下一步還要整理摘要，可勾選不自動複製。"
+  },
+  "helpPurpose_ai_explain": {
+    "message": "用瀏覽器內建 AI 解釋選中文字或上一步輸出，並複製解釋。"
+  },
+  "helpExample_ai_explain": {
+    "message": "選中陌生術語，將語言設為中文，選擇通俗淺顯的解釋風格。"
+  },
+  "helpPurpose_ai_translate": {
+    "message": "用瀏覽器內建 AI 翻譯選中文字或上一步輸出，並複製譯文。"
+  },
+  "helpExample_ai_translate": {
+    "message": "選中郵件段落，目標語言選英語，風格選正式書面。"
+  },
+  "helpPurpose_extract_all_links": {
+    "message": "逐行列出網頁連結，保留連結文字並去除重複條目。"
+  },
+  "helpExample_extract_all_links": {
+    "message": "整理參考文獻時，勾選不自動複製，再用下一步新增來源標題。"
+  },
+  "helpPurpose_extract_all_images": {
+    "message": "提取網頁中不重複的 HTTP 和 HTTPS 圖片網址。"
+  },
+  "helpExample_extract_all_images": {
+    "message": "整理相簿時，保留自動複製，將圖片網址貼上到表格中。"
+  },
+  "helpPurpose_copy_all_tabs": {
+    "message": "按指定格式列出當前視窗的標籤頁，跳過擴充套件頁面。"
+  },
+  "helpExample_copy_all_tabs": {
+    "message": "分享調研資料時選擇 Markdown 並勾選網址去重，保留自動複製。"
+  },
+  "helpPurpose_extract_selector": {
+    "message": "提取匹配 CSS 選擇器的網頁元素文字。"
+  },
+  "helpExample_extract_selector": {
+    "message": "填入 article h2 提取文章小標題。若下一步處理結果，可關閉自動複製。"
+  },
+  "helpPurpose_capture_screenshot": {
+    "message": "將目前可見區域或捲動拼接後的整頁儲存為 PNG 圖片。"
+  },
+  "helpExample_capture_screenshot": {
+    "message": "先滾動到圖表位置，再截圖。檔案儲存在下載目錄的 hotkey-chain 資料夾中。"
+  },
+  "helpPurpose_save_page_mhtml": {
+    "message": "將當前網頁及其資源儲存為單個 MHTML 檔案。"
+  },
+  "helpExample_save_page_mhtml": {
+    "message": "出發前儲存行程頁，稍後從下載目錄的 hotkey-chain 資料夾開啟。"
+  },
+  "helpPurpose_show_notification": {
+    "message": "顯示系統通知，內容留空時使用網頁標題。"
+  },
+  "helpExample_show_notification": {
+    "message": "在截圖動作後填入「已截圖 · {title}」，提示已處理的頁面。"
+  },
+  "helpPurpose_open_browser_page": {
+    "message": "開啟所選的 Chrome 頁面。若目前視窗已開啟該頁面，直接切換到對應分頁。"
+  },
+  "helpExample_open_browser_page": {
+    "message": "選擇下載內容，在儲存網頁後檢視下載進度。"
+  },
+  "helpPurpose_show_downloads_folder": {
+    "message": "在檔案管理器中開啟瀏覽器的預設下載目錄。"
+  },
+  "helpExample_show_downloads_folder": {
+    "message": "下載報告後，開啟目錄重新命名檔案。"
+  },
+  "helpPurpose_clear_browsing_cache": {
+    "message": "清除整個瀏覽器的網頁資源快取。"
+  },
+  "helpExample_clear_browsing_cache": {
+    "message": "多個網站都顯示舊資源時使用。下次載入可能會變慢。"
+  },
+  "helpPurpose_clear_site_data": {
+    "message": "在一般視窗中清除此網站的快取和儲存資料。Chrome 也會清除該網域及其子網域的 Cookie。"
+  },
+  "helpExample_clear_site_data": {
+    "message": "測試首次訪問體驗前使用。請先儲存草稿，清除後可能需要重新登入。"
+  },
+  "helpPurpose_clear_cookies": {
+    "message": "清除瀏覽器中所有網站的 Cookie。"
+  },
+  "helpExample_clear_cookies": {
+    "message": "重置多個網站的登入狀態時使用。請先儲存工作，多個賬號可能會退出登入。"
+  },
+  "helpPurpose_clear_downloads_history": {
+    "message": "清空瀏覽器的下載記錄，保留已下載的檔案。"
+  },
+  "helpExample_clear_downloads_history": {
+    "message": "整理下載列表前，先確認不再需要記錄中的來源連結。"
+  },
+  "helpPurpose_delete_url_from_history": {
+    "message": "從瀏覽歷史中移除當前網址的所有訪問記錄。"
+  },
+  "helpExample_delete_url_from_history": {
+    "message": "清理反覆訪問的測試頁面時，保留同一網站其他網址的記錄。"
+  },
+  "helpPurpose_toggle_keep_awake": {
+    "message": "切換保持螢幕常亮的狀態。"
+  },
+  "helpExample_toggle_keep_awake": {
+    "message": "演示前開啟，結束後再執行一次，恢復正常休眠。"
+  },
+  "helpPurpose_open_options_page": {
+    "message": "開啟 Hotkey Chain 的設定頁面。"
+  },
+  "helpExample_open_options_page": {
+    "message": "檢視動作鏈列表，編輯下一次要執行的步驟。"
+  },
+  "helpPurpose_reload_extension": {
+    "message": "停止後續步驟並重新載入 Hotkey Chain。"
+  },
+  "helpExample_reload_extension": {
+    "message": "除錯擴充套件時將此動作放在末尾，確保前面的步驟先執行完。"
+  },
+  "helpPurpose_open_action_popup": {
+    "message": "開啟 Hotkey Chain 的快捷啟動彈窗。"
+  },
+  "helpExample_open_action_popup": {
+    "message": "先將圖示點選行為設為開啟快捷選擇器，再用此動作選擇下一條鏈。"
+  },
+  "helpPurpose_call_extension": {
+    "message": "向允許接收外部訊息的擴充套件傳送 JSON 訊息。"
+  },
+  "helpExample_call_extension": {
+    "message": "選擇目標擴充套件並按其文件填寫訊息。僅在對方支援 ping 時使用 {\"type\":\"ping\"}。"
+  },
+  "help_search": {
+    "message": "搜尋動作、用途或範例"
+  },
+  "help_example": {
+    "message": "使用範例"
+  },
+  "help_parameters": {
+    "message": "參數說明"
+  },
+  "help_delay": {
+    "message": "執行此動作前等待的毫秒數，填 0 可立即執行。"
+  },
+  "help_create": {
+    "message": "用此動作建立動作鏈"
+  },
   "help_title": {
     "message": "可用動作"
   },
@@ -134,8 +905,26 @@
   "info_triggers": {
     "message": "自動觸發條件"
   },
+  "trigger_minutes": {
+    "message": "分鐘"
+  },
+  "trigger_seconds": {
+    "message": "秒"
+  },
+  "trigger_off": {
+    "message": "關閉"
+  },
+  "trigger_testUrl": {
+    "message": "測試網址"
+  },
+  "trigger_match": {
+    "message": "符合"
+  },
+  "trigger_noMatch": {
+    "message": "不符合"
+  },
   "info_schedule": {
-    "message": "每隔多久執行一次（分鐘，0 = 關閉）"
+    "message": "定時重複執行"
   },
   "info_autoRun": {
     "message": "頁面載入時自動執行（網址模式）"
@@ -227,23 +1016,14 @@
   "menu_executeDefault": {
     "message": "執行預設動作鏈"
   },
-  "menu_options": {
-    "message": "開啟設定"
-  },
   "settings_language": {
     "message": "語言"
   },
   "language_auto": {
     "message": "自動（依瀏覽器）"
   },
-  "defaultChain_reading": {
-    "message": "閱讀模式"
-  },
   "defaultChain_tidyTabs": {
     "message": "整理分頁"
-  },
-  "defaultChain_copyMarkdown": {
-    "message": "複製為 Markdown"
   },
   "actionName_scroll_to_top": {
     "message": "捲動至頂端"
@@ -289,9 +1069,6 @@
   },
   "actionName_copy_as_markdown": {
     "message": "複製為 Markdown 連結"
-  },
-  "actionName_clear_cache": {
-    "message": "強制重新整理（忽略快取）"
   },
   "actionName_duplicate_tab": {
     "message": "複製分頁"
@@ -417,7 +1194,7 @@
     "message": "停止朗讀"
   },
   "actionName_capture_screenshot": {
-    "message": "擷取螢幕截圖（可見區域）"
+    "message": "網頁截圖"
   },
   "actionName_show_notification": {
     "message": "顯示通知"
@@ -566,6 +1343,9 @@
   "browserPage_clear_browsing_data": {
     "message": "清除瀏覽資料"
   },
+  "browserPage_site_settings": {
+    "message": "網站設定"
+  },
   "label_pattern": {
     "message": "網址模式"
   },
@@ -620,68 +1400,17 @@
   "newChain_defaultName": {
     "message": "新動作鏈"
   },
-  "msg_extension_toggled": {
-    "message": "$1 現在已$2"
-  },
-  "state_enabled": {
-    "message": "啟用"
-  },
-  "state_disabled": {
-    "message": "停用"
-  },
   "label_extension": {
     "message": "擴充功能"
-  },
-  "error_toggle_extension_failed": {
-    "message": "切換擴充功能失敗"
-  },
-  "error_uninstall_extension_failed": {
-    "message": "解除安裝擴充功能失敗"
-  },
-  "label_extension_name": {
-    "message": "擴充功能名稱"
-  },
-  "label_version": {
-    "message": "版本"
-  },
-  "label_description": {
-    "message": "說明"
-  },
-  "label_type": {
-    "message": "類型"
-  },
-  "label_install_type": {
-    "message": "安裝類型"
-  },
-  "label_permissions": {
-    "message": "權限"
   },
   "label_none": {
     "message": "無"
   },
-  "label_homepage": {
-    "message": "首頁"
-  },
   "label_error": {
     "message": "錯誤"
   },
-  "error_get_extension_info_failed": {
-    "message": "取得擴充功能資訊失敗"
-  },
-  "label_app": {
-    "message": "應用程式"
-  },
-  "error_launch_app_failed": {
-    "message": "啟動應用程式失敗"
-  },
-  "label_command": {
-    "message": "命令"
-  },
   "error_unknown_command": {
     "message": "未知的命令：$1"
-  },
-  "error_execute_command_failed": {
-    "message": "命令執行失敗"
   },
   "cmd_toggle_extension_name": {
     "message": "啟用／停用擴充功能"
@@ -706,12 +1435,6 @@
   },
   "cmd_open_details_desc": {
     "message": "在擴充功能頁面中檢視 $1"
-  },
-  "cmd_show_info_name": {
-    "message": "顯示擴充功能資訊"
-  },
-  "cmd_show_info_desc": {
-    "message": "顯示 $1 的詳細資訊"
   },
   "cmd_open_homepage_name": {
     "message": "開啟首頁"
@@ -743,20 +1466,11 @@
   "msg_no_options_page": {
     "message": "$1 沒有選項頁面"
   },
-  "msg_check_console_for_details": {
-    "message": "$1 詳細資料：請查看主控台"
-  },
   "msg_no_homepage": {
     "message": "$1 未設定首頁"
   },
-  "msg_dev_extension_reloaded": {
-    "message": "已重新載入開發中的擴充功能 $1"
-  },
   "msg_not_dev_extension": {
     "message": "$1 並非開發中的擴充功能，無法重新載入"
-  },
-  "msg_app_launched": {
-    "message": "已啟動 Chrome 應用程式 $1"
   },
   "msg_not_chrome_app": {
     "message": "$1 並非 Chrome 應用程式，無法啟動"
@@ -790,12 +1504,6 @@
   },
   "toast_refreshCommandsFailed": {
     "message": "重新整理命令清單失敗"
-  },
-  "toast_chainDuplicated": {
-    "message": "已複製動作鏈"
-  },
-  "toast_configExported": {
-    "message": "已匯出設定"
   },
   "toast_configImported": {
     "message": "已匯入設定"
@@ -833,12 +1541,6 @@
   "content_copyFailed": {
     "message": "複製失敗，請手動複製"
   },
-  "content_bookmarkAdded": {
-    "message": "已將頁面加入書籤"
-  },
-  "content_bookmarkExists": {
-    "message": "已加入書籤"
-  },
   "content_selectionCopied": {
     "message": "已將選取內容複製到剪貼簿"
   },
@@ -847,6 +1549,9 @@
   },
   "content_noMedia": {
     "message": "此頁面找不到媒體"
+  },
+  "content_playbackFailed": {
+    "message": "播放失敗，請嘗試在網頁上手動播放。"
   },
   "content_playbackRate": {
     "message": "播放速度：$1 倍"
@@ -863,29 +1568,17 @@
   "error_incognitoNotAllowed": {
     "message": "請先允許本擴充功能在無痕模式下執行（chrome://extensions）"
   },
+  "error_regularWindowRequired": {
+    "message": "請在一般視窗中執行清理，以免在無痕模式下誤刪一般瀏覽資料。"
+  },
   "msg_noAudibleTab": {
     "message": "沒有正在發出聲音的分頁"
   },
   "msg_tabsBookmarked": {
     "message": "已將 $1 個分頁加入書籤"
   },
-  "msg_readLaterAdded": {
-    "message": "已加入閱讀清單"
-  },
-  "msg_readLaterExists": {
-    "message": "已在閱讀清單中"
-  },
   "msg_readingListUnsupported": {
     "message": "此瀏覽器沒有閱讀清單功能"
-  },
-  "msg_cacheCleared": {
-    "message": "已清除瀏覽器快取"
-  },
-  "msg_siteDataCleared": {
-    "message": "已清除網站資料"
-  },
-  "msg_historyDeleted": {
-    "message": "已從歷史記錄中移除"
   },
   "msg_keepAwakeOn": {
     "message": "保持喚醒已開啟"
@@ -899,17 +1592,11 @@
   "menu_pageParent": {
     "message": "執行動作鏈"
   },
-  "toast_chainExported": {
-    "message": "已匯出動作鏈"
-  },
   "toast_chainImported": {
     "message": "已匯入動作鏈：$1"
   },
   "content_close": {
     "message": "關閉"
-  },
-  "msg_uninstall_requested": {
-    "message": "已要求解除安裝"
   },
   "actionName_copy_text": {
     "message": "依格式複製文字"
@@ -929,9 +1616,6 @@
   "placeholder_confirmText": {
     "message": "例如：確定要關閉其他分頁嗎？"
   },
-  "hint_confirm": {
-    "message": "在頁面上顯示詢問框：按「繼續」才會執行後面的動作，按「取消」則整條鏈停止。無法顯示對話框的頁面（如 chrome:// 開頭的頁面）同樣會停止。"
-  },
   "confirm_defaultText": {
     "message": "確定要繼續嗎？"
   },
@@ -950,9 +1634,6 @@
   "tmpl_safeCloseOthers_ask": {
     "message": "確定要關閉其他所有分頁嗎？"
   },
-  "confirm_importChain": {
-    "message": "匯入動作鏈「$1」？"
-  },
   "actions_count_one": {
     "message": "項動作"
   },
@@ -965,11 +1646,32 @@
   "label_msValue": {
     "message": "$1毫秒"
   },
+  "guide_title": {
+    "message": "按一下，依序完成多個動作"
+  },
+  "guide_body": {
+    "message": "用範例建立第一條動作鏈。可以修改步驟，再到一般網頁上試跑。"
+  },
+  "guide_create": {
+    "message": "從範例建立"
+  },
+  "guide_example": {
+    "message": "回到頂端並放大"
+  },
+  "guide_firstStep": {
+    "message": "選擇第一個動作"
+  },
+  "guide_stepHint": {
+    "message": "動作會由上往下執行，拖曳即可調整順序。"
+  },
+  "guide_noMatch": {
+    "message": "試試動作名稱，或清除搜尋以查看所有動作鏈。"
+  },
+  "guide_open": {
+    "message": "快速入門"
+  },
   "empty_title": {
     "message": "還沒有動作鏈"
-  },
-  "empty_body": {
-    "message": "從範本開始最快，也可以新增一條空鏈自己加動作。"
   },
   "footer_source": {
     "message": "原始碼與意見回饋"
@@ -982,6 +1684,12 @@
   },
   "ai_modelDownloading": {
     "message": "Chrome AI 模型正在裝置上下載，請稍後重試"
+  },
+  "ai_modelDownloadable": {
+    "message": "可下載裝置端 AI 模型，目前尚未安裝。"
+  },
+  "ai_modelUnavailable": {
+    "message": "目前無法使用 Chrome 內建的 AI。"
   },
   "ai_noTextToProcess": {
     "message": "未選取文字且頁面未找到有效內容"
@@ -997,12 +1705,6 @@
   },
   "ai_translationCopied": {
     "message": "AI 翻譯（已複製）"
-  },
-  "msg_cookiesCleared": {
-    "message": "所有 Cookie 已清除"
-  },
-  "msg_downloadsCleared": {
-    "message": "下載紀錄已清除"
   },
   "actionName_open_side_panel": {
     "message": "開啟側邊欄"
@@ -1033,9 +1735,6 @@
   },
   "actionName_open_options_page": {
     "message": "開啟擴充功能設定頁"
-  },
-  "actionName_open_shortcuts_page": {
-    "message": "開啟快捷鍵管理"
   },
   "actionName_reload_extension": {
     "message": "重新載入擴充功能"
@@ -1103,9 +1802,6 @@
   "sidepanel_noChainsFound": {
     "message": "未找到符合的動作鏈"
   },
-  "sidepanel_manageChains": {
-    "message": "+ 管理動作鏈"
-  },
   "sidepanel_chainsSuffix": {
     "message": "條動作鏈"
   },
@@ -1166,38 +1862,17 @@
   "tmpl_gallery_empty_reset": {
     "message": "重設搜尋"
   },
-  "tmpl_aiExplain": {
-    "message": "AI 選字深度解析"
-  },
   "tmpl_aiTranslate": {
     "message": "AI 選區翻譯與朗讀"
   },
   "tmpl_tabHibernateClean": {
     "message": "記憶體釋放與分頁整理"
   },
-  "tmpl_webEditor": {
-    "message": "網頁原地自由編輯"
-  },
   "tmpl_extractMedia": {
     "message": "頁面連結與圖片擷取"
   },
-  "tmpl_cinemaMode": {
-    "message": "影片播放與全螢幕"
-  },
-  "tmpl_privacyWipe": {
-    "message": "隱私資料快速抹除"
-  },
-  "tmpl_focusMode_desc": {
-    "message": "一鍵將所有分頁設為靜音、切換深色保護眼睛並進入全螢幕專注"
-  },
-  "tmpl_tabCleanup_desc": {
-    "message": "清理重複分頁，按網址排序並依網域名稱自動分類分組"
-  },
   "tmpl_safeCloseOthers_desc": {
     "message": "彈出安全二次確認，防止誤觸關閉其他所有分頁造成資料遺失"
-  },
-  "tmpl_aiExplain_desc": {
-    "message": "選取網頁段落，呼叫端側 AI 進行深度答疑解析並自動複製到剪貼簿"
   },
   "tmpl_aiTranslate_desc": {
     "message": "透過裝置端 AI 將劃選文字翻譯為目標語言，並調用系統語音引擎朗讀"
@@ -1205,26 +1880,8 @@
   "tmpl_tabHibernateClean_desc": {
     "message": "關閉重複分頁，休眠凍結非活躍分頁釋放記憶體，並依網域名稱分組折疊"
   },
-  "tmpl_webEditor_desc": {
-    "message": "開啟網頁自由編輯，像改文件一樣直接修改頁面文字與排版，方便截圖示範"
-  },
   "tmpl_extractMedia_desc": {
     "message": "從目前頁面一鍵解析並擷取全部媒體圖片與連結清單"
-  },
-  "tmpl_cinemaMode_desc": {
-    "message": "確保頁面影片處於播放狀態，再切換到全螢幕獲得無干擾的觀影體驗"
-  },
-  "tmpl_privacyWipe_desc": {
-    "message": "經彈窗確認後，清除全部網站的 Cookie 與完整下載記錄 —— 不限於目前網站"
-  },
-  "tmpl_snapshot_desc": {
-    "message": "擷取可見區域影像，同時將頁面新增至書籤列備忘"
-  },
-  "tmpl_wrapUp_desc": {
-    "message": "將目前視窗所有標籤頁儲存為書籤防遺失，靜音所有聲音並最小化視窗準備下班"
-  },
-  "tmpl_privacyWipe_ask": {
-    "message": "這會清除【全部網站】的 Cookie 與下載記錄，不只是目前網站。確定繼續嗎？"
   },
   "tmpl_gallery_footer_hint": {
     "message": "「直接新增」會把範本原樣放進您的鏈列表；「新增並改參數」會順便開啟編輯器。"
@@ -1248,7 +1905,25 @@
     "message": "在瀏覽器網址列輸入 hc + 空格 + 鏈名即可執行"
   },
   "shortcut_hint_click": {
-    "message": "點擊前往 Chrome 快捷鍵設定頁面"
+    "message": "查看或指派快速鍵"
+  },
+  "keys_help": {
+    "message": "在這裡選擇動作鏈。按一下快速鍵，在 Chrome 中修改對應指令的按鍵。"
+  },
+  "keys_auto": {
+    "message": "自動"
+  },
+  "keys_apply": {
+    "message": "確認指派"
+  },
+  "keys_reassign": {
+    "message": "將「$1」改為「$2」"
+  },
+  "keys_open": {
+    "message": "開啟 Chrome 快速鍵設定"
+  },
+  "keys_unbound": {
+    "message": "此指令尚未指派快速鍵，請在 Chrome 中設定。"
   },
   "empty_cta_templates": {
     "message": "從範本庫挑選"
@@ -1265,11 +1940,17 @@
   "toast_chainAdded_actionRun": {
     "message": "立即執行"
   },
+  "workflow_depthLimit": {
+    "message": "動作鏈最多可巢狀呼叫 $1 層。"
+  },
+  "workflow_cycle": {
+    "message": "偵測到循環，重複的鏈不會再次執行。"
+  },
   "workflow_title": {
-    "message": "自動接下一條鏈"
+    "message": "後續工作流程"
   },
   "workflow_subtitle": {
-    "message": "自動銜接下一步工作流程，上一步輸出數據自動流向下游"
+    "message": "成功和出錯只會執行其中一個分支。手動停止時，兩個分支都不會執行。"
   },
   "workflow_nextChain": {
     "message": "成功後自動執行"
@@ -1298,9 +1979,6 @@
   "workflow_incomingTooltip": {
     "message": "工作流程下游節點：由其他動作鏈觸發"
   },
-  "workflow_step_current": {
-    "message": "當前動作鏈"
-  },
   "workflow_step_next": {
     "message": "後續環節：點擊跳轉編輯"
   },
@@ -1311,28 +1989,13 @@
     "message": "出錯備用"
   },
   "workflow_pipeline_active": {
-    "message": "流水線模式已激活：$1 個關聯節點"
+    "message": "執行順序（$1 條鏈）"
   },
   "workflow_pipeline_single": {
-    "message": "單動作鏈（未關聯下游）"
-  },
-  "workflow_step_end": {
-    "message": "終點"
+    "message": "未設定後續動作鏈"
   },
   "hint_hasSelection": {
     "message": "若目前頁面有選取文字則繼續，並把它作為上一步結果 {output} 傳給後續步驟。"
-  },
-  "tmpl_workflowAiResearch": {
-    "message": "AI 擷取與總結工作流程"
-  },
-  "tmpl_workflowAiResearch_desc": {
-    "message": "自動擷取網頁連結並由端側 AI 智慧總結要點，格式化寫入剪貼簿"
-  },
-  "tmpl_workflowReadLater": {
-    "message": "稍後讀與正文歸檔流水線"
-  },
-  "tmpl_workflowReadLater_desc": {
-    "message": "將目前網頁擷取為乾淨的 Markdown 存入剪貼簿，同時加入書籤備忘"
   },
   "tmpl_aiKnowledgeCard": {
     "message": "AI 知識卡片速記"
@@ -1344,7 +2007,7 @@
     "message": "前端開發極速重設管線"
   },
   "tmpl_workflowDevClean_desc": {
-    "message": "一鍵清除目前站台儲存資料、清空瀏覽器快取並強制硬重新整理，前端偵錯零快取干擾"
+    "message": "清除目前網站的快取、Cookie 與本機儲存空間並強制重新載入，不影響其他網站快取"
   },
   "tmpl_workflowCleanWorkspace": {
     "message": "獨立任務專注沙盒"
@@ -1409,44 +2072,17 @@
   "msg_noTopSites": {
     "message": "瀏覽歷史中未找到常用常訪網站"
   },
-  "msg_topSitesOpened": {
-    "message": "已在背景分頁開啟 $1 個常用網站"
-  },
   "tmpl_pureReader": {
-    "message": "純淨無擾閱讀"
+    "message": "省流無圖模式"
   },
   "tmpl_pureReader_desc": {
-    "message": "攔截彈窗並封鎖圖片載入，開啟深色模式享受極致純文字沉浸閱讀"
+    "message": "切換目前網站圖片載入權限並立即重新整理，再次執行恢復圖片"
   },
   "tmpl_siteScriptShield": {
-    "message": "極客指令碼與彈窗防護"
+    "message": "目前網站指令碼防護"
   },
   "tmpl_siteScriptShield_desc": {
-    "message": "一鍵關閉當前網站的 JavaScript 執行權限並攔截彈窗，抵禦惡意腳本追蹤"
-  },
-  "tmpl_workstationLaunch": {
-    "message": "常訪工作台啟航管線"
-  },
-  "tmpl_workstationLaunch_desc": {
-    "message": "批次在背景開啟常用工作台網站，自動整理去重並依網域歸類分組"
-  },
-  "defaultChain_workstation": {
-    "message": "工作台一鍵啟航"
-  },
-  "defaultChain_workstation_note": {
-    "message": "工作台已就緒：常訪網站已開啟並整理"
-  },
-  "defaultChain_aiKnowledge": {
-    "message": "AI 智慧速讀卡片"
-  },
-  "defaultChain_pureReader": {
-    "message": "純淨無擾閱讀"
-  },
-  "defaultChain_devReset": {
-    "message": "前端極速重設"
-  },
-  "defaultChain_focusSandbox": {
-    "message": "獨占專注沙盒"
+    "message": "一鍵關閉目前網站的 JavaScript 並重新載入頁面，再次執行即可恢復"
   },
   "label_targetLang": {
     "message": "目標語言"
@@ -1473,10 +2109,10 @@
     "message": "朗讀語速"
   },
   "label_preferOutput": {
-    "message": "優先朗讀前序動作輸出 (如 AI 翻譯結果)"
+    "message": "優先使用上一步輸出（例如 AI 翻譯結果）"
   },
   "opt_lang_auto": {
-    "message": "自動（跟隨瀏覽器介面語言）"
+    "message": "自動（優先使用擴充功能語言，其次使用瀏覽器語言）"
   },
   "opt_format_bullets": {
     "message": "要點清單 (推薦)"
@@ -1518,7 +2154,7 @@
     "message": "在新視窗中開啟目前網頁"
   },
   "hint_incognitoCurrent": {
-    "message": "不勾選則只開一個空白無痕視窗。交接類動作鏈需要勾選，否則原分頁關閉後頁面就遺失了。"
+    "message": "不勾選會開啟空白視窗。如要在開啟後繼續執行動作鏈，請允許這個擴充功能在無痕模式下執行。"
   },
   "tmpl_pipelineSummarySpeak": {
     "message": "長文提煉與朗讀流水線"
@@ -1532,32 +2168,8 @@
   "tmpl_pipelineSummarySpeak_next_desc": {
     "message": "由主鏈自動觸發：把上一步的摘要用系統語音朗讀出來"
   },
-  "tmpl_selectionSearch": {
-    "message": "劃詞即搜（條件分支）"
-  },
-  "tmpl_selectionSearch_desc": {
-    "message": "先判斷頁面上有沒有選取文字：有就用預設搜尋引擎搜尋，沒有則提示你先劃詞"
-  },
-  "tmpl_selectionSearch_else": {
-    "message": "提示先劃詞（分支）"
-  },
-  "tmpl_selectionSearch_else_desc": {
-    "message": "由條件動作在不滿足時觸發：提示使用者先選取要搜尋的文字"
-  },
-  "tmpl_selectionSearch_elseMsg": {
-    "message": "請先在頁面上選取要搜尋的文字"
-  },
-  "tmpl_reloadThenExtract": {
-    "message": "載入完成後擷取連結"
-  },
-  "tmpl_reloadThenExtract_desc": {
-    "message": "重新整理頁面並等待載入真正完成（適合單頁應用），再擷取全部外連並複製"
-  },
   "ai_contentTooLong": {
     "message": "內容超出端側模型的處理上限。請少選一點文字後重試。"
-  },
-  "progress_starting": {
-    "message": "準備中…"
   },
   "progress_waitingClose": {
     "message": "等待瀏覽器關閉確認…"
@@ -1570,12 +2182,6 @@
   },
   "actions_continueOnError": {
     "message": "出錯時繼續下一步"
-  },
-  "progress_done": {
-    "message": "已完成"
-  },
-  "progress_failed": {
-    "message": "執行完成，但有錯誤"
   },
   "hud_stop": {
     "message": "停止"
@@ -1614,10 +2220,10 @@
     "message": "刪除動作鏈「$1」？"
   },
   "label_delayBefore": {
-    "message": "開始前等"
+    "message": "執行前等待"
   },
-  "label_delayAfter": {
-    "message": "之後等"
+  "label_navigationTimeout": {
+    "message": "頁面載入最長等待時間"
   },
   "edit_autosave": {
     "message": "改變自動儲存"
@@ -1634,17 +2240,11 @@
   "sidepanel_noMatches": {
     "message": "沒有匹配的動作鏈"
   },
-  "empty_restore_hint": {
-    "message": "刪錯了？可以把出廠的鏈放回來。"
-  },
   "toast_removedAction": {
     "message": "已移除動作「$1」"
   },
   "toast_defaultMoved": {
     "message": "預設鏈已改為 $1"
-  },
-  "sidepanel_openInSettings": {
-    "message": "在設定中開銷"
   },
   "toast_noWebTarget": {
     "message": "沒有可作用的網頁：請先開啟一個網頁分頁再執行"
@@ -1665,10 +2265,10 @@
     "message": "靜音目前視窗裡除正在播放聲音以外的所有分頁，讓背景音樂獨占輸出"
   },
   "info_countdown": {
-    "message": "倒數計時後執行一次（秒，0 = 關閉）"
+    "message": "倒數後執行一次"
   },
   "info_countdown_hint": {
-    "message": "到點只跑一次。想每 25 分鐘循環請用上面的「定時執行」。"
+    "message": "兩個計時器可同時啟用，填入 0 可單獨關閉。"
   },
   "tooltip_pinToMenu": {
     "message": "固定到右鍵選單"
@@ -1690,9 +2290,6 @@
   },
   "tmpl_gallery_run_now": {
     "message": "試跑"
-  },
-  "toast_templateTesting": {
-    "message": "正在試跑範本：$1..."
   },
   "toast_templateSuccess": {
     "message": "範本已成功執行"
@@ -1723,6 +2320,24 @@
   },
   "omnibox_tagTemplate": {
     "message": "範本"
+  },
+  "settings_theme": {
+    "message": "外觀"
+  },
+  "settings_system": {
+    "message": "跟隨系統"
+  },
+  "settings_light": {
+    "message": "淺色"
+  },
+  "settings_dark": {
+    "message": "深色"
+  },
+  "settings_restoreChains": {
+    "message": "還原預設動作鏈"
+  },
+  "settings_tools": {
+    "message": "工具與資料"
   },
   "settings_actionClick": {
     "message": "擴充圖示點擊行為"
@@ -1763,23 +2378,11 @@
   "tmpl_bossKey_desc": {
     "message": "一鍵靜音目前視窗所有標籤頁並最小化視窗，適合開會或臨時離席"
   },
-  "tmpl_bilingualSplit": {
-    "message": "外文頁面雙語對照閱讀"
-  },
-  "tmpl_bilingualSplit_desc": {
-    "message": "開啟目前網頁的翻譯版本並將頁面拆出至獨立新視窗，方便中英文對照閱讀"
-  },
   "tmpl_noteClipper": {
     "message": "雙向筆記摘錄卡片"
   },
   "tmpl_noteClipper_desc": {
-    "message": "將選取段落與來源標題、網址、日期排版為 Markdown 引用卡片寫入剪貼簿，並加入閱讀清單"
-  },
-  "tmpl_courseSpeedRead": {
-    "message": "網課 / 影片 1.5x 速看"
-  },
-  "tmpl_courseSpeedRead_desc": {
-    "message": "確保影片開始播放、連續加速兩次至 1.5x，並切換深色護眼模式"
+    "message": "確認已選取文字後，將摘錄與來源標題、網址、日期排版寫入剪貼簿，並加入閱讀清單"
   },
   "tmpl_researchArchiveClean": {
     "message": "調研清場與批次書籤歸檔"
@@ -1789,12 +2392,6 @@
   },
   "tmpl_researchArchiveClean_confirm": {
     "message": "確定要關閉已存為書籤的其他分頁嗎？"
-  },
-  "tmpl_cleanPdfPrint": {
-    "message": "網頁純淨匯出 PDF"
-  },
-  "tmpl_cleanPdfPrint_desc": {
-    "message": "重設頁面縮放並捲動回頂部，立刻喚起瀏覽器列印 / 另存為 PDF 對話框"
   },
   "tmpl_exportAllTabsMarkdown": {
     "message": "複製全部標籤頁為 Markdown"
@@ -1844,6 +2441,15 @@
   "content_cssRemoved": {
     "message": "已移除自訂 CSS"
   },
+  "content_notClickable": {
+    "message": "無法點擊此元素。"
+  },
+  "content_fillFailed": {
+    "message": "此欄位無法編輯，或網頁未接受填入的值。"
+  },
+  "content_emptyCss": {
+    "message": "請先輸入 CSS 樣式規則。"
+  },
   "content_elementNotFound": {
     "message": "找不到符合的頁面元素"
   },
@@ -1865,6 +2471,9 @@
   "history_clear": {
     "message": "清空記錄"
   },
+  "history_confirmClear": {
+    "message": "確定要清空所有執行記錄嗎？篩選後隱藏的記錄也會一併刪除。"
+  },
   "history_status_success": {
     "message": "完成"
   },
@@ -1874,8 +2483,11 @@
   "history_status_cancelled": {
     "message": "已停止"
   },
+  "history_status_continued": {
+    "message": "發生錯誤後繼續"
+  },
   "history_status_stopped": {
-    "message": "未滿足條件 / 已取消"
+    "message": "提前結束"
   },
   "label_buttonTextFallback": {
     "message": "按鈕文字備選 (可選)"
@@ -1967,10 +2579,1134 @@
   "sidepanel_badge_recent": {
     "message": "最近使用"
   },
+  "menu_moreChains": {
+    "message": "更多動作鏈"
+  },
+  "quick_pinned": {
+    "message": "已固定"
+  },
+  "quick_recent": {
+    "message": "最近"
+  },
+  "quick_templates": {
+    "message": "範本"
+  },
+  "quick_unpin": {
+    "message": "從右鍵選單取消固定"
+  },
+  "quick_pinHint": {
+    "message": "點選圖釘，將動作鏈固定到這裡和右鍵選單。"
+  },
+  "quick_noRecent": {
+    "message": "執行過的動作鏈會顯示在這裡。"
+  },
+  "quick_search": {
+    "message": "搜尋動作鏈、動作或快捷鍵"
+  },
+  "quick_runFirst": {
+    "message": "執行首項"
+  },
+  "quick_navigate": {
+    "message": "選擇"
+  },
   "sidepanel_quickHint": {
     "message": "點整列或按 1-9 直接執行"
   },
   "sidepanel_suggestedTemplates": {
     "message": "推薦範本"
-  }
+  },
+  "keyboard_chainNavigation": {
+    "message": "按 ↑ ↓ 瀏覽動作鏈，← → 切換「執行」與「編輯」，Enter 確認，Esc 返回搜尋。"
+  },
+  "library_search": {
+    "message": "搜尋動作鏈、動作或群組"
+  },
+  "library_group": {
+    "message": "群組"
+  },
+  "library_allGroups": {
+    "message": "所有群組"
+  },
+  "library_ungrouped": {
+    "message": "未分組"
+  },
+  "library_allChains": {
+    "message": "所有動作鏈"
+  },
+  "library_groupHint": {
+    "message": "選擇或輸入群組名稱"
+  },
+  "library_selectAll": {
+    "message": "全選搜尋結果"
+  },
+  "library_reset": {
+    "message": "清除篩選條件"
+  },
+  "batch_start": {
+    "message": "多選"
+  },
+  "batch_selected": {
+    "message": "已選 $1 條"
+  },
+  "batch_clear": {
+    "message": "清除選取"
+  },
+  "batch_export": {
+    "message": "匯出所選項目"
+  },
+  "batch_deleteConfirm": {
+    "message": "刪除選取的 $1 條動作鏈？其他動作鏈對它們的參照也會一併移除。"
+  },
+  "batch_deleted": {
+    "message": "已刪除 $1 條"
+  },
+  "batch_copied": {
+    "message": "已複製 $1 條，副本的自動觸發功能已關閉。"
+  },
+  "batch_hidden": {
+    "message": "篩選外 $1 條"
+  },
+  "move_action": {
+    "message": "移動"
+  },
+  "move_handle": {
+    "message": "拖曳排序，點擊移動"
+  },
+  "move_top": {
+    "message": "移到最前面"
+  },
+  "move_bottom": {
+    "message": "移到最後面"
+  },
+  "move_before": {
+    "message": "移到指定動作鏈之前"
+  },
+  "move_after": {
+    "message": "移到指定動作鏈之後"
+  },
+  "move_position": {
+    "message": "位置"
+  },
+  "move_keep": {
+    "message": "保留原位置"
+  },
+  "move_keepGroup": {
+    "message": "保留原群組"
+  },
+  "move_drop": {
+    "message": "拖入群組"
+  },
+  "move_done": {
+    "message": "已移動 $1 條"
+  },
+  "move_changed": {
+    "message": "清單已變更，請再試一次。"
+  },
+  "move_tip": {
+    "message": "拖曳卡片把手可調整順序或移入群組，點擊把手可選擇位置。"
+  },
+  "actionName_media_pip": {
+    "message": "影片子母畫面開/關"
+  },
+  "actionName_unlock_copy": {
+    "message": "解除網頁禁止複製與右鍵"
+  },
+  "helpPurpose_media_pip": {
+    "message": "將目前頁面影片彈出至懸浮子母畫面小窗，若已開啟則退出。"
+  },
+  "helpExample_media_pip": {
+    "message": "搭配「播放媒體」使用，切到其他分頁工作時繼續懸浮觀看課程或直播。"
+  },
+  "helpPurpose_unlock_copy": {
+    "message": "在限制複製的網頁上恢復文字選取、複製與右鍵選單。"
+  },
+  "helpExample_unlock_copy": {
+    "message": "在禁止劃選的文章頁執行一次即可正常選詞複製；重新整理頁面會恢復網站預設行為。"
+  },
+  "label_stripTracking": {
+    "message": "移除追蹤參數（utm_*、fbclid 等）"
+  },
+  "content_pipEntered": {
+    "message": "已開啟子母畫面"
+  },
+  "content_pipExited": {
+    "message": "已退出子母畫面"
+  },
+  "content_noVideo": {
+    "message": "目前頁面找不到影片"
+  },
+  "content_pipFailed": {
+    "message": "子母畫面開啟失敗，請先在頁面播放影片後再試。"
+  },
+  "content_copyUnlocked": {
+    "message": "已解除網頁禁止複製與右鍵"
+  },
+  "tmpl_mediaPip": {
+    "message": "影片子母畫面"
+  },
+  "tmpl_mediaPip_desc": {
+    "message": "確保頁面影片開始播放並切入懸浮子母畫面小窗，再次執行退出"
+  },
+  "tmpl_videoSpeedBoost": {
+    "message": "影片 1.5x 速看"
+  },
+  "tmpl_videoSpeedBoost_desc": {
+    "message": "確保影片開始播放並連續加速兩次（+0.5x），不改變原頁面配色"
+  },
+  "tmpl_removeOverlay": {
+    "message": "移除遮罩與解除捲動鎖"
+  },
+  "tmpl_removeOverlay_desc": {
+    "message": "恢復頁面捲動並隱藏常見全螢幕彈窗遮罩，再次執行即可還原"
+  },
+  "tmpl_cleanShareLink": {
+    "message": "淨化追蹤參數並複製連結"
+  },
+  "tmpl_cleanShareLink_desc": {
+    "message": "自動移除 utm_*、fbclid、spm 等追蹤參數後，複製乾淨的 Markdown 連結"
+  },
+  "tmpl_webArchiveSnapshot": {
+    "message": "查看網頁歷史快照"
+  },
+  "tmpl_webArchiveSnapshot_desc": {
+    "message": "在新分頁開啟目前網址的 Wayback Machine 歷史存檔，因應失效連結或改版"
+  },
+  "tmpl_askAiSelection": {
+    "message": "劃詞一鍵問 AI（條件分支）"
+  },
+  "tmpl_askAiSelection_desc": {
+    "message": "有選取文字就開啟 Perplexity 追問（無需本機模型）；未選取則提示先劃詞"
+  },
+  "tmpl_askAiSelection_else": {
+    "message": "提示先劃詞（分支）"
+  },
+  "tmpl_askAiSelection_else_desc": {
+    "message": "由條件動作在不滿足時觸發：提示使用者先選取要提問的文字"
+  },
+  "tmpl_askAiSelection_elseMsg": {
+    "message": "請先在頁面上選取要提問的文字"
+  },
+  "filePresetGroup": {
+    "message": "常用類型範本"
+  },
+  "filePreset_pdf": {
+    "message": "PDF"
+  },
+  "filePreset_documents": {
+    "message": "文件"
+  },
+  "filePreset_images": {
+    "message": "圖片"
+  },
+  "filePreset_archives": {
+    "message": "壓縮檔"
+  },
+  "filePreset_media": {
+    "message": "影音"
+  },
+  "cssPresetGroup": {
+    "message": "常用樣式範本"
+  },
+  "cssPreset_reader": {
+    "message": "極簡閱讀"
+  },
+  "cssPreset_overlay": {
+    "message": "移除遮罩"
+  },
+  "cssPreset_hideSticky": {
+    "message": "取消固定頂欄"
+  },
+  "cssPreset_grayscale": {
+    "message": "灰階模式"
+  },
+  "cssPreset_largeText": {
+    "message": "放大正文"
+  },
+  "selectorPresetGroup": {
+    "message": "常用區域範本"
+  },
+  "selectorPreset_article": {
+    "message": "文章正文"
+  },
+  "selectorPreset_headings": {
+    "message": "標題大綱"
+  },
+  "selectorPreset_code": {
+    "message": "程式碼區塊"
+  },
+  "selectorPreset_tables": {
+    "message": "表格"
+  },
+  "selectorPreset_body": {
+    "message": "整頁文字"
+  },
+  "copyPresetGroup": {
+    "message": "常用格式範本"
+  },
+  "copyPreset_titleUrl": {
+    "message": "標題 + 網址"
+  },
+  "copyPreset_markdown": {
+    "message": "Markdown 連結"
+  },
+  "copyPreset_quote": {
+    "message": "摘錄引用"
+  },
+  "copyPreset_issue": {
+    "message": "問題回報"
+  },
+  "copyPreset_outputSource": {
+    "message": "結果 + 來源"
+  },
+  "actionName_tile_window": {
+    "message": "視窗半螢幕貼齊"
+  },
+  "actionName_pick_color": {
+    "message": "網頁吸色滴管"
+  },
+  "actionName_highlight_text": {
+    "message": "頁內醒目提示關鍵字"
+  },
+  "actionName_show_qrcode": {
+    "message": "顯示目前頁面 QR Code"
+  },
+  "helpPurpose_tile_window": {
+    "message": "將目前瀏覽器視窗貼齊到螢幕的左半、右半、上半或下半區域。"
+  },
+  "helpExample_tile_window": {
+    "message": "先將目前視窗貼齊左半螢幕，再把目前分頁移至新視窗並貼齊右半螢幕，一鍵完成左右分屏對照。"
+  },
+  "helpPurpose_pick_color": {
+    "message": "啟動瀏覽器原生取色滴管點選螢幕任意像素顏色，複製十六進位色值並作為 {output} 傳給下一步。"
+  },
+  "helpExample_pick_color": {
+    "message": "從參考設計稿直接吸取主題色，或把 {output} 傳給自訂複製範本拼出 CSS 變數。"
+  },
+  "helpPurpose_highlight_text": {
+    "message": "在目前網頁用不同顏色標亮多個逗號分隔的關鍵字；以相同內容或留空再次執行即可清除。"
+  },
+  "helpExample_highlight_text": {
+    "message": "搭配「彈窗輸入文字」並填入 {output}，在長文或紀錄頁一次標亮多個關鍵字。"
+  },
+  "helpPurpose_show_qrcode": {
+    "message": "在目前頁面本機產生並彈出 QR Code 浮層，預設編碼目前網址，全程離線不送任何外部請求；再次執行關閉。"
+  },
+  "helpExample_show_qrcode": {
+    "message": "留空即可用手機掃碼接力瀏覽目前頁面，或填入 {output} 為上一步的內容產生 QR Code。"
+  },
+  "label_extractFormat": {
+    "message": "輸出格式"
+  },
+  "option_extractFormat_text": {
+    "message": "純文字"
+  },
+  "option_extractFormat_markdown": {
+    "message": "Markdown（保留標題、連結、程式碼與表格）"
+  },
+  "label_fullPageScreenshot": {
+    "message": "捲動拼接整頁長截圖"
+  },
+  "error_captureChanged": {
+    "message": "已停止擷取畫面。請保持目標分頁在前景，且不要捲動頁面。"
+  },
+  "error_fullPageLimit": {
+    "message": "網頁過大，無法擷取整頁。請擷取可見區域，或在「列印」中選擇「另存為 PDF」。"
+  },
+  "error_pageArchiveFailed": {
+    "message": "Chrome 無法將此網頁儲存為 MHTML。請重新載入網頁後再試一次。"
+  },
+  "label_tilePosition": {
+    "message": "貼齊位置"
+  },
+  "option_tile_left": {
+    "message": "左半螢幕"
+  },
+  "option_tile_right": {
+    "message": "右半螢幕"
+  },
+  "option_tile_top": {
+    "message": "上半螢幕"
+  },
+  "option_tile_bottom": {
+    "message": "下半螢幕"
+  },
+  "label_highlightKeywords": {
+    "message": "醒目提示關鍵字（多個用逗號隔開，留空則清除）"
+  },
+  "placeholder_highlightKeywords": {
+    "message": "例如：免費, 折扣 或 {output}"
+  },
+  "label_qrText": {
+    "message": "QR Code 內容（留空則編碼目前網頁網址）"
+  },
+  "content_colorCopied": {
+    "message": "已複製色值：$1"
+  },
+  "content_eyeDropperUnsupported": {
+    "message": "目前瀏覽器不支援 EyeDropper 取色介面"
+  },
+  "content_eyeDropperFailed": {
+    "message": "無法開啟取色滴管，請先點擊網頁再試。"
+  },
+  "content_highlightsCleared": {
+    "message": "已清除頁內醒目提示"
+  },
+  "content_highlightsApplied": {
+    "message": "已醒目提示 $1 處相符結果"
+  },
+  "content_noMatches": {
+    "message": "頁面上找不到相符文字"
+  },
+  "content_qrTooLong": {
+    "message": "內容過長，無法編碼為 QR Code"
+  },
+  "tmpl_splitScreenTabs": {
+    "message": "左右分屏對照瀏覽"
+  },
+  "tmpl_splitScreenTabs_desc": {
+    "message": "將目前視窗貼齊左半螢幕，再把目前分頁拆到新視窗並貼齊右半螢幕"
+  },
+  "tmpl_smartTranslate": {
+    "message": "劃詞或整頁 Google 翻譯（雙模）"
+  },
+  "tmpl_smartTranslate_desc": {
+    "message": "有選取文字就用 Google 翻譯選區，未選取則自動翻譯整頁，無需本機 AI"
+  },
+  "tmpl_smartTranslate_else": {
+    "message": "整頁 Google 翻譯（分支）"
+  },
+  "tmpl_smartTranslate_else_desc": {
+    "message": "由雙模翻譯在未選取文字時觸發：在新分頁開啟目前網頁的完整翻譯版"
+  },
+  "tmpl_cleanPdfExport": {
+    "message": "純淨網頁列印與匯出 PDF"
+  },
+  "tmpl_cleanPdfExport_desc": {
+    "message": "先隱藏側邊欄、導覽列與頁尾，再直接開啟列印 / 另存為 PDF 對話框"
+  },
+  "tmpl_grayscaleFocus": {
+    "message": "灰階降噪防沉迷"
+  },
+  "tmpl_grayscaleFocus_desc": {
+    "message": "一鍵將網頁轉為黑白灰階降低視覺刺激，再次執行恢復彩色，適合配網址自動執行"
+  },
+  "tmpl_killStickyBar": {
+    "message": "移除吸頂導覽列與懸浮欄"
+  },
+  "tmpl_killStickyBar_desc": {
+    "message": "取消頁面頂部固定或吸頂懸浮欄遮擋，再次執行還原"
+  },
+  "tmpl_multiHighlight": {
+    "message": "網頁關鍵字多色醒目提示"
+  },
+  "tmpl_multiHighlight_desc": {
+    "message": "彈窗輸入多個逗號分隔的關鍵字並在頁內分色標亮，留空或重複輸入即可清除"
+  },
+  "tmpl_multiHighlight_ask": {
+    "message": "輸入要醒目提示的關鍵字（逗號分隔，留空清除）："
+  },
+  "tmpl_clipArticleMarkdown": {
+    "message": "文章轉 Markdown 離線剪藏"
+  },
+  "tmpl_clipArticleMarkdown_desc": {
+    "message": "離線將正文標題、連結、程式碼與表格轉為乾淨 Markdown 並附來源日期複製"
+  },
+  "tmpl_pageQrCode": {
+    "message": "網頁 QR Code 傳手機"
+  },
+  "tmpl_pageQrCode_desc": {
+    "message": "淨化追蹤參數後在本機直接彈出目前網頁 QR Code，掃碼傳手機且不經任何第三方伺服器"
+  },
+  "tmpl_siteBlockerGuard": {
+    "message": "分心網站攔路虎"
+  },
+  "tmpl_siteBlockerGuard_desc": {
+    "message": "搭配網址自動執行綁定分心網站：開啟時彈出冷靜確認，點取消立即關閉分頁"
+  },
+  "tmpl_siteBlockerGuard_else": {
+    "message": "立即關閉分心分頁（分支）"
+  },
+  "tmpl_siteBlockerGuard_else_desc": {
+    "message": "由分心網站攔路虎在取消造訪時觸發：立即關閉目前分頁"
+  },
+  "tmpl_siteBlockerGuard_ask": {
+    "message": "專注時間：確定還要開啟這個網站嗎？點「取消」立即關閉此分頁。"
+  },
+  "tmpl_pomodoroTimer": {
+    "message": "番茄鐘倒數語音提醒"
+  },
+  "tmpl_pomodoroTimer_desc": {
+    "message": "新增後可設 1500 秒一次性倒數或每 20 分鐘定時循環，到點彈出系統通知並語音提醒休息"
+  },
+  "tmpl_pomodoroTimer_msg": {
+    "message": "番茄鐘時間到了，起來活動一下，休息 5 分鐘吧。"
+  },
+  "tmpl_communityDiscussions": {
+    "message": "一鍵看 HN 與 Reddit 討論"
+  },
+  "tmpl_communityDiscussions_desc": {
+    "message": "依目前網頁標題同時在 Hacker News 與 Reddit 搜尋社群討論串"
+  },
+  "tmpl_fullPageScreenshot": {
+    "message": "整頁長截圖"
+  },
+  "tmpl_fullPageScreenshot_desc": {
+    "message": "自動捲動隱藏吸頂欄並拼接整頁 PNG 長圖儲存到下載資料夾"
+  },
+  "tmpl_autoRefreshWatch": {
+    "message": "網頁定時自動重新整理"
+  },
+  "tmpl_autoRefreshWatch_desc": {
+    "message": "先比對目標網址再重新整理，新增後設定每 N 分鐘定時觸發即可避免誤刷其他分頁"
+  },
+  "tmpl_extractPageTables": {
+    "message": "擷取網頁表格為 Markdown"
+  },
+  "tmpl_extractPageTables_desc": {
+    "message": "擷取目前頁面中的 HTML 表格並轉換為標準 Markdown 表格複製"
+  },
+  "tmpl_quickFormFiller": {
+    "message": "開發測試表單一鍵填入"
+  },
+  "tmpl_quickFormFiller_desc": {
+    "message": "僅在本機測試環境填入含日期與時間的測試信箱和姓名，可依需求增改選擇器"
+  },
+  "tmpl_pageSpeedAudit": {
+    "message": "一鍵測速網頁效能（PageSpeed）"
+  },
+  "tmpl_pageSpeedAudit_desc": {
+    "message": "在新分頁用 Google PageSpeed Insights 檢測目前網址的 Lighthouse 效能與核心指標"
+  },
+  "tmpl_quickPrivacySweep": {
+    "message": "離席隱私清理（先確認）"
+  },
+  "tmpl_quickPrivacySweep_desc": {
+    "message": "二次確認後清除下載紀錄與瀏覽器快取並關閉其他分頁"
+  },
+  "tmpl_quickPrivacySweep_ask": {
+    "message": "確定要清除下載紀錄和瀏覽器快取，並關閉其他分頁嗎？"
+  },
+  "actionName_open_multiple_urls": {
+    "message": "批次開啟多個網址"
+  },
+  "actionName_copy_text_fragment": {
+    "message": "複製選取文字定位連結"
+  },
+  "actionName_count_words": {
+    "message": "統計字數與閱讀時長"
+  },
+  "actionName_toggle_bionic_reading": {
+    "message": "仿生閱讀開/關"
+  },
+  "actionName_toggle_auto_scroll": {
+    "message": "自動等速捲動開/關"
+  },
+  "actionName_media_toggle_loop": {
+    "message": "影片循環播放開/關"
+  },
+  "actionName_capture_video_frame": {
+    "message": "擷取影片原畫格"
+  },
+  "actionName_format_json_page": {
+    "message": "格式化目前 JSON 頁面"
+  },
+  "actionName_resize_window": {
+    "message": "調整視窗尺寸"
+  },
+  "actionName_inspect_font": {
+    "message": "網頁字型辨識"
+  },
+  "actionName_measure_element": {
+    "message": "網頁元素像素量尺"
+  },
+  "actionName_extract_page_seo": {
+    "message": "擷取網頁 SEO 報告"
+  },
+  "helpPurpose_open_multiple_urls": {
+    "message": "從 {clipboard} 或指定文字擷取去重後的網頁連結，並在上限內批次於背景分頁開啟。"
+  },
+  "helpExample_open_multiple_urls": {
+    "message": "從聊天紀錄或筆記複製一串連結後，用 {clipboard} 一次批次開啟最多 20 個分頁。"
+  },
+  "helpPurpose_copy_text_fragment": {
+    "message": "將目前選取文字編碼為瀏覽器原生高亮錨點連結，開啟即可直接捲動並標亮該句段。"
+  },
+  "helpExample_copy_text_fragment": {
+    "message": "在長篇文件中選取關鍵一句，一鍵複製淨化後的定位連結分享給同事或貼進工單。"
+  },
+  "helpPurpose_count_words": {
+    "message": "統計選取文字（未選取則統計文章正文）的詞數、字元數與預計閱讀分鐘數，提示並輸出為 {output}。"
+  },
+  "helpExample_count_words": {
+    "message": "開讀長文前先估算閱讀耗時，或把 {output} 拼進筆記摘錄卡片裡。"
+  },
+  "helpPurpose_toggle_bionic_reading": {
+    "message": "本機加粗正文英文單字前半段字母以輔助快速掃讀；再次執行即可還原原頁面。"
+  },
+  "helpExample_toggle_bionic_reading": {
+    "message": "閱讀長篇英文技術文件或文章時一鍵開啟，無需另外安裝付費仿生閱讀擴充功能。"
+  },
+  "helpPurpose_toggle_auto_scroll": {
+    "message": "依所選速度平滑等速向下捲動頁面；再次執行、滾動滑鼠滾輪或按 Escape 鍵立即停止。"
+  },
+  "helpExample_toggle_auto_scroll": {
+    "message": "看長篇小說、歌詞、吉他譜或食譜時解放雙手自動捲動。"
+  },
+  "helpPurpose_media_toggle_loop": {
+    "message": "開啟或關閉目前網頁正在播放的影音循環播放屬性。"
+  },
+  "helpExample_media_toggle_loop": {
+    "message": "聽歌、練外語或看教學影片時一鍵循環播放，不用找播放器選單。"
+  },
+  "helpPurpose_capture_video_frame": {
+    "message": "直接擷取目前影片原畫解析度的無控制列純淨畫面為 PNG，並儲存到下載資料夾 hotkey-chain。"
+  },
+  "helpExample_capture_video_frame": {
+    "message": "從線上課程或簡報影片中一鍵擷取清晰的投影片原畫格，免去事後裁切播放器與邊框。"
+  },
+  "helpPurpose_format_json_page": {
+    "message": "在目前頁面離線格式化 JSON，再次執行即可還原原文。"
+  },
+  "helpExample_format_json_page": {
+    "message": "在 Chrome 直接開啟 API 端點頁後一鍵美化檢視，也可銜接複製動作透過 {output} 複製格式化後的 JSON。"
+  },
+  "helpPurpose_resize_window": {
+    "message": "將目前瀏覽器視窗精準調整到指定的像素寬高，方便響應式斷點測試。"
+  },
+  "helpExample_resize_window": {
+    "message": "一鍵切到 375 × 812 預覽手機排版，或切到 1440 × 900 恢復桌面寬螢幕。"
+  },
+  "helpPurpose_inspect_font": {
+    "message": "游標移至網頁任意文字即時檢視字型、字級、字重、行高與顏色；點擊複製並輸出為 {output}。"
+  },
+  "helpExample_inspect_font": {
+    "message": "檢視參考設計網站的標題字型規格，將 {output} 直接貼進設計規範文件。"
+  },
+  "helpPurpose_measure_element": {
+    "message": "游標移至網頁任意元素即時顯示像素寬高與座標；點擊複製尺寸並輸出為 {output}。"
+  },
+  "helpExample_measure_element": {
+    "message": "無需開啟開發人員工具，直接在頁面上核對卡片寬度或橫幅像素高度。"
+  },
+  "helpPurpose_extract_page_seo": {
+    "message": "離線擷取目前頁面的標題、描述、Canonical、Robots、Open Graph、H1 至 H3 數量、缺少 alt 圖片數與連結統計。"
+  },
+  "helpExample_extract_page_seo": {
+    "message": "到達頁上線前一鍵執行，直接複製一份完整的 Markdown 格式 SEO 檢查清單。"
+  },
+  "label_multiUrlsText": {
+    "message": "網址來源文字（每行或文字中的連結）"
+  },
+  "label_maxTabs": {
+    "message": "單次最多開啟分頁數"
+  },
+  "label_scrollSpeed": {
+    "message": "捲動速度"
+  },
+  "option_scrollSpeed_slow": {
+    "message": "慢速（精讀）"
+  },
+  "option_scrollSpeed_medium": {
+    "message": "中速（一般）"
+  },
+  "option_scrollSpeed_fast": {
+    "message": "快速（速覽）"
+  },
+  "viewportPresetGroup": {
+    "message": "常用尺寸範本"
+  },
+  "viewportPreset_mobile": {
+    "message": "手機"
+  },
+  "viewportPreset_tablet": {
+    "message": "平板"
+  },
+  "viewportPreset_laptop": {
+    "message": "筆電"
+  },
+  "viewportPreset_desktop": {
+    "message": "桌面"
+  },
+  "label_windowWidth": {
+    "message": "寬度 (px)"
+  },
+  "label_windowHeight": {
+    "message": "高度 (px)"
+  },
+  "content_noUrlsFound": {
+    "message": "找不到有效的網頁連結"
+  },
+  "content_textFragmentCopied": {
+    "message": "已複製定位連結"
+  },
+  "content_wordStats": {
+    "message": "$1 詞 · $2 字元 · 約 $3 分鐘讀完"
+  },
+  "content_bionicOn": {
+    "message": "已開啟仿生閱讀"
+  },
+  "content_bionicOff": {
+    "message": "已還原正常閱讀"
+  },
+  "content_autoScrollStarted": {
+    "message": "已開啟自動捲動（捲動滑鼠或按 Esc 停止）"
+  },
+  "content_autoScrollStopped": {
+    "message": "已停止自動捲動"
+  },
+  "content_mediaLoopOn": {
+    "message": "已開啟影片循環播放"
+  },
+  "content_mediaLoopOff": {
+    "message": "已關閉影片循環播放"
+  },
+  "content_videoFrameProtected": {
+    "message": "該影片受 DRM 或跨網域保護，無法直接擷取原畫格，請改用網頁截圖"
+  },
+  "content_invalidJson": {
+    "message": "目前頁面不是有效的 JSON 內容"
+  },
+  "content_fontCopied": {
+    "message": "已複製字型資訊"
+  },
+  "content_measureCopied": {
+    "message": "已複製元素尺寸：$1"
+  },
+  "content_seoCopied": {
+    "message": "已複製網頁 SEO 體檢報告"
+  },
+  "inspector_fontHint": {
+    "message": "點擊文字複製字型資訊 · 按 Esc 退出"
+  },
+  "inspector_measureHint": {
+    "message": "點擊元素複製像素尺寸 · 按 Esc 退出"
+  },
+  "tmpl_warmNightFilter": {
+    "message": "暖色護眼防藍光濾鏡"
+  },
+  "tmpl_warmNightFilter_desc": {
+    "message": "為頁面疊加柔和暖琥珀色護眼濾鏡，不反色不破壞圖片配色，再次執行關閉"
+  },
+  "tmpl_unhookYoutube": {
+    "message": "YouTube 極簡專注（隱藏推薦）"
+  },
+  "tmpl_unhookYoutube_desc": {
+    "message": "隱藏 YouTube 首頁推薦、右側相關影片、Shorts 與留言區，再次執行還原"
+  },
+  "tmpl_lookupDictionary": {
+    "message": "劃詞查權威字典"
+  },
+  "tmpl_lookupDictionary_desc": {
+    "message": "確認已選取單字後，在新分頁開啟劍橋詞典查看釋義、音標與例句"
+  },
+  "tmpl_copyTextFragmentLink": {
+    "message": "複製選取文字定位連結"
+  },
+  "tmpl_copyTextFragmentLink_desc": {
+    "message": "淨化追蹤參數並產生含 #:~:text= 錨點的分享連結，開啟直接捲動高亮到所選句段"
+  },
+  "tmpl_scholarSelectionSearch": {
+    "message": "劃詞查 Google 學術論文"
+  },
+  "tmpl_scholarSelectionSearch_desc": {
+    "message": "確認已選取標題或術語後，在新分頁開啟 Google Scholar 檢索論文與引用"
+  },
+  "tmpl_pesticideLayout": {
+    "message": "CSS 盒模型輪廓除錯"
+  },
+  "tmpl_pesticideLayout_desc": {
+    "message": "為頁面元素繪製淺藍/紅色版面輪廓線，快速排查盒模型對齊與橫向溢出，再次執行關閉"
+  },
+  "tmpl_mobileViewportResize": {
+    "message": "切換手機響應式視口（375×812）"
+  },
+  "tmpl_mobileViewportResize_desc": {
+    "message": "一鍵將目前視窗調整為 375×812 行動版尺寸，編輯器內可切換平板/筆電/桌面預設"
+  },
+  "tmpl_virusTotalCheck": {
+    "message": "VirusTotal 網址安全掃毒"
+  },
+  "tmpl_virusTotalCheck_desc": {
+    "message": "淨化追蹤參數後，在新分頁開啟 VirusTotal 檢測目前網址的釣魚與惡意安全報告"
+  },
+  "varChip_host": {
+    "message": "網站網域"
+  },
+  "actionName_toggle_cinema_dim": {
+    "message": "劇院關燈模式開/關"
+  },
+  "actionName_media_transform": {
+    "message": "影片鏡像/旋轉"
+  },
+  "actionName_speed_read_rsvp": {
+    "message": "RSVP 逐詞閃讀器"
+  },
+  "actionName_toggle_reading_ruler": {
+    "message": "閱讀聚焦尺規開/關"
+  },
+  "actionName_toggle_page_draw": {
+    "message": "網頁畫筆標註開/關"
+  },
+  "actionName_pick_image_url": {
+    "message": "點選網頁圖片取得連結"
+  },
+  "actionName_zap_element": {
+    "message": "點擊移除頁面元素"
+  },
+  "actionName_extract_emails": {
+    "message": "擷取網頁電子郵件地址"
+  },
+  "actionName_detect_tech_stack": {
+    "message": "偵測網站技術架構"
+  },
+  "actionName_extract_page_svgs": {
+    "message": "擷取網頁 SVG 圖示"
+  },
+  "actionName_toggle_password_visibility": {
+    "message": "顯示/隱藏密碼欄明文"
+  },
+  "actionName_merge_all_windows": {
+    "message": "合併所有瀏覽器視窗"
+  },
+  "actionName_enable_table_sort": {
+    "message": "啟用網頁表格排序"
+  },
+  "helpPurpose_toggle_cinema_dim": {
+    "message": "將影片之外的周圍頁面壓暗成劇院黑幕，保留影片原色高亮與正常操作；點擊黑幕或按 Escape 恢復。"
+  },
+  "helpExample_toggle_cinema_dim": {
+    "message": "看電影或線上課程時一鍵關燈聚焦畫面，不會破壞影片原始配色。"
+  },
+  "helpPurpose_media_transform": {
+    "message": "將目前網頁影片水平鏡像翻轉、順時針旋轉 90 度，或恢復正常方向。"
+  },
+  "helpExample_media_transform": {
+    "message": "跟練舞蹈、健身或吉他教學時水平鏡像，或將方向拍反的手機影片旋轉 90 度。"
+  },
+  "helpPurpose_speed_read_rsvp": {
+    "message": "離線彈出逐詞居中閃現速讀器，依設定速度播放目前選區或文章正文。"
+  },
+  "helpExample_speed_read_rsvp": {
+    "message": "以 350 詞/分鐘快速掃讀長篇電子報，按空白鍵暫停、方向鍵隨時調速。"
+  },
+  "helpPurpose_toggle_reading_ruler": {
+    "message": "疊加跟隨游標移動的高亮閱讀橫條並壓暗上下區域；按 Escape 或再次執行關閉。"
+  },
+  "helpExample_toggle_reading_ruler": {
+    "message": "閱讀寬表格或密集論文時防止跳行，保持視線聚焦目前行。"
+  },
+  "helpPurpose_toggle_page_draw": {
+    "message": "在網頁上疊加透明畫布，內建多色畫筆、螢光筆、復原與清空工具；按 Escape 或再次執行關閉。"
+  },
+  "helpExample_toggle_page_draw": {
+    "message": "螢幕分享講解時直接圈畫重點，再配合截圖動作保存帶標註的畫面。"
+  },
+  "helpPurpose_pick_image_url": {
+    "message": "游標移至並點選目前網頁任意圖片以擷取完整網址，複製並輸出為 {output}。"
+  },
+  "helpExample_pick_image_url": {
+    "message": "搭配「開啟網址」並填入 {output}，實現點選網頁任意圖片一鍵以圖搜圖。"
+  },
+  "helpPurpose_zap_element": {
+    "message": "啟動頁面元素橡皮擦，點擊即可移除不需要的浮窗、廣告位或側欄並支援復原；按 Escape 結束。"
+  },
+  "helpExample_zap_element": {
+    "message": "閱讀或列印前隨手點掉浮動客服泡泡、促銷橫幅或遮擋彈窗。"
+  },
+  "helpPurpose_extract_emails": {
+    "message": "離線掃描目前網頁正文與 mailto 連結，擷取全部去重電子郵件地址並輸出為 {output}。"
+  },
+  "helpExample_extract_emails": {
+    "message": "在團隊聯絡頁或名錄頁面一鍵擷取所有去重聯絡信箱。"
+  },
+  "helpPurpose_detect_tech_stack": {
+    "message": "本機偵測頁面全域變數、腳本與標籤以辨識框架、CMS 與工具，複製並輸出為 {output}。"
+  },
+  "helpExample_detect_tech_stack": {
+    "message": "一鍵辨識網站使用 React、Vue、Next.js、Tailwind CSS、WordPress 或 Shopify，連 localhost 也適用。"
+  },
+  "helpPurpose_extract_page_svgs": {
+    "message": "收集目前頁面所有內嵌 SVG 圖形並在本機彈窗網格預覽，支援一鍵複製程式碼或下載 SVG 檔案。"
+  },
+  "helpExample_extract_page_svgs": {
+    "message": "無需翻找開發人員工具 DOM 原始碼，直接在頁面上預覽並匯出向量圖示與 Logo。"
+  },
+  "helpPurpose_toggle_password_visibility": {
+    "message": "將目前頁面的密碼輸入欄暫時切換為明文顯示以便核對；再次執行恢復遮罩。"
+  },
+  "helpExample_toggle_password_visibility": {
+    "message": "在沒有內建顯示按鈕的登入表單裡，送出前核對複雜密碼是否輸錯。"
+  },
+  "helpPurpose_merge_all_windows": {
+    "message": "將其他所有一般瀏覽器視窗的分頁一鍵合併到目前視窗，同時保留釘選狀態。"
+  },
+  "helpExample_merge_all_windows": {
+    "message": "分屏工作結束後將分散的視窗一鍵合回單視窗，再接依網域分組整理。"
+  },
+  "helpPurpose_enable_table_sort": {
+    "message": "為頁面上的靜態 HTML 表格表頭啟用點擊排序，自動識別數字與文字進行升序或降序排列。"
+  },
+  "helpExample_enable_table_sort": {
+    "message": "無需匯出到試算表，直接在網頁上對價格對比表、效能表或維基百科表格按欄排序。"
+  },
+  "label_videoTransform": {
+    "message": "畫面變換"
+  },
+  "option_transform_mirror": {
+    "message": "水平鏡像翻轉"
+  },
+  "option_transform_rotate90": {
+    "message": "順時針旋轉 90°"
+  },
+  "option_transform_reset": {
+    "message": "恢復正常"
+  },
+  "label_rsvpWpm": {
+    "message": "閱讀速度 (WPM)"
+  },
+  "content_cinemaOn": {
+    "message": "已進入劇院關燈模式（點擊黑幕或按 Esc 退出）"
+  },
+  "content_cinemaOff": {
+    "message": "已恢復正常亮度"
+  },
+  "content_videoTransformed": {
+    "message": "已更新影片畫面：$1"
+  },
+  "content_rulerOn": {
+    "message": "已開啟閱讀聚焦尺規（按 Esc 退出）"
+  },
+  "content_rulerOff": {
+    "message": "已關閉閱讀聚焦尺規"
+  },
+  "content_imageUrlCopied": {
+    "message": "已複製圖片連結"
+  },
+  "content_noEmailsFound": {
+    "message": "目前頁面找不到電子郵件地址"
+  },
+  "content_emailsCopied": {
+    "message": "已複製頁面電子郵件地址"
+  },
+  "content_noTechDetected": {
+    "message": "未偵測到常見前端框架或 CMS 識別"
+  },
+  "content_techDetected": {
+    "message": "已複製網站技術架構：$1"
+  },
+  "btn_copySvg": {
+    "message": "複製 SVG"
+  },
+  "content_noSvgsFound": {
+    "message": "目前頁面找不到內嵌 SVG 圖示"
+  },
+  "content_noPasswordsFound": {
+    "message": "目前頁面找不到密碼輸入欄"
+  },
+  "content_passwordsShown": {
+    "message": "已暫時顯示密碼欄明文"
+  },
+  "content_passwordsHidden": {
+    "message": "已恢復隱藏密碼欄"
+  },
+  "content_windowsMerged": {
+    "message": "已將其他視窗的 $1 個分頁合併到目前視窗"
+  },
+  "content_noOtherWindows": {
+    "message": "沒有其他可合併的瀏覽器視窗"
+  },
+  "content_noTablesFound": {
+    "message": "目前頁面找不到可排序的表格"
+  },
+  "content_tableSortEnabled": {
+    "message": "已為 $1 個表格啟用排序（點擊表頭切換升/降序）"
+  },
+  "inspector_imageHint": {
+    "message": "點擊任意圖片擷取連結 · 按 Esc 退出"
+  },
+  "inspector_zapHint": {
+    "message": "點擊任意元素即可移除 · 按 Esc 完成"
+  },
+  "tmpl_searchCurrentSite": {
+    "message": "目前網站精準站內搜尋"
+  },
+  "tmpl_searchCurrentSite_desc": {
+    "message": "彈窗輸入關鍵字後，用 Google site: 語法在目前網站網域內精準檢索"
+  },
+  "tmpl_searchCurrentSite_ask": {
+    "message": "在目前網站內搜尋："
+  },
+  "tmpl_reverseImageSearch": {
+    "message": "點選網頁圖片以圖搜圖"
+  },
+  "tmpl_reverseImageSearch_desc": {
+    "message": "點選頁面任意圖片擷取原圖連結，直接開啟 Google Lens 搜同款或查出處"
+  },
+  "tmpl_whoisDomainLookup": {
+    "message": "一鍵查網域 WHOIS 資訊"
+  },
+  "tmpl_whoisDomainLookup_desc": {
+    "message": "在新分頁查詢目前網站網域的 WHOIS 註冊資訊、到期日與 DNS 紀錄"
+  },
+  "quick_pinWall": {
+    "message": "快捷按鈕"
+  },
+  "quick_pinLess": {
+    "message": "收合"
+  },
+  "dock_title": {
+    "message": "網頁懸浮快捷列"
+  },
+  "dock_enable": {
+    "message": "在網頁邊緣顯示已釘選的動作鏈圖示"
+  },
+  "dock_edgeLabel": {
+    "message": "停靠邊緣"
+  },
+  "dock_edgeRight": {
+    "message": "右側"
+  },
+  "dock_edgeLeft": {
+    "message": "左側"
+  },
+  "dock_edgeBottom": {
+    "message": "底部"
+  },
+  "dock_modeLabel": {
+    "message": "展開方式"
+  },
+  "dock_modeCollapsed": {
+    "message": "貼邊自動收合"
+  },
+  "dock_modeExpanded": {
+    "message": "常駐展開"
+  },
+  "dock_hiddenSites": {
+    "message": "已隱藏的網站"
+  },
+  "dock_unhideSite": {
+    "message": "恢復顯示"
+  },
+  "dock_filterPinned": {
+    "message": "懸浮列"
+  },
+  "dock_pinChain": {
+    "message": "釘選到網頁懸浮列"
+  },
+  "dock_unpinChain": {
+    "message": "從網頁懸浮列移除"
+  },
+  "dock_autoEnabledToast": {
+    "message": "已自動開啟網頁懸浮快捷列，可在設定中調整位置或關閉"
+  },
+  "dock_expand": {
+    "message": "展開懸浮快捷列"
+  },
+  "dock_collapse": {
+    "message": "收合懸浮快捷列"
+  },
+  "dock_pinOpen": {
+    "message": "保持常駐展開"
+  },
+  "dock_autoHide": {
+    "message": "貼邊自動收合"
+  },
+  "dock_drag": {
+    "message": "拖曳調整位置"
+  },
+  "dock_hideSite": {
+    "message": "在此網站隱藏"
+  },
+  "dock_hideTab": {
+    "message": "僅在目前分頁隱藏"
+  },
+  "dock_more": {
+    "message": "懸浮列選項"
+  },
+  "icon_pick": {
+    "message": "選擇圖示"
+  },
+  "icon_customPlaceholder": {
+    "message": "自訂 Emoji"
+  },
+  "icon_reset": {
+    "message": "預設"
+  },
+  "quickAccess_title": {
+    "message": "快捷入口"
+  },
+  "quickAccess_pinMenu": {
+    "message": "釘選到彈窗圖示牆與右鍵選單"
+  },
+  "quickAccess_pinDock": {
+    "message": "釘選到網頁懸浮列"
+  },
+  "quickAccess_dockMatchOnly": {
+    "message": "僅在符合網址規則的網站顯示"
+  },
+  "quickAccess_addBookmark": {
+    "message": "加到書籤列"
+  },
+  "quickAccess_bookmarkHint": {
+    "message": "提示：以中鍵或 Ctrl+左鍵點擊書籤，可在不離開目前網頁的情況下直接執行。"
+  },
+  "quickAccess_bookmarkAdded": {
+    "message": "已加到書籤列：$1"
+  },
+  "quickAccess_bookmarkUpdated": {
+    "message": "已更新書籤列按鈕：$1"
+  },
+  "launcher_running": {
+    "message": "執行中…"
+  },
+  "launcher_done": {
+    "message": "已完成"
+  },
+  "launcher_notFound": {
+    "message": "找不到該動作鏈"
+  },
+  "label_bypassCache": {
+    "message": "強制重新整理（忽略快取）"
+  },
+  "label_deduplicateTabs": {
+    "message": "移除重複網址"
+  },
+  "dock_sizeLabel": {
+    "message": "按鈕尺寸"
+  },
+  "dock_sizeSm": {
+    "message": "緊湊"
+  },
+  "dock_sizeMd": {
+    "message": "標準"
+  },
+  "dock_sizeLg": {
+    "message": "舒適"
+  },
+  "dock_showLabels": {
+    "message": "在懸浮列按鈕上顯示動作鏈名稱"
+  },
+  "dock_toggleLabelsOn": {
+    "message": "顯示名稱"
+  },
+  "dock_toggleLabelsOff": {
+    "message": "僅顯示圖示"
+  },
+  "defaultChain_fullScreenshot": {
+    "message": "整頁長截圖"
+  },
+  "defaultChain_mediaPip": {
+    "message": "影片子母畫面"
+  },
+  "defaultChain_darkMode": {
+    "message": "深色模式"
+  },
+  "defaultChain_unlockCopy": {
+    "message": "解除複製限制"
+  },
+  "defaultChain_clipArticle": {
+    "message": "內文轉 Markdown"
+  },
+  "error_discardActiveTab": { "message": "請先切換到另一個現有分頁，再休眠此分頁。" },
+  "error_discardFailed": { "message": "Chrome 未休眠此分頁。" }
 }

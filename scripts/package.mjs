@@ -10,7 +10,7 @@
 // 用法:  node scripts/package.mjs
 // 产物:  dist/hotkey-chain-v<ver>.zip
 
-import { readFileSync, rmSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, rmSync, mkdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,7 +31,7 @@ if (!existsSync(join(source, "manifest.json"))) {
 // zip 是直接拿去传商店的，一旦打出来就有人可能原样上传。所以生成产物之前
 // 先让解析器真的读一遍源文件：service worker 解析失败不是「某个功能坏」，
 // 是整个扩展一个动作都不会触发，且装上去不报任何错。
-const JS_FILES = ["background.js", "shortcuts.js", "chain-list.js", "content.js", "options.js", "sidepanel.js", "theme.js", "prompt.js", "clipboard.js"];
+const JS_FILES = readdirSync(source).filter((file) => file.endsWith(".js")).sort();
 const syntaxErrors = [];
 for (const file of JS_FILES) {
   try {

@@ -1,9 +1,72 @@
 {
+  "actionName_extract_file_links": {
+    "message": "फ़ाइल लिंक निकालें"
+  },
+  "actionName_batch_download": {
+    "message": "प्रकार के अनुसार एक साथ डाउनलोड करें"
+  },
+  "fileTypes": {
+    "message": "एक्सटेंशन अल्पविराम से अलग करें"
+  },
+  "tmpl_downloadFiles": {
+    "message": "पेज की फ़ाइलें डाउनलोड करें"
+  },
+  "tmpl_downloadFiles_desc": {
+    "message": "इस पेज से PDF, इमेज, आर्काइव आदि Chrome से बैच डाउनलोड करें। सामान्य प्रकार का टेम्पलेट चुनें या एक्सटेंशन बदलें।"
+  },
+  "tmpl_pageOutline": {
+    "message": "पेज की रूपरेखा कॉपी करें"
+  },
+  "tmpl_pageOutline_desc": {
+    "message": "शीर्षक, URL और पहले तीन स्तरों के शीर्षक कॉपी करें।"
+  },
+  "tmpl_readArticle": {
+    "message": "लेख पढ़कर सुनाएँ"
+  },
+  "tmpl_readArticle_desc": {
+    "message": "लेख या मुख्य सामग्री के 10,000 अक्षर तक पढ़ें।"
+  },
+  "tmpl_bugReport": {
+    "message": "समस्या दर्ज करें"
+  },
+  "tmpl_bugReport_desc": {
+    "message": "स्क्रीनशॉट सहेजें और शीर्षक, URL, समय और चयन कॉपी करें।"
+  },
+  "filePresetHint": {
+    "message": "चलाने से पहले फ़ाइल एक्सटेंशन दर्ज करें, जैसे pdf, zip।"
+  },
+  "fileSourceHint": {
+    "message": "पिछले चरण से हर पंक्ति में एक HTTP या HTTPS लिंक मिलना चाहिए। इस पेज की फ़ाइलें ढूँढने के लिए पहले लिंक निकालें।"
+  },
+  "fileNoMatches": {
+    "message": "कोई फ़ाइल मेल नहीं खाती। दूसरा एक्सटेंशन आज़माएँ।"
+  },
+  "downloadsSubmitted": {
+    "message": "डाउनलोड के लिए Chrome को भेजे गए लिंक: $1 / $2"
+  },
+  "downloadsStop": {
+    "message": "भेजना रोकें"
+  },
+  "downloadsUnconfirmed": {
+    "message": "Chrome ने $1 / $2 अनुरोध मिलने की पुष्टि की है। आखिरी अनुरोध डाउनलोड पेज पर देखें।"
+  },
+  "helpExample_extract_file_links": {
+    "message": "अगले चरण में “टेक्स्ट कॉपी करें (अपना फ़ॉर्मैट)” जोड़ें और लिंक की सूची कॉपी करने के लिए {output} लिखें।"
+  },
+  "helpExample_batch_download": {
+    "message": "टेम्पलेट PDF फ़ाइलें डाउनलोड करता है। दोनों फ़ॉर्मैट के लिए फ़ील्ड में pdf, zip लिखें। प्रगति Chrome के डाउनलोड पेज पर देखें।"
+  },
+  "helpPurpose_extract_file_links": {
+    "message": "इस पेज के उन HTTP(S) लिंक की सूची बनाता है जिनके पाथ में फ़ाइल एक्सटेंशन है। हर लिंक सिर्फ़ एक बार, अलग पंक्ति में दिखता है।"
+  },
+  "helpPurpose_batch_download": {
+    "message": "पिछले चरण के आउटपुट से वे लिंक डाउनलोड के लिए Chrome को भेजता है जिनके URL पाथ में चुना हुआ फ़ाइल एक्सटेंशन है।"
+  },
   "extName": {
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "आपके ब्राउज़र के लिए शॉर्टकट: 111+ क्रियाओं को चेन करें और उन्हें हॉटकी, एड्रेस बार, राइट-क्लिक, शेड्यूल या URL मैच से चलाएँ।"
+    "message": "आपके ब्राउज़र के लिए शॉर्टकट: 142+ क्रियाओं को चेन करें और उन्हें हॉटकी, एड्रेस बार, राइट-क्लिक, शेड्यूल या URL मैच से चलाएँ।"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -20,32 +83,71 @@
   "toolbar_add": {
     "message": "नई चेन"
   },
-  "toolbar_export": {
-    "message": "निर्यात करें"
+  "transfer_title": {
+    "message": "बैकअप और शेयरिंग"
+  },
+  "transfer_backup": {
+    "message": "पूरा बैकअप"
+  },
+  "transfer_share": {
+    "message": "चेन शेयर करें"
+  },
+  "transfer_scope": {
+    "message": "इसमें सभी चेन, उनका क्रम और शॉर्टकट असाइनमेंट शामिल हैं। ब्राउज़र के कुंजी संयोजन और रन इतिहास इसी डिवाइस पर रहते हैं।"
+  },
+  "transfer_private": {
+    "message": "शेयर करने से पहले ऐक्शन के पैरामीटर में URL, टेक्स्ट और निजी जानकारी जाँचें।"
+  },
+  "transfer_linked": {
+    "message": "लिंक की गई शृंखलाएँ शामिल करें"
+  },
+  "transfer_download": {
+    "message": "JSON डाउनलोड करें"
+  },
+  "transfer_copy": {
+    "message": "JSON कॉपी करें"
+  },
+  "transfer_drop": {
+    "message": "JSON फ़ाइल चुनें या यहाँ छोड़ें"
+  },
+  "transfer_paste": {
+    "message": "JSON पेस्ट करें"
+  },
+  "transfer_preview": {
+    "message": "आयात का पूर्वावलोकन"
+  },
+  "transfer_add": {
+    "message": "कॉपी के रूप में जोड़ें"
+  },
+  "transfer_keep": {
+    "message": "मौजूदा चेन और सेटिंग रखें"
+  },
+  "transfer_replace": {
+    "message": "सभी सेटिंग बदलें"
+  },
+  "transfer_triggers": {
+    "message": "आयात किए गए शेड्यूल और URL ट्रिगर चालू करें"
+  },
+  "transfer_missing": {
+    "message": "कुछ जुड़ी हुई चेन मौजूद नहीं हैं। आयात के बाद वर्कफ़्लो जाँचें।"
+  },
+  "transfer_review": {
+    "message": "JSON देखें"
+  },
+  "transfer_retry": {
+    "message": "फिर से चुनें"
+  },
+  "transfer_failed": {
+    "message": "कार्रवाई विफल रही। फिर कोशिश करें।"
   },
   "toolbar_import": {
     "message": "आयात करें"
-  },
-  "toolbar_restoreDefaults": {
-    "message": "डिफ़ॉल्ट पुनर्स्थापित करें"
   },
   "toolbar_shortcuts": {
     "message": "कीबोर्ड शॉर्टकट"
   },
   "toolbar_templates": {
     "message": "टेम्पलेट से नई बनाएँ"
-  },
-  "tmpl_focusMode": {
-    "message": "फ़ोकस मोड"
-  },
-  "tmpl_tabCleanup": {
-    "message": "टैब सफ़ाई"
-  },
-  "tmpl_snapshot": {
-    "message": "स्नैपशॉट और सहेजें"
-  },
-  "tmpl_wrapUp": {
-    "message": "समापन मोड"
   },
   "extTmpl_genericName": {
     "message": "सामान्य एक्सटेंशन"
@@ -116,6 +218,675 @@
   "extTmpl_reset": {
     "message": "रीसेट करें"
   },
+  "helpPurpose_execute_command": {
+    "message": "Hotkey Chain का कमांड चलाएँ या दूसरा एक्सटेंशन प्रबंधित करें।"
+  },
+  "helpExample_execute_command": {
+    "message": "किसी दूसरी श्रृंखला में Hotkey Chain चुनकर डिफ़ॉल्ट श्रृंखला चलाएँ। अन्य एक्सटेंशन चालू या बंद कर सकते हैं।"
+  },
+  "helpPurpose_if_url_matches": {
+    "message": "मौजूदा URL किसी नियम से मेल खाए तभी आगे बढ़ें।"
+  },
+  "helpExample_if_url_matches": {
+    "message": "सिर्फ़ दस्तावेज़ों के लिए https://example.org/docs/* दें। बाकी पन्नों के लिए अलग श्रृंखला चुनें।"
+  },
+  "helpPurpose_if_has_selection": {
+    "message": "चयन होने पर चुना हुआ पाठ आउटपुट बनता है और श्रृंखला आगे बढ़ती है।"
+  },
+  "helpExample_if_has_selection": {
+    "message": "पढ़कर सुनाने से पहले चयन जाँचें। चयन न हो तो पाठ माँगने वाली श्रृंखला पर जाएँ।"
+  },
+  "helpPurpose_if_output_matches": {
+    "message": "आगे बढ़ने से पहले पिछला आउटपुट जाँचें।"
+  },
+  "helpExample_if_output_matches": {
+    "message": "स्टॉक की स्थिति में कोई भी शब्द खोजने के लिए “उपलब्ध,मौजूद” दें। सिर्फ़ पाठ की मौजूदगी जाँचने के लिए खाली छोड़ें।"
+  },
+  "helpPurpose_prompt_input": {
+    "message": "पाठ माँगें और जवाब अगले चरणों को दें।"
+  },
+  "helpExample_prompt_input": {
+    "message": "प्रोजेक्ट का नाम पूछें और डिफ़ॉल्ट में {title} रखें। अगले चरण में {output} लें या रद्द करने पर दूसरी शाखा चुनें।"
+  },
+  "helpPurpose_confirm": {
+    "message": "आगे बढ़ने या शाखा बदलने से पहले पुष्टि माँगें।"
+  },
+  "helpExample_confirm": {
+    "message": "दूसरे टैब बंद करने से पहले पूछें “क्या सिर्फ़ यही टैब खुला रखें?”"
+  },
+  "helpPurpose_run_chain": {
+    "message": "दूसरी श्रृंखला चलाएँ और पूरी होने पर लौटें।"
+  },
+  "helpExample_run_chain": {
+    "message": "शीर्षक निकालकर नोट बनाने वाली श्रृंखला चलाएँ। आउटपुट साझा करें ताकि उसे {output} में शीर्षक मिले।"
+  },
+  "helpPurpose_wait": {
+    "message": "चरण में तय मिलीसेकंड तक रुकें।"
+  },
+  "helpExample_wait": {
+    "message": "मेन्यू खोलने के 500 मिलीसेकंड बाद विकल्प पर क्लिक करें। लोड का समय बदलता हो तो पेज लोड होने की प्रतीक्षा चुनें।"
+  },
+  "helpPurpose_wait_for_navigation": {
+    "message": "टैब लोड होने या समय सीमा पूरी होने तक रुकें।"
+  },
+  "helpExample_wait_for_navigation": {
+    "message": "URL खोलकर 10000 मिलीसेकंड तय करें। पेज लोड हो चुका हो तो तुरंत आगे बढ़ेंगे। समय पूरा होने पर भी श्रृंखला चलेगी।"
+  },
+  "helpPurpose_scroll_to_top": {
+    "message": "धीरे से पेज के ऊपर जाएँ।"
+  },
+  "helpExample_scroll_to_top": {
+    "message": "लंबा लेख पढ़ने के बाद शीर्षक और विषय सूची पर लौटें।"
+  },
+  "helpPurpose_scroll_to_bottom": {
+    "message": "पेज के लोड हो चुके हिस्से के अंत तक जाएँ।"
+  },
+  "helpExample_scroll_to_bottom": {
+    "message": "लेख के नीचे टिप्पणियाँ देखें। लगातार चलती फ़ीड में और सामग्री लोड हो सकती है।"
+  },
+  "helpPurpose_scroll_page_up": {
+    "message": "दिख रहे पेज की ऊँचाई का लगभग 90% ऊपर जाएँ।"
+  },
+  "helpExample_scroll_page_up": {
+    "message": "पाठ की पिछली स्क्रीन पर लौटते समय कुछ पंक्तियाँ दिखती रहेंगी।"
+  },
+  "helpPurpose_scroll_page_down": {
+    "message": "दिख रहे पेज की ऊँचाई का लगभग 90% नीचे जाएँ।"
+  },
+  "helpExample_scroll_page_down": {
+    "message": "पढ़ने का शॉर्टकट बनाएँ ताकि पिछली स्क्रीन की कुछ पंक्तियाँ दिखती रहें।"
+  },
+  "helpPurpose_reload_page": {
+    "message": "वर्तमान टैब को रीलोड करता है, वैकल्पिक रूप से ब्राउज़र कैश को अनदेखा करते हुए।"
+  },
+  "helpExample_reload_page": {
+    "message": "पहले फ़ॉर्म का डेटा सहेजें। रिपोर्ट रीफ़्रेश करें और लोड होने पर नए आँकड़े निकालें।"
+  },
+  "helpPurpose_toggle_fullscreen": {
+    "message": "मौजूदा Chrome विंडो में फ़ुल स्क्रीन मोड चालू या बंद करें।"
+  },
+  "helpExample_toggle_fullscreen": {
+    "message": "प्रस्तुति के दौरान टूलबार छिपाएँ। फ़ुल स्क्रीन से बाहर निकलने के लिए यह कार्रवाई फिर से चलाएँ।"
+  },
+  "helpPurpose_toggle_dark_mode": {
+    "message": "पेज की गहरी थीम लगाएँ या हटाएँ।"
+  },
+  "helpExample_toggle_dark_mode": {
+    "message": "रात में चमकीला लेख पढ़ें। मूल रंग लौटाने के लिए फिर चलाएँ।"
+  },
+  "helpPurpose_toggle_design_mode": {
+    "message": "पेज पर अस्थायी संपादन चालू या बंद करें।"
+  },
+  "helpExample_toggle_design_mode": {
+    "message": "स्क्रीनशॉट से पहले शीर्षक बदलें। फिर लोड करने पर स्थानीय बदलाव हटते हैं। प्रकाशित पाठ सुरक्षित रहता है।"
+  },
+  "helpPurpose_toggle_site_javascript": {
+    "message": "इस साइट पर JavaScript की अनुमति दें या रोकें।"
+  },
+  "helpExample_toggle_site_javascript": {
+    "message": "स्क्रिप्ट के बिना जाँचने के लिए पेज फिर लोड करें। बाद में अनुमति बहाल करें।"
+  },
+  "helpPurpose_toggle_site_images": {
+    "message": "इस साइट के चित्र दिखाएँ या रोकें।"
+  },
+  "helpExample_toggle_site_images": {
+    "message": "सीमित डेटा में चित्र रोककर पेज फिर लोड करें। दोबारा चलाकर चित्र दिखाएँ।"
+  },
+  "helpPurpose_toggle_site_popups": {
+    "message": "इस साइट के पॉप-अप की अनुमति दें या रोकें।"
+  },
+  "helpExample_toggle_site_popups": {
+    "message": "भरोसेमंद साइट पर प्रिंट विंडो खुलने दें और फिर पुरानी सेटिंग बहाल करें।"
+  },
+  "helpPurpose_translate_page": {
+    "message": "नए टैब में Google अनुवाद से पेज खोलें।"
+  },
+  "helpExample_translate_page": {
+    "message": "सार्वजनिक दस्तावेज़ की भाषा चुनें। स्वतः विकल्प इंटरफ़ेस की भाषा लेता है। URL Google को भेजा जाता है।"
+  },
+  "helpPurpose_go_back": {
+    "message": "टैब के इतिहास में एक पेज पीछे जाएँ।"
+  },
+  "helpExample_go_back": {
+    "message": "उत्पाद से खोज नतीजों पर लौटकर तुलना करें।"
+  },
+  "helpPurpose_go_forward": {
+    "message": "टैब के इतिहास में एक पेज आगे जाएँ।"
+  },
+  "helpExample_go_forward": {
+    "message": "खोज नतीजों से उसी उत्पाद पर फिर जाएँ।"
+  },
+  "helpPurpose_print_page": {
+    "message": "पेज का प्रिंट संवाद खोलें।"
+  },
+  "helpExample_print_page": {
+    "message": "रसीद छापें या पूर्वावलोकन में PDF के रूप में सहेजें।"
+  },
+  "helpPurpose_open_url": {
+    "message": "इसी या नए टैब में URL खोलें।"
+  },
+  "helpExample_open_url": {
+    "message": "मूल पेज खुला रखते हुए चयन खोजने के लिए नए टैब में https://example.org/search?q={selection} खोलें।"
+  },
+  "helpPurpose_click_element": {
+    "message": "पहले मिलते CSS तत्व पर क्लिक करें या दिखता पाठ इस्तेमाल करें।"
+  },
+  "helpExample_click_element": {
+    "message": "अगले पेज के लिए चयनकर्ता #next और वैकल्पिक पाठ “अगला” दें।"
+  },
+  "helpPurpose_fill_input": {
+    "message": "मिलते इनपुट में दिया पाठ भरें।"
+  },
+  "helpExample_fill_input": {
+    "message": "#search में पिछला परिणाम भरने के लिए {output} दें। फ़ॉर्म भेजने के लिए क्लिक जोड़ें।"
+  },
+  "helpPurpose_inject_css": {
+    "message": "इस चरण की CSS मौजूदा टैब में लगाएँ या हटाएँ।"
+  },
+  "helpExample_inject_css": {
+    "message": "पंक्तियों की दूरी बढ़ाने के लिए article { line-height: 1.8 } डालें। हटाने के लिए फिर चलाएँ।"
+  },
+  "helpPurpose_new_tab": {
+    "message": "नया टैब खोलकर वहीं आगे बढ़ें।"
+  },
+  "helpExample_new_tab": {
+    "message": "फ़ॉर्म खुला रखकर खोज शुरू करें।"
+  },
+  "helpPurpose_close_tab": {
+    "message": "मौजूदा टैब बंद करें।"
+  },
+  "helpExample_close_tab": {
+    "message": "लेख बंद करने से पहले लिंक कॉपी करें।"
+  },
+  "helpPurpose_close_other_tabs": {
+    "message": "इस विंडो में बाकी बिना पिन के टैब बंद करें।"
+  },
+  "helpExample_close_other_tabs": {
+    "message": "ड्राफ़्ट सहेजें और केवल मीटिंग व पिन किए टैब रखें।"
+  },
+  "helpPurpose_close_tabs_right": {
+    "message": "दाईं ओर के बिना पिन वाले टैब बंद करें।"
+  },
+  "helpExample_close_tabs_right": {
+    "message": "नतीजों पर लौटकर दाईं ओर खुले लेख बंद करें।"
+  },
+  "helpPurpose_close_left_tabs": {
+    "message": "बाईं ओर के बिना पिन वाले टैब बंद करें।"
+  },
+  "helpExample_close_left_tabs": {
+    "message": "बाएँ से दाएँ पढ़ते हुए देखे हुए दस्तावेज़ बंद करें।"
+  },
+  "helpPurpose_close_duplicate_tabs": {
+    "message": "विंडो में हर समान URL का एक टैब रखें।"
+  },
+  "helpExample_close_duplicate_tabs": {
+    "message": "खोज के बाद एक ही लेख की प्रतियाँ हटाएँ।"
+  },
+  "helpPurpose_sort_tabs_by_url": {
+    "message": "विंडो के बिना पिन वाले टैब होस्ट और URL से क्रमित करें।"
+  },
+  "helpExample_sort_tabs_by_url": {
+    "message": "संबंधित दस्तावेज़ साथ लाकर तुलना करें।"
+  },
+  "helpPurpose_group_tabs_by_domain": {
+    "message": "एक होस्ट के कम से कम दो बिना पिन और समूह वाले टैब का समूह बनाएँ।"
+  },
+  "helpExample_group_tabs_by_domain": {
+    "message": "हर साइट के संदर्भ एक साथ रखें।"
+  },
+  "helpPurpose_ungroup_all_tabs": {
+    "message": "टैब खुले रखकर विंडो के सभी समूह हटाएँ।"
+  },
+  "helpExample_ungroup_all_tabs": {
+    "message": "प्रोजेक्ट के बाद संदर्भ फिर व्यवस्थित करें।"
+  },
+  "helpPurpose_collapse_all_groups": {
+    "message": "विंडो के टैब समूह समेटें।"
+  },
+  "helpExample_collapse_all_groups": {
+    "message": "प्रस्तुति से पहले शोध समूह छिपाएँ।"
+  },
+  "helpPurpose_expand_all_groups": {
+    "message": "विंडो के सभी टैब समूह फैलाएँ।"
+  },
+  "helpExample_expand_all_groups": {
+    "message": "दस्तावेज़ खोजने के लिए सभी प्रोजेक्ट देखें।"
+  },
+  "helpPurpose_duplicate_tab": {
+    "message": "मौजूदा टैब की प्रति बनाकर उसमें आगे बढ़ें।"
+  },
+  "helpExample_duplicate_tab": {
+    "message": "मूल नतीजे रखकर नए फ़िल्टर आज़माएँ।"
+  },
+  "helpPurpose_pin_tab": {
+    "message": "मौजूदा टैब पिन करें या हटाएँ।"
+  },
+  "helpExample_pin_tab": {
+    "message": "इनबॉक्स पिन करें और फिर चलाकर अनपिन करें।"
+  },
+  "helpPurpose_mute_tab": {
+    "message": "मौजूदा टैब की आवाज़ बंद या चालू करें।"
+  },
+  "helpExample_mute_tab": {
+    "message": "लाइव प्रसारण म्यूट करें। फिर चलाकर सुनें।"
+  },
+  "helpPurpose_mute_all_tabs": {
+    "message": "विंडो के सभी टैब म्यूट करें।"
+  },
+  "helpExample_mute_all_tabs": {
+    "message": "स्क्रीन साझा करने से पहले आवाज़ बंद करें।"
+  },
+  "helpPurpose_mute_other_tabs": {
+    "message": "विंडो में आवाज़ वाले टैब छोड़कर बाकी म्यूट करें।"
+  },
+  "helpExample_mute_other_tabs": {
+    "message": "पहले व्याख्यान चलाएँ। कोई आवाज़ नहीं हो तो बदलाव नहीं होगा।"
+  },
+  "helpPurpose_unmute_all_tabs": {
+    "message": "विंडो के सभी टैब अनम्यूट करें।"
+  },
+  "helpExample_unmute_all_tabs": {
+    "message": "मीटिंग के बाद आवाज़ लौटाएँ।"
+  },
+  "helpPurpose_reload_all_tabs": {
+    "message": "विंडो के सभी टैब फिर लोड करें।"
+  },
+  "helpExample_reload_all_tabs": {
+    "message": "ड्राफ़्ट सहेजकर कनेक्शन लौटने पर डैशबोर्ड रीफ़्रेश करें।"
+  },
+  "helpPurpose_move_tab_left": {
+    "message": "टैब एक स्थान बाएँ ले जाएँ।"
+  },
+  "helpExample_move_tab_left": {
+    "message": "संदर्भ को रिपोर्ट के पास रखें।"
+  },
+  "helpPurpose_move_tab_right": {
+    "message": "टैब एक स्थान दाएँ ले जाएँ।"
+  },
+  "helpExample_move_tab_right": {
+    "message": "परिचय के बाद डेमो रखें।"
+  },
+  "helpPurpose_move_tab_first": {
+    "message": "टैब को पट्टी की शुरुआत में लाएँ।"
+  },
+  "helpExample_move_tab_first": {
+    "message": "प्रोजेक्ट का मुख्य पेज पहले रखें।"
+  },
+  "helpPurpose_move_tab_last": {
+    "message": "टैब पट्टी के अंत में ले जाएँ।"
+  },
+  "helpExample_move_tab_last": {
+    "message": "लेख को पढ़ने की कतार में आख़िर में रखें।"
+  },
+  "helpPurpose_prev_tab": {
+    "message": "बाएँ टैब पर जाएँ। पहले से आख़िरी पर पहुँचेंगे।"
+  },
+  "helpExample_prev_tab": {
+    "message": "पास के ड्राफ़्ट की तुलना करें।"
+  },
+  "helpPurpose_next_tab": {
+    "message": "दाएँ टैब पर जाएँ। आख़िरी से पहले पर पहुँचेंगे।"
+  },
+  "helpExample_next_tab": {
+    "message": "डैशबोर्ड बारी-बारी देखें।"
+  },
+  "helpPurpose_reopen_closed_tab": {
+    "message": "हाल में बंद टैब या विंडो लौटाएँ।"
+  },
+  "helpExample_reopen_closed_tab": {
+    "message": "ग़लती से बंद संदर्भ खोलें।"
+  },
+  "helpPurpose_discard_current_tab": {
+    "message": "टैब रखकर पेज मेमोरी से हटाने का अनुरोध करें।"
+  },
+  "helpExample_discard_current_tab": {
+    "message": "पहले बदलाव सहेजें। ब्राउज़र सक्रिय टैब छोड़ सकता है।"
+  },
+  "helpPurpose_discard_other_tabs": {
+    "message": "विंडो में योग्य, बिना पिन वाले पृष्ठभूमि टैब की मेमोरी खाली करें।"
+  },
+  "helpExample_discard_other_tabs": {
+    "message": "संदर्भ टैब रखकर बड़े संपादक को जगह दें।"
+  },
+  "helpPurpose_goto_audible_tab": {
+    "message": "पहले बजते टैब और उसकी विंडो पर जाएँ।"
+  },
+  "helpExample_goto_audible_tab": {
+    "message": "दूसरी विंडो में अचानक चला वीडियो खोजें।"
+  },
+  "helpPurpose_bookmark_all_tabs": {
+    "message": "विंडो के HTTP और HTTPS पेज समय अंकित बुकमार्क फ़ोल्डर में रखें।"
+  },
+  "helpExample_bookmark_all_tabs": {
+    "message": "शोध पूरा करने से पहले स्रोत सहेजें।"
+  },
+  "helpPurpose_open_top_sites": {
+    "message": "सबसे अधिक देखी साइटें पृष्ठभूमि में खोलें।"
+  },
+  "helpExample_open_top_sites": {
+    "message": "1 से 20 तक चुनें। डिफ़ॉल्ट 5 है। हर सुबह शीर्ष तीन के लिए 3 दें।"
+  },
+  "helpPurpose_new_window": {
+    "message": "नई विंडो खोलकर वहीं आगे बढ़ें।"
+  },
+  "helpExample_new_window": {
+    "message": "प्रोजेक्ट डैशबोर्ड अलग विंडो में खोलें।"
+  },
+  "helpPurpose_close_window": {
+    "message": "विंडो और उसके सभी टैब बंद करें।"
+  },
+  "helpExample_close_window": {
+    "message": "काम सहेजकर अस्थायी खोज विंडो बंद करें।"
+  },
+  "helpPurpose_close_other_windows": {
+    "message": "केवल यही ब्राउज़र विंडो खुली रखें।"
+  },
+  "helpExample_close_other_windows": {
+    "message": "सिर्फ़ प्रस्तुति रखने से पहले बाकी विंडो का काम सहेजें।"
+  },
+  "helpPurpose_minimize_window": {
+    "message": "मौजूदा विंडो छोटी करें।"
+  },
+  "helpExample_minimize_window": {
+    "message": "संदर्भ देखने के बाद ब्राउज़र छिपाएँ।"
+  },
+  "helpPurpose_maximize_window": {
+    "message": "मौजूदा विंडो बड़ी करें।"
+  },
+  "helpExample_maximize_window": {
+    "message": "चौड़ी शीट के अधिक कॉलम देखें।"
+  },
+  "helpPurpose_open_incognito_window": {
+    "message": "गुप्त विंडो खोलें और चाहें तो मौजूदा पेज भी खोलें।"
+  },
+  "helpExample_open_incognito_window": {
+    "message": "बिना लॉग इन पेज देखने के लिए उसे चुनें। खाली विंडो के लिए अचयनित रखें।"
+  },
+  "helpPurpose_open_side_panel": {
+    "message": "इस विंडो में श्रृंखलाओं का साइड पैनल खोलें।"
+  },
+  "helpExample_open_side_panel": {
+    "message": "पेज के पास श्रृंखलाएँ देखने के लिए इसे शॉर्टकट का पहला चरण रखें।"
+  },
+  "helpPurpose_move_tab_to_new_window": {
+    "message": "टैब नई विंडो में ले जाएँ।"
+  },
+  "helpExample_move_tab_to_new_window": {
+    "message": "वीडियो कॉल अलग करके दूसरे मॉनिटर पर ले जाएँ।"
+  },
+  "helpPurpose_duplicate_tab_to_new_window": {
+    "message": "Chrome मौजूदा टैब की कॉपी नई विंडो में खोलता है। इसमें पीछे और आगे जाने का इतिहास भी रहता है। मूल टैब खुला रहता है।"
+  },
+  "helpExample_duplicate_tab_to_new_window": {
+    "message": "एक ही दस्तावेज़ के दो हिस्से साथ रखकर उनकी तुलना करें।"
+  },
+  "helpPurpose_zoom_in": {
+    "message": "ज़ूम 10 प्रतिशत अंक बढ़ाएँ, अधिकतम 300% तक।"
+  },
+  "helpExample_zoom_in": {
+    "message": "छोटा पाठ पढ़ने के लिए 100% से दो बार बढ़ाकर 120% करें।"
+  },
+  "helpPurpose_zoom_out": {
+    "message": "ज़ूम 10 प्रतिशत अंक घटाएँ, न्यूनतम 25% तक।"
+  },
+  "helpExample_zoom_out": {
+    "message": "अधिक कॉलम देखने के लिए 100% से 90% करें।"
+  },
+  "helpPurpose_zoom_reset": {
+    "message": "पेज का ज़ूम Chrome के डिफ़ॉल्ट स्तर पर रीसेट करें।"
+  },
+  "helpExample_zoom_reset": {
+    "message": "लेआउट मूल आकार में जाँचें।"
+  },
+  "helpPurpose_media_play_pause": {
+    "message": "चलता मीडिया रोकें या सब रुका हो तो चलाएँ।"
+  },
+  "helpExample_media_play_pause": {
+    "message": "नोट लेने के लिए उसी शॉर्टकट से पाठ रोकें और फिर चलाएँ।"
+  },
+  "helpPurpose_media_play": {
+    "message": "मीडिया चलाएँ और पहले से चलता मीडिया जारी रखें।"
+  },
+  "helpExample_media_play": {
+    "message": "फ़ुल स्क्रीन से पहले पाठ बिना ग़लती से रोके चलाएँ।"
+  },
+  "helpPurpose_media_speed_up": {
+    "message": "गति 0.25× बढ़ाएँ, अधिकतम 4× तक।"
+  },
+  "helpExample_media_speed_up": {
+    "message": "सामान्य से दो बार बढ़ाकर व्याख्यान 1.5× पर सुनें।"
+  },
+  "helpPurpose_media_speed_down": {
+    "message": "गति 0.25× घटाएँ, न्यूनतम 0.25× तक।"
+  },
+  "helpExample_media_speed_down": {
+    "message": "उच्चारण सुनने के लिए सामान्य से 0.75× करें।"
+  },
+  "helpPurpose_media_speed_reset": {
+    "message": "सामान्य गति बहाल करें।"
+  },
+  "helpExample_media_speed_reset": {
+    "message": "डेमो के लिए 1× पर लौटें।"
+  },
+  "helpPurpose_speak_selection": {
+    "message": "चयन पढ़कर सुनाएँ या पिछले परिणाम को प्राथमिकता दें।"
+  },
+  "helpExample_speak_selection": {
+    "message": "अनुवाद के बाद पिछला परिणाम चुनें और अनुवाद की भाषा व 0.8× गति रखें।"
+  },
+  "helpPurpose_stop_speaking": {
+    "message": "ब्राउज़र का पढ़कर सुनाना रोकें।"
+  },
+  "helpExample_stop_speaking": {
+    "message": "लंबा पाठ बीच में रोकने के लिए अलग श्रृंखला को शॉर्टकट दें।"
+  },
+  "helpPurpose_speak_text": {
+    "message": "वेरिएबल वाला अपना पाठ सुनें।"
+  },
+  "helpExample_speak_text": {
+    "message": "शीर्षक सुनने के लिए “अभी खुला है {title}” लिखें, हिन्दी और गति 1.2× चुनें।"
+  },
+  "helpPurpose_copy_url": {
+    "message": "पेज का URL क्लिपबोर्ड पर कॉपी करें।"
+  },
+  "helpExample_copy_url": {
+    "message": "चैट में लेख का लिंक पेस्ट करें।"
+  },
+  "helpPurpose_copy_title": {
+    "message": "पेज का शीर्षक कॉपी करें।"
+  },
+  "helpExample_copy_title": {
+    "message": "उसे नोट्स का शीर्षक बनाएँ।"
+  },
+  "helpPurpose_copy_as_markdown": {
+    "message": "शीर्षक और URL को Markdown लिंक बनाकर कॉपी करें।"
+  },
+  "helpExample_copy_as_markdown": {
+    "message": "क्लिक करने योग्य शीर्षक README में चिपकाएँ।"
+  },
+  "helpPurpose_copy_page_html": {
+    "message": "बदलावों समेत पेज का HTML कॉपी करें।"
+  },
+  "helpExample_copy_page_html": {
+    "message": "छिपे तत्व लोड करने के लिए पहले अनुभाग खोलें।"
+  },
+  "helpPurpose_copy_text": {
+    "message": "वेरिएबल भरकर तैयार पाठ कॉपी करें।"
+  },
+  "helpExample_copy_text": {
+    "message": "लेख का शीर्षक व स्रोत पाने के लिए “{title} — {url}” लिखें।"
+  },
+  "helpPurpose_copy_selected_text": {
+    "message": "चयन कॉपी करके अगले चरण को दें।"
+  },
+  "helpExample_copy_selected_text": {
+    "message": "पहले उद्धरण चुनें और फिर नोट्स में चिपकाएँ।"
+  },
+  "helpPurpose_search_selection": {
+    "message": "चयन या पिछला परिणाम डिफ़ॉल्ट खोज इंजन से नए टैब में खोजें।"
+  },
+  "helpExample_search_selection": {
+    "message": "शीर्षक निकालकर पिछले परिणाम को प्राथमिकता दें ताकि संबंधित लेख मिलें।"
+  },
+  "helpPurpose_bookmark_page": {
+    "message": "URL पहले से न हो तो बुकमार्क बनाएँ।"
+  },
+  "helpExample_bookmark_page": {
+    "message": "टैब बंद करने से पहले संदर्भ सहेजें।"
+  },
+  "helpPurpose_read_later": {
+    "message": "पेज को पठन सूची में अपठित जोड़ें।"
+  },
+  "helpExample_read_later": {
+    "message": "लंबा लेख बंद करने से पहले बाद के लिए रखें।"
+  },
+  "helpPurpose_ai_summarize": {
+    "message": "बिल्ट-इन AI से सार बनाएँ। पहले चयन, फिर पिछला परिणाम, फिर पेज का पाठ लिया जाता है।"
+  },
+  "helpExample_ai_summarize": {
+    "message": "अंग्रेज़ी और बिंदुवार शैली चुनें। अगले चरण में सार का प्रारूप बदलना हो तो अपने आप कॉपी करना बंद करें।"
+  },
+  "helpPurpose_ai_explain": {
+    "message": "बिल्ट-इन AI से चयन या पिछले परिणाम की व्याख्या लेकर कॉपी करें।"
+  },
+  "helpExample_ai_explain": {
+    "message": "अनजान शब्द चुनें और अंग्रेज़ी में शुरुआती स्तर की व्याख्या लें।"
+  },
+  "helpPurpose_ai_translate": {
+    "message": "बिल्ट-इन AI से चयन या पिछला परिणाम अनुवाद कर कॉपी करें।"
+  },
+  "helpExample_ai_translate": {
+    "message": "ईमेल का अनुच्छेद चुनकर अंग्रेज़ी और औपचारिक शैली रखें।"
+  },
+  "helpPurpose_extract_all_links": {
+    "message": "लिंक उनके पाठ सहित अलग पंक्तियों में निकालें और दोहराव हटाएँ।"
+  },
+  "helpExample_extract_all_links": {
+    "message": "पठन सूची के लिए अपने आप कॉपी करना बंद करके अगले चरण में स्रोतों का शीर्षक जोड़ें।"
+  },
+  "helpPurpose_extract_all_images": {
+    "message": "बिना दोहराव के HTTP और HTTPS चित्र URL जुटाएँ।"
+  },
+  "helpExample_extract_all_images": {
+    "message": "गैलरी के लिंक शीट में चिपकाने के लिए अपने आप कॉपी करना चालू रखें।"
+  },
+  "helpPurpose_copy_all_tabs": {
+    "message": "विंडो के टैब चुने प्रारूप में सूचीबद्ध करें। एक्सटेंशन पेज छूटेंगे।"
+  },
+  "helpExample_copy_all_tabs": {
+    "message": "शोध नोट्स के लिए Markdown चुनें, दोहराए URL हटाएँ और अपने आप कॉपी करना चालू रखें।"
+  },
+  "helpPurpose_extract_selector": {
+    "message": "CSS चयनकर्ता से मिले तत्वों का पाठ निकालें।"
+  },
+  "helpExample_extract_selector": {
+    "message": "उपशीर्षकों के लिए article h2 दें। अगले चरण में काम करने के लिए अपने आप कॉपी करना बंद करें।"
+  },
+  "helpPurpose_capture_screenshot": {
+    "message": "दिखाई देने वाले हिस्से या पूरे स्क्रॉल किए गए पेज को PNG छवि के रूप में सहेजता है।"
+  },
+  "helpExample_capture_screenshot": {
+    "message": "चार्ट तक स्क्रॉल करके चित्र लें। डाउनलोड में hotkey-chain फ़ोल्डर देखें।"
+  },
+  "helpPurpose_save_page_mhtml": {
+    "message": "पेज और संसाधन एक MHTML फ़ाइल में सहेजें।"
+  },
+  "helpExample_save_page_mhtml": {
+    "message": "यात्रा योजना बाद में डाउनलोड के hotkey-chain फ़ोल्डर से खोलें।"
+  },
+  "helpPurpose_show_notification": {
+    "message": "सिस्टम सूचना दिखाएँ। संदेश खाली हो तो पेज का शीर्षक दिखेगा।"
+  },
+  "helpExample_show_notification": {
+    "message": "स्क्रीनशॉट के बाद “चित्र लिया · {title}” से पेज पहचानें।"
+  },
+  "helpPurpose_open_browser_page": {
+    "message": "चुना हुआ Chrome पेज खोलें। अगर वह इसी विंडो में पहले से खुला है, तो उसके टैब पर जाएँ।"
+  },
+  "helpExample_open_browser_page": {
+    "message": "पेज सहेजने की प्रगति के लिए डाउनलोड चुनें।"
+  },
+  "helpPurpose_show_downloads_folder": {
+    "message": "फ़ाइल प्रबंधक में डिफ़ॉल्ट डाउनलोड फ़ोल्डर खोलें।"
+  },
+  "helpExample_show_downloads_folder": {
+    "message": "डाउनलोड की गई रिपोर्ट खोजकर नाम बदलें।"
+  },
+  "helpPurpose_clear_browsing_cache": {
+    "message": "पूरे ब्राउज़र के कैश किए वेब संसाधन हटाएँ।"
+  },
+  "helpExample_clear_browsing_cache": {
+    "message": "कई साइटों पर पुराना डेटा दिखे तो चलाएँ। अगली बार लोड धीमा हो सकता है।"
+  },
+  "helpPurpose_clear_site_data": {
+    "message": "सामान्य विंडो में इस साइट की कैश मेमोरी और सेव किया गया डेटा मिटाएँ। Chrome इस डोमेन और इसके सबडोमेन की कुकी भी मिटाता है।"
+  },
+  "helpExample_clear_site_data": {
+    "message": "पहली विज़िट जाँचने से पहले ड्राफ़्ट सहेजें। फिर लॉग इन करना पड़ सकता है।"
+  },
+  "helpPurpose_clear_cookies": {
+    "message": "ब्राउज़र की सभी साइटों की कुकी हटाएँ।"
+  },
+  "helpExample_clear_cookies": {
+    "message": "सत्र रीसेट करने से पहले काम सहेजें। आप लॉग आउट हो सकते हैं।"
+  },
+  "helpPurpose_clear_downloads_history": {
+    "message": "फ़ाइलें रखकर डाउनलोड इतिहास साफ़ करें।"
+  },
+  "helpExample_clear_downloads_history": {
+    "message": "पहले ज़रूरी स्रोत लिंक सहेजें।"
+  },
+  "helpPurpose_delete_url_from_history": {
+    "message": "मौजूदा URL की सभी विज़िट इतिहास से हटाएँ।"
+  },
+  "helpExample_delete_url_from_history": {
+    "message": "साइट के बाकी पेज रखकर परीक्षण पेज की विज़िट हटाएँ।"
+  },
+  "helpPurpose_toggle_keep_awake": {
+    "message": "स्क्रीन चालू रखने की सेटिंग बदलें।"
+  },
+  "helpExample_toggle_keep_awake": {
+    "message": "प्रस्तुति से पहले चालू करें और बाद में फिर चलाकर स्लीप बहाल करें।"
+  },
+  "helpPurpose_open_options_page": {
+    "message": "Hotkey Chain की सेटिंग खोलें।"
+  },
+  "helpExample_open_options_page": {
+    "message": "अगली बार के लिए चरण बदलें।"
+  },
+  "helpPurpose_reload_extension": {
+    "message": "अगले चरण रोककर Hotkey Chain फिर लोड करें।"
+  },
+  "helpExample_reload_extension": {
+    "message": "बदलाव जाँचते समय इसे अंत में रखें ताकि पहले के चरण पूरे हों।"
+  },
+  "helpPurpose_open_action_popup": {
+    "message": "Hotkey Chain का त्वरित लॉन्चर खोलें।"
+  },
+  "helpExample_open_action_popup": {
+    "message": "पहले टूलबार आइकन को पॉप-अप खोलने पर सेट करें। फिर दूसरी श्रृंखला चुनें।"
+  },
+  "helpPurpose_call_extension": {
+    "message": "बाहरी संदेश स्वीकारने वाले एक्सटेंशन को JSON भेजें।"
+  },
+  "helpExample_call_extension": {
+    "message": "एक्सटेंशन का प्रारूप अपनाएँ। {\"type\":\"ping\"} तभी दें जब यह समर्थित हो।"
+  },
+  "help_search": {
+    "message": "क्रिया, उपयोग या उदाहरण खोजें"
+  },
+  "help_example": {
+    "message": "उदाहरण"
+  },
+  "help_parameters": {
+    "message": "पैरामीटर"
+  },
+  "help_delay": {
+    "message": "इस चरण से पहले प्रतीक्षा का समय मिलीसेकंड में। तुरंत शुरू करने के लिए 0 लिखें।"
+  },
+  "help_create": {
+    "message": "इस क्रिया से श्रृंखला बनाएँ"
+  },
   "help_title": {
     "message": "उपलब्ध क्रियाएँ"
   },
@@ -134,8 +905,26 @@
   "info_triggers": {
     "message": "स्वचालित ट्रिगर"
   },
+  "trigger_minutes": {
+    "message": "मिनट"
+  },
+  "trigger_seconds": {
+    "message": "सेकंड"
+  },
+  "trigger_off": {
+    "message": "बंद"
+  },
+  "trigger_testUrl": {
+    "message": "URL जाँचें"
+  },
+  "trigger_match": {
+    "message": "मेल खाता है"
+  },
+  "trigger_noMatch": {
+    "message": "मेल नहीं खाता"
+  },
   "info_schedule": {
-    "message": "हर कितने मिनट में चलाएँ (0 = बंद)"
+    "message": "हर अंतराल पर दोहराएँ"
   },
   "info_autoRun": {
     "message": "पेज लोड होने पर ऑटो-रन (URL पैटर्न)"
@@ -227,23 +1016,14 @@
   "menu_executeDefault": {
     "message": "डिफ़ॉल्ट क्रिया चेन चलाएँ"
   },
-  "menu_options": {
-    "message": "सेटिंग्स खोलें"
-  },
   "settings_language": {
     "message": "भाषा"
   },
   "language_auto": {
     "message": "स्वतः (ब्राउज़र)"
   },
-  "defaultChain_reading": {
-    "message": "रीडिंग मोड"
-  },
   "defaultChain_tidyTabs": {
     "message": "टैब व्यवस्थित करें"
-  },
-  "defaultChain_copyMarkdown": {
-    "message": "Markdown के रूप में कॉपी करें"
   },
   "actionName_scroll_to_top": {
     "message": "ऊपर स्क्रॉल करें"
@@ -289,9 +1069,6 @@
   },
   "actionName_copy_as_markdown": {
     "message": "Markdown लिंक के रूप में कॉपी करें"
-  },
-  "actionName_clear_cache": {
-    "message": "कैश अनदेखा कर पेज रीलोड करें"
   },
   "actionName_duplicate_tab": {
     "message": "टैब डुप्लिकेट करें"
@@ -417,7 +1194,7 @@
     "message": "पढ़ना रोकें"
   },
   "actionName_capture_screenshot": {
-    "message": "स्क्रीनशॉट कैप्चर करें (दृश्यमान क्षेत्र)"
+    "message": "स्क्रीनशॉट लें"
   },
   "actionName_show_notification": {
     "message": "सूचना दिखाएँ"
@@ -566,6 +1343,9 @@
   "browserPage_clear_browsing_data": {
     "message": "ब्राउज़िंग डेटा साफ़ करें"
   },
+  "browserPage_site_settings": {
+    "message": "साइट सेटिंग"
+  },
   "label_pattern": {
     "message": "URL पैटर्न"
   },
@@ -620,68 +1400,17 @@
   "newChain_defaultName": {
     "message": "नई चेन"
   },
-  "msg_extension_toggled": {
-    "message": "$1 अब $2 है"
-  },
-  "state_enabled": {
-    "message": "सक्षम"
-  },
-  "state_disabled": {
-    "message": "अक्षम"
-  },
   "label_extension": {
     "message": "एक्सटेंशन"
-  },
-  "error_toggle_extension_failed": {
-    "message": "एक्सटेंशन टॉगल करने में विफल"
-  },
-  "error_uninstall_extension_failed": {
-    "message": "एक्सटेंशन अनइंस्टॉल करने में विफल"
-  },
-  "label_extension_name": {
-    "message": "एक्सटेंशन नाम"
-  },
-  "label_version": {
-    "message": "संस्करण"
-  },
-  "label_description": {
-    "message": "विवरण"
-  },
-  "label_type": {
-    "message": "प्रकार"
-  },
-  "label_install_type": {
-    "message": "इंस्टॉल प्रकार"
-  },
-  "label_permissions": {
-    "message": "अनुमतियाँ"
   },
   "label_none": {
     "message": "कोई नहीं"
   },
-  "label_homepage": {
-    "message": "होमपेज"
-  },
   "label_error": {
     "message": "त्रुटि"
   },
-  "error_get_extension_info_failed": {
-    "message": "एक्सटेंशन जानकारी प्राप्त करने में विफल"
-  },
-  "label_app": {
-    "message": "ऐप"
-  },
-  "error_launch_app_failed": {
-    "message": "ऐप लॉन्च करने में विफल"
-  },
-  "label_command": {
-    "message": "कमांड"
-  },
   "error_unknown_command": {
     "message": "अज्ञात कमांड: $1"
-  },
-  "error_execute_command_failed": {
-    "message": "कमांड निष्पादन विफल"
   },
   "cmd_toggle_extension_name": {
     "message": "एक्सटेंशन सक्षम/अक्षम करें"
@@ -706,12 +1435,6 @@
   },
   "cmd_open_details_desc": {
     "message": "एक्सटेंशन पेज में $1 देखें"
-  },
-  "cmd_show_info_name": {
-    "message": "एक्सटेंशन जानकारी दिखाएँ"
-  },
-  "cmd_show_info_desc": {
-    "message": "$1 की विस्तृत जानकारी दिखाएँ"
   },
   "cmd_open_homepage_name": {
     "message": "होमपेज खोलें"
@@ -743,20 +1466,11 @@
   "msg_no_options_page": {
     "message": "$1 का कोई विकल्प पेज नहीं है"
   },
-  "msg_check_console_for_details": {
-    "message": "$1 विवरण: कंसोल देखें"
-  },
   "msg_no_homepage": {
     "message": "$1 का कोई होमपेज कॉन्फ़िगर नहीं है"
   },
-  "msg_dev_extension_reloaded": {
-    "message": "डेवलपमेंट एक्सटेंशन $1 पुनः लोड किया गया"
-  },
   "msg_not_dev_extension": {
     "message": "$1 डेवलपमेंट एक्सटेंशन नहीं है; पुनः लोड नहीं किया जा सकता"
-  },
-  "msg_app_launched": {
-    "message": "Chrome ऐप $1 लॉन्च किया गया"
   },
   "msg_not_chrome_app": {
     "message": "$1 Chrome ऐप नहीं है; लॉन्च नहीं किया जा सकता"
@@ -790,12 +1504,6 @@
   },
   "toast_refreshCommandsFailed": {
     "message": "कमांड सूची रिफ़्रेश करने में विफल"
-  },
-  "toast_chainDuplicated": {
-    "message": "चेन डुप्लिकेट की गई"
-  },
-  "toast_configExported": {
-    "message": "कॉन्फ़िगरेशन निर्यात की गई"
   },
   "toast_configImported": {
     "message": "कॉन्फ़िगरेशन आयात की गई"
@@ -833,12 +1541,6 @@
   "content_copyFailed": {
     "message": "कॉपी विफल, कृपया मैन्युअल रूप से कॉपी करें"
   },
-  "content_bookmarkAdded": {
-    "message": "पेज बुकमार्क किया गया"
-  },
-  "content_bookmarkExists": {
-    "message": "पहले से बुकमार्क किया गया"
-  },
   "content_selectionCopied": {
     "message": "चयन क्लिपबोर्ड पर कॉपी किया गया"
   },
@@ -847,6 +1549,9 @@
   },
   "content_noMedia": {
     "message": "इस पेज पर कोई मीडिया नहीं मिला"
+  },
+  "content_playbackFailed": {
+    "message": "मीडिया नहीं चल सका। इसे पेज पर चलाकर देखें।"
   },
   "content_playbackRate": {
     "message": "प्लेबैक गति: $1x"
@@ -863,29 +1568,17 @@
   "error_incognitoNotAllowed": {
     "message": "पहले इस एक्सटेंशन को इन्कॉग्निटो मोड में अनुमति दें (chrome://extensions)"
   },
+  "error_regularWindowRequired": {
+    "message": "सामान्य ब्राउज़िंग डेटा को गुप्त मोड से गलती से मिटाने से बचने के लिए सफ़ाई सामान्य विंडो में चलाएँ।"
+  },
   "msg_noAudibleTab": {
     "message": "कोई ध्वनि वाला टैब नहीं"
   },
   "msg_tabsBookmarked": {
     "message": "$1 टैब बुकमार्क किए गए"
   },
-  "msg_readLaterAdded": {
-    "message": "रीडिंग सूची में जोड़ा गया"
-  },
-  "msg_readLaterExists": {
-    "message": "पहले से रीडिंग सूची में है"
-  },
   "msg_readingListUnsupported": {
     "message": "इस ब्राउज਼र में रीड़िंग सूची नहीं"
-  },
-  "msg_cacheCleared": {
-    "message": "ब्राउज़र कैश साफ़ किया गया"
-  },
-  "msg_siteDataCleared": {
-    "message": "साइट डेटा साफ़ किया गया"
-  },
-  "msg_historyDeleted": {
-    "message": "इतिहास से हटाया गया"
   },
   "msg_keepAwakeOn": {
     "message": "स्क्रीन जगाए रखना चालू"
@@ -899,17 +1592,11 @@
   "menu_pageParent": {
     "message": "क्रिया चेन चलाएँ"
   },
-  "toast_chainExported": {
-    "message": "चेन निर्यात की गई"
-  },
   "toast_chainImported": {
     "message": "चेन आयात की गई: $1"
   },
   "content_close": {
     "message": "बंद करें"
-  },
-  "msg_uninstall_requested": {
-    "message": "अनइंस्टॉल का अनुरोध किया गया"
   },
   "actionName_copy_text": {
     "message": "टेक्स्ट कॉपी करें (अपना फ़ॉर्मैट)"
@@ -929,9 +1616,6 @@
   "placeholder_confirmText": {
     "message": "जैसे बाकी सभी टैब बंद करें?"
   },
-  "hint_confirm": {
-    "message": "पेज पर एक डायलॉग दिखाता है। चेन तभी आगे बढ़ती है जब आप जारी रखें चुनें; रद्द करें चुनने पर रुक जाती है। जिन पेजों पर डायलॉग नहीं दिख सकता (chrome:// पेज), वहाँ भी रुक जाती है।"
-  },
   "confirm_defaultText": {
     "message": "जारी रखें?"
   },
@@ -950,9 +1634,6 @@
   "tmpl_safeCloseOthers_ask": {
     "message": "बाकी सभी टैब बंद करें?"
   },
-  "confirm_importChain": {
-    "message": "\"$1\" चेन आयात करें?"
-  },
   "actions_count_one": {
     "message": "क्रिया"
   },
@@ -965,11 +1646,32 @@
   "label_msValue": {
     "message": "$1 ms"
   },
+  "guide_title": {
+    "message": "एक क्लिक में कई ऐक्शन क्रम से चलाएँ"
+  },
+  "guide_body": {
+    "message": "उदाहरण से शुरुआत करें, चरण बदलें और किसी वेब पेज पर चेन आज़माएँ।"
+  },
+  "guide_create": {
+    "message": "उदाहरण इस्तेमाल करें"
+  },
+  "guide_example": {
+    "message": "ऊपर जाएँ और ज़ूम इन करें"
+  },
+  "guide_firstStep": {
+    "message": "पहला ऐक्शन चुनें"
+  },
+  "guide_stepHint": {
+    "message": "ऐक्शन ऊपर से नीचे चलते हैं। क्रम बदलने के लिए खींचें।"
+  },
+  "guide_noMatch": {
+    "message": "ऐक्शन के नाम से खोजें या सभी चेन देखने के लिए खोज साफ़ करें।"
+  },
+  "guide_open": {
+    "message": "शुरुआती गाइड"
+  },
   "empty_title": {
     "message": "अभी तक कोई ऐक्शन चेन नहीं"
-  },
-  "empty_body": {
-    "message": "टेम्पलेट से शुरू करना सबसे तेज़ है, या खाली चेन बनाकर खुद क्रियाएँ जोड़ें।"
   },
   "footer_source": {
     "message": "सोर्स और फ़ीडबैक"
@@ -982,6 +1684,12 @@
   },
   "ai_modelDownloading": {
     "message": "Chrome AI मॉडल डिवाइस पर डाउनलोड हो रहा है, कृपया कुछ देर बाद पुन: प्रयास करें"
+  },
+  "ai_modelDownloadable": {
+    "message": "एआई मॉडल डाउनलोड के लिए उपलब्ध है, लेकिन अभी इंस्टॉल नहीं हुआ है।"
+  },
+  "ai_modelUnavailable": {
+    "message": "Chrome का बिल्ट-इन एआई फ़िलहाल उपलब्ध नहीं है।"
   },
   "ai_noTextToProcess": {
     "message": "कोई टेक्स्ट चयनित नहीं है या पृष्ठ पर नहीं मिला"
@@ -997,12 +1705,6 @@
   },
   "ai_translationCopied": {
     "message": "AI अनुवाद (कॉपी किया गया)"
-  },
-  "msg_cookiesCleared": {
-    "message": "सभी कुकी साफ़ कर दी गईं"
-  },
-  "msg_downloadsCleared": {
-    "message": "डाउनलोड इतिहास साफ़ कर दिया गया"
   },
   "actionName_open_side_panel": {
     "message": "साइड पैनल खोलें"
@@ -1033,9 +1735,6 @@
   },
   "actionName_open_options_page": {
     "message": "एक्सटेंशन विकल्प पृष्ठ खोलें"
-  },
-  "actionName_open_shortcuts_page": {
-    "message": "शॉर्टकट प्रबंधन खोलें"
   },
   "actionName_reload_extension": {
     "message": "एक्सटेंशन पुनः लोड करें"
@@ -1103,9 +1802,6 @@
   "sidepanel_noChainsFound": {
     "message": "कोई चेन नहीं मिली"
   },
-  "sidepanel_manageChains": {
-    "message": "+ चेन प्रबंधित करें"
-  },
   "sidepanel_chainsSuffix": {
     "message": "चेन"
   },
@@ -1166,38 +1862,17 @@
   "tmpl_gallery_empty_reset": {
     "message": "खोज रीसेट करें"
   },
-  "tmpl_aiExplain": {
-    "message": "एआई चयन गहन व्याख्या"
-  },
   "tmpl_aiTranslate": {
     "message": "एआई अनुवाद और बोलकर सुनाना"
   },
   "tmpl_tabHibernateClean": {
     "message": "मेमोरी खाली करें और टैब व्यवस्थित करें"
   },
-  "tmpl_webEditor": {
-    "message": "वेबपेज प्रत्यक्ष संपादन"
-  },
   "tmpl_extractMedia": {
     "message": "पेज लिंक और छवियां निकालें"
   },
-  "tmpl_cinemaMode": {
-    "message": "वीडियो चलाएँ और पूर्ण स्क्रीन"
-  },
-  "tmpl_privacyWipe": {
-    "message": "त्वरित गोपनीयता सफाई"
-  },
-  "tmpl_focusMode_desc": {
-    "message": "सभी शोर वाले टैब म्यूट करें, डार्क मोड चालू करें और फ़ुलस्क्रीन में ध्यान केंद्रित करें"
-  },
-  "tmpl_tabCleanup_desc": {
-    "message": "डुप्लिकेट टैब बंद करें, URL द्वारा क्रमबद्ध करें और डोमेन द्वारा समूहित करें"
-  },
   "tmpl_safeCloseOthers_desc": {
     "message": "अन्य सभी टैब बंद करने से पहले पुष्टि करने का संकेत दिखाएं"
-  },
-  "tmpl_aiExplain_desc": {
-    "message": "कोई भी टेक्स्ट चुनें और डिवाइस-स्तरीय AI से तुरंत व्याख्या प्राप्त कर क्लिपबोर्ड पर कॉपी करें"
   },
   "tmpl_aiTranslate_desc": {
     "message": "चयनित टेक्स्ट को एआई से अनुवाद करें और वॉइस इंजन से सुनें"
@@ -1205,26 +1880,8 @@
   "tmpl_tabHibernateClean_desc": {
     "message": "डुप्लिकेट बंद करें, निष्क्रिय टैब को हाइबरनेट करें और डोमेन द्वारा समूहित करें"
   },
-  "tmpl_webEditor_desc": {
-    "message": "किसी भी वेबपेज का टेक्स्ट और लेआउट सीधे दस्तावेज़ की तरह संपादित करें — स्क्रीनशॉट और डेमो के लिए उपयोगी"
-  },
   "tmpl_extractMedia_desc": {
     "message": "वर्तमान वेबपेज से सभी मीडिया छवियां और लिंक एक साथ निकालें"
-  },
-  "tmpl_cinemaMode_desc": {
-    "message": "सुनिश्चित करता है कि पृष्ठ का वीडियो चल रहा हो, फिर बिना रुकावट देखने के लिए पूर्ण स्क्रीन पर जाता है"
-  },
-  "tmpl_privacyWipe_desc": {
-    "message": "पुष्टि माँगता है, फिर सभी साइटों के सभी कुकीज़ और पूरा डाउनलोड इतिहास मिटा देता है — केवल वर्तमान साइट नहीं"
-  },
-  "tmpl_snapshot_desc": {
-    "message": "दिखने वाले क्षेत्र का स्क्रीनशॉट लें और पेज को बुकमार्क करें"
-  },
-  "tmpl_wrapUp_desc": {
-    "message": "मौजूदा विंडो के सभी टैब बुकमार्क करें, सारा ऑडियो म्यूट करें और काम समाप्त होने पर विंडो मिनिमाइज़ करें"
-  },
-  "tmpl_privacyWipe_ask": {
-    "message": "यह केवल इस साइट का नहीं, बल्कि सभी साइटों के कुकीज़ और डाउनलोड इतिहास को मिटा देगा। जारी रखें?"
   },
   "tmpl_gallery_footer_hint": {
     "message": "“सीधे जोड़ें” टेम्पलेट को वैसे जोड़ता है; “जोड़ें और संपादिष्ट करें” साथ में संपादक खोलता है."
@@ -1248,7 +1905,25 @@
     "message": "चलाने के लिए एड्रेस बार में 'hc' + स्पेस + चेन का नाम लिखें"
   },
   "shortcut_hint_click": {
-    "message": "Chrome शॉर्टकट सेटिंग्स खोलने के लिए क्लिक करें"
+    "message": "शॉर्टकट देखें या असाइन करें"
+  },
+  "keys_help": {
+    "message": "यहाँ ऐक्शन चेन चुनें। Chrome में संबंधित कमांड की कुंजियाँ बदलने के लिए शॉर्टकट पर क्लिक करें।"
+  },
+  "keys_auto": {
+    "message": "अपने आप"
+  },
+  "keys_apply": {
+    "message": "लागू करें"
+  },
+  "keys_reassign": {
+    "message": "“$1” को “$2” से बदलें"
+  },
+  "keys_open": {
+    "message": "Chrome की शॉर्टकट सेटिंग खोलें"
+  },
+  "keys_unbound": {
+    "message": "इस कमांड का कोई शॉर्टकट नहीं है। Chrome में सेट करें।"
   },
   "empty_cta_templates": {
     "message": "टेम्पलेट गैलरी देखें"
@@ -1265,11 +1940,17 @@
   "toast_chainAdded_actionRun": {
     "message": "अभी चलाएं"
   },
+  "workflow_depthLimit": {
+    "message": "एक के अंदर दूसरी ऐक्शन चेन चलाने की सीमा $1 स्तर है।"
+  },
+  "workflow_cycle": {
+    "message": "लूप मिला। दोहराई गई चेन फिर से नहीं चलेगी।"
+  },
   "workflow_title": {
-    "message": "अगली चेन पर स्वतः आगे बढ़ेँ"
+    "message": "इस चेन के बाद"
   },
   "workflow_subtitle": {
-    "message": "अगले चरण से स्वचालित रूप से जुड़ें और डेटा आगे प्रवाहित करें"
+    "message": "सिर्फ़ एक शाखा चलती है। खुद रोकने पर दोनों शाखाएँ छोड़ दी जाती हैं।"
   },
   "workflow_nextChain": {
     "message": "सफल होने पर अगली चेन चलाएँ"
@@ -1298,9 +1979,6 @@
   "workflow_incomingTooltip": {
     "message": "वर्कफ़्लो अगला नोड: किसी अन्य श्रृंखला द्वारा ट्रिगर किया गया"
   },
-  "workflow_step_current": {
-    "message": "वर्तमान श्रृंखला"
-  },
   "workflow_step_next": {
     "message": "अगला चरण: संपादित करने के लिए क्लिक करें"
   },
@@ -1311,28 +1989,13 @@
     "message": "फ़ॉलबैक"
   },
   "workflow_pipeline_active": {
-    "message": "पाइपलाइन सक्रिय: $1 लिंक किए गए नोड"
+    "message": "चलने का क्रम ($1 चेन)"
   },
   "workflow_pipeline_single": {
-    "message": "एकल श्रृंखला (कोई अगला लिंक नहीं)"
-  },
-  "workflow_step_end": {
-    "message": "समाप्त"
+    "message": "कोई अगली चेन नहीं"
   },
   "hint_hasSelection": {
     "message": "केवल तभी आगे बढ़ता है जब पेज पर कोई टेक्स्ट चुना गया हो, और उसे अगले चरणों को {output} के रूप में भेजता है।"
-  },
-  "tmpl_workflowAiResearch": {
-    "message": "एआई निष्कर्षण और सारांश वर्कफ़्लो"
-  },
-  "tmpl_workflowAiResearch_desc": {
-    "message": "लिंक निकालें, एआई के साथ सारांश उत्पन्न करें और स्वरूपित मार्कडाउन क्लिपबोर्ड में कॉपी करें"
-  },
-  "tmpl_workflowReadLater": {
-    "message": "बाद में पढ़ें और पुरालेख पाइपलाइन"
-  },
-  "tmpl_workflowReadLater_desc": {
-    "message": "साफ मार्कडाउन क्लिपबोर्ड में निकालें और एक ही चरण में बुकमार्क जोड़ें"
   },
   "tmpl_aiKnowledgeCard": {
     "message": "AI ज्ञान कार्ड क्लिपर"
@@ -1344,7 +2007,7 @@
     "message": "फ़्रंटएंड डेवलपर रीसेट पाइपलाइन"
   },
   "tmpl_workflowDevClean_desc": {
-    "message": "साइट डेटा मिटाएँ, ब्राउज़र कैश साफ़ करें और साफ़ डिबगिंग के लिए हार्ड रीलोड करें"
+    "message": "अन्य साइटों का कैश साफ़ किए बिना इस साइट का कैश, कुकीज़ और स्टोरेज साफ़ करें और ज़बरन रीलोड करें"
   },
   "tmpl_workflowCleanWorkspace": {
     "message": "आइसोलेटेड फ़ोकस वर्कस्पेस सैंडबॉक्स"
@@ -1409,44 +2072,17 @@
   "msg_noTopSites": {
     "message": "ब्राउज़िंग इतिहास में अक्सर देखी जाने वाली कोई साइट नहीं मिली"
   },
-  "msg_topSitesOpened": {
-    "message": "बैकग्राउंड टैब में $1 शीर्ष साइटें खोली गईं"
-  },
   "tmpl_pureReader": {
-    "message": "शुद्ध ध्यान-मुक्त रीडर"
+    "message": "इमेज चालू/बंद (डेटा सेवर)"
   },
   "tmpl_pureReader_desc": {
-    "message": "पॉपअप और छवियों को ब्लॉक करें और डार्क मोड में केवल टेक्स्ट पढ़ें"
+    "message": "वर्तमान साइट के लिए इमेज लोडिंग टॉगल करें और तुरंत रीलोड करें; वापस लाने के लिए फिर चलाएँ"
   },
   "tmpl_siteScriptShield": {
-    "message": "स्क्रिप्ट और पॉपअप शील्ड"
+    "message": "साइट स्क्रिप्ट सुरक्षा"
   },
   "tmpl_siteScriptShield_desc": {
-    "message": "अवांछित स्क्रिप्ट रोकने के लिए JavaScript और पॉपअप बंद करें"
-  },
-  "tmpl_workstationLaunch": {
-    "message": "वर्कस्टेशन लॉन्च पाइपलाइन"
-  },
-  "tmpl_workstationLaunch_desc": {
-    "message": "बार-बार देखी जाने वाली साइटों को बैकग्राउंड में खोलें और डोमेन के अनुसार व्यवस्थित करें"
-  },
-  "defaultChain_workstation": {
-    "message": "सुबह का वर्कस्टेशन"
-  },
-  "defaultChain_workstation_note": {
-    "message": "वर्कस्टेशन तैयार: साइटें खुली और व्यवस्थित हैं"
-  },
-  "defaultChain_aiKnowledge": {
-    "message": "AI ज्ञान कार्ड"
-  },
-  "defaultChain_pureReader": {
-    "message": "शुद्ध व्याकुलता-मुक्त पढ़ना"
-  },
-  "defaultChain_devReset": {
-    "message": "डेव रीसेट पाइपलाइन"
-  },
-  "defaultChain_focusSandbox": {
-    "message": "फ़ोकस सैंडबॉक्स"
+    "message": "मौजूदा साइट के लिए JavaScript टॉगल करें और पेज रीलोड करें; पुनर्स्थापित करने के लिए फिर चलाएँ"
   },
   "label_targetLang": {
     "message": "लक्षित भाषा"
@@ -1476,7 +2112,7 @@
     "message": "पिछले चरण के आउटपुट (जैसे AI अनुवाद) को प्राथमिकता दें"
   },
   "opt_lang_auto": {
-    "message": "स्वतः (ब्राउज़र UI भाषा का पालन करें)"
+    "message": "अपने-आप (पहले एक्सटेंशन की भाषा, फिर ब्राउज़र की)"
   },
   "opt_format_bullets": {
     "message": "मुख्य बिंदु (अनुशंसित)"
@@ -1518,7 +2154,7 @@
     "message": "नई विंडो में वर्तमान पृष्ठ खोलें"
   },
   "hint_incognitoCurrent": {
-    "message": "बिना चयनित केवल खाली गुप्त विंडो खुलती है। हैंडऑफ़ चेन के लिए यह आवश्यक है, वरना मूल टैब बंद करने पर पृष्ठ खो जाएगा।"
+    "message": "खाली विंडो खोलने के लिए बॉक्स पर सही का निशान न लगाएँ। विंडो खुलने के बाद चेन जारी रखने के लिए एक्सटेंशन को गुप्त मोड में चलने की अनुमति दें।"
   },
   "tmpl_pipelineSummarySpeak": {
     "message": "लंबे पाठ का सारांश और पठन पाइपलाइन"
@@ -1532,32 +2168,8 @@
   "tmpl_pipelineSummarySpeak_next_desc": {
     "message": "पहली चेन द्वारा स्वतः चलाई जाती है: पिछले चरण का सारांश पढ़कर सुनाती है"
   },
-  "tmpl_selectionSearch": {
-    "message": "चयन को खोजें (शर्त सहित)"
-  },
-  "tmpl_selectionSearch_desc": {
-    "message": "पहले जाँचता है कि कुछ चयनित है या नहीं: हो तो खोजता है, वरना दूसरी चेन चयन करने का संकेत देती है"
-  },
-  "tmpl_selectionSearch_else": {
-    "message": "चयन करने का अनुरोध (शाखा)"
-  },
-  "tmpl_selectionSearch_else_desc": {
-    "message": "शर्त पूरी न होने पर शर्त क्रिया द्वारा चलाई जाती है: उपयोगकर्ता से पहले टेक्स्ट चुनने को कहती है"
-  },
-  "tmpl_selectionSearch_elseMsg": {
-    "message": "पहले पृष्ठ पर कुछ टेक्स्ट चुनें"
-  },
-  "tmpl_reloadThenExtract": {
-    "message": "पूर्ण लोड के बाद लिंक निकालें"
-  },
-  "tmpl_reloadThenExtract_desc": {
-    "message": "पृष्ठ को पुनः लोड करता है और लोडिंग वास्तव में पूरी होने तक प्रतीक्षा करता है (SPA के लिए उपयुक्त), फिर सभी बाहरी लिंक निकालकर कॉपी करता है"
-  },
   "ai_contentTooLong": {
     "message": "सामग्री ऑन-डिवाइस मॉडल के लिए बहुत लंबी है। छोटा हिस्सा चुनें और फिर प्रयास करें।"
-  },
-  "progress_starting": {
-    "message": "शुरू हो रहा है…"
   },
   "progress_waitingClose": {
     "message": "ब्राउज़र पुष्टि की प्रतीक्षा है…"
@@ -1570,12 +2182,6 @@
   },
   "actions_continueOnError": {
     "message": "त्रुटि होने पर जारी रखें"
-  },
-  "progress_done": {
-    "message": "पूर्ण"
-  },
-  "progress_failed": {
-    "message": "त्रुटियों के साथ पूर्ण"
   },
   "hud_stop": {
     "message": "रोकें"
@@ -1614,10 +2220,10 @@
     "message": "चेन “$1” हटाएँ?"
   },
   "label_delayBefore": {
-    "message": "पहले प्रीक्षा"
+    "message": "पहले प्रतीक्षा करें"
   },
-  "label_delayAfter": {
-    "message": "अगर प्रीक्षा"
+  "label_navigationTimeout": {
+    "message": "पेज लोड होने की अधिकतम प्रतीक्षा"
   },
   "edit_autosave": {
     "message": "बदलाव स्वतः सुरक्षित होते हैं"
@@ -1634,17 +2240,11 @@
   "sidepanel_noMatches": {
     "message": "कोई चेन मिलान नहीं"
   },
-  "empty_restore_hint": {
-    "message": "गलती से हटाएँ? अंतर्निर्मित चेन बहाल करें।"
-  },
   "toast_removedAction": {
     "message": "क्रिया “$1” हटाया"
   },
   "toast_defaultMoved": {
     "message": "डिफ़ॉल्ट चेन अब $1 है"
-  },
-  "sidepanel_openInSettings": {
-    "message": "सेटिंग्स में खोलें"
   },
   "toast_noWebTarget": {
     "message": "कार्रवाई के लिए कोई वेब पेज नहीं — पहले एक टैब खोलें"
@@ -1665,10 +2265,10 @@
     "message": "इस विंडो के सभी टैब म्यूट करता है, सिवाय जो ऑडियो चला रहे हैं — ताकि केवल बैकग्राउंड संगीत सुनाई दे"
   },
   "info_countdown": {
-    "message": "काउंटडाउन के बाद एक बार चलाएँ (सेकंड, 0 = बंद)"
+    "message": "इतनी देर बाद एक बार चलाएँ"
   },
   "info_countdown_hint": {
-    "message": "समय पूरा होने पर एक ही बार चलता है। हर 25 मिनट में दोहराने के लिए ऊपर 'शेड्यूल' का उपयोग करें।"
+    "message": "दोनों टाइमर एक साथ चल सकते हैं। किसी टाइमर को बंद करने के लिए उसे 0 पर सेट करें।"
   },
   "tooltip_pinToMenu": {
     "message": "राइट-क्लिक मेन्यू में दिखाएँ"
@@ -1690,9 +2290,6 @@
   },
   "tmpl_gallery_run_now": {
     "message": "परीक्षण चलाएं"
-  },
-  "toast_templateTesting": {
-    "message": "टेम्पलेट का परीक्षण किया जा रहा है: $1..."
   },
   "toast_templateSuccess": {
     "message": "टेम्पलेट सफलतापूर्वक निष्पादित हुआ"
@@ -1723,6 +2320,24 @@
   },
   "omnibox_tagTemplate": {
     "message": "टेम्पलेट"
+  },
+  "settings_theme": {
+    "message": "थीम"
+  },
+  "settings_system": {
+    "message": "सिस्टम"
+  },
+  "settings_light": {
+    "message": "लाइट"
+  },
+  "settings_dark": {
+    "message": "डार्क"
+  },
+  "settings_restoreChains": {
+    "message": "डिफ़ॉल्ट चेन बहाल करें"
+  },
+  "settings_tools": {
+    "message": "टूल और डेटा"
   },
   "settings_actionClick": {
     "message": "टूलबार आइकन पर क्लिक"
@@ -1763,23 +2378,11 @@
   "tmpl_bossKey_desc": {
     "message": "वर्तमान विंडो के सभी टैब म्यूट करें और विंडो को छोटा करें"
   },
-  "tmpl_bilingualSplit": {
-    "message": "साइड-बाई-साइड अनुवाद पठन"
-  },
-  "tmpl_bilingualSplit_desc": {
-    "message": "वर्तमान पेज का अनुवादित संस्करण खोलें और साथ-साथ पढ़ने के लिए एक नई विंडो में अलग करें"
-  },
   "tmpl_noteClipper": {
     "message": "मार्कडाउन नोट क्लिपर"
   },
   "tmpl_noteClipper_desc": {
-    "message": "चयनित टेक्स्ट और स्रोत लिंक को मार्कडाउन उद्धरण के रूप में कॉपी कर रीडिंग लिस्ट में जोड़ें"
-  },
-  "tmpl_courseSpeedRead": {
-    "message": "वीडियो 1.5x स्टडी मोड"
-  },
-  "tmpl_courseSpeedRead_desc": {
-    "message": "वीडियो चलाएं, गति 1.5x करें और डार्क मोड चालू करें"
+    "message": "चयनित टेक्स्ट की पुष्टि कर शीर्षक, URL और तारीख के साथ Markdown उद्धरण कॉपी करें और रीडिंग लिस्ट में जोड़ें"
   },
   "tmpl_researchArchiveClean": {
     "message": "सभी टैब बुकमार्क करें और अन्य बंद करें"
@@ -1789,12 +2392,6 @@
   },
   "tmpl_researchArchiveClean_confirm": {
     "message": "केवल बुकमार्क किए गए अन्य टैब बंद करें?"
-  },
-  "tmpl_cleanPdfPrint": {
-    "message": "साफ़ पेज प्रिंट / PDF निर्यात"
-  },
-  "tmpl_cleanPdfPrint_desc": {
-    "message": "ज़ूम रीसेट करें, शीर्ष पर स्क्रॉल करें और प्रिंट / PDF संवाद खोलें"
   },
   "tmpl_exportAllTabsMarkdown": {
     "message": "सभी टैब को मार्कडाउन में कॉपी करें"
@@ -1844,6 +2441,15 @@
   "content_cssRemoved": {
     "message": "कस्टम CSS हटा दिया गया"
   },
+  "content_notClickable": {
+    "message": "इस एलिमेंट पर क्लिक नहीं किया जा सकता।"
+  },
+  "content_fillFailed": {
+    "message": "इस फ़ील्ड में बदलाव नहीं किया जा सकता या इसने मान स्वीकार नहीं किया।"
+  },
+  "content_emptyCss": {
+    "message": "पहले CSS नियम डालें।"
+  },
   "content_elementNotFound": {
     "message": "एलिमेंट नहीं मिला"
   },
@@ -1865,6 +2471,9 @@
   "history_clear": {
     "message": "इतिहास साफ़ करें"
   },
+  "history_confirmClear": {
+    "message": "क्या फ़िल्टर से छिपी प्रविष्टियों सहित चलाने का पूरा इतिहास मिटाएँ?"
+  },
   "history_status_success": {
     "message": "पूर्ण"
   },
@@ -1874,8 +2483,11 @@
   "history_status_cancelled": {
     "message": "रुका"
   },
+  "history_status_continued": {
+    "message": "त्रुटि के बाद जारी"
+  },
   "history_status_stopped": {
-    "message": "छोड़ा गया / रद्द"
+    "message": "समय से पहले समाप्त"
   },
   "label_buttonTextFallback": {
     "message": "बटन टेक्स्ट फ़ॉलबैक (वैकल्पिक)"
@@ -1967,10 +2579,1134 @@
   "sidepanel_badge_recent": {
     "message": "हालिया"
   },
+  "menu_moreChains": {
+    "message": "और चेन"
+  },
+  "quick_pinned": {
+    "message": "पिन की गई"
+  },
+  "quick_recent": {
+    "message": "हाल की"
+  },
+  "quick_templates": {
+    "message": "टेम्पलेट"
+  },
+  "quick_unpin": {
+    "message": "राइट-क्लिक मेन्यू से अनपिन करें"
+  },
+  "quick_pinHint": {
+    "message": "चेन को यहाँ और राइट-क्लिक मेन्यू में जोड़ने के लिए पिन बटन दबाएँ।"
+  },
+  "quick_noRecent": {
+    "message": "आप जो चेन चलाएँगे वे यहाँ दिखेंगी।"
+  },
+  "quick_search": {
+    "message": "चेन, कार्रवाई या शॉर्टकट खोजें"
+  },
+  "quick_runFirst": {
+    "message": "पहली चलाएँ"
+  },
+  "quick_navigate": {
+    "message": "चुनें"
+  },
   "sidepanel_quickHint": {
     "message": "चलाने के लिए पंक्ति दबाएं या 1-9 प्रेस करें"
   },
   "sidepanel_suggestedTemplates": {
     "message": "सुझाए गए टेम्पलेट"
-  }
+  },
+  "keyboard_chainNavigation": {
+    "message": "↑ ↓ से चेन चुनें, ← → से «चलाएँ» और «संपादित करें» के बीच बदलें। Enter से पुष्टि करें, Esc से खोज पर लौटें।"
+  },
+  "library_search": {
+    "message": "चेन, क्रिया या समूह खोजें"
+  },
+  "library_group": {
+    "message": "समूह"
+  },
+  "library_allGroups": {
+    "message": "सभी समूह"
+  },
+  "library_ungrouped": {
+    "message": "बिना समूह की चेन"
+  },
+  "library_allChains": {
+    "message": "सभी चेन"
+  },
+  "library_groupHint": {
+    "message": "समूह का नाम चुनें या लिखें"
+  },
+  "library_selectAll": {
+    "message": "सभी नतीजे चुनें"
+  },
+  "library_reset": {
+    "message": "फ़िल्टर हटाएँ"
+  },
+  "batch_start": {
+    "message": "चुनें"
+  },
+  "batch_selected": {
+    "message": "चुनी गईं: $1"
+  },
+  "batch_clear": {
+    "message": "चयन हटाएँ"
+  },
+  "batch_export": {
+    "message": "चुनी हुई चेन निर्यात करें"
+  },
+  "batch_deleteConfirm": {
+    "message": "चुनी हुई चेन ($1) मिटाएँ? दूसरी चेन से इनके संदर्भ भी हट जाएँगे।"
+  },
+  "batch_deleted": {
+    "message": "मिटाई गईं: $1"
+  },
+  "batch_copied": {
+    "message": "बनाई गई प्रतियाँ: $1। प्रतियों के स्वचालित ट्रिगर बंद हैं।"
+  },
+  "batch_hidden": {
+    "message": "फ़िल्टर से छिपी: $1"
+  },
+  "move_action": {
+    "message": "ले जाएँ"
+  },
+  "move_handle": {
+    "message": "क्रम बदलने के लिए खींचें या जगह बदलने के लिए क्लिक करें"
+  },
+  "move_top": {
+    "message": "सबसे ऊपर ले जाएँ"
+  },
+  "move_bottom": {
+    "message": "सबसे नीचे ले जाएँ"
+  },
+  "move_before": {
+    "message": "से पहले"
+  },
+  "move_after": {
+    "message": "के बाद"
+  },
+  "move_position": {
+    "message": "स्थान"
+  },
+  "move_keep": {
+    "message": "मौजूदा स्थान रखें"
+  },
+  "move_keepGroup": {
+    "message": "मौजूदा समूह रखें"
+  },
+  "move_drop": {
+    "message": "समूह में छोड़ें"
+  },
+  "move_done": {
+    "message": "स्थान बदला गया: $1"
+  },
+  "move_changed": {
+    "message": "सूची बदल गई है। फिर से कोशिश करें।"
+  },
+  "move_tip": {
+    "message": "क्रम बदलने या किसी समूह में छोड़ने के लिए हैंडल खींचें। और विकल्पों के लिए हैंडल पर क्लिक करें।"
+  },
+  "actionName_media_pip": {
+    "message": "पिक्चर-इन-पिक्चर (PiP) टॉगल करें"
+  },
+  "actionName_unlock_copy": {
+    "message": "कॉपी और राइट-क्लिक अनलॉक करें"
+  },
+  "helpPurpose_media_pip": {
+    "message": "सक्रिय वीडियो को फ़्लोटिंग पिक्चर-इन-पिक्चर विंडो में खोलता है, या पहले से खुले होने पर बंद करता है।"
+  },
+  "helpExample_media_pip": {
+    "message": "मीडिया चलाएँ के साथ जोड़ें ताकि अन्य टैब में काम करते समय लेक्चर या लाइव स्ट्रीम फ़्लोट होता रहे।"
+  },
+  "helpPurpose_unlock_copy": {
+    "message": "उन पेजों पर टेक्स्ट चयन, कॉपी और राइट-क्लिक मेनू फिर से सक्षम करता है जो इन्हें रोकते हैं।"
+  },
+  "helpExample_unlock_copy": {
+    "message": "चयन रोकने वाले लेख पर एक बार चलाएँ, फिर सामान्य रूप से चुनें और कॉपी करें। डिफ़ॉल्ट वापस लाने के लिए पेज रीलोड करें।"
+  },
+  "label_stripTracking": {
+    "message": "ट्रैकिंग पैरामीटर हटाएँ (utm_*, fbclid आदि)"
+  },
+  "content_pipEntered": {
+    "message": "पिक्चर-इन-पिक्चर चालू हुआ"
+  },
+  "content_pipExited": {
+    "message": "पिक्चर-इन-पिक्चर बंद हुआ"
+  },
+  "content_noVideo": {
+    "message": "इस पेज पर कोई वीडियो नहीं मिला"
+  },
+  "content_pipFailed": {
+    "message": "पिक्चर-इन-पिक्चर विफल रहा। पेज पर वीडियो चलाएँ और फिर कोशिश करें।"
+  },
+  "content_copyUnlocked": {
+    "message": "कॉपी और टेक्स्ट चयन अनलॉक हो गया"
+  },
+  "tmpl_mediaPip": {
+    "message": "वीडियो पिक्चर-इन-पिक्चर"
+  },
+  "tmpl_mediaPip_desc": {
+    "message": "वीडियो चलाकर फ़्लोटिंग पिक्चर-इन-पिक्चर विंडो में खोलें; बाहर निकलने के लिए फिर चलाएँ"
+  },
+  "tmpl_videoSpeedBoost": {
+    "message": "वीडियो 1.5× गति से देखें"
+  },
+  "tmpl_videoSpeedBoost_desc": {
+    "message": "वीडियो चलाकर गति दो चरण (+0.5×) बढ़ाएँ, पेज के रंग बदले बिना"
+  },
+  "tmpl_removeOverlay": {
+    "message": "ओवरले हटाएँ और स्क्रॉल अनलॉक करें"
+  },
+  "tmpl_removeOverlay_desc": {
+    "message": "पेज स्क्रॉलिंग बहाल करें और सामान्य पॉपअप ओवरले छिपाएँ; वापस लाने के लिए फिर चलाएँ"
+  },
+  "tmpl_cleanShareLink": {
+    "message": "क्लीन Markdown लिंक कॉपी करें"
+  },
+  "tmpl_cleanShareLink_desc": {
+    "message": "utm_* और fbclid जैसे ट्रैकिंग पैरामीटर हटाकर साफ़ Markdown लिंक कॉपी करें"
+  },
+  "tmpl_webArchiveSnapshot": {
+    "message": "Wayback Machine स्नैपशॉट देखें"
+  },
+  "tmpl_webArchiveSnapshot_desc": {
+    "message": "टूटे या बदले हुए पेजों के लिए वर्तमान URL के Wayback Machine आर्काइव नए टैब में खोलें"
+  },
+  "tmpl_askAiSelection": {
+    "message": "चयनित टेक्स्ट AI से पूछें (शाखा)"
+  },
+  "tmpl_askAiSelection_desc": {
+    "message": "टेक्स्ट चुना हो तो नए टैब में Perplexity से पूछें (लोकल मॉडल की ज़रूरत नहीं); वरना सूचना दिखाएँ"
+  },
+  "tmpl_askAiSelection_else": {
+    "message": "टेक्स्ट चुनने की सूचना (शाखा)"
+  },
+  "tmpl_askAiSelection_else_desc": {
+    "message": "कोई टेक्स्ट न चुने होने पर चलती है: AI से पूछने से पहले टेक्स्ट चुनने की याद दिलाती है"
+  },
+  "tmpl_askAiSelection_elseMsg": {
+    "message": "AI से पूछने के लिए पहले पेज पर टेक्स्ट चुनें"
+  },
+  "filePresetGroup": {
+    "message": "सामान्य फ़ाइल प्रकार टेम्पलेट"
+  },
+  "filePreset_pdf": {
+    "message": "PDF"
+  },
+  "filePreset_documents": {
+    "message": "दस्तावेज़"
+  },
+  "filePreset_images": {
+    "message": "इमेज"
+  },
+  "filePreset_archives": {
+    "message": "आर्काइव"
+  },
+  "filePreset_media": {
+    "message": "ऑडियो और वीडियो"
+  },
+  "cssPresetGroup": {
+    "message": "सामान्य स्टाइल टेम्पलेट"
+  },
+  "cssPreset_reader": {
+    "message": "साफ़ रीडिंग"
+  },
+  "cssPreset_overlay": {
+    "message": "ओवरले हटाएँ"
+  },
+  "cssPreset_hideSticky": {
+    "message": "स्टिकी हेडर हटाएँ"
+  },
+  "cssPreset_grayscale": {
+    "message": "ग्रेस्केल"
+  },
+  "cssPreset_largeText": {
+    "message": "बड़ा टेक्स्ट"
+  },
+  "selectorPresetGroup": {
+    "message": "सामान्य क्षेत्र टेम्पलेट"
+  },
+  "selectorPreset_article": {
+    "message": "लेख मुख्य भाग"
+  },
+  "selectorPreset_headings": {
+    "message": "शीर्षक रूपरेखा"
+  },
+  "selectorPreset_code": {
+    "message": "कोड ब्लॉक"
+  },
+  "selectorPreset_tables": {
+    "message": "तालिकाएँ"
+  },
+  "selectorPreset_body": {
+    "message": "पूरा पेज टेक्स्ट"
+  },
+  "copyPresetGroup": {
+    "message": "सामान्य फ़ॉर्मेट टेम्पलेट"
+  },
+  "copyPreset_titleUrl": {
+    "message": "शीर्षक + URL"
+  },
+  "copyPreset_markdown": {
+    "message": "Markdown लिंक"
+  },
+  "copyPreset_quote": {
+    "message": "उद्धरण कार्ड"
+  },
+  "copyPreset_issue": {
+    "message": "समस्या विवरण"
+  },
+  "copyPreset_outputSource": {
+    "message": "परिणाम + स्रोत"
+  },
+  "actionName_tile_window": {
+    "message": "विंडो को आधी स्क्रीन पर सेट करें"
+  },
+  "actionName_pick_color": {
+    "message": "रंग चुनें (आईड्रॉपर)"
+  },
+  "actionName_highlight_text": {
+    "message": "पेज पर कीवर्ड हाइलाइट करें"
+  },
+  "actionName_show_qrcode": {
+    "message": "QR कोड दिखाएं"
+  },
+  "helpPurpose_tile_window": {
+    "message": "वर्तमान ब्राउज़र विंडो को स्क्रीन के बाएं, दाएं, ऊपर या नीचे आधे हिस्से में सेट करता है।"
+  },
+  "helpExample_tile_window": {
+    "message": "मौजूदा विंडो को बाईं ओर सेट करें, सक्रिय टैब को नई विंडो में ले जाएं और साथ-साथ देखने के लिए दाईं ओर सेट करें।"
+  },
+  "helpPurpose_pick_color": {
+    "message": "स्क्रीन से किसी भी पिक्सेल का रंग चुनने के लिए ब्राउज़र आईड्रॉपर खोलता है, हेक्स मान कॉपी करता है और {output} के रूप में भेजता है।"
+  },
+  "helpExample_pick_color": {
+    "message": "किसी डिज़ाइन रेफ़रेंस से रंग चुनें और {output} को तुरंत अपनी स्टाइलशीट में पेस्ट करें।"
+  },
+  "helpPurpose_highlight_text": {
+    "message": "पेज पर कॉमा से अलग किए गए कीवर्ड को अलग-अलग रंगों में हाइलाइट करता है; हटाने के लिए उसी या खाली टेक्स्ट से दोबारा चलाएं।"
+  },
+  "helpExample_highlight_text": {
+    "message": "लंबे लेख में कई शब्द हाइलाइट करने के लिए प्रॉम्प्ट इनपुट के साथ जोड़ें और {output} पास करें।"
+  },
+  "helpPurpose_show_qrcode": {
+    "message": "बिना बाहरी सर्वर पर डेटा भेजे, वर्तमान पेज URL या कस्टम टेक्स्ट के लिए स्थानीय रूप से बना QR कोड दिखाता है।"
+  },
+  "helpExample_show_qrcode": {
+    "message": "अपने फ़ोन पर वर्तमान पेज स्कैन करने के लिए खाली छोड़ें, या साफ़ लिंक के लिए {output} दर्ज करें।"
+  },
+  "label_extractFormat": {
+    "message": "आउटपुट प्रारूप"
+  },
+  "option_extractFormat_text": {
+    "message": "सादा टेक्स्ट"
+  },
+  "option_extractFormat_markdown": {
+    "message": "Markdown (शीर्षक, लिंक, कोड और तालिकाएं)"
+  },
+  "label_fullPageScreenshot": {
+    "message": "पूरा स्क्रॉल होने वाला पेज कैप्चर करें"
+  },
+  "error_captureChanged": {
+    "message": "स्क्रीनशॉट लेना रुक गया। जिस टैब का स्क्रीनशॉट लेना है उसे सक्रिय रखें और पेज स्क्रोल न करें।"
+  },
+  "error_fullPageLimit": {
+    "message": "पेज इतना बड़ा है कि उसका पूरा स्क्रीनशॉट नहीं लिया जा सकता। दिख रहे हिस्से का स्क्रीनशॉट लें या प्रिंट मेन्यू से PDF के तौर पर सेव करें।"
+  },
+  "error_pageArchiveFailed": {
+    "message": "Chrome इस पेज को MHTML के तौर पर सेव नहीं कर सका। पेज फिर से लोड करें और दोबारा कोशिश करें।"
+  },
+  "label_tilePosition": {
+    "message": "स्क्रीन का आधा हिस्सा"
+  },
+  "option_tile_left": {
+    "message": "बायां आधा"
+  },
+  "option_tile_right": {
+    "message": "दायां आधा"
+  },
+  "option_tile_top": {
+    "message": "ऊपरी आधा"
+  },
+  "option_tile_bottom": {
+    "message": "निचला आधा"
+  },
+  "label_highlightKeywords": {
+    "message": "हाइलाइट करने के कीवर्ड (कॉमा से अलग; हटाने के लिए खाली छोड़ें)"
+  },
+  "placeholder_highlightKeywords": {
+    "message": "जैसे: मुफ़्त, छूट या {output}"
+  },
+  "label_qrText": {
+    "message": "QR कोड सामग्री (वर्तमान पेज URL के लिए खाली छोड़ें)"
+  },
+  "content_colorCopied": {
+    "message": "रंग कॉपी किया गया: $1"
+  },
+  "content_eyeDropperUnsupported": {
+    "message": "इस ब्राउज़र में आईड्रॉपर उपलब्ध नहीं है"
+  },
+  "content_eyeDropperFailed": {
+    "message": "रंग पिकर नहीं खुल सका। पहले पेज पर क्लिक करके फिर प्रयास करें।"
+  },
+  "content_highlightsCleared": {
+    "message": "हाइलाइट हटा दिए गए"
+  },
+  "content_highlightsApplied": {
+    "message": "$1 मिलान हाइलाइट किए गए"
+  },
+  "content_noMatches": {
+    "message": "कोई मिलता-जुलता टेक्स्ट नहीं मिला"
+  },
+  "content_qrTooLong": {
+    "message": "QR कोड बनाने के लिए टेक्स्ट बहुत लंबा है"
+  },
+  "tmpl_splitScreenTabs": {
+    "message": "स्प्लिट स्क्रीन साथ-साथ देखें"
+  },
+  "tmpl_splitScreenTabs_desc": {
+    "message": "वर्तमान विंडो को बाईं ओर सेट करें, सक्रिय टैब को नई विंडो में खोलें और दाईं ओर लगाएं"
+  },
+  "tmpl_smartTranslate": {
+    "message": "चयनित टेक्स्ट या पूरा पेज अनुवाद करें"
+  },
+  "tmpl_smartTranslate_desc": {
+    "message": "चयनित टेक्स्ट का Google Translate में अनुवाद करता है, या कुछ चयनित न होने पर पूरा पेज अनुवाद करता है (स्थानीय AI की आवश्यकता नहीं)"
+  },
+  "tmpl_smartTranslate_else": {
+    "message": "पूरा पेज अनुवाद करें (शाखा)"
+  },
+  "tmpl_smartTranslate_else_desc": {
+    "message": "कुछ चयनित न होने पर चलता है: वर्तमान पूरा पेज Google Translate में खोलता है"
+  },
+  "tmpl_cleanPdfExport": {
+    "message": "साफ़ प्रिंट और PDF निर्यात"
+  },
+  "tmpl_cleanPdfExport_desc": {
+    "message": "साइडबार, नेविगेशन और फ़ुटर छिपाता है, फिर प्रिंट / PDF सेव डायलॉग खोलता है"
+  },
+  "tmpl_grayscaleFocus": {
+    "message": "ग्रेस्केल ध्यान केंद्रित मोड"
+  },
+  "tmpl_grayscaleFocus_desc": {
+    "message": "ध्यान भटकाव कम करने के लिए पेज को ग्रेस्केल करता है; रंग वापस लाने के लिए दोबारा चलाएं"
+  },
+  "tmpl_killStickyBar": {
+    "message": "स्टिकी हेडर हटाएं"
+  },
+  "tmpl_killStickyBar_desc": {
+    "message": "पढ़ने में बाधा डालने वाले फिक्स्ड और स्टिकी हेडर हटाता है; वापस लाने के लिए फिर चलाएं"
+  },
+  "tmpl_multiHighlight": {
+    "message": "मल्टी-कीवर्ड हाइलाइटर"
+  },
+  "tmpl_multiHighlight_desc": {
+    "message": "कॉमा से अलग कीवर्ड पूछता है और उन्हें पेज पर अलग रंगों में हाइलाइट करता है; हटाने के लिए खाली छोड़ें"
+  },
+  "tmpl_multiHighlight_ask": {
+    "message": "हाइलाइट करने के कीवर्ड (कॉमा से अलग, हटाने के लिए खाली छोड़ें):"
+  },
+  "tmpl_clipArticleMarkdown": {
+    "message": "लेख को Markdown के रूप में क्लिप करें"
+  },
+  "tmpl_clipArticleMarkdown_desc": {
+    "message": "मुख्य लेख को ऑफ़लाइन साफ़ Markdown में बदलता है (शीर्षक, लिंक, कोड, तालिका और स्रोत सहित)"
+  },
+  "tmpl_pageQrCode": {
+    "message": "फ़ोन के लिए पेज QR कोड"
+  },
+  "tmpl_pageQrCode_desc": {
+    "message": "ट्रैकिंग पैरामीटर हटाकर फ़ोन पर खोलने के लिए स्थानीय QR कोड दिखाता है, बिना किसी बाहरी अनुरोध के"
+  },
+  "tmpl_siteBlockerGuard": {
+    "message": "ध्यान भटकाने वाली साइट अवरोधक"
+  },
+  "tmpl_siteBlockerGuard_desc": {
+    "message": "ध्यान भटकाने वाली साइटों पर URL ऑटो-रन के साथ जोड़ें: जारी रखने से पहले पूछता है और रद्द करने पर टैब बंद करता है"
+  },
+  "tmpl_siteBlockerGuard_else": {
+    "message": "ध्यान भटकाने वाला टैब बंद करें (शाखा)"
+  },
+  "tmpl_siteBlockerGuard_else_desc": {
+    "message": "जांच रद्द करने पर चलता है: वर्तमान टैब तुरंत बंद कर देता है"
+  },
+  "tmpl_siteBlockerGuard_ask": {
+    "message": "फ़ोकस समय — क्या इस साइट को खुला रखना है? टैब बंद करने के लिए रद्द करें।"
+  },
+  "tmpl_pomodoroTimer": {
+    "message": "पोमोडोरो और ब्रेक वॉइस अलर्ट"
+  },
+  "tmpl_pomodoroTimer_desc": {
+    "message": "पोमोडोरो के लिए 1500 सेकंड का काउंटडाउन या आंखों के आराम के लिए 20 मिनट का शेड्यूल सेट करें"
+  },
+  "tmpl_pomodoroTimer_msg": {
+    "message": "पोमोडोरो पूरा हुआ! 5 मिनट का ब्रेक लें।"
+  },
+  "tmpl_communityDiscussions": {
+    "message": "HN और Reddit चर्चाएं देखें"
+  },
+  "tmpl_communityDiscussions_desc": {
+    "message": "वर्तमान पेज के शीर्षक पर Hacker News और Reddit में एक साथ चर्चाएं खोजता है"
+  },
+  "tmpl_fullPageScreenshot": {
+    "message": "पूरे पेज का स्क्रॉलिंग स्क्रीनशॉट"
+  },
+  "tmpl_fullPageScreenshot_desc": {
+    "message": "पेज स्क्रॉल करके स्टिकी बार छिपाता है और एक पूरा PNG स्क्रीनशॉट सहेजता है"
+  },
+  "tmpl_autoRefreshWatch": {
+    "message": "शेड्यूल किया गया ऑटो रिफ़्रेश"
+  },
+  "tmpl_autoRefreshWatch_desc": {
+    "message": "रीलोड करने से पहले URL पैटर्न जांचता है; डैशबोर्ड ताज़ा रखने के लिए मिनटों में टाइमर सेट करें"
+  },
+  "tmpl_extractPageTables": {
+    "message": "तालिकाओं को Markdown में निकालें"
+  },
+  "tmpl_extractPageTables_desc": {
+    "message": "पेज से HTML तालिकाएं निकालता है और उन्हें साफ़ Markdown तालिकाओं के रूप में कॉपी करता है"
+  },
+  "tmpl_quickFormFiller": {
+    "message": "डेव टेस्ट फ़ॉर्म फ़िलर"
+  },
+  "tmpl_quickFormFiller_desc": {
+    "message": "localhost पर समय-चिह्न के साथ टेस्ट ईमेल और नाम फ़ील्ड भरता है; अपने ऐप के अनुसार सेलेक्टर बदलें"
+  },
+  "tmpl_pageSpeedAudit": {
+    "message": "PageSpeed प्रदर्शन जांच"
+  },
+  "tmpl_pageSpeedAudit_desc": {
+    "message": "Lighthouse स्कोर और Core Web Vitals जांचने के लिए वर्तमान URL को Google PageSpeed Insights में खोलता है"
+  },
+  "tmpl_quickPrivacySweep": {
+    "message": "त्वरित गोपनीयता सफ़ाई (पुष्टि के साथ)"
+  },
+  "tmpl_quickPrivacySweep_desc": {
+    "message": "पुष्टि के बाद डाउनलोड इतिहास और ब्राउज़र कैश साफ़ करता है और अन्य टैब बंद करता है"
+  },
+  "tmpl_quickPrivacySweep_ask": {
+    "message": "क्या डाउनलोड इतिहास और ब्राउज़र कैश साफ़ करें और अन्य टैब बंद करें?"
+  },
+  "actionName_open_multiple_urls": {
+    "message": "कई URL एक साथ खोलें"
+  },
+  "actionName_copy_text_fragment": {
+    "message": "चयनित टेक्स्ट का हाइलाइट लिंक कॉपी करें"
+  },
+  "actionName_count_words": {
+    "message": "शब्द और पढ़ने का समय गिनें"
+  },
+  "actionName_toggle_bionic_reading": {
+    "message": "बायोनिक रीडिंग टॉगल करें"
+  },
+  "actionName_toggle_auto_scroll": {
+    "message": "ऑटो-स्क्रॉल टॉगल करें"
+  },
+  "actionName_media_toggle_loop": {
+    "message": "वीडियो लूप टॉगल करें"
+  },
+  "actionName_capture_video_frame": {
+    "message": "वीडियो फ़्रेम कैप्चर करें (PNG)"
+  },
+  "actionName_format_json_page": {
+    "message": "JSON पेज फ़ॉर्मेट करें"
+  },
+  "actionName_resize_window": {
+    "message": "विंडो का आकार बदलें"
+  },
+  "actionName_inspect_font": {
+    "message": "पेज फ़ॉन्ट जांचें"
+  },
+  "actionName_measure_element": {
+    "message": "एलिमेंट का आकार मापें"
+  },
+  "actionName_extract_page_seo": {
+    "message": "पेज की SEO रिपोर्ट निकालें"
+  },
+  "helpPurpose_open_multiple_urls": {
+    "message": "{clipboard} या कस्टम टेक्स्ट से अनूठे वेब लिंक निकालकर सीमा तक बैकग्राउंड टैब में खोलता है।"
+  },
+  "helpExample_open_multiple_urls": {
+    "message": "नोट्स से लिंक की सूची कॉपी करें और {clipboard} के साथ एक बार में अधिकतम 20 टैब खोलें।"
+  },
+  "helpPurpose_copy_text_fragment": {
+    "message": "चयनित टेक्स्ट का नेटिव हाइलाइट लिंक बनाता है जिसे खोलने पर पेज सीधे उसी हिस्से पर पहुंचता है।"
+  },
+  "helpExample_copy_text_fragment": {
+    "message": "लंबे दस्तावेज़ में मुख्य वाक्य चुनें और साझा करने के लिए सीधा हाइलाइट लिंक कॉपी करें।"
+  },
+  "helpPurpose_count_words": {
+    "message": "चयनित टेक्स्ट या मुख्य लेख के शब्द, अक्षर और पढ़ने का अनुमानित समय गिनता है और {output} में देता है।"
+  },
+  "helpExample_count_words": {
+    "message": "पढ़ने से पहले लेख का समय जानें, या {output} को अपने नोट कार्ड में जोड़ें।"
+  },
+  "helpPurpose_toggle_bionic_reading": {
+    "message": "तेज़ी से पढ़ने में मदद के लिए मुख्य लेख के शब्दों के शुरुआती अक्षर बोल्ड करता है; वापस लाने के लिए फिर चलाएं।"
+  },
+  "helpExample_toggle_bionic_reading": {
+    "message": "बिना अलग एक्सटेंशन के लंबे तकनीकी दस्तावेज़ या लेख तेज़ी से पढ़ने के लिए चलाएं।"
+  },
+  "helpPurpose_toggle_auto_scroll": {
+    "message": "चुनी गई गति से पेज को नीचे स्क्रॉल करता है; रोकने के लिए फिर चलाएं, स्क्रॉल करें या Escape दबाएं।"
+  },
+  "helpExample_toggle_auto_scroll": {
+    "message": "लंबे लेख, गीत के बोल या रेसिपी बिना हाथ लगाए पढ़ने के लिए उपयोग करें।"
+  },
+  "helpPurpose_media_toggle_loop": {
+    "message": "पेज के सक्रिय वीडियो या ऑडियो का ऑटो-लूप चालू या बंद करता है।"
+  },
+  "helpExample_media_toggle_loop": {
+    "message": "प्लेयर मेन्यू खोले बिना संगीत, भाषा क्लिप या ट्यूटोरियल वीडियो दोहराएं।"
+  },
+  "helpPurpose_capture_video_frame": {
+    "message": "सक्रिय वीडियो के मूल रिज़ॉल्यूशन का साफ़ PNG फ़्रेम बिना प्लेयर कंट्रोल के hotkey-chain में सहेजता है।"
+  },
+  "helpExample_capture_video_frame": {
+    "message": "लेक्चर वीडियो से बिना क्रॉप किए स्लाइड या आरेख का साफ़ फ़्रेम सहेजें।"
+  },
+  "helpPurpose_format_json_page": {
+    "message": "इसी पेज पर JSON को ऑफ़लाइन फ़ॉर्मैट करें। मूल टेक्स्ट वापस लाने के लिए फिर से चलाएँ।"
+  },
+  "helpExample_format_json_page": {
+    "message": "Chrome में सीधे API एंडपॉइंट जांचें और फ़ॉर्मेट किया गया JSON कॉपी करने के लिए {output} का उपयोग करें।"
+  },
+  "helpPurpose_resize_window": {
+    "message": "रिस्पॉन्सिव लेआउट परीक्षण के लिए वर्तमान ब्राउज़र विंडो को निर्दिष्ट पिक्सेल चौड़ाई और ऊंचाई में बदलता है।"
+  },
+  "helpExample_resize_window": {
+    "message": "मोबाइल लेआउट देखने के लिए 375 × 812 या डेस्कटॉप के लिए 1440 × 900 पर स्विच करें।"
+  },
+  "helpPurpose_inspect_font": {
+    "message": "किसी भी टेक्स्ट पर होवर करके फ़ॉन्ट, आकार, वज़न, लाइन ऊंचाई और रंग देखें; क्लिक करके कॉपी करें और {output} में भेजें।"
+  },
+  "helpExample_inspect_font": {
+    "message": "किसी संदर्भ साइट के शीर्षक फ़ॉन्ट की जांच करें और {output} को अपने स्टाइल नोट्स में पेस्ट करें।"
+  },
+  "helpPurpose_measure_element": {
+    "message": "किसी भी एलिमेंट पर होवर करके पिक्सेल चौड़ाई, ऊंचाई और स्थिति देखें; क्लिक करके कॉपी करें और {output} में भेजें।"
+  },
+  "helpExample_measure_element": {
+    "message": "DevTools खोले बिना लाइव पेज पर कार्ड का आकार या बैनर की ऊंचाई जांचें।"
+  },
+  "helpPurpose_extract_page_seo": {
+    "message": "ऑफ़लाइन शीर्षक, मेटा विवरण, canonical, robots, Open Graph, H1 से H3 संख्या, बिना alt चित्र और लिंक गिनता है।"
+  },
+  "helpExample_extract_page_seo": {
+    "message": "लॉन्च से पहले लैंडिंग पेज पर चलाकर पूरी Markdown SEO चेकलिस्ट कॉपी करें।"
+  },
+  "label_multiUrlsText": {
+    "message": "URL वाला स्रोत टेक्स्ट (प्रति पंक्ति एक या मिश्रित टेक्स्ट)"
+  },
+  "label_maxTabs": {
+    "message": "प्रति रन अधिकतम टैब"
+  },
+  "label_scrollSpeed": {
+    "message": "स्क्रॉल गति"
+  },
+  "option_scrollSpeed_slow": {
+    "message": "धीमी (गहन पठन)"
+  },
+  "option_scrollSpeed_medium": {
+    "message": "मध्यम (मानक)"
+  },
+  "option_scrollSpeed_fast": {
+    "message": "तेज़ (सरसरी पठन)"
+  },
+  "viewportPresetGroup": {
+    "message": "सामान्य आकार"
+  },
+  "viewportPreset_mobile": {
+    "message": "मोबाइल"
+  },
+  "viewportPreset_tablet": {
+    "message": "टैबलेट"
+  },
+  "viewportPreset_laptop": {
+    "message": "लैपटॉप"
+  },
+  "viewportPreset_desktop": {
+    "message": "डेस्कटॉप"
+  },
+  "label_windowWidth": {
+    "message": "चौड़ाई (px)"
+  },
+  "label_windowHeight": {
+    "message": "ऊंचाई (px)"
+  },
+  "content_noUrlsFound": {
+    "message": "कोई मान्य URL नहीं मिला"
+  },
+  "content_textFragmentCopied": {
+    "message": "हाइलाइट लिंक क्लिपबोर्ड पर कॉपी हो गया"
+  },
+  "content_wordStats": {
+    "message": "$1 शब्द · $2 अक्षर · ~$3 मिनट पठन"
+  },
+  "content_bionicOn": {
+    "message": "बायोनिक रीडिंग चालू की गई"
+  },
+  "content_bionicOff": {
+    "message": "बायोनिक रीडिंग बंद की गई"
+  },
+  "content_autoScrollStarted": {
+    "message": "ऑटो-स्क्रॉल शुरू हुआ (रोकने के लिए स्क्रॉल करें या Esc दबाएं)"
+  },
+  "content_autoScrollStopped": {
+    "message": "ऑटो-स्क्रॉल बंद किया गया"
+  },
+  "content_mediaLoopOn": {
+    "message": "वीडियो लूप चालू किया गया"
+  },
+  "content_mediaLoopOff": {
+    "message": "वीडियो लूप बंद किया गया"
+  },
+  "content_videoFrameProtected": {
+    "message": "DRM या क्रॉस-ऑरिजिन प्रतिबंध के कारण यह वीडियो सीधे कैप्चर नहीं हो सकता"
+  },
+  "content_invalidJson": {
+    "message": "इस पेज में मान्य JSON नहीं है"
+  },
+  "content_fontCopied": {
+    "message": "फ़ॉन्ट जानकारी कॉपी की गई"
+  },
+  "content_measureCopied": {
+    "message": "एलिमेंट आकार कॉपी हुआ: $1"
+  },
+  "content_seoCopied": {
+    "message": "SEO रिपोर्ट क्लिपबोर्ड पर कॉपी की गई"
+  },
+  "inspector_fontHint": {
+    "message": "फ़ॉन्ट जानकारी कॉपी करने के लिए टेक्स्ट पर क्लिक करें · रद्द करने हेतु Esc"
+  },
+  "inspector_measureHint": {
+    "message": "आकार कॉपी करने के लिए एलिमेंट पर क्लिक करें · रद्द करने हेतु Esc"
+  },
+  "tmpl_warmNightFilter": {
+    "message": "वॉर्म नाइट शिफ्ट ब्लू-लाइट फ़िल्टर"
+  },
+  "tmpl_warmNightFilter_desc": {
+    "message": "छवियों के रंग उलटे बिना हल्का गर्म एम्बर फ़िल्टर लगाता है; बंद करने के लिए फिर चलाएं"
+  },
+  "tmpl_unhookYoutube": {
+    "message": "ध्यान-भटकाव रहित YouTube (सुझाव छिपाएं)"
+  },
+  "tmpl_unhookYoutube_desc": {
+    "message": "YouTube होम फ़ीड, संबंधित वीडियो, Shorts और टिप्पणियां छिपाता है; वापस लाने के लिए फिर चलाएं"
+  },
+  "tmpl_lookupDictionary": {
+    "message": "शब्दकोश में शब्द खोजें"
+  },
+  "tmpl_lookupDictionary_desc": {
+    "message": "चयनित शब्द के लिए नए टैब में Cambridge Dictionary खोलकर अर्थ, उच्चारण और उदाहरण दिखाता है"
+  },
+  "tmpl_copyTextFragmentLink": {
+    "message": "हाइलाइट टेक्स्ट लिंक कॉपी करें"
+  },
+  "tmpl_copyTextFragmentLink_desc": {
+    "message": "ट्रैकिंग पैरामीटर हटाकर #:~:text= लिंक कॉपी करता है जो सीधे चयनित हिस्से पर ले जाता है"
+  },
+  "tmpl_scholarSelectionSearch": {
+    "message": "चयनित टेक्स्ट Google Scholar पर खोजें"
+  },
+  "tmpl_scholarSelectionSearch_desc": {
+    "message": "चयनित शीर्षक या शब्द के लिए नए टैब में Google Scholar खोलकर शोध पत्र और संदर्भ खोजता है"
+  },
+  "tmpl_pesticideLayout": {
+    "message": "CSS लेआउट आउटलाइन डीबग"
+  },
+  "tmpl_pesticideLayout_desc": {
+    "message": "अलाइनमेंट बग और ओवरफ़्लो पकड़ने के लिए तत्वों के चारों ओर आउटलाइन खींचता है; बंद करने के लिए फिर चलाएं"
+  },
+  "tmpl_mobileViewportResize": {
+    "message": "मोबाइल रिस्पॉन्सिव व्यूपोर्ट (375×812)"
+  },
+  "tmpl_mobileViewportResize_desc": {
+    "message": "विंडो को 375×812 मोबाइल आकार में बदलता है; संपादक में टैबलेट, लैपटॉप या डेस्कटॉप प्रीसेट चुनें"
+  },
+  "tmpl_virusTotalCheck": {
+    "message": "VirusTotal URL सुरक्षा जांच"
+  },
+  "tmpl_virusTotalCheck_desc": {
+    "message": "ट्रैकिंग पैरामीटर हटाकर फ़िशिंग और मैलवेयर रिपोर्ट देखने के लिए नए टैब में VirusTotal खोलता है"
+  },
+  "varChip_host": {
+    "message": "साइट डोमेन"
+  },
+  "actionName_toggle_cinema_dim": {
+    "message": "सिनेमा लाइट्स ऑफ़ टॉगल करें"
+  },
+  "actionName_media_transform": {
+    "message": "वीडियो मिरर या रोटेट करें"
+  },
+  "actionName_speed_read_rsvp": {
+    "message": "RSVP स्पीड रीडर"
+  },
+  "actionName_toggle_reading_ruler": {
+    "message": "रीडिंग फ़ोकस रूलर टॉगल करें"
+  },
+  "actionName_toggle_page_draw": {
+    "message": "पेज पर ड्रा और एनोटेट टॉगल करें"
+  },
+  "actionName_pick_image_url": {
+    "message": "पेज की छवि का URL चुनें"
+  },
+  "actionName_zap_element": {
+    "message": "क्लिक करके पेज एलिमेंट हटाएं"
+  },
+  "actionName_extract_emails": {
+    "message": "पेज के ईमेल पते निकालें"
+  },
+  "actionName_detect_tech_stack": {
+    "message": "वेबसाइट टेक स्टैक पहचानें"
+  },
+  "actionName_extract_page_svgs": {
+    "message": "पेज के SVG आइकन निकालें"
+  },
+  "actionName_toggle_password_visibility": {
+    "message": "पासवर्ड फ़ील्ड दिखाएं या छिपाएं"
+  },
+  "actionName_merge_all_windows": {
+    "message": "सभी विंडो को वर्तमान विंडो में मर्ज करें"
+  },
+  "actionName_enable_table_sort": {
+    "message": "टेबल पर क्लिक-टू-सॉर्ट सक्षम करें"
+  },
+  "helpPurpose_toggle_cinema_dim": {
+    "message": "वीडियो को उज्ज्वल और क्लिक करने योग्य रखते हुए आसपास का पेज गहरा करता है; वापस लाने के लिए गहरे हिस्से पर क्लिक करें या Escape दबाएं।"
+  },
+  "helpExample_toggle_cinema_dim": {
+    "message": "वीडियो के रंग बिगाड़े बिना लेक्चर या मूवी पर ध्यान केंद्रित करें।"
+  },
+  "helpPurpose_media_transform": {
+    "message": "सक्रिय वीडियो को क्षैतिज रूप से फ्लिप करता है, 90 डिग्री घुमाता है, या सामान्य करता है।"
+  },
+  "helpExample_media_transform": {
+    "message": "डांस या गिटार ट्यूटोरियल मिरर करें, या टेढ़े मोबाइल वीडियो को 90 डिग्री घुमाएं।"
+  },
+  "helpPurpose_speed_read_rsvp": {
+    "message": "चयनित टेक्स्ट या मुख्य लेख के लिए आपकी चुनी गति पर ऑफ़लाइन शब्द-दर-शब्द स्पीड रीडर खोलता है।"
+  },
+  "helpExample_speed_read_rsvp": {
+    "message": "350 शब्द प्रति मिनट की गति से लंबा लेख पढ़ें, रोकने के लिए Space और गति बदलने के लिए तीर कुंजियां दबाएं।"
+  },
+  "helpPurpose_toggle_reading_ruler": {
+    "message": "माउस के साथ चलने वाली फ़ोकस पट्टी दिखाता है और ऊपर-नीचे की पंक्तियां हल्की गहरी करता है; Escape से बंद करें।"
+  },
+  "helpExample_toggle_reading_ruler": {
+    "message": "बिना पंक्ति खोए चौड़ी तालिकाएं या सघन शोध पत्र पढ़ें।"
+  },
+  "helpPurpose_toggle_page_draw": {
+    "message": "पेन, हाइलाइटर, अनडू और क्लियर के साथ पारदर्शी ड्राइंग कैनवास खोलता है; बंद करने के लिए Escape दबाएं।"
+  },
+  "helpExample_toggle_page_draw": {
+    "message": "स्क्रीन शेयर के दौरान UI बग पर गोला लगाएं और फिर एनोटेटेड स्क्रीनशॉट सहेजें।"
+  },
+  "helpPurpose_pick_image_url": {
+    "message": "पेज पर किसी भी छवि का पूर्ण URL निकालने, कॉपी करने और {output} के रूप में भेजने के लिए क्लिक करें।"
+  },
+  "helpExample_pick_image_url": {
+    "message": "किसी भी क्लिक की गई छवि की रिवर्स इमेज खोज के लिए {output} के साथ URL खोलें जोड़ें।"
+  },
+  "helpPurpose_zap_element": {
+    "message": "अवांछित पेज ब्लॉक को क्लिक करके हटाने का ज़ैपर मोड शुरू करता है (अनडू सहित); समाप्त करने के लिए Escape दबाएं।"
+  },
+  "helpExample_zap_element": {
+    "message": "पढ़ने या प्रिंट करने से पहले फ़्लोटिंग चैट विजेट, बैनर या साइडबार तुरंत हटाएं।"
+  },
+  "helpPurpose_extract_emails": {
+    "message": "पेज टेक्स्ट और mailto लिंक को ऑफ़लाइन स्कैन करके अनूठे ईमेल कॉपी करता है और {output} में देता है।"
+  },
+  "helpExample_extract_emails": {
+    "message": "टीम या डायरेक्टरी पेज से सभी संपर्क ईमेल एक क्लिक में निकालें।"
+  },
+  "helpPurpose_detect_tech_stack": {
+    "message": "फ़्रेमवर्क, CMS और टूल पहचानने के लिए पेज स्क्रिप्ट और मेटा टैग स्थानीय रूप से जांचता है और {output} देता है।"
+  },
+  "helpExample_detect_tech_stack": {
+    "message": "जानें कि कोई साइट React, Vue, Next.js, Tailwind CSS, WordPress या Shopify पर चलती है, localhost पर भी।"
+  },
+  "helpPurpose_extract_page_svgs": {
+    "message": "पेज के इनलाइन SVG ग्राफ़िक्स को स्थानीय प्रीव्यू ग्रिड में दिखाता है जहाँ आप कोड कॉपी या SVG डाउनलोड कर सकते हैं।"
+  },
+  "helpExample_extract_page_svgs": {
+    "message": "DOM कोड में खोजे बिना डिज़ाइन पेज से वेक्टर लोगो या UI आइकन निर्यात करें।"
+  },
+  "helpPurpose_toggle_password_visibility": {
+    "message": "वर्तमान पेज पर पासवर्ड फ़ील्ड अस्थायी रूप से सादे टेक्स्ट में दिखाता है; छिपाने के लिए फिर चलाएं।"
+  },
+  "helpExample_toggle_password_visibility": {
+    "message": "आँख आइकन न होने वाले लॉगिन फ़ॉर्म को सबमिट करने से पहले जटिल पासवर्ड जांचें।"
+  },
+  "helpPurpose_merge_all_windows": {
+    "message": "पिन किए गए टैब सुरक्षित रखते हुए अन्य सभी सामान्य विंडो के टैब वर्तमान विंडो में लाता है।"
+  },
+  "helpExample_merge_all_windows": {
+    "message": "स्प्लिट-स्क्रीन काम के बाद बिखरी विंडो को एक में समेटें और डोमेन के अनुसार समूहित करें।"
+  },
+  "helpPurpose_enable_table_sort": {
+    "message": "स्टैटिक HTML तालिकाओं के हेडर को क्लिक करने योग्य बनाता है ताकि संख्या या टेक्स्ट के अनुसार क्रमबद्ध किया जा सके।"
+  },
+  "helpExample_enable_table_sort": {
+    "message": "एक्सपोर्ट किए बिना मूल्य तालिकाओं, बेंचमार्क या विकिपीडिया तालिकाओं को सीधे पेज पर क्रमबद्ध करें।"
+  },
+  "label_videoTransform": {
+    "message": "वीडियो रूपांतरण"
+  },
+  "option_transform_mirror": {
+    "message": "क्षैतिज मिरर"
+  },
+  "option_transform_rotate90": {
+    "message": "90° दक्षिणावर्त घुमाएं"
+  },
+  "option_transform_reset": {
+    "message": "सामान्य करें"
+  },
+  "label_rsvpWpm": {
+    "message": "पढ़ने की गति (WPM)"
+  },
+  "content_cinemaOn": {
+    "message": "सिनेमा लाइट्स ऑफ़ चालू (बाहर निकलने के लिए गहरे भाग पर क्लिक करें या Esc)"
+  },
+  "content_cinemaOff": {
+    "message": "सिनेमा मोड बंद किया गया"
+  },
+  "content_videoTransformed": {
+    "message": "वीडियो दृश्य अपडेट किया गया: $1"
+  },
+  "content_rulerOn": {
+    "message": "रीडिंग रूलर चालू (बाहर निकलने हेतु Esc)"
+  },
+  "content_rulerOff": {
+    "message": "रीडिंग रूलर बंद किया गया"
+  },
+  "content_imageUrlCopied": {
+    "message": "छवि URL क्लिपबोर्ड पर कॉपी किया गया"
+  },
+  "content_noEmailsFound": {
+    "message": "इस पेज पर कोई ईमेल पता नहीं मिला"
+  },
+  "content_emailsCopied": {
+    "message": "ईमेल पते कॉपी किए गए"
+  },
+  "content_noTechDetected": {
+    "message": "कोई ज्ञात टेक स्टैक नहीं मिला"
+  },
+  "content_techDetected": {
+    "message": "टेक स्टैक कॉपी किया गया: $1"
+  },
+  "btn_copySvg": {
+    "message": "SVG कॉपी करें"
+  },
+  "content_noSvgsFound": {
+    "message": "इस पेज पर कोई इनलाइन SVG नहीं मिला"
+  },
+  "content_noPasswordsFound": {
+    "message": "इस पेज पर कोई पासवर्ड फ़ील्ड नहीं मिला"
+  },
+  "content_passwordsShown": {
+    "message": "पासवर्ड फ़ील्ड दिखाए गए"
+  },
+  "content_passwordsHidden": {
+    "message": "पासवर्ड फ़ील्ड छिपाए गए"
+  },
+  "content_windowsMerged": {
+    "message": "$1 टैब वर्तमान विंडो में मर्ज किए गए"
+  },
+  "content_noOtherWindows": {
+    "message": "मर्ज करने के लिए कोई अन्य विंडो नहीं है"
+  },
+  "content_noTablesFound": {
+    "message": "इस पेज पर कोई तालिका नहीं मिली"
+  },
+  "content_tableSortEnabled": {
+    "message": "$1 तालिकाओं पर सॉर्टिंग सक्षम (हेडर पर क्लिक करें)"
+  },
+  "inspector_imageHint": {
+    "message": "URL लेने के लिए छवि पर क्लिक करें · रद्द करने हेतु Esc"
+  },
+  "inspector_zapHint": {
+    "message": "हटाने के लिए किसी भी एलिमेंट पर क्लिक करें · समाप्त करने हेतु Esc"
+  },
+  "tmpl_searchCurrentSite": {
+    "message": "वर्तमान साइट के अंदर खोजें"
+  },
+  "tmpl_searchCurrentSite_desc": {
+    "message": "कीवर्ड पूछता है और वर्तमान डोमेन तक सीमित Google site: खोज खोलता है"
+  },
+  "tmpl_searchCurrentSite_ask": {
+    "message": "इस साइट के अंदर खोजें:"
+  },
+  "tmpl_reverseImageSearch": {
+    "message": "रिवर्स इमेज सर्च (Google Lens)"
+  },
+  "tmpl_reverseImageSearch_desc": {
+    "message": "पेज की किसी भी छवि का पूर्ण URL लेकर उसे सीधे Google Lens में खोजने के लिए क्लिक करें"
+  },
+  "tmpl_whoisDomainLookup": {
+    "message": "WHOIS और डोमेन लुकअप"
+  },
+  "tmpl_whoisDomainLookup_desc": {
+    "message": "वर्तमान डोमेन के WHOIS पंजीकरण विवरण, समाप्ति तिथि और DNS रिकॉर्ड नए टैब में खोलता है"
+  },
+  "quick_pinWall": {
+    "message": "त्वरित बटन"
+  },
+  "quick_pinLess": {
+    "message": "कम दिखाएँ"
+  },
+  "dock_title": {
+    "message": "फ़्लोटिंग वेबपेज डॉक"
+  },
+  "dock_enable": {
+    "message": "वेबपेज के किनारे पिन किए गए चेन आइकन दिखाएँ"
+  },
+  "dock_edgeLabel": {
+    "message": "डॉक किनारा"
+  },
+  "dock_edgeRight": {
+    "message": "दाएँ"
+  },
+  "dock_edgeLeft": {
+    "message": "बाएँ"
+  },
+  "dock_edgeBottom": {
+    "message": "नीचे"
+  },
+  "dock_modeLabel": {
+    "message": "दिखाने का तरीका"
+  },
+  "dock_modeCollapsed": {
+    "message": "किनारे पर ऑटो-संकुचित"
+  },
+  "dock_modeExpanded": {
+    "message": "हमेशा खुला"
+  },
+  "dock_hiddenSites": {
+    "message": "छिपाई गई साइटें"
+  },
+  "dock_unhideSite": {
+    "message": "फिर से दिखाएँ"
+  },
+  "dock_filterPinned": {
+    "message": "फ़्लोटिंग डॉक"
+  },
+  "dock_pinChain": {
+    "message": "फ़्लोटिंग डॉक में पिन करें"
+  },
+  "dock_unpinChain": {
+    "message": "फ़्लोटिंग डॉक से हटाएँ"
+  },
+  "dock_autoEnabledToast": {
+    "message": "फ़्लोटिंग वेबपेज डॉक चालू हो गया है। सेटिंग्स में स्थान बदलें या बंद करें।"
+  },
+  "dock_expand": {
+    "message": "त्वरित डॉक खोलें"
+  },
+  "dock_collapse": {
+    "message": "त्वरित डॉक बंद करें"
+  },
+  "dock_pinOpen": {
+    "message": "हमेशा खुला रखें"
+  },
+  "dock_autoHide": {
+    "message": "किनारे पर ऑटो-छिपाएँ"
+  },
+  "dock_drag": {
+    "message": "स्थान बदलने के लिए खींचें"
+  },
+  "dock_hideSite": {
+    "message": "इस साइट पर छिपाएँ"
+  },
+  "dock_hideTab": {
+    "message": "केवल इस टैब में छिपाएँ"
+  },
+  "dock_more": {
+    "message": "डॉक विकल्प"
+  },
+  "icon_pick": {
+    "message": "आइकन चुनें"
+  },
+  "icon_customPlaceholder": {
+    "message": "कस्टम इमोजी"
+  },
+  "icon_reset": {
+    "message": "रीसेट"
+  },
+  "quickAccess_title": {
+    "message": "त्वरित पहुँच"
+  },
+  "quickAccess_pinMenu": {
+    "message": "पॉपअप आइकन ग्रिड और राइट-क्लिक मेनू में पिन करें"
+  },
+  "quickAccess_pinDock": {
+    "message": "वेबपेज फ़्लोटिंग डॉक में पिन करें"
+  },
+  "quickAccess_dockMatchOnly": {
+    "message": "केवल URL नियमों से मेल खाने वाली साइटों पर दिखाएँ"
+  },
+  "quickAccess_addBookmark": {
+    "message": "बुकमार्क बार में जोड़ें"
+  },
+  "quickAccess_bookmarkHint": {
+    "message": "सुझाव: वर्तमान पेज छोड़े बिना चलाने के लिए बुकमार्क पर मिडिल-क्लिक या Ctrl+क्लिक करें।"
+  },
+  "quickAccess_bookmarkAdded": {
+    "message": "बुकमार्क बार में जोड़ा गया: $1"
+  },
+  "quickAccess_bookmarkUpdated": {
+    "message": "बुकमार्क बार बटन अपडेट किया गया: $1"
+  },
+  "launcher_running": {
+    "message": "चल रहा है…"
+  },
+  "launcher_done": {
+    "message": "पूर्ण हुआ"
+  },
+  "launcher_notFound": {
+    "message": "एक्शन चेन नहीं मिली"
+  },
+  "label_bypassCache": {
+    "message": "कैश अनदेखा कर पेज रीलोड करें"
+  },
+  "label_deduplicateTabs": {
+    "message": "डुप्लिकेट URL हटाएँ"
+  },
+  "dock_sizeLabel": {
+    "message": "बटन का आकार"
+  },
+  "dock_sizeSm": {
+    "message": "छोटा"
+  },
+  "dock_sizeMd": {
+    "message": "सामान्य"
+  },
+  "dock_sizeLg": {
+    "message": "बड़ा"
+  },
+  "dock_showLabels": {
+    "message": "डॉक बटनों पर चेन के नाम दिखाएँ"
+  },
+  "dock_toggleLabelsOn": {
+    "message": "नाम दिखाएँ"
+  },
+  "dock_toggleLabelsOff": {
+    "message": "केवल आइकन"
+  },
+  "defaultChain_fullScreenshot": {
+    "message": "पूरे पेज का स्क्रीनशॉट"
+  },
+  "defaultChain_mediaPip": {
+    "message": "पिक्चर-इन-पिक्चर"
+  },
+  "defaultChain_darkMode": {
+    "message": "डार्क मोड"
+  },
+  "defaultChain_unlockCopy": {
+    "message": "कॉपी अनलॉक करें"
+  },
+  "defaultChain_clipArticle": {
+    "message": "लेख क्लिप करें"
+  },
+  "error_discardActiveTab": { "message": "इस टैब को निष्क्रिय करने से पहले किसी अन्य मौजूदा टैब पर जाएँ।" },
+  "error_discardFailed": { "message": "Chrome ने टैब को निष्क्रिय नहीं किया।" }
 }

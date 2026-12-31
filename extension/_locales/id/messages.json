@@ -1,9 +1,72 @@
 {
+  "actionName_extract_file_links": {
+    "message": "Ekstrak tautan berkas"
+  },
+  "actionName_batch_download": {
+    "message": "Unduh massal menurut jenis"
+  },
+  "fileTypes": {
+    "message": "Ekstensi dipisahkan koma"
+  },
+  "tmpl_downloadFiles": {
+    "message": "Unduh berkas halaman"
+  },
+  "tmpl_downloadFiles_desc": {
+    "message": "Unduh PDF, gambar, arsip, dan file lain dari halaman ini lewat Chrome. Pilih templat tipe umum atau ubah ekstensinya."
+  },
+  "tmpl_pageOutline": {
+    "message": "Salin kerangka halaman"
+  },
+  "tmpl_pageOutline_desc": {
+    "message": "Salin judul, URL, dan tiga tingkat judul pertama."
+  },
+  "tmpl_readArticle": {
+    "message": "Bacakan artikel"
+  },
+  "tmpl_readArticle_desc": {
+    "message": "Baca hingga 10.000 karakter artikel atau konten utama."
+  },
+  "tmpl_bugReport": {
+    "message": "Catat masalah"
+  },
+  "tmpl_bugReport_desc": {
+    "message": "Simpan tangkapan layar dan salin judul, URL, waktu, serta pilihan."
+  },
+  "filePresetHint": {
+    "message": "Masukkan ekstensi file sebelum menjalankan rantai, misalnya pdf, zip."
+  },
+  "fileSourceHint": {
+    "message": "Langkah sebelumnya harus menghasilkan satu tautan HTTP atau HTTPS per baris. Untuk menemukan berkas di halaman ini, ekstrak tautannya dahulu."
+  },
+  "fileNoMatches": {
+    "message": "Tidak ada berkas yang cocok. Coba ekstensi lain."
+  },
+  "downloadsSubmitted": {
+    "message": "Dikirim ke Chrome untuk diunduh: $1 / $2"
+  },
+  "downloadsStop": {
+    "message": "Hentikan pengiriman"
+  },
+  "downloadsUnconfirmed": {
+    "message": "Chrome mengonfirmasi penerimaan $1 / $2 permintaan. Periksa permintaan terakhir di halaman Download."
+  },
+  "helpExample_extract_file_links": {
+    "message": "Tambahkan “Salin teks (format sendiri)” di langkah berikutnya dan masukkan {output} untuk menyalin daftar tautan."
+  },
+  "helpExample_batch_download": {
+    "message": "Templat mengunduh file PDF. Ubah isi kolom menjadi pdf, zip untuk kedua format. Pantau progres di halaman Download Chrome."
+  },
+  "helpPurpose_extract_file_links": {
+    "message": "Mencantumkan URL HTTP(S) di halaman ini yang memiliki ekstensi file pada jalurnya, satu per baris tanpa duplikat."
+  },
+  "helpPurpose_batch_download": {
+    "message": "Mengirim tautan dari hasil langkah sebelumnya ke Chrome untuk diunduh jika ekstensi file pada jalur URL sesuai dengan pilihan."
+  },
   "extName": {
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Pintasan untuk browser Anda: rangkai 111+ tindakan dan jalankan via hotkey, bilah alamat, klik kanan, jadwal, atau pencocokan URL."
+    "message": "Pintasan untuk browser Anda: rangkai 142+ tindakan dan jalankan via hotkey, bilah alamat, klik kanan, jadwal, atau pencocokan URL."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -20,32 +83,71 @@
   "toolbar_add": {
     "message": "Rangkaian Baru"
   },
-  "toolbar_export": {
-    "message": "Ekspor"
+  "transfer_title": {
+    "message": "Cadangkan dan bagikan"
+  },
+  "transfer_backup": {
+    "message": "Cadangan lengkap"
+  },
+  "transfer_share": {
+    "message": "Bagikan rantai"
+  },
+  "transfer_scope": {
+    "message": "Mencakup semua rantai, urutan, dan penetapan pintasan. Kombinasi tombol browser dan riwayat eksekusi tetap di perangkat ini."
+  },
+  "transfer_private": {
+    "message": "Periksa URL, teks, dan informasi pribadi di parameter tindakan sebelum berbagi."
+  },
+  "transfer_linked": {
+    "message": "Sertakan rantai terkait"
+  },
+  "transfer_download": {
+    "message": "Unduh JSON"
+  },
+  "transfer_copy": {
+    "message": "Salin JSON"
+  },
+  "transfer_drop": {
+    "message": "Pilih atau letakkan file JSON di sini"
+  },
+  "transfer_paste": {
+    "message": "Tempel JSON"
+  },
+  "transfer_preview": {
+    "message": "Pratinjau impor"
+  },
+  "transfer_add": {
+    "message": "Tambahkan sebagai salinan"
+  },
+  "transfer_keep": {
+    "message": "Pertahankan rantai dan setelan saat ini"
+  },
+  "transfer_replace": {
+    "message": "Ganti seluruh konfigurasi"
+  },
+  "transfer_triggers": {
+    "message": "Aktifkan jadwal dan pemicu URL yang diimpor"
+  },
+  "transfer_missing": {
+    "message": "Ada rantai terkait yang hilang. Periksa alur kerja setelah impor."
+  },
+  "transfer_review": {
+    "message": "Lihat JSON"
+  },
+  "transfer_retry": {
+    "message": "Pilih lagi"
+  },
+  "transfer_failed": {
+    "message": "Operasi gagal. Coba lagi."
   },
   "toolbar_import": {
     "message": "Impor"
-  },
-  "toolbar_restoreDefaults": {
-    "message": "Pulihkan default"
   },
   "toolbar_shortcuts": {
     "message": "Pintasan keyboard"
   },
   "toolbar_templates": {
     "message": "Baru dari templat"
-  },
-  "tmpl_focusMode": {
-    "message": "Mode fokus"
-  },
-  "tmpl_tabCleanup": {
-    "message": "Bersihkan tab"
-  },
-  "tmpl_snapshot": {
-    "message": "Tangkap & simpan"
-  },
-  "tmpl_wrapUp": {
-    "message": "Mode penutup"
   },
   "extTmpl_genericName": {
     "message": "Ekstensi umum"
@@ -116,6 +218,675 @@
   "extTmpl_reset": {
     "message": "Atur ulang"
   },
+  "helpPurpose_execute_command": {
+    "message": "Jalankan perintah Hotkey Chain atau kelola ekstensi lain."
+  },
+  "helpExample_execute_command": {
+    "message": "Di rantai selain rantai default, pilih Hotkey Chain lalu jalankan rantai default. Untuk ekstensi lain, pilih tindakan seperti mengaktifkan atau menonaktifkan."
+  },
+  "helpPurpose_if_url_matches": {
+    "message": "Lanjutkan hanya jika URL saat ini cocok dengan aturan."
+  },
+  "helpExample_if_url_matches": {
+    "message": "Gunakan https://example.org/docs/* untuk halaman dokumentasi. Pilih rantai lain untuk halaman lainnya."
+  },
+  "helpPurpose_if_has_selection": {
+    "message": "Jika ada teks terpilih, teruskan teks itu sebagai keluaran."
+  },
+  "helpExample_if_has_selection": {
+    "message": "Periksa pilihan sebelum membacakan teks. Jika kosong, jalankan rantai yang meminta masukan."
+  },
+  "helpPurpose_if_output_matches": {
+    "message": "Periksa keluaran sebelumnya sebelum melanjutkan."
+  },
+  "helpExample_if_output_matches": {
+    "message": "Setelah mengambil status stok, isi “ada stok,tersedia” agar salah satunya cocok. Kosongkan untuk memeriksa apakah ada teks."
+  },
+  "helpPurpose_prompt_input": {
+    "message": "Minta teks dan teruskan jawabannya ke langkah berikutnya."
+  },
+  "helpExample_prompt_input": {
+    "message": "Minta nama proyek dengan nilai awal {title}. Pakai {output} di langkah berikutnya atau pilih cabang jika dibatalkan."
+  },
+  "helpPurpose_confirm": {
+    "message": "Minta konfirmasi sebelum melanjutkan atau bercabang."
+  },
+  "helpExample_confirm": {
+    "message": "Sebelum menutup tab lain, tanyakan “Biarkan hanya tab ini terbuka?”"
+  },
+  "helpPurpose_run_chain": {
+    "message": "Jalankan rantai lain lalu kembali setelah selesai."
+  },
+  "helpExample_run_chain": {
+    "message": "Setelah mengambil judul, panggil rantai pencatat. Aktifkan berbagi keluaran agar judul bisa dibaca lewat {output}."
+  },
+  "helpPurpose_wait": {
+    "message": "Jeda selama jumlah milidetik yang ditentukan pada langkah ini."
+  },
+  "helpExample_wait": {
+    "message": "Tunggu 500 ms setelah membuka menu sebelum mengeklik item. Jika waktu muat berubah-ubah, gunakan tindakan tunggu navigasi."
+  },
+  "helpPurpose_wait_for_navigation": {
+    "message": "Tunggu tab selesai dimuat atau batas waktu tercapai."
+  },
+  "helpExample_wait_for_navigation": {
+    "message": "Atur 10000 ms setelah membuka URL. Jika sudah dimuat, rantai langsung lanjut. Saat waktu habis pun rantai tetap lanjut."
+  },
+  "helpPurpose_scroll_to_top": {
+    "message": "Gulir perlahan ke bagian atas halaman."
+  },
+  "helpExample_scroll_to_top": {
+    "message": "Kembali ke judul dan daftar isi setelah membaca artikel panjang."
+  },
+  "helpPurpose_scroll_to_bottom": {
+    "message": "Gulir ke akhir halaman yang sudah dimuat."
+  },
+  "helpExample_scroll_to_bottom": {
+    "message": "Lihat komentar di bawah artikel. Umpan tanpa akhir mungkin memuat item tambahan."
+  },
+  "helpPurpose_scroll_page_up": {
+    "message": "Gulir ke atas sekitar 90% tinggi layar yang terlihat."
+  },
+  "helpExample_scroll_page_up": {
+    "message": "Baca ulang petunjuk sebelumnya dengan beberapa baris yang masih terlihat."
+  },
+  "helpPurpose_scroll_page_down": {
+    "message": "Gulir ke bawah sekitar 90% tinggi layar yang terlihat."
+  },
+  "helpExample_scroll_page_down": {
+    "message": "Buat pintasan membaca yang menyisakan beberapa baris sebelumnya."
+  },
+  "helpPurpose_reload_page": {
+    "message": "Memuat ulang tab saat ini, dengan opsi melewati cache browser."
+  },
+  "helpExample_reload_page": {
+    "message": "Simpan isian yang belum dikirim, perbarui laporan, tunggu hingga dimuat lalu ambil angka terbaru."
+  },
+  "helpPurpose_toggle_fullscreen": {
+    "message": "Aktifkan atau nonaktifkan layar penuh untuk jendela Chrome saat ini."
+  },
+  "helpExample_toggle_fullscreen": {
+    "message": "Sembunyikan bilah alat saat presentasi. Jalankan lagi untuk keluar dari layar penuh."
+  },
+  "helpPurpose_toggle_dark_mode": {
+    "message": "Pasang atau hapus tampilan gelap di halaman ini."
+  },
+  "helpExample_toggle_dark_mode": {
+    "message": "Baca artikel berlatar terang pada malam hari. Jalankan lagi untuk memulihkan warna."
+  },
+  "helpPurpose_toggle_design_mode": {
+    "message": "Aktifkan atau matikan penyuntingan sementara halaman."
+  },
+  "helpExample_toggle_design_mode": {
+    "message": "Ubah judul sebelum mengambil tangkapan layar. Muat ulang untuk membatalkan perubahan lokal. Teks yang diterbitkan tetap sama."
+  },
+  "helpPurpose_toggle_site_javascript": {
+    "message": "Izinkan atau blokir JavaScript di situs ini."
+  },
+  "helpExample_toggle_site_javascript": {
+    "message": "Blokir lalu muat ulang untuk menguji halaman tanpa skrip. Aktifkan lagi setelah selesai."
+  },
+  "helpPurpose_toggle_site_images": {
+    "message": "Izinkan atau blokir gambar di situs ini."
+  },
+  "helpExample_toggle_site_images": {
+    "message": "Blokir gambar dan muat ulang saat kuota terbatas. Jalankan lagi untuk menampilkan gambar."
+  },
+  "helpPurpose_toggle_site_popups": {
+    "message": "Izinkan atau blokir pop-up di situs ini."
+  },
+  "helpExample_toggle_site_popups": {
+    "message": "Izinkan situs tepercaya membuka jendela cetak, lalu kembalikan pengaturan."
+  },
+  "helpPurpose_translate_page": {
+    "message": "Buka halaman dengan Google Terjemahan di tab baru."
+  },
+  "helpExample_translate_page": {
+    "message": "Pilih bahasa tujuan untuk dokumen publik. Mode otomatis memakai bahasa antarmuka. Google menerima URL halaman."
+  },
+  "helpPurpose_go_back": {
+    "message": "Mundur satu halaman dalam riwayat tab ini."
+  },
+  "helpExample_go_back": {
+    "message": "Kembali dari halaman produk untuk membandingkan hasil lain."
+  },
+  "helpPurpose_go_forward": {
+    "message": "Maju satu halaman dalam riwayat tab ini."
+  },
+  "helpExample_go_forward": {
+    "message": "Kunjungi lagi produk setelah kembali ke hasil pencarian."
+  },
+  "helpPurpose_print_page": {
+    "message": "Buka dialog cetak halaman ini."
+  },
+  "helpExample_print_page": {
+    "message": "Cetak tanda terima atau pilih Simpan sebagai PDF di pratinjau."
+  },
+  "helpPurpose_open_url": {
+    "message": "Buka URL di tab ini atau tab baru."
+  },
+  "helpExample_open_url": {
+    "message": "Buka https://example.org/search?q={selection} di tab baru untuk mencari teks terpilih tanpa menutup halaman awal."
+  },
+  "helpPurpose_click_element": {
+    "message": "Klik kecocokan CSS pertama atau cari berdasarkan teks yang terlihat jika perlu."
+  },
+  "helpExample_click_element": {
+    "message": "Gunakan selektor #next dan teks cadangan “Berikutnya” untuk berpindah halaman."
+  },
+  "helpPurpose_fill_input": {
+    "message": "Isi kolom yang cocok dengan teks yang diberikan."
+  },
+  "helpExample_fill_input": {
+    "message": "Pilih #search dan isi {output} untuk memakai hasil sebelumnya. Tambahkan klik untuk mengirim formulir."
+  },
+  "helpPurpose_inject_css": {
+    "message": "Pasang atau lepas CSS khusus langkah ini di tab aktif."
+  },
+  "helpExample_inject_css": {
+    "message": "Masukkan article { line-height: 1.8 } agar jarak baris bertambah. Jalankan langkah yang sama lagi untuk menghapus gaya."
+  },
+  "helpPurpose_new_tab": {
+    "message": "Buka tab baru dan lanjutkan rantai di sana."
+  },
+  "helpExample_new_tab": {
+    "message": "Mulai pencarian sambil membiarkan formulir tetap terbuka."
+  },
+  "helpPurpose_close_tab": {
+    "message": "Tutup tab ini."
+  },
+  "helpExample_close_tab": {
+    "message": "Salin URL artikel yang selesai dibaca sebelum menutupnya."
+  },
+  "helpPurpose_close_other_tabs": {
+    "message": "Tutup tab lain yang tidak disematkan di jendela ini."
+  },
+  "helpExample_close_other_tabs": {
+    "message": "Simpan draf, lalu sisakan tab rapat dan tab yang disematkan."
+  },
+  "helpPurpose_close_tabs_right": {
+    "message": "Tutup tab tak disematkan di sebelah kanan."
+  },
+  "helpExample_close_tabs_right": {
+    "message": "Kembali ke hasil pencarian dan tutup artikel di kanannya."
+  },
+  "helpPurpose_close_left_tabs": {
+    "message": "Tutup tab tak disematkan di sebelah kiri."
+  },
+  "helpExample_close_left_tabs": {
+    "message": "Tinjau dokumen dari kiri ke kanan dan tutup yang sudah selesai."
+  },
+  "helpPurpose_close_duplicate_tabs": {
+    "message": "Sisakan satu tab untuk setiap URL yang sama persis di jendela ini."
+  },
+  "helpExample_close_duplicate_tabs": {
+    "message": "Bersihkan salinan artikel yang sama setelah riset."
+  },
+  "helpPurpose_sort_tabs_by_url": {
+    "message": "Urutkan tab tak disematkan di jendela ini menurut host dan URL."
+  },
+  "helpExample_sort_tabs_by_url": {
+    "message": "Jajarkan halaman dokumentasi terkait untuk dibandingkan."
+  },
+  "helpPurpose_group_tabs_by_domain": {
+    "message": "Kelompokkan tab dari host yang sama jika ada beberapa yang belum disematkan atau dikelompokkan."
+  },
+  "helpExample_group_tabs_by_domain": {
+    "message": "Susun bahan riset per situs."
+  },
+  "helpPurpose_ungroup_all_tabs": {
+    "message": "Hapus semua grup di jendela ini tanpa menutup tab."
+  },
+  "helpExample_ungroup_all_tabs": {
+    "message": "Susun ulang referensi setelah proyek selesai."
+  },
+  "helpPurpose_collapse_all_groups": {
+    "message": "Ciutkan grup tab di jendela ini."
+  },
+  "helpExample_collapse_all_groups": {
+    "message": "Sembunyikan grup riset sebelum presentasi."
+  },
+  "helpPurpose_expand_all_groups": {
+    "message": "Luaskan semua grup tab di jendela ini."
+  },
+  "helpExample_expand_all_groups": {
+    "message": "Cari dokumen di antara tab berbagai proyek."
+  },
+  "helpPurpose_duplicate_tab": {
+    "message": "Gandakan tab aktif lalu lanjutkan di salinannya."
+  },
+  "helpExample_duplicate_tab": {
+    "message": "Coba filter lain sambil mempertahankan hasil awal."
+  },
+  "helpPurpose_pin_tab": {
+    "message": "Sematkan atau lepas sematan tab ini."
+  },
+  "helpExample_pin_tab": {
+    "message": "Sematkan kotak masuk dan lepaskan lagi saat pekerjaan selesai."
+  },
+  "helpPurpose_mute_tab": {
+    "message": "Bisukan atau bunyikan tab ini."
+  },
+  "helpExample_mute_tab": {
+    "message": "Bisukan siaran langsung lalu jalankan lagi untuk mendengarkannya."
+  },
+  "helpPurpose_mute_all_tabs": {
+    "message": "Bisukan semua tab di jendela ini."
+  },
+  "helpExample_mute_all_tabs": {
+    "message": "Matikan suara browser sebelum berbagi layar."
+  },
+  "helpPurpose_mute_other_tabs": {
+    "message": "Biarkan tab yang bersuara di jendela ini dan bisukan sisanya."
+  },
+  "helpExample_mute_other_tabs": {
+    "message": "Putar kuliah terlebih dahulu. Jika tidak ada tab bersuara, tidak ada perubahan."
+  },
+  "helpPurpose_unmute_all_tabs": {
+    "message": "Bunyikan kembali semua tab di jendela ini."
+  },
+  "helpExample_unmute_all_tabs": {
+    "message": "Pulihkan audio browser setelah rapat."
+  },
+  "helpPurpose_reload_all_tabs": {
+    "message": "Muat ulang semua tab di jendela ini."
+  },
+  "helpExample_reload_all_tabs": {
+    "message": "Setelah tersambung kembali, simpan draf lalu perbarui semua dasbor."
+  },
+  "helpPurpose_move_tab_left": {
+    "message": "Geser tab aktif satu posisi ke kiri."
+  },
+  "helpExample_move_tab_left": {
+    "message": "Tempatkan referensi di samping laporan yang sedang ditulis."
+  },
+  "helpPurpose_move_tab_right": {
+    "message": "Geser tab aktif satu posisi ke kanan."
+  },
+  "helpExample_move_tab_right": {
+    "message": "Letakkan demo setelah pengantar sesuai urutan presentasi."
+  },
+  "helpPurpose_move_tab_first": {
+    "message": "Pindahkan tab aktif ke awal deretan tab."
+  },
+  "helpExample_move_tab_first": {
+    "message": "Taruh beranda proyek di ujung kiri agar mudah dijangkau."
+  },
+  "helpPurpose_move_tab_last": {
+    "message": "Pindahkan tab aktif ke akhir deretan tab."
+  },
+  "helpExample_move_tab_last": {
+    "message": "Taruh artikel di urutan terakhir daftar bacaan."
+  },
+  "helpPurpose_prev_tab": {
+    "message": "Beralih ke tab kiri, dari tab pertama ke tab terakhir."
+  },
+  "helpExample_prev_tab": {
+    "message": "Kembali ke draf lama saat membandingkan dua tab bersebelahan."
+  },
+  "helpPurpose_next_tab": {
+    "message": "Beralih ke tab kanan, dari tab terakhir ke tab pertama."
+  },
+  "helpExample_next_tab": {
+    "message": "Tinjau beberapa dasbor secara bergiliran."
+  },
+  "helpPurpose_reopen_closed_tab": {
+    "message": "Pulihkan tab atau jendela yang terakhir ditutup."
+  },
+  "helpExample_reopen_closed_tab": {
+    "message": "Buka lagi referensi yang tertutup tanpa sengaja."
+  },
+  "helpPurpose_discard_current_tab": {
+    "message": "Minta browser mengeluarkan halaman dari memori tanpa menutup tab."
+  },
+  "helpExample_discard_current_tab": {
+    "message": "Simpan perubahan dokumen besar dahulu. Browser bisa melewati tab aktif."
+  },
+  "helpPurpose_discard_other_tabs": {
+    "message": "Kosongkan memori tab latar yang memenuhi syarat dan tidak disematkan di jendela ini."
+  },
+  "helpExample_discard_other_tabs": {
+    "message": "Sediakan memori untuk editor daring tanpa menutup tab referensi."
+  },
+  "helpPurpose_goto_audible_tab": {
+    "message": "Fokuskan tab pertama yang bersuara beserta jendelanya."
+  },
+  "helpExample_goto_audible_tab": {
+    "message": "Temukan video yang tiba-tiba diputar di jendela lain."
+  },
+  "helpPurpose_bookmark_all_tabs": {
+    "message": "Simpan halaman HTTP dan HTTPS jendela ini di folder bookmark bertanda waktu."
+  },
+  "helpExample_bookmark_all_tabs": {
+    "message": "Kumpulkan sumber sebelum mengakhiri riset."
+  },
+  "helpPurpose_open_top_sites": {
+    "message": "Buka situs yang paling sering dikunjungi di tab latar."
+  },
+  "helpExample_open_top_sites": {
+    "message": "Pilih 1 hingga 20 situs, default 5. Isi 3 untuk membuka tiga situs teratas setiap pagi."
+  },
+  "helpPurpose_new_window": {
+    "message": "Buka jendela baru lalu lanjutkan rantai di sana."
+  },
+  "helpExample_new_window": {
+    "message": "Pisahkan dasbor proyek ke jendela tersendiri."
+  },
+  "helpPurpose_close_window": {
+    "message": "Tutup jendela ini beserta semua tabnya."
+  },
+  "helpExample_close_window": {
+    "message": "Simpan pekerjaan sebelum menutup jendela riset sementara."
+  },
+  "helpPurpose_close_other_windows": {
+    "message": "Tutup jendela browser lain dan pertahankan jendela ini."
+  },
+  "helpExample_close_other_windows": {
+    "message": "Simpan pekerjaan di jendela lain sebelum menyisakan presentasi."
+  },
+  "helpPurpose_minimize_window": {
+    "message": "Minimalkan jendela browser ini."
+  },
+  "helpExample_minimize_window": {
+    "message": "Singkirkan browser setelah memeriksa referensi."
+  },
+  "helpPurpose_maximize_window": {
+    "message": "Maksimalkan jendela browser ini."
+  },
+  "helpExample_maximize_window": {
+    "message": "Perluas tampilan lembar kerja yang lebar."
+  },
+  "helpPurpose_open_incognito_window": {
+    "message": "Buka jendela samaran, bila perlu dengan halaman aktif."
+  },
+  "helpExample_open_incognito_window": {
+    "message": "Sertakan halaman aktif untuk memeriksa tampilan tanpa login. Biarkan tidak dicentang untuk jendela kosong."
+  },
+  "helpPurpose_open_side_panel": {
+    "message": "Buka panel samping rantai di jendela ini."
+  },
+  "helpExample_open_side_panel": {
+    "message": "Jadikan langkah pertama pintasan agar rantai terlihat di samping halaman."
+  },
+  "helpPurpose_move_tab_to_new_window": {
+    "message": "Pindahkan tab ini ke jendela baru."
+  },
+  "helpExample_move_tab_to_new_window": {
+    "message": "Pisahkan panggilan video agar dapat dipindah ke monitor lain."
+  },
+  "helpPurpose_duplicate_tab_to_new_window": {
+    "message": "Chrome menduplikasi tab aktif ke jendela baru beserta riwayat navigasi mundur dan maju. Tab asli tetap terbuka."
+  },
+  "helpExample_duplicate_tab_to_new_window": {
+    "message": "Bandingkan dua bagian dokumen secara berdampingan."
+  },
+  "helpPurpose_zoom_in": {
+    "message": "Naikkan skala halaman 10 poin persentase hingga 300%."
+  },
+  "helpExample_zoom_in": {
+    "message": "Jalankan dua kali dari 100% untuk membaca teks kecil pada 120%."
+  },
+  "helpPurpose_zoom_out": {
+    "message": "Turunkan skala halaman 10 poin persentase hingga 25%."
+  },
+  "helpExample_zoom_out": {
+    "message": "Ubah dari 100% ke 90% agar lebih banyak kolom terlihat."
+  },
+  "helpPurpose_zoom_reset": {
+    "message": "Pulihkan zoom halaman default Chrome."
+  },
+  "helpExample_zoom_reset": {
+    "message": "Periksa tata letak pada ukuran asli."
+  },
+  "helpPurpose_media_play_pause": {
+    "message": "Jeda media yang diputar, atau putar jika semuanya dijeda."
+  },
+  "helpExample_media_play_pause": {
+    "message": "Gunakan satu pintasan untuk menjeda pelajaran saat mencatat dan melanjutkannya."
+  },
+  "helpPurpose_media_play": {
+    "message": "Putar media tanpa menghentikan yang sedang berjalan."
+  },
+  "helpExample_media_play": {
+    "message": "Mulai pelajaran sebelum layar penuh tanpa menjedanya tanpa sengaja."
+  },
+  "helpPurpose_media_speed_up": {
+    "message": "Naikkan kecepatan 0.25× hingga 4×."
+  },
+  "helpExample_media_speed_up": {
+    "message": "Jalankan dua kali dari kecepatan normal untuk mengulang kuliah pada 1.5×."
+  },
+  "helpPurpose_media_speed_down": {
+    "message": "Turunkan kecepatan 0.25× hingga 0.25×."
+  },
+  "helpExample_media_speed_down": {
+    "message": "Perlambat dari normal ke 0.75× untuk mendengar pelafalan."
+  },
+  "helpPurpose_media_speed_reset": {
+    "message": "Pulihkan kecepatan putar normal."
+  },
+  "helpExample_media_speed_reset": {
+    "message": "Kembali ke 1× untuk demo setelah menyimak kuliah dengan cepat."
+  },
+  "helpPurpose_speak_selection": {
+    "message": "Bacakan teks terpilih atau utamakan hasil sebelumnya."
+  },
+  "helpExample_speak_selection": {
+    "message": "Setelah menerjemahkan, utamakan keluaran sebelumnya, pilih bahasa terjemahan dan atur kecepatan 0.8×."
+  },
+  "helpPurpose_stop_speaking": {
+    "message": "Hentikan pembacaan teks oleh browser."
+  },
+  "helpExample_stop_speaking": {
+    "message": "Buat rantai khusus dengan pintasan untuk menghentikan bacaan panjang."
+  },
+  "helpPurpose_speak_text": {
+    "message": "Bacakan teks khusus yang mendukung variabel."
+  },
+  "helpExample_speak_text": {
+    "message": "Masukkan “Sekarang membaca {title}”, pilih bahasa Indonesia dan kecepatan 1.2×."
+  },
+  "helpPurpose_copy_url": {
+    "message": "Salin URL halaman ke papan klip."
+  },
+  "helpExample_copy_url": {
+    "message": "Tempel tautan artikel ke obrolan."
+  },
+  "helpPurpose_copy_title": {
+    "message": "Salin judul halaman ke papan klip."
+  },
+  "helpExample_copy_title": {
+    "message": "Jadikan judul sebagai tajuk catatan bacaan."
+  },
+  "helpPurpose_copy_as_markdown": {
+    "message": "Salin judul dan URL sebagai tautan Markdown."
+  },
+  "helpExample_copy_as_markdown": {
+    "message": "Tempel di README agar judul artikel bisa diklik."
+  },
+  "helpPurpose_copy_page_html": {
+    "message": "Salin HTML halaman beserta perubahan dinamis."
+  },
+  "helpExample_copy_page_html": {
+    "message": "Luaskan bagian tersembunyi dahulu agar elemen yang dimuat ikut tersalin."
+  },
+  "helpPurpose_copy_text": {
+    "message": "Isi variabel lalu salin teks hasilnya."
+  },
+  "helpExample_copy_text": {
+    "message": "Masukkan “{title} · {url}” untuk menyalin judul beserta sumbernya."
+  },
+  "helpPurpose_copy_selected_text": {
+    "message": "Salin teks terpilih dan teruskan ke langkah berikutnya."
+  },
+  "helpExample_copy_selected_text": {
+    "message": "Sorot kutipan sebelum menjalankan rantai, lalu tempel di catatan."
+  },
+  "helpPurpose_search_selection": {
+    "message": "Cari teks terpilih atau hasil sebelumnya di tab baru dengan mesin pencari default."
+  },
+  "helpExample_search_selection": {
+    "message": "Setelah mengambil judul, utamakan keluaran sebelumnya untuk mencari artikel terkait."
+  },
+  "helpPurpose_bookmark_page": {
+    "message": "Tambahkan bookmark jika URL halaman belum tersimpan."
+  },
+  "helpExample_bookmark_page": {
+    "message": "Simpan referensi sebelum menutup tab agar mudah ditemukan."
+  },
+  "helpPurpose_read_later": {
+    "message": "Tambahkan halaman ini ke daftar bacaan sebagai belum dibaca."
+  },
+  "helpExample_read_later": {
+    "message": "Simpan artikel panjang untuk nanti sebelum menutup tab."
+  },
+  "helpPurpose_ai_summarize": {
+    "message": "AI bawaan merangkum teks terpilih, keluaran sebelumnya, atau isi halaman sesuai urutan prioritas itu."
+  },
+  "helpExample_ai_summarize": {
+    "message": "Pilih bahasa Indonesia dan poin-poin. Matikan salin otomatis jika langkah berikutnya memformat ringkasan."
+  },
+  "helpPurpose_ai_explain": {
+    "message": "AI bawaan menjelaskan teks terpilih atau keluaran sebelumnya lalu menyalin penjelasan."
+  },
+  "helpExample_ai_explain": {
+    "message": "Sorot istilah asing dan pilih bahasa Indonesia dengan gaya untuk pemula."
+  },
+  "helpPurpose_ai_translate": {
+    "message": "AI bawaan menerjemahkan teks terpilih atau keluaran sebelumnya lalu menyalin terjemahan."
+  },
+  "helpExample_ai_translate": {
+    "message": "Pilih paragraf email, bahasa Indonesia, dan gaya formal."
+  },
+  "helpPurpose_extract_all_links": {
+    "message": "Daftarkan satu tautan per baris, pertahankan teks dan hapus duplikat."
+  },
+  "helpExample_extract_all_links": {
+    "message": "Untuk daftar bacaan, matikan salin otomatis lalu beri judul sumber di langkah berikutnya."
+  },
+  "helpPurpose_extract_all_images": {
+    "message": "Kumpulkan URL gambar HTTP dan HTTPS yang unik dari halaman."
+  },
+  "helpExample_extract_all_images": {
+    "message": "Aktifkan salin otomatis untuk menempelkan URL gambar galeri ke lembar kerja."
+  },
+  "helpPurpose_copy_all_tabs": {
+    "message": "Daftarkan tab jendela ini dalam format pilihan, kecuali halaman ekstensi."
+  },
+  "helpExample_copy_all_tabs": {
+    "message": "Untuk catatan riset, pilih Markdown, hapus URL ganda dan aktifkan salin otomatis."
+  },
+  "helpPurpose_extract_selector": {
+    "message": "Ambil teks dari elemen yang cocok dengan selektor CSS."
+  },
+  "helpExample_extract_selector": {
+    "message": "Gunakan article h2 untuk subjudul. Matikan salin otomatis jika ingin mengolahnya di langkah berikutnya."
+  },
+  "helpPurpose_capture_screenshot": {
+    "message": "Menyimpan area terlihat atau seluruh halaman yang digulir sebagai gambar PNG."
+  },
+  "helpExample_capture_screenshot": {
+    "message": "Gulir ke grafik lalu ambil gambar. Cari hasilnya di folder hotkey-chain dalam Unduhan."
+  },
+  "helpPurpose_save_page_mhtml": {
+    "message": "Simpan halaman beserta sumber dayanya dalam satu berkas MHTML."
+  },
+  "helpExample_save_page_mhtml": {
+    "message": "Arsipkan jadwal perjalanan dan buka nanti dari folder hotkey-chain dalam Unduhan."
+  },
+  "helpPurpose_show_notification": {
+    "message": "Tampilkan notifikasi sistem dengan judul halaman jika pesan kosong."
+  },
+  "helpExample_show_notification": {
+    "message": "Setelah mengambil gambar, gunakan “Terekam · {title}” untuk mengenali halaman."
+  },
+  "helpPurpose_open_browser_page": {
+    "message": "Buka halaman Chrome yang dipilih. Jika sudah terbuka di jendela ini, beralihlah ke tab tersebut."
+  },
+  "helpExample_open_browser_page": {
+    "message": "Pilih Unduhan untuk memantau proses setelah menyimpan halaman."
+  },
+  "helpPurpose_show_downloads_folder": {
+    "message": "Buka folder unduhan default browser di pengelola berkas."
+  },
+  "helpExample_show_downloads_folder": {
+    "message": "Temukan dan ganti nama laporan yang baru diunduh."
+  },
+  "helpPurpose_clear_browsing_cache": {
+    "message": "Hapus cache sumber daya web di seluruh browser."
+  },
+  "helpExample_clear_browsing_cache": {
+    "message": "Gunakan bila beberapa situs masih menampilkan isi lama. Pemuatan berikutnya bisa lebih lambat."
+  },
+  "helpPurpose_clear_site_data": {
+    "message": "Hapus cache dan data tersimpan situs ini di jendela biasa. Chrome juga menghapus cookie domain dan subdomainnya."
+  },
+  "helpExample_clear_site_data": {
+    "message": "Uji kunjungan pertama. Simpan draf dahulu karena Anda mungkin perlu login lagi."
+  },
+  "helpPurpose_clear_cookies": {
+    "message": "Hapus cookie semua situs di browser."
+  },
+  "helpExample_clear_cookies": {
+    "message": "Atur ulang sesi di seluruh situs. Simpan pekerjaan dahulu karena Anda mungkin logout."
+  },
+  "helpPurpose_clear_downloads_history": {
+    "message": "Bersihkan riwayat unduhan tanpa menghapus berkas yang diunduh."
+  },
+  "helpExample_clear_downloads_history": {
+    "message": "Simpan tautan sumber yang masih diperlukan sebelum menghapus daftar."
+  },
+  "helpPurpose_delete_url_from_history": {
+    "message": "Hapus seluruh kunjungan ke URL saat ini dari riwayat."
+  },
+  "helpExample_delete_url_from_history": {
+    "message": "Bersihkan kunjungan berulang ke halaman uji tanpa menghapus riwayat halaman lain di situs itu."
+  },
+  "helpPurpose_toggle_keep_awake": {
+    "message": "Aktifkan atau matikan penjagaan layar tetap menyala."
+  },
+  "helpExample_toggle_keep_awake": {
+    "message": "Aktifkan sebelum presentasi lalu jalankan lagi agar layar bisa tidur seperti biasa."
+  },
+  "helpPurpose_open_options_page": {
+    "message": "Buka pengaturan Hotkey Chain."
+  },
+  "helpExample_open_options_page": {
+    "message": "Periksa rantai dan ubah langkah sebelum menjalankannya lagi."
+  },
+  "helpPurpose_reload_extension": {
+    "message": "Hentikan langkah berikutnya dan muat ulang Hotkey Chain."
+  },
+  "helpExample_reload_extension": {
+    "message": "Saat menguji perubahan, tempatkan di akhir agar langkah sebelumnya selesai."
+  },
+  "helpPurpose_open_action_popup": {
+    "message": "Buka peluncur cepat Hotkey Chain."
+  },
+  "helpExample_open_action_popup": {
+    "message": "Atur ikon bilah alat agar membuka pop-up terlebih dahulu, lalu pakai tindakan ini untuk memilih rantai lain."
+  },
+  "helpPurpose_call_extension": {
+    "message": "Kirim pesan JSON ke ekstensi yang menerima pesan eksternal."
+  },
+  "helpExample_call_extension": {
+    "message": "Pilih ekstensi dan ikuti format pesannya. Gunakan {\"type\":\"ping\"} hanya jika ping didukung."
+  },
+  "help_search": {
+    "message": "Cari tindakan, kegunaan, atau contoh"
+  },
+  "help_example": {
+    "message": "Contoh"
+  },
+  "help_parameters": {
+    "message": "Parameter"
+  },
+  "help_delay": {
+    "message": "Waktu tunggu sebelum langkah ini dalam milidetik. Gunakan 0 untuk langsung memulai."
+  },
+  "help_create": {
+    "message": "Buat rangkaian dengan tindakan ini"
+  },
   "help_title": {
     "message": "Tindakan yang tersedia"
   },
@@ -134,8 +905,26 @@
   "info_triggers": {
     "message": "Pemicu otomatis"
   },
+  "trigger_minutes": {
+    "message": "mnt"
+  },
+  "trigger_seconds": {
+    "message": "dtk"
+  },
+  "trigger_off": {
+    "message": "Nonaktif"
+  },
+  "trigger_testUrl": {
+    "message": "Uji URL"
+  },
+  "trigger_match": {
+    "message": "Cocok"
+  },
+  "trigger_noMatch": {
+    "message": "Tidak cocok"
+  },
   "info_schedule": {
-    "message": "Jalankan setiap (menit, 0 = nonaktif)"
+    "message": "Ulangi setiap"
   },
   "info_autoRun": {
     "message": "Jalankan otomatis saat halaman dimuat (pola URL)"
@@ -227,23 +1016,14 @@
   "menu_executeDefault": {
     "message": "Jalankan rangkaian tindakan default"
   },
-  "menu_options": {
-    "message": "Buka pengaturan"
-  },
   "settings_language": {
     "message": "Bahasa"
   },
   "language_auto": {
     "message": "Otomatis (Browser)"
   },
-  "defaultChain_reading": {
-    "message": "Mode membaca"
-  },
   "defaultChain_tidyTabs": {
     "message": "Rapikan tab"
-  },
-  "defaultChain_copyMarkdown": {
-    "message": "Salin sebagai Markdown"
   },
   "actionName_scroll_to_top": {
     "message": "Gulir ke atas"
@@ -289,9 +1069,6 @@
   },
   "actionName_copy_as_markdown": {
     "message": "Salin sebagai tautan Markdown"
-  },
-  "actionName_clear_cache": {
-    "message": "Muat ulang paksa (abaikan cache)"
   },
   "actionName_duplicate_tab": {
     "message": "Duplikat tab"
@@ -417,7 +1194,7 @@
     "message": "Hentikan pembacaan"
   },
   "actionName_capture_screenshot": {
-    "message": "Tangkap layar (area terlihat)"
+    "message": "Ambil tangkapan layar"
   },
   "actionName_show_notification": {
     "message": "Tampilkan notifikasi"
@@ -566,6 +1343,9 @@
   "browserPage_clear_browsing_data": {
     "message": "Hapus data penjelajahan"
   },
+  "browserPage_site_settings": {
+    "message": "Setelan situs"
+  },
   "label_pattern": {
     "message": "Pola URL"
   },
@@ -620,68 +1400,17 @@
   "newChain_defaultName": {
     "message": "Rangkaian baru"
   },
-  "msg_extension_toggled": {
-    "message": "$1 sekarang $2"
-  },
-  "state_enabled": {
-    "message": "aktif"
-  },
-  "state_disabled": {
-    "message": "nonaktif"
-  },
   "label_extension": {
     "message": "Ekstensi"
-  },
-  "error_toggle_extension_failed": {
-    "message": "Gagal mengalihkan ekstensi"
-  },
-  "error_uninstall_extension_failed": {
-    "message": "Gagal mencopot ekstensi"
-  },
-  "label_extension_name": {
-    "message": "Nama ekstensi"
-  },
-  "label_version": {
-    "message": "Versi"
-  },
-  "label_description": {
-    "message": "Deskripsi"
-  },
-  "label_type": {
-    "message": "Tipe"
-  },
-  "label_install_type": {
-    "message": "Tipe pemasangan"
-  },
-  "label_permissions": {
-    "message": "Izin"
   },
   "label_none": {
     "message": "Tidak ada"
   },
-  "label_homepage": {
-    "message": "Beranda"
-  },
   "label_error": {
     "message": "Kesalahan"
   },
-  "error_get_extension_info_failed": {
-    "message": "Gagal mendapatkan info ekstensi"
-  },
-  "label_app": {
-    "message": "Aplikasi"
-  },
-  "error_launch_app_failed": {
-    "message": "Gagal meluncurkan aplikasi"
-  },
-  "label_command": {
-    "message": "Perintah"
-  },
   "error_unknown_command": {
     "message": "Perintah tidak dikenal: $1"
-  },
-  "error_execute_command_failed": {
-    "message": "Eksekusi perintah gagal"
   },
   "cmd_toggle_extension_name": {
     "message": "Aktifkan/Nonaktifkan ekstensi"
@@ -706,12 +1435,6 @@
   },
   "cmd_open_details_desc": {
     "message": "Lihat $1 di halaman ekstensi"
-  },
-  "cmd_show_info_name": {
-    "message": "Tampilkan info ekstensi"
-  },
-  "cmd_show_info_desc": {
-    "message": "Tampilkan info detail $1"
   },
   "cmd_open_homepage_name": {
     "message": "Buka beranda"
@@ -743,20 +1466,11 @@
   "msg_no_options_page": {
     "message": "$1 tidak memiliki halaman opsi"
   },
-  "msg_check_console_for_details": {
-    "message": "Detail $1: periksa konsol"
-  },
   "msg_no_homepage": {
     "message": "$1 tidak memiliki beranda yang dikonfigurasi"
   },
-  "msg_dev_extension_reloaded": {
-    "message": "Ekstensi pengembangan $1 dimuat ulang"
-  },
   "msg_not_dev_extension": {
     "message": "$1 bukan ekstensi pengembangan; tidak dapat dimuat ulang"
-  },
-  "msg_app_launched": {
-    "message": "Aplikasi Chrome $1 diluncurkan"
   },
   "msg_not_chrome_app": {
     "message": "$1 bukan aplikasi Chrome; tidak dapat diluncurkan"
@@ -790,12 +1504,6 @@
   },
   "toast_refreshCommandsFailed": {
     "message": "Gagal menyegarkan daftar perintah"
-  },
-  "toast_chainDuplicated": {
-    "message": "Rangkaian diduplikat"
-  },
-  "toast_configExported": {
-    "message": "Konfigurasi diekspor"
   },
   "toast_configImported": {
     "message": "Konfigurasi diimpor"
@@ -833,12 +1541,6 @@
   "content_copyFailed": {
     "message": "Penyalinan gagal, silakan salin secara manual"
   },
-  "content_bookmarkAdded": {
-    "message": "Halaman ditandai"
-  },
-  "content_bookmarkExists": {
-    "message": "Sudah ditandai"
-  },
   "content_selectionCopied": {
     "message": "Pilihan disalin ke clipboard"
   },
@@ -847,6 +1549,9 @@
   },
   "content_noMedia": {
     "message": "Tidak ada media ditemukan di halaman ini"
+  },
+  "content_playbackFailed": {
+    "message": "Pemutaran gagal. Coba mulai pemutaran langsung di halaman."
   },
   "content_playbackRate": {
     "message": "Kecepatan pemutaran: $1x"
@@ -863,29 +1568,17 @@
   "error_incognitoNotAllowed": {
     "message": "Izinkan ekstensi ini di mode penyamaran terlebih dahulu (chrome://extensions)"
   },
+  "error_regularWindowRequired": {
+    "message": "Jalankan pembersihan di jendela biasa agar data penjelajahan biasa tidak terhapus dari mode Samaran."
+  },
   "msg_noAudibleTab": {
     "message": "Tidak ada tab bersuara"
   },
   "msg_tabsBookmarked": {
     "message": "$1 tab ditandai"
   },
-  "msg_readLaterAdded": {
-    "message": "Ditambahkan ke daftar bacaan"
-  },
-  "msg_readLaterExists": {
-    "message": "Sudah ada di daftar bacaan"
-  },
   "msg_readingListUnsupported": {
     "message": "Browser ini tidak memiliki daftar bacaan"
-  },
-  "msg_cacheCleared": {
-    "message": "Cache browser dihapus"
-  },
-  "msg_siteDataCleared": {
-    "message": "Data situs dihapus"
-  },
-  "msg_historyDeleted": {
-    "message": "Dihapus dari riwayat"
   },
   "msg_keepAwakeOn": {
     "message": "Jaga tetap aktif: aktif"
@@ -899,17 +1592,11 @@
   "menu_pageParent": {
     "message": "Jalankan rangkaian tindakan"
   },
-  "toast_chainExported": {
-    "message": "Rangkaian diekspor"
-  },
   "toast_chainImported": {
     "message": "Rangkaian diimpor: $1"
   },
   "content_close": {
     "message": "Tutup"
-  },
-  "msg_uninstall_requested": {
-    "message": "Pencopotan diminta"
   },
   "actionName_copy_text": {
     "message": "Salin teks (format sendiri)"
@@ -929,9 +1616,6 @@
   "placeholder_confirmText": {
     "message": "mis. Tutup semua tab lainnya?"
   },
-  "hint_confirm": {
-    "message": "Menampilkan dialog di halaman. Rantai hanya lanjut jika kamu memilih Lanjutkan; Batal menghentikannya. Halaman yang tidak bisa menampilkan dialog (halaman chrome://) juga menghentikannya."
-  },
   "confirm_defaultText": {
     "message": "Lanjutkan?"
   },
@@ -950,9 +1634,6 @@
   "tmpl_safeCloseOthers_ask": {
     "message": "Tutup semua tab lainnya?"
   },
-  "confirm_importChain": {
-    "message": "Impor rangkaian aksi \"$1\"?"
-  },
   "actions_count_one": {
     "message": "tindakan"
   },
@@ -965,11 +1646,32 @@
   "label_msValue": {
     "message": "$1 ms"
   },
+  "guide_title": {
+    "message": "Jalankan beberapa tindakan berurutan dengan sekali klik"
+  },
+  "guide_body": {
+    "message": "Mulai dari contoh, ubah langkahnya, lalu coba rangkaian di halaman web."
+  },
+  "guide_create": {
+    "message": "Gunakan contoh"
+  },
+  "guide_example": {
+    "message": "Kembali ke atas dan perbesar"
+  },
+  "guide_firstStep": {
+    "message": "Pilih tindakan pertama"
+  },
+  "guide_stepHint": {
+    "message": "Tindakan dijalankan dari atas ke bawah. Seret untuk mengubah urutannya."
+  },
+  "guide_noMatch": {
+    "message": "Coba nama tindakan atau hapus pencarian untuk melihat semua rangkaian."
+  },
+  "guide_open": {
+    "message": "Panduan singkat"
+  },
   "empty_title": {
     "message": "Belum ada rangkaian aksi"
-  },
-  "empty_body": {
-    "message": "Mulai dari templat paling cepat, atau buat rangkaian kosong dan tambahkan aksi sendiri."
   },
   "footer_source": {
     "message": "Kode sumber & masukan"
@@ -982,6 +1684,12 @@
   },
   "ai_modelDownloading": {
     "message": "Model Chrome AI sedang diunduh di perangkat, silakan coba lagi sebentar lagi"
+  },
+  "ai_modelDownloadable": {
+    "message": "Model AI tersedia untuk diunduh, tetapi belum terinstal."
+  },
+  "ai_modelUnavailable": {
+    "message": "AI bawaan Chrome saat ini tidak tersedia."
   },
   "ai_noTextToProcess": {
     "message": "Tidak ada teks yang dipilih atau ditemukan di halaman"
@@ -997,12 +1705,6 @@
   },
   "ai_translationCopied": {
     "message": "Terjemahan AI (Disalin)"
-  },
-  "msg_cookiesCleared": {
-    "message": "Semua cookie dibersihkan"
-  },
-  "msg_downloadsCleared": {
-    "message": "Riwayat unduhan dibersihkan"
   },
   "actionName_open_side_panel": {
     "message": "Buka panel samping"
@@ -1033,9 +1735,6 @@
   },
   "actionName_open_options_page": {
     "message": "Buka halaman opsi ekstensi"
-  },
-  "actionName_open_shortcuts_page": {
-    "message": "Buka manajemen pintasan"
   },
   "actionName_reload_extension": {
     "message": "Muat ulang ekstensi"
@@ -1103,9 +1802,6 @@
   "sidepanel_noChainsFound": {
     "message": "Tidak ada rantai yang ditemukan"
   },
-  "sidepanel_manageChains": {
-    "message": "+ Kelola Rantai"
-  },
   "sidepanel_chainsSuffix": {
     "message": "rantai"
   },
@@ -1166,38 +1862,17 @@
   "tmpl_gallery_empty_reset": {
     "message": "Atur Ulang Pencarian"
   },
-  "tmpl_aiExplain": {
-    "message": "Penjelasan Mendalam Pilihan Teks AI"
-  },
   "tmpl_aiTranslate": {
     "message": "Terjemahan & Baca Suara AI"
   },
   "tmpl_tabHibernateClean": {
     "message": "Bebaskan Memori & Atur Tab"
   },
-  "tmpl_webEditor": {
-    "message": "Editor Halaman Web Langsung"
-  },
   "tmpl_extractMedia": {
     "message": "Ekstrak Tautan & Gambar Halaman"
   },
-  "tmpl_cinemaMode": {
-    "message": "Putar video & layar penuh"
-  },
-  "tmpl_privacyWipe": {
-    "message": "Pembersihan Cepat Privasi"
-  },
-  "tmpl_focusMode_desc": {
-    "message": "Bisukan semua tab, beralih ke mode gelap, dan masuk ke layar penuh"
-  },
-  "tmpl_tabCleanup_desc": {
-    "message": "Tutup tab duplikat, urutkan berdasarkan URL, dan kelompokkan berdasarkan domain"
-  },
   "tmpl_safeCloseOthers_desc": {
     "message": "Tampilkan konfirmasi sebelum menutup semua tab lain untuk mencegah kehilangan data"
-  },
-  "tmpl_aiExplain_desc": {
-    "message": "Pilih teks apa saja untuk mendapatkan penjelasan AI lokal yang otomatis disalin ke papan klip"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Terjemahkan teks terpilih dengan AI dan dengarkan dengan pembaca suara"
@@ -1205,26 +1880,8 @@
   "tmpl_tabHibernateClean_desc": {
     "message": "Tutup duplikat, hibernasikan tab tidak aktif untuk menghemat RAM, dan kelompokkan per domain"
   },
-  "tmpl_webEditor_desc": {
-    "message": "Edit langsung teks dan tata letak halaman web seperti dokumen — praktis untuk tangkapan layar"
-  },
   "tmpl_extractMedia_desc": {
     "message": "Pindai halaman web saat ini untuk mengekstrak semua gambar dan tautan sekaligus"
-  },
-  "tmpl_cinemaMode_desc": {
-    "message": "Memastikan video di halaman sedang diputar, lalu beralih ke layar penuh agar menonton tanpa gangguan"
-  },
-  "tmpl_privacyWipe_desc": {
-    "message": "Meminta konfirmasi, lalu menghapus SEMUA cookie dan SELURUH riwayat unduhan — semua situs, bukan hanya situs saat ini"
-  },
-  "tmpl_snapshot_desc": {
-    "message": "Ambil tangkapan layar area yang terlihat dan tambahkan ke bookmark"
-  },
-  "tmpl_wrapUp_desc": {
-    "message": "Markahi semua tab di jendela saat ini, bisukan semua suara, lalu minimalkan jendela saat selesai bekerja"
-  },
-  "tmpl_privacyWipe_ask": {
-    "message": "Ini menghapus cookie dan riwayat unduhan SEMUA situs, bukan hanya situs ini. Lanjutkan?"
   },
   "tmpl_gallery_footer_hint": {
     "message": "“Langsung tambah” memasukkan templat apa adanya; “Tambah & ubah” juga membuka editor."
@@ -1248,7 +1905,25 @@
     "message": "Ketik 'hc' + spasi + nama di bilah alamat untuk menjalankan"
   },
   "shortcut_hint_click": {
-    "message": "Klik untuk membuka pengaturan pintasan Chrome"
+    "message": "Lihat atau tetapkan pintasan"
+  },
+  "keys_help": {
+    "message": "Pilih rantai di sini. Klik pintasan untuk mengubah tombol perintah terkait di Chrome."
+  },
+  "keys_auto": {
+    "message": "Otomatis"
+  },
+  "keys_apply": {
+    "message": "Terapkan"
+  },
+  "keys_reassign": {
+    "message": "Ubah “$1” menjadi “$2”"
+  },
+  "keys_open": {
+    "message": "Buka setelan pintasan Chrome"
+  },
+  "keys_unbound": {
+    "message": "Perintah ini belum memiliki pintasan. Tetapkan di Chrome."
   },
   "empty_cta_templates": {
     "message": "Jelajahi Galeri Templat"
@@ -1265,11 +1940,17 @@
   "toast_chainAdded_actionRun": {
     "message": "Jalankan Sekarang"
   },
+  "workflow_depthLimit": {
+    "message": "Batas $1 tingkat rantai tindakan bersarang tercapai."
+  },
+  "workflow_cycle": {
+    "message": "Perulangan terdeteksi. Rantai yang berulang tidak akan dijalankan lagi."
+  },
   "workflow_title": {
-    "message": "Lanjut otomatis ke rantai berikutnya"
+    "message": "Setelah rantai ini"
   },
   "workflow_subtitle": {
-    "message": "Hubungkan otomatis ke tahap berikutnya dengan data mengalir ke bawah"
+    "message": "Hanya satu cabang yang berjalan. Jika dihentikan secara manual, kedua cabang dilewati."
   },
   "workflow_nextChain": {
     "message": "Jalankan rantai berikutnya saat berhasil"
@@ -1298,9 +1979,6 @@
   "workflow_incomingTooltip": {
     "message": "Node hilir alur kerja: Dipicu oleh rantai lain"
   },
-  "workflow_step_current": {
-    "message": "Rantai saat ini"
-  },
   "workflow_step_next": {
     "message": "Tahap berikutnya: Klik untuk mengedit"
   },
@@ -1311,28 +1989,13 @@
     "message": "Cadangan"
   },
   "workflow_pipeline_active": {
-    "message": "Pipeline aktif: $1 node terhubung"
+    "message": "Urutan eksekusi ($1 rantai)"
   },
   "workflow_pipeline_single": {
-    "message": "Rantai tunggal (tanpa tautan hilir)"
-  },
-  "workflow_step_end": {
-    "message": "Selesai"
+    "message": "Tidak ada rantai lanjutan"
   },
   "hint_hasSelection": {
     "message": "Hanya lanjut jika ada teks terpilih di halaman, lalu mengirimkannya sebagai {output} ke langkah berikutnya."
-  },
-  "tmpl_workflowAiResearch": {
-    "message": "Alur Kerja Ekstraksi & Ringkasan AI"
-  },
-  "tmpl_workflowAiResearch_desc": {
-    "message": "Ekstrak tautan, buat ringkasan dengan AI, dan salin markdown berformat ke papan klip"
-  },
-  "tmpl_workflowReadLater": {
-    "message": "Pipeline Baca Nanti & Pengarsipan"
-  },
-  "tmpl_workflowReadLater_desc": {
-    "message": "Ekstrak Markdown bersih ke papan klip dan tambahkan ke bookmark sekaligus"
   },
   "tmpl_aiKnowledgeCard": {
     "message": "Kartu Pengetahuan AI"
@@ -1344,7 +2007,7 @@
     "message": "Pipa Reset Cepat Pengembang Frontend"
   },
   "tmpl_workflowDevClean_desc": {
-    "message": "Hapus data situs, bersihkan cache browser, dan muat ulang paksa untuk debugging bersih"
+    "message": "Hapus cache, cookie, dan penyimpanan situs ini lalu muat ulang paksa tanpa menghapus cache situs lain"
   },
   "tmpl_workflowCleanWorkspace": {
     "message": "Ruang Kerja Fokus Terisolasi"
@@ -1409,44 +2072,17 @@
   "msg_noTopSites": {
     "message": "Tidak ada situs yang sering dikunjungi di riwayat penelusuran"
   },
-  "msg_topSitesOpened": {
-    "message": "Membuka $1 situs populer di tab latar belakang"
-  },
   "tmpl_pureReader": {
-    "message": "Mode Pembaca Murni Tanpa Gangguan"
+    "message": "Aktif/nonaktifkan gambar situs"
   },
   "tmpl_pureReader_desc": {
-    "message": "Blokir pop-up, nonaktifkan gambar, dan aktifkan mode gelap untuk fokus teks"
+    "message": "Ubah izin pemuatan gambar untuk situs saat ini lalu muat ulang; jalankan lagi untuk memulihkan"
   },
   "tmpl_siteScriptShield": {
-    "message": "Perisai Skrip & Pop-up"
+    "message": "Pelindung Skrip Situs"
   },
   "tmpl_siteScriptShield_desc": {
-    "message": "Matikan JavaScript dan blokir pop-up untuk menghentikan skrip mengganggu"
-  },
-  "tmpl_workstationLaunch": {
-    "message": "Saluran Peluncuran Ruang Kerja"
-  },
-  "tmpl_workstationLaunch_desc": {
-    "message": "Buka situs yang sering dikunjungi di latar belakang, bersihkan duplikat, dan kelompokkan per domain"
-  },
-  "defaultChain_workstation": {
-    "message": "Ruang kerja pagi"
-  },
-  "defaultChain_workstation_note": {
-    "message": "Ruang kerja siap: situs dibuka dan ditata"
-  },
-  "defaultChain_aiKnowledge": {
-    "message": "Kartu pengetahuan AI"
-  },
-  "defaultChain_pureReader": {
-    "message": "Membaca murni bebas gangguan"
-  },
-  "defaultChain_devReset": {
-    "message": "Saluran reset pengembang"
-  },
-  "defaultChain_focusSandbox": {
-    "message": "Kotak pasir fokus"
+    "message": "Alihkan JavaScript untuk situs saat ini dan muat ulang halaman; jalankan lagi untuk memulihkan"
   },
   "label_targetLang": {
     "message": "Bahasa target"
@@ -1476,7 +2112,7 @@
     "message": "Utamakan output langkah sebelumnya (mis. terjemahan AI)"
   },
   "opt_lang_auto": {
-    "message": "Otomatis (ikuti bahasa antarmuka browser)"
+    "message": "Otomatis (bahasa ekstensi, lalu bahasa browser)"
   },
   "opt_format_bullets": {
     "message": "Poin-poin utama (disarankan)"
@@ -1518,7 +2154,7 @@
     "message": "Buka halaman saat ini di jendela baru"
   },
   "hint_incognitoCurrent": {
-    "message": "Jika tidak dicentang hanya membuka jendela penyamaran kosong. Rantai serah-terima memerlukan ini, jika tidak menutup tab asal akan menghilangkan halaman."
+    "message": "Biarkan kotak tidak dicentang untuk membuka jendela kosong. Agar rangkaian berlanjut setelah jendela terbuka, izinkan ekstensi di mode Samaran."
   },
   "tmpl_pipelineSummarySpeak": {
     "message": "Pipeline ringkas & bacakan teks panjang"
@@ -1532,32 +2168,8 @@
   "tmpl_pipelineSummarySpeak_next_desc": {
     "message": "Dipicu otomatis oleh rantai pertama: membacakan ringkasan langkah sebelumnya"
   },
-  "tmpl_selectionSearch": {
-    "message": "Cari teks terpilih (bersyarat)"
-  },
-  "tmpl_selectionSearch_desc": {
-    "message": "Memeriksa dulu apakah ada teks terpilih: jika ada akan mencari, jika tidak rantai kedua meminta Anda memilih teks"
-  },
-  "tmpl_selectionSearch_else": {
-    "message": "Minta pilih teks (cabang)"
-  },
-  "tmpl_selectionSearch_else_desc": {
-    "message": "Dipicu oleh tindakan kondisi saat tidak ada pilihan: meminta pengguna memilih teks terlebih dahulu"
-  },
-  "tmpl_selectionSearch_elseMsg": {
-    "message": "Pilih dulu teks di halaman"
-  },
-  "tmpl_reloadThenExtract": {
-    "message": "Ekstrak tautan setelah muat penuh"
-  },
-  "tmpl_reloadThenExtract_desc": {
-    "message": "Muat ulang halaman dan tunggu pemuatan benar-benar selesai (cocok untuk SPA), lalu ekstrak dan salin semua tautan keluar"
-  },
   "ai_contentTooLong": {
     "message": "Konten terlalu panjang untuk model di perangkat. Pilih bagian yang lebih pendek lalu coba lagi."
-  },
-  "progress_starting": {
-    "message": "Memulai…"
   },
   "progress_waitingClose": {
     "message": "Menunggu konfirmasi browser…"
@@ -1570,12 +2182,6 @@
   },
   "actions_continueOnError": {
     "message": "Lanjutkan saat gagal"
-  },
-  "progress_done": {
-    "message": "Selesai"
-  },
-  "progress_failed": {
-    "message": "Selesai dengan error"
   },
   "hud_stop": {
     "message": "Hentikan"
@@ -1614,10 +2220,10 @@
     "message": "Hapus rantai “$1”?"
   },
   "label_delayBefore": {
-    "message": "Tunggu dulu"
+    "message": "Tunggu sebelum aksi"
   },
-  "label_delayAfter": {
-    "message": "Tunggu sesudahnya"
+  "label_navigationTimeout": {
+    "message": "Batas waktu pemuatan halaman"
   },
   "edit_autosave": {
     "message": "Perubahan disimpan otomatis"
@@ -1634,17 +2240,11 @@
   "sidepanel_noMatches": {
     "message": "Tidak ada rantai yang cocok"
   },
-  "empty_restore_hint": {
-    "message": "Tersalah hapus? Pulihkan rantai bawaan."
-  },
   "toast_removedAction": {
     "message": "Langkah “$1” dihapus"
   },
   "toast_defaultMoved": {
     "message": "Rantai bawaan kini $1"
-  },
-  "sidepanel_openInSettings": {
-    "message": "Buka di Setelan"
   },
   "toast_noWebTarget": {
     "message": "Tidak ada halaman web untuk bertindak — buka tab terlebih dahulu"
@@ -1665,10 +2265,10 @@
     "message": "Membisukan semua tab di jendela ini kecuali yang sedang memutar audio, sehingga hanya musik latar yang terdengar"
   },
   "info_countdown": {
-    "message": "Jalankan sekali setelah hitung mundur (detik, 0 = mati)"
+    "message": "Jalankan sekali setelah"
   },
   "info_countdown_hint": {
-    "message": "Berjalan sekali saat waktu habis. Untuk berulang tiap 25 menit gunakan 'Jadwalkan' di atas."
+    "message": "Kedua pengatur waktu bisa aktif bersamaan. Atur salah satunya ke 0 untuk menonaktifkannya."
   },
   "tooltip_pinToMenu": {
     "message": "Tampilkan di menu klik kanan"
@@ -1690,9 +2290,6 @@
   },
   "tmpl_gallery_run_now": {
     "message": "Uji Coba"
-  },
-  "toast_templateTesting": {
-    "message": "Menguji templat: $1..."
   },
   "toast_templateSuccess": {
     "message": "Templat berhasil dijalankan"
@@ -1723,6 +2320,24 @@
   },
   "omnibox_tagTemplate": {
     "message": "Templat"
+  },
+  "settings_theme": {
+    "message": "Tampilan"
+  },
+  "settings_system": {
+    "message": "Sistem"
+  },
+  "settings_light": {
+    "message": "Terang"
+  },
+  "settings_dark": {
+    "message": "Gelap"
+  },
+  "settings_restoreChains": {
+    "message": "Pulihkan rangkaian default"
+  },
+  "settings_tools": {
+    "message": "Alat dan data"
   },
   "settings_actionClick": {
     "message": "Klik ikon bilah alat"
@@ -1763,23 +2378,11 @@
   "tmpl_bossKey_desc": {
     "message": "Bisukan semua tab di jendela saat ini lalu minimalkan"
   },
-  "tmpl_bilingualSplit": {
-    "message": "Baca Terjemahan Berdampingan"
-  },
-  "tmpl_bilingualSplit_desc": {
-    "message": "Buka versi terjemahan halaman saat ini lalu pisahkan ke jendela baru untuk dibaca berdampingan"
-  },
   "tmpl_noteClipper": {
     "message": "Kliping Catatan Markdown"
   },
   "tmpl_noteClipper_desc": {
-    "message": "Format teks pilihan dengan sumber dan tanggal sebagai Markdown lalu simpan ke Daftar Bacaan"
-  },
-  "tmpl_courseSpeedRead": {
-    "message": "Mode Belajar Video 1.5x"
-  },
-  "tmpl_courseSpeedRead_desc": {
-    "message": "Putar video, percepat ke 1.5x, dan aktifkan mode gelap"
+    "message": "Pastikan ada teks terpilih, salin sebagai kutipan Markdown dengan judul, URL, dan tanggal, lalu simpan ke Daftar Bacaan"
   },
   "tmpl_researchArchiveClean": {
     "message": "Simpan Semua Tab ke Markah & Bersihkan"
@@ -1789,12 +2392,6 @@
   },
   "tmpl_researchArchiveClean_confirm": {
     "message": "Tutup hanya tab lain yang telah disimpan sebagai markah?"
-  },
-  "tmpl_cleanPdfPrint": {
-    "message": "Cetak / Ekspor PDF Bersih"
-  },
-  "tmpl_cleanPdfPrint_desc": {
-    "message": "Atur ulang zoom, gulir ke atas, dan buka dialog cetak / simpan PDF"
   },
   "tmpl_exportAllTabsMarkdown": {
     "message": "Salin Semua Tab sebagai Markdown"
@@ -1844,6 +2441,15 @@
   "content_cssRemoved": {
     "message": "CSS kustom dihapus"
   },
+  "content_notClickable": {
+    "message": "Elemen ini tidak dapat diklik."
+  },
+  "content_fillFailed": {
+    "message": "Kolom tidak dapat diedit atau menolak nilai tersebut."
+  },
+  "content_emptyCss": {
+    "message": "Masukkan aturan CSS terlebih dahulu."
+  },
   "content_elementNotFound": {
     "message": "Elemen tidak ditemukan"
   },
@@ -1865,6 +2471,9 @@
   "history_clear": {
     "message": "Hapus Riwayat"
   },
+  "history_confirmClear": {
+    "message": "Hapus seluruh riwayat eksekusi, termasuk entri yang disembunyikan oleh filter?"
+  },
   "history_status_success": {
     "message": "Selesai"
   },
@@ -1874,8 +2483,11 @@
   "history_status_cancelled": {
     "message": "Dihentikan"
   },
+  "history_status_continued": {
+    "message": "Lanjut setelah kesalahan"
+  },
   "history_status_stopped": {
-    "message": "Dilewati / Dibatalkan"
+    "message": "Berakhir lebih awal"
   },
   "label_buttonTextFallback": {
     "message": "Teks tombol cadangan (opsional)"
@@ -1967,10 +2579,1134 @@
   "sidepanel_badge_recent": {
     "message": "Terbaru"
   },
+  "menu_moreChains": {
+    "message": "Rantai lainnya"
+  },
+  "quick_pinned": {
+    "message": "Disematkan"
+  },
+  "quick_recent": {
+    "message": "Terbaru"
+  },
+  "quick_templates": {
+    "message": "Templat"
+  },
+  "quick_unpin": {
+    "message": "Lepas sematan dari menu klik kanan"
+  },
+  "quick_pinHint": {
+    "message": "Klik ikon pin untuk menyematkan rantai di sini dan di menu klik kanan."
+  },
+  "quick_noRecent": {
+    "message": "Rantai yang Anda jalankan akan muncul di sini."
+  },
+  "quick_search": {
+    "message": "Cari rantai, aksi, atau pintasan"
+  },
+  "quick_runFirst": {
+    "message": "Jalankan yang pertama"
+  },
+  "quick_navigate": {
+    "message": "Pilih"
+  },
   "sidepanel_quickHint": {
     "message": "Klik baris atau tekan 1-9 untuk menjalankan"
   },
   "sidepanel_suggestedTemplates": {
     "message": "Templat disarankan"
-  }
+  },
+  "keyboard_chainNavigation": {
+    "message": "↑ ↓ telusuri rantai aksi, ← → pilih Jalankan atau Edit, Enter untuk mengaktifkan, Esc untuk kembali ke pencarian."
+  },
+  "library_search": {
+    "message": "Cari rangkaian, tindakan, atau grup"
+  },
+  "library_group": {
+    "message": "Grup"
+  },
+  "library_allGroups": {
+    "message": "Semua grup"
+  },
+  "library_ungrouped": {
+    "message": "Tanpa grup"
+  },
+  "library_allChains": {
+    "message": "Semua rangkaian"
+  },
+  "library_groupHint": {
+    "message": "Pilih atau ketik nama grup"
+  },
+  "library_selectAll": {
+    "message": "Pilih semua hasil"
+  },
+  "library_reset": {
+    "message": "Hapus filter"
+  },
+  "batch_start": {
+    "message": "Pilih"
+  },
+  "batch_selected": {
+    "message": "Dipilih: $1"
+  },
+  "batch_clear": {
+    "message": "Batalkan pilihan"
+  },
+  "batch_export": {
+    "message": "Ekspor pilihan"
+  },
+  "batch_deleteConfirm": {
+    "message": "Hapus rangkaian yang dipilih ($1)? Referensi ke rangkaian ini juga akan dihapus."
+  },
+  "batch_deleted": {
+    "message": "Dihapus: $1"
+  },
+  "batch_copied": {
+    "message": "Salinan dibuat: $1. Pemicu otomatis dinonaktifkan untuk salinan."
+  },
+  "batch_hidden": {
+    "message": "Disembunyikan filter: $1"
+  },
+  "move_action": {
+    "message": "Pindahkan"
+  },
+  "move_handle": {
+    "message": "Seret untuk mengurutkan atau klik untuk memindahkan"
+  },
+  "move_top": {
+    "message": "Pindahkan ke paling atas"
+  },
+  "move_bottom": {
+    "message": "Pindahkan ke paling bawah"
+  },
+  "move_before": {
+    "message": "Sebelum"
+  },
+  "move_after": {
+    "message": "Setelah"
+  },
+  "move_position": {
+    "message": "Posisi"
+  },
+  "move_keep": {
+    "message": "Pertahankan posisi"
+  },
+  "move_keepGroup": {
+    "message": "Pertahankan grup saat ini"
+  },
+  "move_drop": {
+    "message": "Lepaskan di grup"
+  },
+  "move_done": {
+    "message": "Dipindahkan: $1"
+  },
+  "move_changed": {
+    "message": "Daftar berubah. Coba lagi."
+  },
+  "move_tip": {
+    "message": "Seret gagang untuk mengubah urutan atau memindahkan rantai ke grup. Klik gagang untuk melihat opsi lainnya."
+  },
+  "actionName_media_pip": {
+    "message": "Aktif/nonaktifkan Picture-in-Picture"
+  },
+  "actionName_unlock_copy": {
+    "message": "Buka kunci salin & klik kanan"
+  },
+  "helpPurpose_media_pip": {
+    "message": "Membuka video aktif di jendela mengambang Picture-in-Picture, atau keluar jika sudah terbuka."
+  },
+  "helpExample_media_pip": {
+    "message": "Padukan dengan putar media agar kursus atau siaran tetap mengambang saat Anda bekerja di tab lain."
+  },
+  "helpPurpose_unlock_copy": {
+    "message": "Mengaktifkan kembali pemilihan teks, penyalinan, dan menu klik kanan di halaman yang memblokirnya."
+  },
+  "helpExample_unlock_copy": {
+    "message": "Jalankan sekali di artikel yang memblokir pemilihan teks, lalu salin seperti biasa. Muat ulang halaman untuk mengembalikan."
+  },
+  "label_stripTracking": {
+    "message": "Hapus parameter pelacakan (utm_*, fbclid, dll.)"
+  },
+  "content_pipEntered": {
+    "message": "Picture-in-Picture diaktifkan"
+  },
+  "content_pipExited": {
+    "message": "Keluar dari Picture-in-Picture"
+  },
+  "content_noVideo": {
+    "message": "Tidak ditemukan video di halaman ini"
+  },
+  "content_pipFailed": {
+    "message": "Gagal membuka Picture-in-Picture. Putar video di halaman lalu coba lagi."
+  },
+  "content_copyUnlocked": {
+    "message": "Salin dan pilih teks dibuka kuncinya"
+  },
+  "tmpl_mediaPip": {
+    "message": "Video Picture-in-Picture"
+  },
+  "tmpl_mediaPip_desc": {
+    "message": "Putar video lalu buka di jendela mengambang PiP; jalankan lagi untuk keluar"
+  },
+  "tmpl_videoSpeedBoost": {
+    "message": "Percepat video 1,5×"
+  },
+  "tmpl_videoSpeedBoost_desc": {
+    "message": "Pastikan video diputar lalu naikkan kecepatan dua tingkat (+0,5×) tanpa mengubah warna halaman"
+  },
+  "tmpl_removeOverlay": {
+    "message": "Hapus overlay & buka kunci gulir"
+  },
+  "tmpl_removeOverlay_desc": {
+    "message": "Pulihkan pengguliran halaman dan sembunyikan overlay modal umum; jalankan lagi untuk membatalkan"
+  },
+  "tmpl_cleanShareLink": {
+    "message": "Salin tautan Markdown bersih"
+  },
+  "tmpl_cleanShareLink_desc": {
+    "message": "Hapus parameter pelacakan seperti utm_* dan fbclid sebelum menyalin tautan Markdown bersih"
+  },
+  "tmpl_webArchiveSnapshot": {
+    "message": "Lihat arsip Wayback Machine"
+  },
+  "tmpl_webArchiveSnapshot_desc": {
+    "message": "Buka arsip halaman dari URL saat ini di Wayback Machine untuk tautan rusak atau berubah"
+  },
+  "tmpl_askAiSelection": {
+    "message": "Tanya AI soal teks terpilih (cabang)"
+  },
+  "tmpl_askAiSelection_desc": {
+    "message": "Jika ada teks terpilih, tanyakan ke Perplexity di tab baru (tanpa model lokal); jika tidak, tampilkan pengingat"
+  },
+  "tmpl_askAiSelection_else": {
+    "message": "Ingatkan untuk memilih teks (cabang)"
+  },
+  "tmpl_askAiSelection_else_desc": {
+    "message": "Dipicu saat tidak ada teks terpilih: mengingatkan pengguna memilih teks sebelum bertanya ke AI"
+  },
+  "tmpl_askAiSelection_elseMsg": {
+    "message": "Pilih teks di halaman terlebih dahulu untuk bertanya ke AI"
+  },
+  "filePresetGroup": {
+    "message": "Templat tipe umum"
+  },
+  "filePreset_pdf": {
+    "message": "PDF"
+  },
+  "filePreset_documents": {
+    "message": "Dokumen"
+  },
+  "filePreset_images": {
+    "message": "Gambar"
+  },
+  "filePreset_archives": {
+    "message": "Arsip"
+  },
+  "filePreset_media": {
+    "message": "Audio & video"
+  },
+  "cssPresetGroup": {
+    "message": "Templat gaya umum"
+  },
+  "cssPreset_reader": {
+    "message": "Mode baca bersih"
+  },
+  "cssPreset_overlay": {
+    "message": "Hapus overlay"
+  },
+  "cssPreset_hideSticky": {
+    "message": "Lepas header tetap"
+  },
+  "cssPreset_grayscale": {
+    "message": "Skala abu-abu"
+  },
+  "cssPreset_largeText": {
+    "message": "Teks lebih besar"
+  },
+  "selectorPresetGroup": {
+    "message": "Templat area umum"
+  },
+  "selectorPreset_article": {
+    "message": "Isi artikel"
+  },
+  "selectorPreset_headings": {
+    "message": "Garis besar judul"
+  },
+  "selectorPreset_code": {
+    "message": "Blok kode"
+  },
+  "selectorPreset_tables": {
+    "message": "Tabel"
+  },
+  "selectorPreset_body": {
+    "message": "Seluruh teks halaman"
+  },
+  "copyPresetGroup": {
+    "message": "Templat format umum"
+  },
+  "copyPreset_titleUrl": {
+    "message": "Judul + URL"
+  },
+  "copyPreset_markdown": {
+    "message": "Tautan Markdown"
+  },
+  "copyPreset_quote": {
+    "message": "Kartu kutipan"
+  },
+  "copyPreset_issue": {
+    "message": "Detail masalah"
+  },
+  "copyPreset_outputSource": {
+    "message": "Hasil + sumber"
+  },
+  "actionName_tile_window": {
+    "message": "Tempel jendela ke separuh layar"
+  },
+  "actionName_pick_color": {
+    "message": "Ambil warna (Pipet)"
+  },
+  "actionName_highlight_text": {
+    "message": "Sorot kata kunci di halaman"
+  },
+  "actionName_show_qrcode": {
+    "message": "Tampilkan kode QR"
+  },
+  "helpPurpose_tile_window": {
+    "message": "Menempelkan jendela browser saat ini ke separuh kiri, kanan, atas, atau bawah layar."
+  },
+  "helpExample_tile_window": {
+    "message": "Tempel jendela saat ini ke kiri, pindahkan tab aktif ke jendela baru, lalu tempel ke kanan untuk tampilan berdampingan."
+  },
+  "helpPurpose_pick_color": {
+    "message": "Membuka pipet browser untuk mengambil warna piksel di layar, menyalin nilai hex, lalu meneruskannya sebagai {output}."
+  },
+  "helpExample_pick_color": {
+    "message": "Ambil warna aksen dari referensi desain lalu tempel {output} langsung ke stylesheet Anda."
+  },
+  "helpPurpose_highlight_text": {
+    "message": "Menyorot kata kunci dipisahkan koma dengan warna berbeda di halaman; jalankan lagi dengan teks sama atau kosong untuk menghapus."
+  },
+  "helpExample_highlight_text": {
+    "message": "Padukan dengan input dialog dan kirim {output} untuk menyorot beberapa kata sekaligus di artikel panjang."
+  },
+  "helpPurpose_show_qrcode": {
+    "message": "Menampilkan overlay kode QR yang dibuat lokal untuk URL halaman saat ini atau teks khusus tanpa mengirim data ke server luar."
+  },
+  "helpExample_show_qrcode": {
+    "message": "Biarkan kosong untuk memindai halaman ini di ponsel, atau isi {output} untuk menyandikan tautan bersih."
+  },
+  "label_extractFormat": {
+    "message": "Format keluaran"
+  },
+  "option_extractFormat_text": {
+    "message": "Teks biasa"
+  },
+  "option_extractFormat_markdown": {
+    "message": "Markdown (judul, tautan, kode & tabel)"
+  },
+  "label_fullPageScreenshot": {
+    "message": "Tangkap seluruh halaman bergulir"
+  },
+  "error_captureChanged": {
+    "message": "Pengambilan tangkapan layar dihentikan. Biarkan tab tujuan aktif dan jangan gulir halaman."
+  },
+  "error_fullPageLimit": {
+    "message": "Halaman terlalu besar untuk ditangkap seluruhnya. Ambil gambar area yang terlihat atau simpan sebagai PDF melalui Cetak."
+  },
+  "error_pageArchiveFailed": {
+    "message": "Chrome tidak dapat menyimpan halaman ini sebagai MHTML. Muat ulang halaman dan coba lagi."
+  },
+  "label_tilePosition": {
+    "message": "Separuh layar"
+  },
+  "option_tile_left": {
+    "message": "Separuh kiri"
+  },
+  "option_tile_right": {
+    "message": "Separuh kanan"
+  },
+  "option_tile_top": {
+    "message": "Separuh atas"
+  },
+  "option_tile_bottom": {
+    "message": "Separuh bawah"
+  },
+  "label_highlightKeywords": {
+    "message": "Kata kunci yang disorot (pisahkan koma; kosongkan untuk menghapus)"
+  },
+  "placeholder_highlightKeywords": {
+    "message": "mis. gratis, diskon atau {output}"
+  },
+  "label_qrText": {
+    "message": "Isi kode QR (kosongkan untuk URL halaman saat ini)"
+  },
+  "content_colorCopied": {
+    "message": "Warna disalin: $1"
+  },
+  "content_eyeDropperUnsupported": {
+    "message": "Pipet warna tidak tersedia di browser ini"
+  },
+  "content_eyeDropperFailed": {
+    "message": "Gagal membuka pemilih warna. Coba klik halaman terlebih dahulu."
+  },
+  "content_highlightsCleared": {
+    "message": "Sorotan dibersihkan"
+  },
+  "content_highlightsApplied": {
+    "message": "Menyorot $1 kecocokan"
+  },
+  "content_noMatches": {
+    "message": "Tidak ada teks yang cocok"
+  },
+  "content_qrTooLong": {
+    "message": "Teks terlalu panjang untuk dijadikan kode QR"
+  },
+  "tmpl_splitScreenTabs": {
+    "message": "Layar Terpisah Berdampingan"
+  },
+  "tmpl_splitScreenTabs_desc": {
+    "message": "Tempel jendela saat ini ke kiri, pindahkan tab aktif ke jendela baru, lalu tempel ke kanan"
+  },
+  "tmpl_smartTranslate": {
+    "message": "Terjemahkan Pilihan atau Seluruh Halaman"
+  },
+  "tmpl_smartTranslate_desc": {
+    "message": "Menerjemahkan teks terpilih di Google Terjemahan, atau seluruh halaman jika tidak ada pilihan (tanpa AI lokal)"
+  },
+  "tmpl_smartTranslate_else": {
+    "message": "Terjemahkan Seluruh Halaman (Cabang)"
+  },
+  "tmpl_smartTranslate_else_desc": {
+    "message": "Dijalankan tanpa pilihan: membuka seluruh halaman saat ini di Google Terjemahan"
+  },
+  "tmpl_cleanPdfExport": {
+    "message": "Cetak Bersih & Ekspor PDF"
+  },
+  "tmpl_cleanPdfExport_desc": {
+    "message": "Menyembunyikan bilah samping, navigasi, dan footer lalu membuka dialog Cetak / Simpan sebagai PDF"
+  },
+  "tmpl_grayscaleFocus": {
+    "message": "Skala Abu-abu Anti-Distraksi"
+  },
+  "tmpl_grayscaleFocus_desc": {
+    "message": "Mengubah halaman menjadi hitam putih untuk mengurangi distraksi; jalankan lagi untuk memulihkan warna"
+  },
+  "tmpl_killStickyBar": {
+    "message": "Hapus Header Menempel"
+  },
+  "tmpl_killStickyBar_desc": {
+    "message": "Melepas header tetap atau menempel yang menghalangi layar; jalankan lagi untuk memulihkan"
+  },
+  "tmpl_multiHighlight": {
+    "message": "Penyorot Banyak Kata Kunci"
+  },
+  "tmpl_multiHighlight_desc": {
+    "message": "Meminta kata kunci dipisahkan koma dan menyorotnya dengan warna berbeda; kosongkan untuk menghapus"
+  },
+  "tmpl_multiHighlight_ask": {
+    "message": "Kata kunci yang disorot (pisahkan koma, kosongkan untuk hapus):"
+  },
+  "tmpl_clipArticleMarkdown": {
+    "message": "Klip Artikel sebagai Markdown"
+  },
+  "tmpl_clipArticleMarkdown_desc": {
+    "message": "Mengubah artikel utama secara offline menjadi Markdown rapi dengan judul, tautan, kode, tabel, dan sumber"
+  },
+  "tmpl_pageQrCode": {
+    "message": "Kode QR Halaman untuk Ponsel"
+  },
+  "tmpl_pageQrCode_desc": {
+    "message": "Menghapus parameter pelacakan lalu menampilkan kode QR lokal untuk dibuka di ponsel tanpa server eksternal"
+  },
+  "tmpl_siteBlockerGuard": {
+    "message": "Pemblokir Situs Pengganggu"
+  },
+  "tmpl_siteBlockerGuard_desc": {
+    "message": "Padukan dengan aturan URL otomatis untuk situs pengganggu: meminta konfirmasi lalu menutup tab jika dibatalkan"
+  },
+  "tmpl_siteBlockerGuard_else": {
+    "message": "Tutup Tab Pengganggu (Cabang)"
+  },
+  "tmpl_siteBlockerGuard_else_desc": {
+    "message": "Dijalankan saat Anda membatalkan pemeriksaan: langsung menutup tab saat ini"
+  },
+  "tmpl_siteBlockerGuard_ask": {
+    "message": "Waktu fokus — tetap buka situs ini? Batal untuk menutup tab ini."
+  },
+  "tmpl_pomodoroTimer": {
+    "message": "Pengingat Suara Pomodoro & Istirahat"
+  },
+  "tmpl_pomodoroTimer_desc": {
+    "message": "Atur hitung mundur 1500 detik (Pomodoro) atau jadwal 20 menit untuk notifikasi dan pengingat suara istirahat"
+  },
+  "tmpl_pomodoroTimer_msg": {
+    "message": "Pomodoro selesai! Saatnya istirahat 5 menit."
+  },
+  "tmpl_communityDiscussions": {
+    "message": "Cek Diskusi HN & Reddit"
+  },
+  "tmpl_communityDiscussions_desc": {
+    "message": "Mencari diskusi tentang judul halaman saat ini secara bersamaan di Hacker News dan Reddit"
+  },
+  "tmpl_fullPageScreenshot": {
+    "message": "Tangkapan Layar Halaman Penuh"
+  },
+  "tmpl_fullPageScreenshot_desc": {
+    "message": "Menggulir halaman sambil menyembunyikan bilah tetap dan menyimpan satu PNG utuh"
+  },
+  "tmpl_autoRefreshWatch": {
+    "message": "Muat Ulang Otomatis Terjadwal"
+  },
+  "tmpl_autoRefreshWatch_desc": {
+    "message": "Memeriksa pola URL sebelum memuat ulang; atur jadwal menit berulang agar tidak salah memuat ulang tab lain"
+  },
+  "tmpl_extractPageTables": {
+    "message": "Ekstrak Tabel sebagai Markdown"
+  },
+  "tmpl_extractPageTables_desc": {
+    "message": "Mengekstrak tabel HTML di halaman dan menyalinnya sebagai tabel Markdown yang rapi"
+  },
+  "tmpl_quickFormFiller": {
+    "message": "Pengisi Formulir Tes Dev"
+  },
+  "tmpl_quickFormFiller_desc": {
+    "message": "Mengisi kolom email dan nama uji bertanda waktu di localhost; sesuaikan selektor untuk aplikasi Anda"
+  },
+  "tmpl_pageSpeedAudit": {
+    "message": "Uji Performa PageSpeed"
+  },
+  "tmpl_pageSpeedAudit_desc": {
+    "message": "Membuka URL saat ini di Google PageSpeed Insights untuk memeriksa skor Lighthouse dan Core Web Vitals"
+  },
+  "tmpl_quickPrivacySweep": {
+    "message": "Pembersihan Privasi Cepat (Konfirmasi Dulu)"
+  },
+  "tmpl_quickPrivacySweep_desc": {
+    "message": "Meminta konfirmasi lalu menghapus riwayat unduhan serta cache browser dan menutup tab lain"
+  },
+  "tmpl_quickPrivacySweep_ask": {
+    "message": "Hapus riwayat unduhan dan cache browser, lalu tutup tab lainnya?"
+  },
+  "actionName_open_multiple_urls": {
+    "message": "Buka banyak URL sekaligus"
+  },
+  "actionName_copy_text_fragment": {
+    "message": "Salin tautan ke teks yang disorot"
+  },
+  "actionName_count_words": {
+    "message": "Hitung kata & waktu baca"
+  },
+  "actionName_toggle_bionic_reading": {
+    "message": "Aktif/nonaktifkan baca bionik"
+  },
+  "actionName_toggle_auto_scroll": {
+    "message": "Aktif/nonaktifkan gulir otomatis"
+  },
+  "actionName_media_toggle_loop": {
+    "message": "Aktif/nonaktifkan ulangi video"
+  },
+  "actionName_capture_video_frame": {
+    "message": "Tangkap bingkai video (PNG)"
+  },
+  "actionName_format_json_page": {
+    "message": "Format halaman JSON"
+  },
+  "actionName_resize_window": {
+    "message": "Ubah ukuran jendela"
+  },
+  "actionName_inspect_font": {
+    "message": "Periksa font halaman"
+  },
+  "actionName_measure_element": {
+    "message": "Ukur ukuran elemen"
+  },
+  "actionName_extract_page_seo": {
+    "message": "Ekstrak laporan SEO halaman"
+  },
+  "helpPurpose_open_multiple_urls": {
+    "message": "Mengekstrak tautan unik dari {clipboard} atau teks khusus lalu membukanya di tab latar belakang hingga batas yang ditentukan."
+  },
+  "helpExample_open_multiple_urls": {
+    "message": "Salin daftar tautan dari catatan lalu jalankan dengan {clipboard} untuk membuka hingga 20 tab sekaligus."
+  },
+  "helpPurpose_copy_text_fragment": {
+    "message": "Membuat tautan fragmen teks bawaan ke pilihan saat ini agar saat dibuka langsung menyorot bagian tersebut."
+  },
+  "helpExample_copy_text_fragment": {
+    "message": "Pilih kalimat penting di dokumentasi panjang lalu salin tautan sorotan bersih untuk dibagikan."
+  },
+  "helpPurpose_count_words": {
+    "message": "Menghitung kata, karakter, dan perkiraan menit baca untuk teks pilihan atau artikel utama, lalu meneruskan {output}."
+  },
+  "helpExample_count_words": {
+    "message": "Periksa lama baca artikel sebelum mulai atau tambahkan {output} ke kartu catatan."
+  },
+  "helpPurpose_toggle_bionic_reading": {
+    "message": "Menebalkan huruf awal kata di artikel utama untuk mempercepat bacaan; jalankan lagi untuk mengembalikan."
+  },
+  "helpExample_toggle_bionic_reading": {
+    "message": "Jalankan di dokumentasi teknis panjang atau artikel agar membaca lebih cepat tanpa ekstensi tambahan."
+  },
+  "helpPurpose_toggle_auto_scroll": {
+    "message": "Menggulir halaman dengan mulus sesuai kecepatan pilihan; jalankan lagi, putar roda mouse, atau tekan Escape untuk berhenti."
+  },
+  "helpExample_toggle_auto_scroll": {
+    "message": "Gulir otomatis tanpa tangan saat membaca novel panjang, lirik, akor, atau resep."
+  },
+  "helpPurpose_media_toggle_loop": {
+    "message": "Mengaktifkan atau menonaktifkan pemutaran berulang pada video atau audio aktif di halaman."
+  },
+  "helpExample_media_toggle_loop": {
+    "message": "Ulangi lagu, klip bahasa, atau video tutorial tanpa membuka menu pemutar."
+  },
+  "helpPurpose_capture_video_frame": {
+    "message": "Menangkap bingkai video aktif pada resolusi asli sebagai PNG bersih tanpa kontrol pemutar dan menyimpannya ke hotkey-chain."
+  },
+  "helpExample_capture_video_frame": {
+    "message": "Ambil slide atau diagram jernih dari video kuliah tanpa perlu memotong bilah pemutar."
+  },
+  "helpPurpose_format_json_page": {
+    "message": "Format JSON secara offline langsung di halaman. Jalankan lagi untuk mengembalikan teks asli."
+  },
+  "helpExample_format_json_page": {
+    "message": "Periksa endpoint API langsung di Chrome lalu teruskan {output} untuk menyalin JSON yang sudah rapi."
+  },
+  "helpPurpose_resize_window": {
+    "message": "Mengubah ukuran jendela browser ke lebar dan tinggi piksel tertentu untuk pengujian tata letak responsif."
+  },
+  "helpExample_resize_window": {
+    "message": "Beralih ke 375×812 untuk pratinjau seluler, atau 1440×900 untuk desktop."
+  },
+  "helpPurpose_inspect_font": {
+    "message": "Arahkan kursor ke teks mana pun untuk melihat font, ukuran, ketebalan, tinggi baris, dan warna; klik untuk menyalin ke {output}."
+  },
+  "helpExample_inspect_font": {
+    "message": "Periksa tumpukan font judul di situs referensi desain lalu tempel {output} ke catatan gaya Anda."
+  },
+  "helpPurpose_measure_element": {
+    "message": "Arahkan kursor ke elemen mana pun untuk melihat lebar, tinggi, dan posisi piksel; klik untuk menyalin ke {output}."
+  },
+  "helpExample_measure_element": {
+    "message": "Periksa dimensi kartu atau tinggi banner langsung di halaman tanpa membuka DevTools."
+  },
+  "helpPurpose_extract_page_seo": {
+    "message": "Mengekstrak judul, deskripsi meta, canonical, robots, Open Graph, jumlah H1–H3, gambar tanpa alt, dan tautan secara offline."
+  },
+  "helpExample_extract_page_seo": {
+    "message": "Jalankan di halaman arahan sebelum rilis untuk menyalin daftar periksa SEO lengkap dalam format Markdown."
+  },
+  "label_multiUrlsText": {
+    "message": "Teks sumber berisi URL (satu per baris atau teks campuran)"
+  },
+  "label_maxTabs": {
+    "message": "Maks. tab per eksekusi"
+  },
+  "label_scrollSpeed": {
+    "message": "Kecepatan gulir"
+  },
+  "option_scrollSpeed_slow": {
+    "message": "Lambat (baca teliti)"
+  },
+  "option_scrollSpeed_medium": {
+    "message": "Sedang (standar)"
+  },
+  "option_scrollSpeed_fast": {
+    "message": "Cepat (memindai)"
+  },
+  "viewportPresetGroup": {
+    "message": "Ukuran umum"
+  },
+  "viewportPreset_mobile": {
+    "message": "Ponsel"
+  },
+  "viewportPreset_tablet": {
+    "message": "Tablet"
+  },
+  "viewportPreset_laptop": {
+    "message": "Laptop"
+  },
+  "viewportPreset_desktop": {
+    "message": "Desktop"
+  },
+  "label_windowWidth": {
+    "message": "Lebar (px)"
+  },
+  "label_windowHeight": {
+    "message": "Tinggi (px)"
+  },
+  "content_noUrlsFound": {
+    "message": "Tidak ditemukan URL yang valid"
+  },
+  "content_textFragmentCopied": {
+    "message": "Tautan sorotan disalin ke papan klip"
+  },
+  "content_wordStats": {
+    "message": "$1 kata · $2 karakter · ~$3 menit baca"
+  },
+  "content_bionicOn": {
+    "message": "Baca bionik diaktifkan"
+  },
+  "content_bionicOff": {
+    "message": "Baca bionik dinonaktifkan"
+  },
+  "content_autoScrollStarted": {
+    "message": "Gulir otomatis dimulai (gulir atau tekan Esc untuk berhenti)"
+  },
+  "content_autoScrollStopped": {
+    "message": "Gulir otomatis dihentikan"
+  },
+  "content_mediaLoopOn": {
+    "message": "Pengulangan video diaktifkan"
+  },
+  "content_mediaLoopOff": {
+    "message": "Pengulangan video dinonaktifkan"
+  },
+  "content_videoFrameProtected": {
+    "message": "Video ini tidak dapat ditangkap langsung karena pembatasan DRM atau lintas asal"
+  },
+  "content_invalidJson": {
+    "message": "Halaman ini tidak berisi JSON yang valid"
+  },
+  "content_fontCopied": {
+    "message": "Info font disalin ke papan klip"
+  },
+  "content_measureCopied": {
+    "message": "Ukuran elemen disalin: $1"
+  },
+  "content_seoCopied": {
+    "message": "Laporan SEO disalin ke papan klip"
+  },
+  "inspector_fontHint": {
+    "message": "Klik teks untuk salin info font · Esc untuk batal"
+  },
+  "inspector_measureHint": {
+    "message": "Klik elemen untuk salin ukuran piksel · Esc untuk batal"
+  },
+  "tmpl_warmNightFilter": {
+    "message": "Filter Hangat Anti-Cahaya Biru"
+  },
+  "tmpl_warmNightFilter_desc": {
+    "message": "Menambahkan rona kuning hangat lembut tanpa membalik warna gambar; jalankan lagi untuk mematikan"
+  },
+  "tmpl_unhookYoutube": {
+    "message": "YouTube Bebas Distraksi (Sembunyikan Feed)"
+  },
+  "tmpl_unhookYoutube_desc": {
+    "message": "Menyembunyikan beranda YouTube, video terkait, Shorts, dan komentar; jalankan lagi untuk memulihkan"
+  },
+  "tmpl_lookupDictionary": {
+    "message": "Cari Kata di Kamus"
+  },
+  "tmpl_lookupDictionary_desc": {
+    "message": "Membuka Cambridge Dictionary di tab baru untuk kata terpilih guna melihat definisi dan contoh"
+  },
+  "tmpl_copyTextFragmentLink": {
+    "message": "Salin Tautan ke Teks Disorot"
+  },
+  "tmpl_copyTextFragmentLink_desc": {
+    "message": "Menghapus pelacak dan menyalin tautan #:~:text= yang langsung melompat ke bagian terpilih"
+  },
+  "tmpl_scholarSelectionSearch": {
+    "message": "Cari Pilihan di Google Cendekia"
+  },
+  "tmpl_scholarSelectionSearch_desc": {
+    "message": "Membuka Google Cendekia di tab baru untuk teks terpilih guna mencari makalah dan sitasi"
+  },
+  "tmpl_pesticideLayout": {
+    "message": "Garis Batas Tata Letak CSS"
+  },
+  "tmpl_pesticideLayout_desc": {
+    "message": "Menggambar garis batas di sekitar elemen untuk mendeteksi bug perataan dan overflow; jalankan lagi untuk mematikan"
+  },
+  "tmpl_mobileViewportResize": {
+    "message": "Ukuran Layar Seluler (375×812)"
+  },
+  "tmpl_mobileViewportResize_desc": {
+    "message": "Mengubah ukuran jendela ke 375×812 seluler; ganti ke preset tablet, laptop, atau desktop di editor"
+  },
+  "tmpl_virusTotalCheck": {
+    "message": "Cek Keamanan URL di VirusTotal"
+  },
+  "tmpl_virusTotalCheck_desc": {
+    "message": "Menghapus pelacak dan membuka VirusTotal di tab baru untuk memeriksa laporan phishing dan malware"
+  },
+  "varChip_host": {
+    "message": "Domain situs"
+  },
+  "actionName_toggle_cinema_dim": {
+    "message": "Aktif/nonaktifkan redup bioskop"
+  },
+  "actionName_media_transform": {
+    "message": "Balik atau putar video"
+  },
+  "actionName_speed_read_rsvp": {
+    "message": "Pembaca cepat RSVP"
+  },
+  "actionName_toggle_reading_ruler": {
+    "message": "Aktif/nonaktifkan penggaris baca"
+  },
+  "actionName_toggle_page_draw": {
+    "message": "Aktif/nonaktifkan coretan halaman"
+  },
+  "actionName_pick_image_url": {
+    "message": "Pilih URL gambar halaman"
+  },
+  "actionName_zap_element": {
+    "message": "Klik untuk menghapus elemen halaman"
+  },
+  "actionName_extract_emails": {
+    "message": "Ekstrak alamat email halaman"
+  },
+  "actionName_detect_tech_stack": {
+    "message": "Deteksi teknologi situs web"
+  },
+  "actionName_extract_page_svgs": {
+    "message": "Ekstrak ikon SVG halaman"
+  },
+  "actionName_toggle_password_visibility": {
+    "message": "Tampilkan atau sembunyikan kata sandi"
+  },
+  "actionName_merge_all_windows": {
+    "message": "Gabungkan semua jendela ke jendela ini"
+  },
+  "actionName_enable_table_sort": {
+    "message": "Aktifkan pengurutan tabel halaman"
+  },
+  "helpPurpose_toggle_cinema_dim": {
+    "message": "Meredupkan halaman di sekitar video aktif sambil menjaga pemutar tetap interaktif; klik area gelap atau tekan Escape untuk keluar."
+  },
+  "helpExample_toggle_cinema_dim": {
+    "message": "Fokus menonton kuliah atau film tanpa membalik warna video seperti mode gelap."
+  },
+  "helpPurpose_media_transform": {
+    "message": "Membalik video aktif secara horizontal, memutar 90 derajat searah jarum jam, atau mengatur ulang."
+  },
+  "helpExample_media_transform": {
+    "message": "Balik video tutorial tari atau gitar, atau putar klip ponsel miring sebesar 90 derajat."
+  },
+  "helpPurpose_speed_read_rsvp": {
+    "message": "Membuka pembaca cepat kata demi kata secara offline untuk teks terpilih atau artikel utama."
+  },
+  "helpExample_speed_read_rsvp": {
+    "message": "Baca cepat buletin panjang pada 350 kata per menit dengan Spasi untuk jeda dan panah untuk ubah kecepatan."
+  },
+  "helpPurpose_toggle_reading_ruler": {
+    "message": "Menampilkan pita fokus yang mengikuti kursor dan meredupkan baris atas-bawah; tekan Escape untuk keluar."
+  },
+  "helpExample_toggle_reading_ruler": {
+    "message": "Baca tabel lebar atau makalah padat tanpa kehilangan baris yang sedang dibaca."
+  },
+  "helpPurpose_toggle_page_draw": {
+    "message": "Menampilkan kanvas gambar transparan dengan pena, stabilo, urungkan, dan hapus; tekan Escape untuk menutup."
+  },
+  "helpExample_toggle_page_draw": {
+    "message": "Lingkari bug UI saat berbagi layar lalu ambil tangkapan layar beranotasi."
+  },
+  "helpPurpose_pick_image_url": {
+    "message": "Klik gambar mana pun di halaman untuk mengekstrak URL absolutnya, menyalinnya, dan meneruskan sebagai {output}."
+  },
+  "helpExample_pick_image_url": {
+    "message": "Rangkai dengan buka URL memakai {output} untuk pencarian gambar terbalik pada gambar yang diklik."
+  },
+  "helpPurpose_zap_element": {
+    "message": "Masuk mode penghapus elemen untuk mengklik dan menyembunyikan blok mengganggu dengan fitur urungkan; tekan Escape untuk selesai."
+  },
+  "helpExample_zap_element": {
+    "message": "Hapus cepat widget obrolan mengambang, banner promo, atau bilah samping sebelum membaca atau mencetak."
+  },
+  "helpPurpose_extract_emails": {
+    "message": "Memindai teks halaman dan tautan mailto secara offline, menghapus duplikat, menyalinnya, lalu meneruskan {output}."
+  },
+  "helpExample_extract_emails": {
+    "message": "Ambil semua alamat kontak dari halaman tim atau direktori dalam satu klik."
+  },
+  "helpPurpose_detect_tech_stack": {
+    "message": "Memeriksa skrip, meta tag, dan variabel global secara lokal untuk mengenali framework serta CMS lalu meneruskan {output}."
+  },
+  "helpExample_detect_tech_stack": {
+    "message": "Periksa apakah situs memakai React, Vue, Next.js, Tailwind CSS, WordPress, atau Shopify bahkan di localhost."
+  },
+  "helpPurpose_extract_page_svgs": {
+    "message": "Mengumpulkan grafik SVG sebaris di halaman ke kisi pratinjau lokal untuk menyalin kode atau mengunduh file SVG."
+  },
+  "helpExample_extract_page_svgs": {
+    "message": "Periksa dan ekspor logo vektor atau ikon UI tanpa membongkar kode DOM."
+  },
+  "helpPurpose_toggle_password_visibility": {
+    "message": "Menampilkan sementara kolom kata sandi sebagai teks biasa di halaman ini; jalankan lagi untuk menyembunyikannya."
+  },
+  "helpExample_toggle_password_visibility": {
+    "message": "Periksa ulang kata sandi rumit sebelum mengirim formulir masuk yang tidak punya tombol intip."
+  },
+  "helpPurpose_merge_all_windows": {
+    "message": "Memindahkan semua tab dari jendela normal lain ke jendela saat ini sambil mempertahankan tab yang disematkan."
+  },
+  "helpExample_merge_all_windows": {
+    "message": "Satukan kembali jendela yang tersebar setelah layar terpisah lalu kelompokkan berdasarkan domain."
+  },
+  "helpPurpose_enable_table_sort": {
+    "message": "Membuat tajuk tabel HTML statis dapat diklik untuk mengurutkan baris naik atau turun berdasarkan angka atau teks."
+  },
+  "helpExample_enable_table_sort": {
+    "message": "Urutkan tabel harga, tolok ukur, atau tabel Wikipedia langsung di halaman tanpa mengekspor."
+  },
+  "label_videoTransform": {
+    "message": "Transformasi video"
+  },
+  "option_transform_mirror": {
+    "message": "Balik horizontal"
+  },
+  "option_transform_rotate90": {
+    "message": "Putar 90° searah jarum jam"
+  },
+  "option_transform_reset": {
+    "message": "Atur ulang normal"
+  },
+  "label_rsvpWpm": {
+    "message": "Kecepatan baca (WPM)"
+  },
+  "content_cinemaOn": {
+    "message": "Mode bioskop aktif (klik area gelap atau Esc untuk keluar)"
+  },
+  "content_cinemaOff": {
+    "message": "Mode bioskop dinonaktifkan"
+  },
+  "content_videoTransformed": {
+    "message": "Tampilan video diperbarui: $1"
+  },
+  "content_rulerOn": {
+    "message": "Penggaris baca diaktifkan (Esc untuk keluar)"
+  },
+  "content_rulerOff": {
+    "message": "Penggaris baca dinonaktifkan"
+  },
+  "content_imageUrlCopied": {
+    "message": "URL gambar disalin ke papan klip"
+  },
+  "content_noEmailsFound": {
+    "message": "Tidak ditemukan alamat email di halaman ini"
+  },
+  "content_emailsCopied": {
+    "message": "Alamat email disalin ke papan klip"
+  },
+  "content_noTechDetected": {
+    "message": "Tidak ada teknologi dikenal yang terdeteksi"
+  },
+  "content_techDetected": {
+    "message": "Teknologi disalin: $1"
+  },
+  "btn_copySvg": {
+    "message": "Salin SVG"
+  },
+  "content_noSvgsFound": {
+    "message": "Tidak ditemukan SVG sebaris di halaman ini"
+  },
+  "content_noPasswordsFound": {
+    "message": "Tidak ditemukan kolom kata sandi di halaman ini"
+  },
+  "content_passwordsShown": {
+    "message": "Kolom kata sandi ditampilkan"
+  },
+  "content_passwordsHidden": {
+    "message": "Kolom kata sandi disembunyikan"
+  },
+  "content_windowsMerged": {
+    "message": "Menggabungkan $1 tab ke jendela saat ini"
+  },
+  "content_noOtherWindows": {
+    "message": "Tidak ada jendela lain untuk digabungkan"
+  },
+  "content_noTablesFound": {
+    "message": "Tidak ditemukan tabel di halaman ini"
+  },
+  "content_tableSortEnabled": {
+    "message": "Pengurutan aktif di $1 tabel (klik tajuk kolom)"
+  },
+  "inspector_imageHint": {
+    "message": "Klik gambar untuk ambil URL · Esc untuk batal"
+  },
+  "inspector_zapHint": {
+    "message": "Klik elemen mana pun untuk menghapus · Esc untuk selesai"
+  },
+  "tmpl_searchCurrentSite": {
+    "message": "Cari di Dalam Situs Saat Ini"
+  },
+  "tmpl_searchCurrentSite_desc": {
+    "message": "Meminta kata kunci lalu membuka pencarian Google site: khusus untuk domain saat ini"
+  },
+  "tmpl_searchCurrentSite_ask": {
+    "message": "Cari di situs ini:"
+  },
+  "tmpl_reverseImageSearch": {
+    "message": "Pencarian Gambar Terbalik (Google Lens)"
+  },
+  "tmpl_reverseImageSearch_desc": {
+    "message": "Klik gambar mana pun di halaman untuk mengambil URL aslinya dan membukanya langsung di Google Lens"
+  },
+  "tmpl_whoisDomainLookup": {
+    "message": "Cek WHOIS & Info Domain"
+  },
+  "tmpl_whoisDomainLookup_desc": {
+    "message": "Membuka detail registrasi WHOIS, tanggal kedaluwarsa, dan catatan DNS untuk domain saat ini di tab baru"
+  },
+  "quick_pinWall": {
+    "message": "Tombol cepat"
+  },
+  "quick_pinLess": {
+    "message": "Ringkas"
+  },
+  "dock_title": {
+    "message": "Dock mengambang halaman"
+  },
+  "dock_enable": {
+    "message": "Tampilkan ikon rantai tersemat di tepi halaman web"
+  },
+  "dock_edgeLabel": {
+    "message": "Posisi tepi"
+  },
+  "dock_edgeRight": {
+    "message": "Kanan"
+  },
+  "dock_edgeLeft": {
+    "message": "Kiri"
+  },
+  "dock_edgeBottom": {
+    "message": "Bawah"
+  },
+  "dock_modeLabel": {
+    "message": "Tampilan dock"
+  },
+  "dock_modeCollapsed": {
+    "message": "Lipat otomatis di tepi"
+  },
+  "dock_modeExpanded": {
+    "message": "Selalu terbuka"
+  },
+  "dock_hiddenSites": {
+    "message": "Disembunyikan di situs"
+  },
+  "dock_unhideSite": {
+    "message": "Tampilkan lagi"
+  },
+  "dock_filterPinned": {
+    "message": "Dock mengambang"
+  },
+  "dock_pinChain": {
+    "message": "Sematkan ke dock mengambang"
+  },
+  "dock_unpinChain": {
+    "message": "Hapus dari dock mengambang"
+  },
+  "dock_autoEnabledToast": {
+    "message": "Dock mengambang diaktifkan. Ubah posisi atau matikan di Pengaturan."
+  },
+  "dock_expand": {
+    "message": "Buka dock cepat"
+  },
+  "dock_collapse": {
+    "message": "Lipat dock cepat"
+  },
+  "dock_pinOpen": {
+    "message": "Biarkan tetap terbuka"
+  },
+  "dock_autoHide": {
+    "message": "Lipat otomatis ke tepi"
+  },
+  "dock_drag": {
+    "message": "Seret untuk memindahkan"
+  },
+  "dock_hideSite": {
+    "message": "Sembunyikan di situs ini"
+  },
+  "dock_hideTab": {
+    "message": "Sembunyikan di tab ini"
+  },
+  "dock_more": {
+    "message": "Opsi dock"
+  },
+  "icon_pick": {
+    "message": "Pilih ikon"
+  },
+  "icon_customPlaceholder": {
+    "message": "Emoji kustom"
+  },
+  "icon_reset": {
+    "message": "Reset"
+  },
+  "quickAccess_title": {
+    "message": "Akses cepat"
+  },
+  "quickAccess_pinMenu": {
+    "message": "Sematkan ke panel ikon popup & menu klik kanan"
+  },
+  "quickAccess_pinDock": {
+    "message": "Sematkan ke dock mengambang halaman"
+  },
+  "quickAccess_dockMatchOnly": {
+    "message": "Tampilkan hanya di situs yang cocok dengan aturan URL"
+  },
+  "quickAccess_addBookmark": {
+    "message": "Tambahkan ke bilah bookmark"
+  },
+  "quickAccess_bookmarkHint": {
+    "message": "Tips: Klik tengah atau Ctrl+klik bookmark untuk menjalankan tanpa meninggalkan halaman saat ini."
+  },
+  "quickAccess_bookmarkAdded": {
+    "message": "Ditambahkan ke bilah bookmark: $1"
+  },
+  "quickAccess_bookmarkUpdated": {
+    "message": "Tombol bilah bookmark diperbarui: $1"
+  },
+  "launcher_running": {
+    "message": "Menjalankan…"
+  },
+  "launcher_done": {
+    "message": "Selesai"
+  },
+  "launcher_notFound": {
+    "message": "Rantai aksi tidak ditemukan"
+  },
+  "label_bypassCache": {
+    "message": "Muat ulang paksa (abaikan cache)"
+  },
+  "label_deduplicateTabs": {
+    "message": "Hapus URL duplikat"
+  },
+  "dock_sizeLabel": {
+    "message": "Ukuran tombol"
+  },
+  "dock_sizeSm": {
+    "message": "Ringkas"
+  },
+  "dock_sizeMd": {
+    "message": "Standar"
+  },
+  "dock_sizeLg": {
+    "message": "Besar"
+  },
+  "dock_showLabels": {
+    "message": "Tampilkan nama rantai di tombol dock"
+  },
+  "dock_toggleLabelsOn": {
+    "message": "Tampilkan nama"
+  },
+  "dock_toggleLabelsOff": {
+    "message": "Ikon saja"
+  },
+  "defaultChain_fullScreenshot": {
+    "message": "Tangkapan layar penuh"
+  },
+  "defaultChain_mediaPip": {
+    "message": "Picture-in-Picture"
+  },
+  "defaultChain_darkMode": {
+    "message": "Mode gelap"
+  },
+  "defaultChain_unlockCopy": {
+    "message": "Buka kunci salin"
+  },
+  "defaultChain_clipArticle": {
+    "message": "Klip artikel Markdown"
+  },
+  "error_discardActiveTab": { "message": "Beralih ke tab lain yang sudah ada sebelum menangguhkan tab ini." },
+  "error_discardFailed": { "message": "Chrome tidak menangguhkan tab ini." }
 }

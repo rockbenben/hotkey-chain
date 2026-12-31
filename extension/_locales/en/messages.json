@@ -1,9 +1,72 @@
 {
+  "actionName_extract_file_links": {
+    "message": "Extract file links"
+  },
+  "actionName_batch_download": {
+    "message": "Batch download by type"
+  },
+  "fileTypes": {
+    "message": "File extensions (comma-separated)"
+  },
+  "tmpl_downloadFiles": {
+    "message": "Download page files"
+  },
+  "tmpl_downloadFiles_desc": {
+    "message": "Download PDFs, images, archives, and more from this page with Chrome. Pick a common type preset or edit extensions."
+  },
+  "tmpl_pageOutline": {
+    "message": "Copy page outline"
+  },
+  "tmpl_pageOutline_desc": {
+    "message": "Copy the page title, URL and first three heading levels."
+  },
+  "tmpl_readArticle": {
+    "message": "Read article aloud"
+  },
+  "tmpl_readArticle_desc": {
+    "message": "Read up to 10,000 characters from the article or main content."
+  },
+  "tmpl_bugReport": {
+    "message": "Capture a bug report"
+  },
+  "tmpl_bugReport_desc": {
+    "message": "Save a screenshot and copy the title, URL, time and selected text."
+  },
+  "filePresetHint": {
+    "message": "Enter file extensions before running, e.g. pdf, zip."
+  },
+  "fileSourceHint": {
+    "message": "The previous step should return one HTTP or HTTPS link per line. To find files on this page, extract links first."
+  },
+  "fileNoMatches": {
+    "message": "No matching files. Try another extension."
+  },
+  "downloadsSubmitted": {
+    "message": "Sent to Chrome for download: $1 / $2"
+  },
+  "downloadsStop": {
+    "message": "Stop sending"
+  },
+  "downloadsUnconfirmed": {
+    "message": "Chrome confirmed $1 / $2 requests. Check Downloads for the last request."
+  },
+  "helpExample_extract_file_links": {
+    "message": "Add “Copy text (custom format)” next and enter {output} to copy the list of links."
+  },
+  "helpExample_batch_download": {
+    "message": "The template downloads PDFs. Change the field to pdf, zip for both formats. Check progress in Chrome Downloads."
+  },
+  "helpPurpose_extract_file_links": {
+    "message": "From this page, list unique HTTP(S) file URLs with a file extension in the path, one per line."
+  },
+  "helpPurpose_batch_download": {
+    "message": "Send links from the previous output to Chrome for download when the URL path matches a chosen file extension."
+  },
   "extName": {
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "Shortcuts for your browser: chain 111+ actions and run them by hotkey, address bar, right-click, schedule, or URL match."
+    "message": "Shortcuts for your browser: chain 142+ actions and run them by hotkey, address bar, right-click, schedule, or URL match."
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -20,32 +83,71 @@
   "toolbar_add": {
     "message": "New Chain"
   },
-  "toolbar_export": {
-    "message": "Export"
+  "transfer_title": {
+    "message": "Backup & sharing"
+  },
+  "transfer_backup": {
+    "message": "Full backup"
+  },
+  "transfer_share": {
+    "message": "Share a chain"
+  },
+  "transfer_scope": {
+    "message": "Includes all chains, their order and shortcut assignments. Browser key combinations and run history stay on this device."
+  },
+  "transfer_private": {
+    "message": "Check action parameters for URLs, text and private information before sharing."
+  },
+  "transfer_linked": {
+    "message": "Include linked chains"
+  },
+  "transfer_download": {
+    "message": "Download JSON"
+  },
+  "transfer_copy": {
+    "message": "Copy JSON"
+  },
+  "transfer_drop": {
+    "message": "Choose or drop a JSON file"
+  },
+  "transfer_paste": {
+    "message": "Paste JSON"
+  },
+  "transfer_preview": {
+    "message": "Preview import"
+  },
+  "transfer_add": {
+    "message": "Add as copies"
+  },
+  "transfer_keep": {
+    "message": "Keep existing chains and settings"
+  },
+  "transfer_replace": {
+    "message": "Replace all settings"
+  },
+  "transfer_triggers": {
+    "message": "Enable imported schedules and URL triggers"
+  },
+  "transfer_missing": {
+    "message": "Linked chains are missing. Check the workflow after importing."
+  },
+  "transfer_review": {
+    "message": "View JSON"
+  },
+  "transfer_retry": {
+    "message": "Choose again"
+  },
+  "transfer_failed": {
+    "message": "Something went wrong. Try again."
   },
   "toolbar_import": {
     "message": "Import"
-  },
-  "toolbar_restoreDefaults": {
-    "message": "Restore defaults"
   },
   "toolbar_shortcuts": {
     "message": "Keyboard shortcuts"
   },
   "toolbar_templates": {
     "message": "New from template"
-  },
-  "tmpl_focusMode": {
-    "message": "Focus mode"
-  },
-  "tmpl_tabCleanup": {
-    "message": "Tab cleanup"
-  },
-  "tmpl_snapshot": {
-    "message": "Snapshot & save"
-  },
-  "tmpl_wrapUp": {
-    "message": "Wrap-up mode"
   },
   "extTmpl_genericName": {
     "message": "Generic extension"
@@ -116,6 +218,675 @@
   "extTmpl_reset": {
     "message": "Reset"
   },
+  "helpPurpose_execute_command": {
+    "message": "Run a Hotkey Chain command or manage another extension."
+  },
+  "helpExample_execute_command": {
+    "message": "In a non-default chain, select Hotkey Chain and choose the default chain command. For other extensions, choose a management action such as enabling or disabling."
+  },
+  "helpPurpose_if_url_matches": {
+    "message": "Continue only when the current URL matches a rule."
+  },
+  "helpExample_if_url_matches": {
+    "message": "Use https://example.org/docs/* to limit steps to documentation pages. Choose another chain for other pages."
+  },
+  "helpPurpose_if_has_selection": {
+    "message": "Continue with the selected text as output if a selection exists."
+  },
+  "helpExample_if_has_selection": {
+    "message": "Check for a selection before reading aloud. If none exists, branch to a chain that asks for text."
+  },
+  "helpPurpose_if_output_matches": {
+    "message": "Check the previous output before continuing."
+  },
+  "helpExample_if_output_matches": {
+    "message": "After extracting stock status, enter “in stock,available” to match either phrase. Leave blank to check for nonempty text."
+  },
+  "helpPurpose_prompt_input": {
+    "message": "Ask for text and pass the response to later steps."
+  },
+  "helpExample_prompt_input": {
+    "message": "Ask for a project name with {title} as the default. Use {output} in the next step or branch on cancellation."
+  },
+  "helpPurpose_confirm": {
+    "message": "Ask for confirmation before continuing or branching."
+  },
+  "helpExample_confirm": {
+    "message": "Before closing other tabs, ask “Keep only this tab?”"
+  },
+  "helpPurpose_run_chain": {
+    "message": "Run another chain and return when it finishes."
+  },
+  "helpExample_run_chain": {
+    "message": "After extracting a title, call a note-taking chain. Enable output sharing so it can read the title with {output}."
+  },
+  "helpPurpose_wait": {
+    "message": "Pause for the number of milliseconds set in the step delay."
+  },
+  "helpExample_wait": {
+    "message": "Wait 500 ms after opening a menu before clicking an item. For variable page loads, use the navigation wait instead."
+  },
+  "helpPurpose_wait_for_navigation": {
+    "message": "Wait until the current tab finishes loading or the timeout expires."
+  },
+  "helpExample_wait_for_navigation": {
+    "message": "Set 10000 ms after opening a URL. An already loaded tab proceeds immediately. A timeout also lets the chain continue."
+  },
+  "helpPurpose_scroll_to_top": {
+    "message": "Scroll smoothly to the top of the page."
+  },
+  "helpExample_scroll_to_top": {
+    "message": "Return to the heading and contents after reading a long article."
+  },
+  "helpPurpose_scroll_to_bottom": {
+    "message": "Scroll to the bottom of the currently loaded page."
+  },
+  "helpExample_scroll_to_bottom": {
+    "message": "Jump to the comments under an article. Infinite feeds may load more items."
+  },
+  "helpPurpose_scroll_page_up": {
+    "message": "Scroll up by about 90% of the visible page height."
+  },
+  "helpExample_scroll_page_up": {
+    "message": "Review the previous screen of a tutorial with a little overlap."
+  },
+  "helpPurpose_scroll_page_down": {
+    "message": "Scroll down by about 90% of the visible page height."
+  },
+  "helpExample_scroll_page_down": {
+    "message": "Bind a reading shortcut that keeps a few lines from the previous screen in view."
+  },
+  "helpPurpose_reload_page": {
+    "message": "Reload the current tab, optionally bypassing the browser cache."
+  },
+  "helpExample_reload_page": {
+    "message": "Refresh a report, wait for it to load, then extract updated figures. Save unsent form data first."
+  },
+  "helpPurpose_toggle_fullscreen": {
+    "message": "Toggle fullscreen for the current Chrome window."
+  },
+  "helpExample_toggle_fullscreen": {
+    "message": "Hide the toolbar during a presentation. Run again to exit fullscreen."
+  },
+  "helpPurpose_toggle_dark_mode": {
+    "message": "Apply or remove a dark style on this page."
+  },
+  "helpExample_toggle_dark_mode": {
+    "message": "Read a bright article at night. Run again to restore the original colors."
+  },
+  "helpPurpose_toggle_design_mode": {
+    "message": "Turn temporary page editing on or off."
+  },
+  "helpExample_toggle_design_mode": {
+    "message": "Edit a heading before taking a screenshot. Reload to discard local edits. The published text stays unchanged."
+  },
+  "helpPurpose_toggle_site_javascript": {
+    "message": "Allow or block JavaScript for this site."
+  },
+  "helpExample_toggle_site_javascript": {
+    "message": "Reload after switching to test a page without scripts. Toggle again when finished."
+  },
+  "helpPurpose_toggle_site_images": {
+    "message": "Allow or block images for this site."
+  },
+  "helpExample_toggle_site_images": {
+    "message": "Block images and reload when using a limited connection. Toggle again to restore loading."
+  },
+  "helpPurpose_toggle_site_popups": {
+    "message": "Allow or block pop-ups for this site."
+  },
+  "helpExample_toggle_site_popups": {
+    "message": "Let a trusted site open a print window, then toggle again to restore the previous setting."
+  },
+  "helpPurpose_translate_page": {
+    "message": "Open the page in Google Translate in a new tab."
+  },
+  "helpExample_translate_page": {
+    "message": "Choose a target language for public documentation. Auto uses the interface language. Google receives the page URL."
+  },
+  "helpPurpose_go_back": {
+    "message": "Go back one entry in this tab’s history."
+  },
+  "helpExample_go_back": {
+    "message": "Return from a product page to compare other search results."
+  },
+  "helpPurpose_go_forward": {
+    "message": "Go forward one entry in this tab’s history."
+  },
+  "helpExample_go_forward": {
+    "message": "Revisit a product page after going back to the results."
+  },
+  "helpPurpose_print_page": {
+    "message": "Open the print dialog for this page."
+  },
+  "helpExample_print_page": {
+    "message": "Print a receipt or choose Save as PDF in print preview."
+  },
+  "helpPurpose_open_url": {
+    "message": "Open a URL in this tab or a new one."
+  },
+  "helpExample_open_url": {
+    "message": "Use https://example.org/search?q={selection} in a new tab to search selected text while keeping the original page."
+  },
+  "helpPurpose_click_element": {
+    "message": "Click the first CSS match, falling back to visible text if needed."
+  },
+  "helpExample_click_element": {
+    "message": "Enter #next as the selector and “Next” as fallback text to advance through pages."
+  },
+  "helpPurpose_fill_input": {
+    "message": "Fill a matching input with the supplied text."
+  },
+  "helpExample_fill_input": {
+    "message": "Target #search and enter {output} to reuse the previous result. Add a click step if the form needs submission."
+  },
+  "helpPurpose_inject_css": {
+    "message": "Toggle this step’s custom CSS in the current tab."
+  },
+  "helpExample_inject_css": {
+    "message": "Enter article { line-height: 1.8 } to increase line spacing. Run the same step again to remove the style."
+  },
+  "helpPurpose_new_tab": {
+    "message": "Open a new tab and continue the chain there."
+  },
+  "helpExample_new_tab": {
+    "message": "Start a search while keeping a form open."
+  },
+  "helpPurpose_close_tab": {
+    "message": "Close the current tab."
+  },
+  "helpExample_close_tab": {
+    "message": "Copy the URL before closing an article you finished."
+  },
+  "helpPurpose_close_other_tabs": {
+    "message": "Close the other unpinned tabs in this window."
+  },
+  "helpExample_close_other_tabs": {
+    "message": "Save drafts first, then keep just the meeting and pinned tabs."
+  },
+  "helpPurpose_close_tabs_right": {
+    "message": "Close unpinned tabs to the right of this tab."
+  },
+  "helpExample_close_tabs_right": {
+    "message": "Return to search results and close the articles opened to their right."
+  },
+  "helpPurpose_close_left_tabs": {
+    "message": "Close unpinned tabs to the left of this tab."
+  },
+  "helpExample_close_left_tabs": {
+    "message": "Work through documents from left to right and close the ones already reviewed."
+  },
+  "helpPurpose_close_duplicate_tabs": {
+    "message": "Keep one tab for each exact URL in this window."
+  },
+  "helpExample_close_duplicate_tabs": {
+    "message": "Clear extra copies of the same article after a research session."
+  },
+  "helpPurpose_sort_tabs_by_url": {
+    "message": "Sort unpinned tabs in this window by host and URL."
+  },
+  "helpExample_sort_tabs_by_url": {
+    "message": "Put related documentation pages next to each other for comparison."
+  },
+  "helpPurpose_group_tabs_by_domain": {
+    "message": "Group two or more unpinned, ungrouped tabs from the same host."
+  },
+  "helpExample_group_tabs_by_domain": {
+    "message": "Organize research into one group per site."
+  },
+  "helpPurpose_ungroup_all_tabs": {
+    "message": "Remove all groups in this window and keep their tabs open."
+  },
+  "helpExample_ungroup_all_tabs": {
+    "message": "Rearrange reference pages after finishing a project."
+  },
+  "helpPurpose_collapse_all_groups": {
+    "message": "Collapse tab groups in this window."
+  },
+  "helpExample_collapse_all_groups": {
+    "message": "Tuck away research groups before a presentation."
+  },
+  "helpPurpose_expand_all_groups": {
+    "message": "Expand all tab groups in this window."
+  },
+  "helpExample_expand_all_groups": {
+    "message": "Reveal tabs across projects to find a document."
+  },
+  "helpPurpose_duplicate_tab": {
+    "message": "Duplicate the current tab and continue in the copy."
+  },
+  "helpExample_duplicate_tab": {
+    "message": "Try different filters in the copy while keeping the original results."
+  },
+  "helpPurpose_pin_tab": {
+    "message": "Pin or unpin the current tab."
+  },
+  "helpExample_pin_tab": {
+    "message": "Pin your inbox for the day and run again to unpin it."
+  },
+  "helpPurpose_mute_tab": {
+    "message": "Mute or unmute the current tab."
+  },
+  "helpExample_mute_tab": {
+    "message": "Silence a live stream, then run again to hear it."
+  },
+  "helpPurpose_mute_all_tabs": {
+    "message": "Mute every tab in this window."
+  },
+  "helpExample_mute_all_tabs": {
+    "message": "Silence browser audio before sharing your screen."
+  },
+  "helpPurpose_mute_other_tabs": {
+    "message": "Keep audible tabs in this window unchanged and mute the rest."
+  },
+  "helpExample_mute_other_tabs": {
+    "message": "Start your lecture first. If no tab is audible, nothing changes."
+  },
+  "helpPurpose_unmute_all_tabs": {
+    "message": "Unmute every tab in this window."
+  },
+  "helpExample_unmute_all_tabs": {
+    "message": "Restore browser audio after a meeting."
+  },
+  "helpPurpose_reload_all_tabs": {
+    "message": "Reload every tab in this window."
+  },
+  "helpExample_reload_all_tabs": {
+    "message": "After reconnecting, refresh all dashboards. Save drafts first."
+  },
+  "helpPurpose_move_tab_left": {
+    "message": "Move the current tab one position left."
+  },
+  "helpExample_move_tab_left": {
+    "message": "Place a reference beside the report you are writing."
+  },
+  "helpPurpose_move_tab_right": {
+    "message": "Move the current tab one position right."
+  },
+  "helpExample_move_tab_right": {
+    "message": "Put a demo after its introduction in presentation order."
+  },
+  "helpPurpose_move_tab_first": {
+    "message": "Move the current tab to the start of the tab strip."
+  },
+  "helpExample_move_tab_first": {
+    "message": "Keep the project home page at the left edge for quick access."
+  },
+  "helpPurpose_move_tab_last": {
+    "message": "Move the current tab to the end of the tab strip."
+  },
+  "helpExample_move_tab_last": {
+    "message": "Send an article to the end of your reading queue."
+  },
+  "helpPurpose_prev_tab": {
+    "message": "Switch to the tab on the left, wrapping from first to last."
+  },
+  "helpExample_prev_tab": {
+    "message": "Jump back to the earlier draft when comparing adjacent tabs."
+  },
+  "helpPurpose_next_tab": {
+    "message": "Switch to the tab on the right, wrapping from last to first."
+  },
+  "helpExample_next_tab": {
+    "message": "Cycle through a series of dashboards."
+  },
+  "helpPurpose_reopen_closed_tab": {
+    "message": "Restore the most recently closed tab or window."
+  },
+  "helpExample_reopen_closed_tab": {
+    "message": "Recover a reference page you closed by mistake."
+  },
+  "helpPurpose_discard_current_tab": {
+    "message": "Ask the browser to unload this page while keeping its tab."
+  },
+  "helpExample_discard_current_tab": {
+    "message": "Save edits before unloading a large document. The browser may skip an active tab."
+  },
+  "helpPurpose_discard_other_tabs": {
+    "message": "Free memory by unloading eligible unpinned background tabs in this window."
+  },
+  "helpExample_discard_other_tabs": {
+    "message": "Make room for a large online editor while keeping reference tabs."
+  },
+  "helpPurpose_goto_audible_tab": {
+    "message": "Focus the first audible tab and its window."
+  },
+  "helpExample_goto_audible_tab": {
+    "message": "Find a video playing unexpectedly in another window."
+  },
+  "helpPurpose_bookmark_all_tabs": {
+    "message": "Save this window’s HTTP and HTTPS pages in a timestamped bookmark folder."
+  },
+  "helpExample_bookmark_all_tabs": {
+    "message": "Collect your sources before ending a research session."
+  },
+  "helpPurpose_open_top_sites": {
+    "message": "Open your most visited sites in background tabs."
+  },
+  "helpExample_open_top_sites": {
+    "message": "Choose 1 to 20 sites, with 5 by default. Set 3 to open your top three each morning."
+  },
+  "helpPurpose_new_window": {
+    "message": "Open a browser window and continue the chain there."
+  },
+  "helpExample_new_window": {
+    "message": "Start a separate window for project dashboards."
+  },
+  "helpPurpose_close_window": {
+    "message": "Close this window and all its tabs."
+  },
+  "helpExample_close_window": {
+    "message": "Save your work, then close a temporary research window."
+  },
+  "helpPurpose_close_other_windows": {
+    "message": "Close other browser windows and keep this one open."
+  },
+  "helpExample_close_other_windows": {
+    "message": "Save work in other windows before keeping just the presentation."
+  },
+  "helpPurpose_minimize_window": {
+    "message": "Minimize the current browser window."
+  },
+  "helpExample_minimize_window": {
+    "message": "Put the browser away after checking a reference."
+  },
+  "helpPurpose_maximize_window": {
+    "message": "Maximize the current browser window."
+  },
+  "helpExample_maximize_window": {
+    "message": "Make room for a wide spreadsheet."
+  },
+  "helpPurpose_open_incognito_window": {
+    "message": "Open an incognito window, optionally with the current page."
+  },
+  "helpExample_open_incognito_window": {
+    "message": "Select the current page to check its signed-out view. Leave it unchecked for a blank window."
+  },
+  "helpPurpose_open_side_panel": {
+    "message": "Open the chain side panel in this window."
+  },
+  "helpExample_open_side_panel": {
+    "message": "Use it as the first step of a keyboard shortcut to keep chains beside your page."
+  },
+  "helpPurpose_move_tab_to_new_window": {
+    "message": "Move this tab out of its window into a new one."
+  },
+  "helpExample_move_tab_to_new_window": {
+    "message": "Separate a video call so you can move it to another screen."
+  },
+  "helpPurpose_duplicate_tab_to_new_window": {
+    "message": "Chrome duplicates the current tab in a new window, including its back and forward history. The original tab stays open."
+  },
+  "helpExample_duplicate_tab_to_new_window": {
+    "message": "Compare two sections of a document side by side."
+  },
+  "helpPurpose_zoom_in": {
+    "message": "Increase page zoom by 10 percentage points, up to 300%."
+  },
+  "helpExample_zoom_in": {
+    "message": "Run twice from 100% to read small text at 120%."
+  },
+  "helpPurpose_zoom_out": {
+    "message": "Reduce page zoom by 10 percentage points, down to 25%."
+  },
+  "helpExample_zoom_out": {
+    "message": "Go from 100% to 90% to fit more columns on screen."
+  },
+  "helpPurpose_zoom_reset": {
+    "message": "Restore Chrome’s default page zoom."
+  },
+  "helpExample_zoom_reset": {
+    "message": "Return to actual size before checking a page layout."
+  },
+  "helpPurpose_media_play_pause": {
+    "message": "Pause playing media on the page, or play it if everything is paused."
+  },
+  "helpExample_media_play_pause": {
+    "message": "Use one shortcut to pause a lesson for notes and resume it."
+  },
+  "helpPurpose_media_play": {
+    "message": "Start media on the page and leave playing media running."
+  },
+  "helpExample_media_play": {
+    "message": "Play a lesson before entering full screen without pausing it accidentally."
+  },
+  "helpPurpose_media_speed_up": {
+    "message": "Raise playback speed by 0.25×, up to 4×."
+  },
+  "helpExample_media_speed_up": {
+    "message": "Run twice from normal speed to review a lecture at 1.5×."
+  },
+  "helpPurpose_media_speed_down": {
+    "message": "Lower playback speed by 0.25×, down to 0.25×."
+  },
+  "helpExample_media_speed_down": {
+    "message": "Slow speech from normal speed to 0.75× to hear pronunciation."
+  },
+  "helpPurpose_media_speed_reset": {
+    "message": "Restore media playback to normal speed."
+  },
+  "helpExample_media_speed_reset": {
+    "message": "Return to 1× for a demonstration after skimming a lecture."
+  },
+  "helpPurpose_speak_selection": {
+    "message": "Read selected text aloud, optionally preferring the previous result."
+  },
+  "helpExample_speak_selection": {
+    "message": "After translation, prefer the previous output, choose the translation language and set the rate to 0.8×."
+  },
+  "helpPurpose_stop_speaking": {
+    "message": "Stop the browser’s text-to-speech playback."
+  },
+  "helpExample_stop_speaking": {
+    "message": "Put this action in its own chain with a shortcut to interrupt a long reading."
+  },
+  "helpPurpose_speak_text": {
+    "message": "Read custom text aloud with variable support."
+  },
+  "helpExample_speak_text": {
+    "message": "Enter “Now viewing {title}”, choose English and set the rate to 1.2× to hear the page title."
+  },
+  "helpPurpose_copy_url": {
+    "message": "Copy the current page URL to the clipboard."
+  },
+  "helpExample_copy_url": {
+    "message": "Paste the article link into a chat."
+  },
+  "helpPurpose_copy_title": {
+    "message": "Copy the current page title to the clipboard."
+  },
+  "helpExample_copy_title": {
+    "message": "Use the title as a heading in your reading notes."
+  },
+  "helpPurpose_copy_as_markdown": {
+    "message": "Copy the page title and URL as a Markdown link."
+  },
+  "helpExample_copy_as_markdown": {
+    "message": "Paste it into a README so the article title becomes clickable."
+  },
+  "helpPurpose_copy_page_html": {
+    "message": "Copy the current page’s HTML, including dynamic changes."
+  },
+  "helpExample_copy_page_html": {
+    "message": "Expand a section first to capture the elements it loads."
+  },
+  "helpPurpose_copy_text": {
+    "message": "Fill in variables and copy the resulting text."
+  },
+  "helpExample_copy_text": {
+    "message": "Enter “{title} — {url}” to copy an article title with its source."
+  },
+  "helpPurpose_copy_selected_text": {
+    "message": "Copy selected text and pass it to the next step."
+  },
+  "helpExample_copy_selected_text": {
+    "message": "Highlight a quotation before running the chain, then paste it into your notes."
+  },
+  "helpPurpose_search_selection": {
+    "message": "Search selected text or the previous result in a new tab using your default search engine."
+  },
+  "helpExample_search_selection": {
+    "message": "After extracting a headline, prefer the previous output to search for related articles."
+  },
+  "helpPurpose_bookmark_page": {
+    "message": "Bookmark the current page unless its URL is already saved."
+  },
+  "helpExample_bookmark_page": {
+    "message": "Save a reference before closing the tab so you can find it later."
+  },
+  "helpPurpose_read_later": {
+    "message": "Add the current web page to your reading list as unread."
+  },
+  "helpExample_read_later": {
+    "message": "Save a long article for later before closing its tab."
+  },
+  "helpPurpose_ai_summarize": {
+    "message": "Summarize the selection, previous output or page text, in that order of priority, using built-in AI."
+  },
+  "helpExample_ai_summarize": {
+    "message": "Choose English and bullet points. Turn off automatic copying if the next step formats the summary."
+  },
+  "helpPurpose_ai_explain": {
+    "message": "Use built-in AI to explain selected text or the previous output and copy the explanation."
+  },
+  "helpExample_ai_explain": {
+    "message": "Highlight an unfamiliar term and choose English with a beginner-friendly style."
+  },
+  "helpPurpose_ai_translate": {
+    "message": "Use built-in AI to translate selected text or the previous output and copy the translation."
+  },
+  "helpExample_ai_translate": {
+    "message": "Select an email paragraph, choose English and use the formal style."
+  },
+  "helpPurpose_extract_all_links": {
+    "message": "List page links one per line, preserving link text and removing duplicate entries."
+  },
+  "helpExample_extract_all_links": {
+    "message": "For a reading list, turn off automatic copying and add a source heading in the next step."
+  },
+  "helpPurpose_extract_all_images": {
+    "message": "Collect unique HTTP and HTTPS image URLs from the page."
+  },
+  "helpExample_extract_all_images": {
+    "message": "Leave automatic copying on to paste a gallery’s image URLs into a spreadsheet."
+  },
+  "helpPurpose_copy_all_tabs": {
+    "message": "List tabs in the current window in your chosen format, skipping extension pages."
+  },
+  "helpExample_copy_all_tabs": {
+    "message": "For research notes, choose Markdown, remove duplicate URLs and leave automatic copying on."
+  },
+  "helpPurpose_extract_selector": {
+    "message": "Extract text from elements matching a CSS selector."
+  },
+  "helpExample_extract_selector": {
+    "message": "Enter article h2 for article subheadings. Turn off automatic copying to process them in the next step."
+  },
+  "helpPurpose_capture_screenshot": {
+    "message": "Save the visible area or the full scrolled page as a PNG image."
+  },
+  "helpExample_capture_screenshot": {
+    "message": "Scroll to a chart before capturing it. Find the image in the hotkey-chain folder under Downloads."
+  },
+  "helpPurpose_save_page_mhtml": {
+    "message": "Save the page and its resources in a single MHTML file."
+  },
+  "helpExample_save_page_mhtml": {
+    "message": "Archive your itinerary before a trip and open it later from the hotkey-chain folder under Downloads."
+  },
+  "helpPurpose_show_notification": {
+    "message": "Show a system notification, using the page title if the message is blank."
+  },
+  "helpExample_show_notification": {
+    "message": "After taking a screenshot, enter “Captured · {title}” to identify the page."
+  },
+  "helpPurpose_open_browser_page": {
+    "message": "Open the selected Chrome page. If it’s already open in this window, switch to its tab."
+  },
+  "helpExample_open_browser_page": {
+    "message": "Choose Downloads to check progress after saving a page."
+  },
+  "helpPurpose_show_downloads_folder": {
+    "message": "Open the browser’s default download folder in your file manager."
+  },
+  "helpExample_show_downloads_folder": {
+    "message": "Find and rename a report you just downloaded."
+  },
+  "helpPurpose_clear_browsing_cache": {
+    "message": "Clear cached web resources across the browser."
+  },
+  "helpExample_clear_browsing_cache": {
+    "message": "Use this when several sites show stale content. The next page load may be slower."
+  },
+  "helpPurpose_clear_site_data": {
+    "message": "Clear this site’s cache and storage in a regular window. Chrome also clears cookies for the domain and its subdomains."
+  },
+  "helpExample_clear_site_data": {
+    "message": "Use this to test a first visit. Save drafts first and expect to sign in again."
+  },
+  "helpPurpose_clear_cookies": {
+    "message": "Delete cookies for all sites in the browser."
+  },
+  "helpExample_clear_cookies": {
+    "message": "Use this to reset sessions across sites. Save work first because you may be signed out."
+  },
+  "helpPurpose_clear_downloads_history": {
+    "message": "Clear the browser’s download history and keep downloaded files."
+  },
+  "helpExample_clear_downloads_history": {
+    "message": "Before clearing the list, save any source links you still need."
+  },
+  "helpPurpose_delete_url_from_history": {
+    "message": "Remove all visits to the current URL from browsing history."
+  },
+  "helpExample_delete_url_from_history": {
+    "message": "Clean up repeated visits to a test page while keeping other pages from the same site."
+  },
+  "helpPurpose_toggle_keep_awake": {
+    "message": "Toggle whether the display stays awake."
+  },
+  "helpExample_toggle_keep_awake": {
+    "message": "Turn it on before a presentation and run it again afterward to allow normal sleep."
+  },
+  "helpPurpose_open_options_page": {
+    "message": "Open the Hotkey Chain options page."
+  },
+  "helpExample_open_options_page": {
+    "message": "Review your chains and edit steps for your next run."
+  },
+  "helpPurpose_reload_extension": {
+    "message": "Stop subsequent steps and reload Hotkey Chain."
+  },
+  "helpExample_reload_extension": {
+    "message": "When testing extension changes, place this last so earlier steps can finish."
+  },
+  "helpPurpose_open_action_popup": {
+    "message": "Open the Hotkey Chain quick launcher."
+  },
+  "helpExample_open_action_popup": {
+    "message": "Set the toolbar icon to open the popup first, then use this action to pick another chain."
+  },
+  "helpPurpose_call_extension": {
+    "message": "Send a JSON message to an extension that accepts external messages."
+  },
+  "helpExample_call_extension": {
+    "message": "Select the extension and follow its message format. Use {\"type\":\"ping\"} only if it supports ping."
+  },
+  "help_search": {
+    "message": "Search actions, uses or examples"
+  },
+  "help_example": {
+    "message": "Example"
+  },
+  "help_parameters": {
+    "message": "Parameters"
+  },
+  "help_delay": {
+    "message": "Milliseconds to wait before this step. Use 0 to start immediately."
+  },
+  "help_create": {
+    "message": "Create a chain with this action"
+  },
   "help_title": {
     "message": "Available actions"
   },
@@ -134,8 +905,26 @@
   "info_triggers": {
     "message": "Automatic triggers"
   },
+  "trigger_minutes": {
+    "message": "min"
+  },
+  "trigger_seconds": {
+    "message": "sec"
+  },
+  "trigger_off": {
+    "message": "Off"
+  },
+  "trigger_testUrl": {
+    "message": "Test a URL"
+  },
+  "trigger_match": {
+    "message": "Matches"
+  },
+  "trigger_noMatch": {
+    "message": "No match"
+  },
   "info_schedule": {
-    "message": "Run every (minutes, 0 = off)"
+    "message": "Repeat every"
   },
   "info_autoRun": {
     "message": "Auto-run on page load (URL patterns)"
@@ -227,23 +1016,14 @@
   "menu_executeDefault": {
     "message": "Run default action chain"
   },
-  "menu_options": {
-    "message": "Open settings"
-  },
   "settings_language": {
     "message": "Language"
   },
   "language_auto": {
     "message": "Auto (Browser)"
   },
-  "defaultChain_reading": {
-    "message": "Reading mode"
-  },
   "defaultChain_tidyTabs": {
     "message": "Tidy tabs"
-  },
-  "defaultChain_copyMarkdown": {
-    "message": "Copy as Markdown"
   },
   "actionName_scroll_to_top": {
     "message": "Scroll to top"
@@ -289,9 +1069,6 @@
   },
   "actionName_copy_as_markdown": {
     "message": "Copy as Markdown link"
-  },
-  "actionName_clear_cache": {
-    "message": "Force reload (ignore cache)"
   },
   "actionName_duplicate_tab": {
     "message": "Duplicate tab"
@@ -417,7 +1194,7 @@
     "message": "Stop reading"
   },
   "actionName_capture_screenshot": {
-    "message": "Capture screenshot (visible area)"
+    "message": "Capture screenshot"
   },
   "actionName_show_notification": {
     "message": "Show notification"
@@ -566,6 +1343,9 @@
   "browserPage_clear_browsing_data": {
     "message": "Clear browsing data"
   },
+  "browserPage_site_settings": {
+    "message": "Site settings"
+  },
   "label_pattern": {
     "message": "URL patterns"
   },
@@ -620,68 +1400,17 @@
   "newChain_defaultName": {
     "message": "New chain"
   },
-  "msg_extension_toggled": {
-    "message": "$1 is now $2"
-  },
-  "state_enabled": {
-    "message": "enabled"
-  },
-  "state_disabled": {
-    "message": "disabled"
-  },
   "label_extension": {
     "message": "Extension"
-  },
-  "error_toggle_extension_failed": {
-    "message": "Failed to toggle extension"
-  },
-  "error_uninstall_extension_failed": {
-    "message": "Failed to uninstall extension"
-  },
-  "label_extension_name": {
-    "message": "Extension name"
-  },
-  "label_version": {
-    "message": "Version"
-  },
-  "label_description": {
-    "message": "Description"
-  },
-  "label_type": {
-    "message": "Type"
-  },
-  "label_install_type": {
-    "message": "Install type"
-  },
-  "label_permissions": {
-    "message": "Permissions"
   },
   "label_none": {
     "message": "None"
   },
-  "label_homepage": {
-    "message": "Homepage"
-  },
   "label_error": {
     "message": "Error"
   },
-  "error_get_extension_info_failed": {
-    "message": "Failed to get extension info"
-  },
-  "label_app": {
-    "message": "App"
-  },
-  "error_launch_app_failed": {
-    "message": "Failed to launch app"
-  },
-  "label_command": {
-    "message": "Command"
-  },
   "error_unknown_command": {
     "message": "Unknown command: $1"
-  },
-  "error_execute_command_failed": {
-    "message": "Command execution failed"
   },
   "cmd_toggle_extension_name": {
     "message": "Enable/Disable extension"
@@ -706,12 +1435,6 @@
   },
   "cmd_open_details_desc": {
     "message": "View $1 in extensions page"
-  },
-  "cmd_show_info_name": {
-    "message": "Show extension info"
-  },
-  "cmd_show_info_desc": {
-    "message": "Show detailed info of $1"
   },
   "cmd_open_homepage_name": {
     "message": "Open homepage"
@@ -743,20 +1466,11 @@
   "msg_no_options_page": {
     "message": "$1 has no options page"
   },
-  "msg_check_console_for_details": {
-    "message": "$1 details: check the console"
-  },
   "msg_no_homepage": {
     "message": "$1 has no homepage configured"
   },
-  "msg_dev_extension_reloaded": {
-    "message": "Development extension $1 reloaded"
-  },
   "msg_not_dev_extension": {
     "message": "$1 is not a development extension; cannot reload"
-  },
-  "msg_app_launched": {
-    "message": "Chrome app $1 launched"
   },
   "msg_not_chrome_app": {
     "message": "$1 is not a Chrome app; cannot launch"
@@ -790,12 +1504,6 @@
   },
   "toast_refreshCommandsFailed": {
     "message": "Failed to refresh commands list"
-  },
-  "toast_chainDuplicated": {
-    "message": "Chain duplicated"
-  },
-  "toast_configExported": {
-    "message": "Configuration exported"
   },
   "toast_configImported": {
     "message": "Configuration imported"
@@ -833,12 +1541,6 @@
   "content_copyFailed": {
     "message": "Copy failed, please copy manually"
   },
-  "content_bookmarkAdded": {
-    "message": "Page bookmarked"
-  },
-  "content_bookmarkExists": {
-    "message": "Already bookmarked"
-  },
   "content_selectionCopied": {
     "message": "Selection copied to clipboard"
   },
@@ -847,6 +1549,9 @@
   },
   "content_noMedia": {
     "message": "No media found on this page"
+  },
+  "content_playbackFailed": {
+    "message": "Playback failed. Try starting playback on the page."
   },
   "content_playbackRate": {
     "message": "Playback speed: $1x"
@@ -863,29 +1568,17 @@
   "error_incognitoNotAllowed": {
     "message": "Allow this extension in incognito mode first (chrome://extensions)"
   },
+  "error_regularWindowRequired": {
+    "message": "Run this cleanup in a regular window to avoid deleting regular browsing data from Incognito."
+  },
   "msg_noAudibleTab": {
     "message": "No audible tab"
   },
   "msg_tabsBookmarked": {
     "message": "Bookmarked $1 tab(s)"
   },
-  "msg_readLaterAdded": {
-    "message": "Added to reading list"
-  },
-  "msg_readLaterExists": {
-    "message": "Already in reading list"
-  },
   "msg_readingListUnsupported": {
     "message": "This browser doesn't have a reading list"
-  },
-  "msg_cacheCleared": {
-    "message": "Browser cache cleared"
-  },
-  "msg_siteDataCleared": {
-    "message": "Site data cleared"
-  },
-  "msg_historyDeleted": {
-    "message": "Removed from history"
   },
   "msg_keepAwakeOn": {
     "message": "Keep awake on"
@@ -899,17 +1592,11 @@
   "menu_pageParent": {
     "message": "Run action chain"
   },
-  "toast_chainExported": {
-    "message": "Chain exported"
-  },
   "toast_chainImported": {
     "message": "Chain imported: $1"
   },
   "content_close": {
     "message": "Close"
-  },
-  "msg_uninstall_requested": {
-    "message": "Uninstall requested"
   },
   "actionName_copy_text": {
     "message": "Copy text (custom format)"
@@ -929,9 +1616,6 @@
   "placeholder_confirmText": {
     "message": "e.g. Close all other tabs?"
   },
-  "hint_confirm": {
-    "message": "Shows a dialog on the page. The chain continues only if you choose Continue; Cancel stops it. Pages where no dialog can appear (chrome:// pages) stop it too."
-  },
   "confirm_defaultText": {
     "message": "Continue?"
   },
@@ -950,9 +1634,6 @@
   "tmpl_safeCloseOthers_ask": {
     "message": "Close all other tabs?"
   },
-  "confirm_importChain": {
-    "message": "Import the action chain \"$1\"?"
-  },
   "actions_count_one": {
     "message": "action"
   },
@@ -965,11 +1646,32 @@
   "label_msValue": {
     "message": "$1ms"
   },
+  "guide_title": {
+    "message": "Run several actions in order with one click"
+  },
+  "guide_body": {
+    "message": "Start with an example, edit the steps, then try it on a web page."
+  },
+  "guide_create": {
+    "message": "Use example"
+  },
+  "guide_example": {
+    "message": "Back to top and zoom in"
+  },
+  "guide_firstStep": {
+    "message": "Choose your first action"
+  },
+  "guide_stepHint": {
+    "message": "Actions run from top to bottom. Drag to reorder."
+  },
+  "guide_noMatch": {
+    "message": "Try an action name or clear the search to see all chains."
+  },
+  "guide_open": {
+    "message": "Quick start"
+  },
   "empty_title": {
     "message": "No action chains yet"
-  },
-  "empty_body": {
-    "message": "Starting from a template is quickest — or create an empty chain and add your own actions."
   },
   "footer_source": {
     "message": "Source & issues"
@@ -982,6 +1684,12 @@
   },
   "ai_modelDownloading": {
     "message": "Chrome AI model is downloading on device, please retry shortly"
+  },
+  "ai_modelDownloadable": {
+    "message": "The AI model is available to download but isn’t installed yet."
+  },
+  "ai_modelUnavailable": {
+    "message": "Chrome’s built-in AI is currently unavailable."
   },
   "ai_noTextToProcess": {
     "message": "No text selected or found on page"
@@ -997,12 +1705,6 @@
   },
   "ai_translationCopied": {
     "message": "AI Translation (Copied)"
-  },
-  "msg_cookiesCleared": {
-    "message": "All cookies cleared"
-  },
-  "msg_downloadsCleared": {
-    "message": "Downloads history cleared"
   },
   "actionName_open_side_panel": {
     "message": "Open side panel"
@@ -1033,9 +1735,6 @@
   },
   "actionName_open_options_page": {
     "message": "Open extension options page"
-  },
-  "actionName_open_shortcuts_page": {
-    "message": "Open shortcuts management"
   },
   "actionName_reload_extension": {
     "message": "Reload extension"
@@ -1103,9 +1802,6 @@
   "sidepanel_noChainsFound": {
     "message": "No chains found"
   },
-  "sidepanel_manageChains": {
-    "message": "+ Manage Chains"
-  },
   "sidepanel_chainsSuffix": {
     "message": "chains"
   },
@@ -1166,38 +1862,17 @@
   "tmpl_gallery_empty_reset": {
     "message": "Reset Search"
   },
-  "tmpl_aiExplain": {
-    "message": "AI Selection Deep Dive"
-  },
   "tmpl_aiTranslate": {
     "message": "AI Translate & Read Aloud"
   },
   "tmpl_tabHibernateClean": {
     "message": "Reclaim Memory & Organize Tabs"
   },
-  "tmpl_webEditor": {
-    "message": "In-Place Webpage Editor"
-  },
   "tmpl_extractMedia": {
     "message": "Extract Page Links & Images"
   },
-  "tmpl_cinemaMode": {
-    "message": "Play video & fullscreen"
-  },
-  "tmpl_privacyWipe": {
-    "message": "Privacy Quick Wipe"
-  },
-  "tmpl_focusMode_desc": {
-    "message": "Mute all noisy tabs, switch to eye-friendly dark mode, and enter immersive fullscreen"
-  },
-  "tmpl_tabCleanup_desc": {
-    "message": "Clean up duplicate tabs, sort remaining tabs by URL, and group neatly by website domain"
-  },
   "tmpl_safeCloseOthers_desc": {
     "message": "Show a safety prompt before closing all other tabs to protect unsaved work"
-  },
-  "tmpl_aiExplain_desc": {
-    "message": "Select any text to get an instant on-device AI explanation copied to your clipboard"
   },
   "tmpl_aiTranslate_desc": {
     "message": "Translate selected text using on-device AI and read it aloud with speech engine"
@@ -1205,26 +1880,8 @@
   "tmpl_tabHibernateClean_desc": {
     "message": "Deduplicate tabs, hibernate inactive tabs to free RAM, and organize by domain groups"
   },
-  "tmpl_webEditor_desc": {
-    "message": "Edit any webpage text and layout directly like a document — great for quick mockups and screenshots"
-  },
   "tmpl_extractMedia_desc": {
     "message": "Inspect current webpage to parse and extract all media images and hyperlinks"
-  },
-  "tmpl_cinemaMode_desc": {
-    "message": "Makes sure the page's video is playing, then switches to fullscreen for uninterrupted viewing"
-  },
-  "tmpl_privacyWipe_desc": {
-    "message": "Asks for confirmation, then clears ALL cookies and the ENTIRE download history — every site, not just the current one"
-  },
-  "tmpl_snapshot_desc": {
-    "message": "Capture visible page area screenshot and bookmark current page for later reference"
-  },
-  "tmpl_wrapUp_desc": {
-    "message": "Bookmark all tabs in the current window, mute all audio, and minimize the window when wrapping up"
-  },
-  "tmpl_privacyWipe_ask": {
-    "message": "This clears cookies and download history for ALL sites, not just this one. Continue?"
   },
   "tmpl_gallery_footer_hint": {
     "message": "“Add to list” puts the template in your chains as-is; “Add & edit” also opens the editor."
@@ -1248,7 +1905,25 @@
     "message": "Type 'hc' + space + chain name in the address bar to run"
   },
   "shortcut_hint_click": {
-    "message": "Click to open Chrome shortcut settings"
+    "message": "View or assign shortcuts"
+  },
+  "keys_help": {
+    "message": "Choose a chain here. Click a shortcut to edit the matching command in Chrome."
+  },
+  "keys_auto": {
+    "message": "Auto"
+  },
+  "keys_apply": {
+    "message": "Apply"
+  },
+  "keys_reassign": {
+    "message": "Change “$1” to “$2”"
+  },
+  "keys_open": {
+    "message": "Open Chrome shortcut settings"
+  },
+  "keys_unbound": {
+    "message": "This command has no shortcut. Assign one in Chrome."
   },
   "empty_cta_templates": {
     "message": "Browse Template Gallery"
@@ -1265,11 +1940,17 @@
   "toast_chainAdded_actionRun": {
     "message": "Run Now"
   },
+  "workflow_depthLimit": {
+    "message": "Action chains can be nested up to $1 levels deep."
+  },
+  "workflow_cycle": {
+    "message": "Loop detected. The repeated chain will not run again."
+  },
   "workflow_title": {
-    "message": "Chain the next step automatically"
+    "message": "After this chain"
   },
   "workflow_subtitle": {
-    "message": "Automatically chain to the next workflow stage with context data flowing downstream"
+    "message": "Only one branch runs. Stopping manually skips both."
   },
   "workflow_nextChain": {
     "message": "Run next chain on success"
@@ -1298,9 +1979,6 @@
   "workflow_incomingTooltip": {
     "message": "Workflow downstream node: Triggered by another chain"
   },
-  "workflow_step_current": {
-    "message": "Current chain"
-  },
   "workflow_step_next": {
     "message": "Next stage: Click to edit"
   },
@@ -1311,28 +1989,13 @@
     "message": "Fallback"
   },
   "workflow_pipeline_active": {
-    "message": "Pipeline active: $1 linked node(s)"
+    "message": "Execution order ($1 chains)"
   },
   "workflow_pipeline_single": {
-    "message": "Single chain (no downstream links)"
-  },
-  "workflow_step_end": {
-    "message": "End"
+    "message": "No follow-up chain"
   },
   "hint_hasSelection": {
     "message": "Continues only if text is selected on the page, passing it as {output} to later steps."
-  },
-  "tmpl_workflowAiResearch": {
-    "message": "AI Extraction & Summarize Workflow"
-  },
-  "tmpl_workflowAiResearch_desc": {
-    "message": "Extract links, generate core summary with AI, and copy formatted markdown to clipboard"
-  },
-  "tmpl_workflowReadLater": {
-    "message": "Read Later & Archiving Pipeline"
-  },
-  "tmpl_workflowReadLater_desc": {
-    "message": "Extract clean page Markdown to clipboard and bookmark the tab in one smooth step"
   },
   "tmpl_aiKnowledgeCard": {
     "message": "AI Knowledge Card Clipper"
@@ -1344,7 +2007,7 @@
     "message": "Frontend Dev Fast Reset Pipeline"
   },
   "tmpl_workflowDevClean_desc": {
-    "message": "Clear site cookies/storage, purge browser cache, and hard reload for clean frontend debugging"
+    "message": "Clear this site's cache, cookies, and storage, then force reload without clearing other sites' cache"
   },
   "tmpl_workflowCleanWorkspace": {
     "message": "Isolated Focus Workspace Sandbox"
@@ -1409,44 +2072,17 @@
   "msg_noTopSites": {
     "message": "No frequently visited sites found in browsing history"
   },
-  "msg_topSitesOpened": {
-    "message": "Opened $1 top sites in background tabs"
-  },
   "tmpl_pureReader": {
-    "message": "Pure Distraction-Free Reader"
+    "message": "Images on/off (data saver)"
   },
   "tmpl_pureReader_desc": {
-    "message": "Block popups, disable site images, and toggle dark mode for clean text immersion"
+    "message": "Toggle image loading for the current site and reload immediately; run again to restore images"
   },
   "tmpl_siteScriptShield": {
-    "message": "Script & Popup Shield"
+    "message": "Site Script Shield"
   },
   "tmpl_siteScriptShield_desc": {
-    "message": "Toggle JavaScript execution and block all popups for the current site to eliminate intrusive scripts"
-  },
-  "tmpl_workstationLaunch": {
-    "message": "Workstation Launch Pipeline"
-  },
-  "tmpl_workstationLaunch_desc": {
-    "message": "Batch-open your most-visited work sites in background tabs, clean duplicates, and group them by domain"
-  },
-  "defaultChain_workstation": {
-    "message": "Morning workstation"
-  },
-  "defaultChain_workstation_note": {
-    "message": "Workstation ready: top sites opened & organized"
-  },
-  "defaultChain_aiKnowledge": {
-    "message": "AI knowledge card"
-  },
-  "defaultChain_pureReader": {
-    "message": "Pure distraction-free reader"
-  },
-  "defaultChain_devReset": {
-    "message": "Dev reset pipeline"
-  },
-  "defaultChain_focusSandbox": {
-    "message": "Focus sandbox"
+    "message": "Toggle JavaScript for the current site and reload the page; run again to restore"
   },
   "label_targetLang": {
     "message": "Target language"
@@ -1476,7 +2112,7 @@
     "message": "Prefer previous step output"
   },
   "opt_lang_auto": {
-    "message": "Auto (follow the browser UI language)"
+    "message": "Auto (extension language, then browser language)"
   },
   "opt_format_bullets": {
     "message": "Key bullet points"
@@ -1518,7 +2154,7 @@
     "message": "Open the current page in the new window"
   },
   "hint_incognitoCurrent": {
-    "message": "Unchecked opens a blank incognito window only. Handoff chains need this on — otherwise closing the original tab loses the page."
+    "message": "Leave unchecked for a blank window. To continue the chain after opening, allow the extension in Incognito."
   },
   "tmpl_pipelineSummarySpeak": {
     "message": "Long-form summary & read-aloud pipeline"
@@ -1532,32 +2168,8 @@
   "tmpl_pipelineSummarySpeak_next_desc": {
     "message": "Triggered automatically by the first chain: reads the previous step's summary aloud with system TTS"
   },
-  "tmpl_selectionSearch": {
-    "message": "Search the selection (conditional)"
-  },
-  "tmpl_selectionSearch_desc": {
-    "message": "Checks whether anything is selected first: if so it searches, otherwise a second chain tells you to select text"
-  },
-  "tmpl_selectionSearch_else": {
-    "message": "Ask to select text (branch)"
-  },
-  "tmpl_selectionSearch_else_desc": {
-    "message": "Triggered by the condition action when nothing is selected: prompts the user to select text first"
-  },
-  "tmpl_selectionSearch_elseMsg": {
-    "message": "Select some text on the page first"
-  },
-  "tmpl_reloadThenExtract": {
-    "message": "Extract links after full load"
-  },
-  "tmpl_reloadThenExtract_desc": {
-    "message": "Reloads the page and waits for loading to truly finish (good for single-page apps), then extracts and copies every outbound link"
-  },
   "ai_contentTooLong": {
     "message": "The content is too long for the on-device model. Select a shorter passage and try again."
-  },
-  "progress_starting": {
-    "message": "Starting…"
   },
   "progress_waitingClose": {
     "message": "Waiting for browser confirmation…"
@@ -1570,12 +2182,6 @@
   },
   "actions_continueOnError": {
     "message": "Continue on error"
-  },
-  "progress_done": {
-    "message": "Done"
-  },
-  "progress_failed": {
-    "message": "Finished with errors"
   },
   "hud_stop": {
     "message": "Stop"
@@ -1614,10 +2220,10 @@
     "message": "Delete the action chain “$1”?"
   },
   "label_delayBefore": {
-    "message": "Wait first"
+    "message": "Wait before"
   },
-  "label_delayAfter": {
-    "message": "Wait after"
+  "label_navigationTimeout": {
+    "message": "Page load timeout"
   },
   "edit_autosave": {
     "message": "Changes save automatically"
@@ -1634,17 +2240,11 @@
   "sidepanel_noMatches": {
     "message": "No chains match your search"
   },
-  "empty_restore_hint": {
-    "message": "Deleted one by mistake? Restore the built-in chains."
-  },
   "toast_removedAction": {
     "message": "Removed the step “$1”"
   },
   "toast_defaultMoved": {
     "message": "Default chain is now $1"
-  },
-  "sidepanel_openInSettings": {
-    "message": "Open in Settings"
   },
   "toast_noWebTarget": {
     "message": "No web page to act on — open a page in a tab first"
@@ -1665,10 +2265,10 @@
     "message": "Mute every tab in this window except the ones playing audio, so background music takes over"
   },
   "info_countdown": {
-    "message": "Run once after a countdown (seconds, 0 = off)"
+    "message": "Run once after"
   },
   "info_countdown_hint": {
-    "message": "Runs once when the time is up. Use “Schedule” above for a repeating 25-minute cycle."
+    "message": "Timers are independent. Set a timer to 0 to turn it off."
   },
   "tooltip_pinToMenu": {
     "message": "Show in right-click menu"
@@ -1690,9 +2290,6 @@
   },
   "tmpl_gallery_run_now": {
     "message": "Test Run"
-  },
-  "toast_templateTesting": {
-    "message": "Testing template: $1..."
   },
   "toast_templateSuccess": {
     "message": "Template executed successfully"
@@ -1723,6 +2320,24 @@
   },
   "omnibox_tagTemplate": {
     "message": "Template"
+  },
+  "settings_theme": {
+    "message": "Appearance"
+  },
+  "settings_system": {
+    "message": "System"
+  },
+  "settings_light": {
+    "message": "Light"
+  },
+  "settings_dark": {
+    "message": "Dark"
+  },
+  "settings_restoreChains": {
+    "message": "Restore default chains"
+  },
+  "settings_tools": {
+    "message": "Tools & data"
   },
   "settings_actionClick": {
     "message": "Toolbar icon click"
@@ -1763,23 +2378,11 @@
   "tmpl_bossKey_desc": {
     "message": "Mute all tabs in the current window and minimize it immediately"
   },
-  "tmpl_bilingualSplit": {
-    "message": "Side-by-Side Translation"
-  },
-  "tmpl_bilingualSplit_desc": {
-    "message": "Open a translated copy of the current page and move the active tab to a new window for side-by-side reading"
-  },
   "tmpl_noteClipper": {
     "message": "Markdown Note Clipper"
   },
   "tmpl_noteClipper_desc": {
-    "message": "Format selected text, source title, URL, and date as a Markdown quote and save to Reading List"
-  },
-  "tmpl_courseSpeedRead": {
-    "message": "Video 1.5x Study Mode"
-  },
-  "tmpl_courseSpeedRead_desc": {
-    "message": "Start playing video, speed up twice to 1.5x, and toggle dark mode for eye comfort"
+    "message": "Require selected text, copy it as a Markdown quote with title, URL, and date, and save to Reading List"
   },
   "tmpl_researchArchiveClean": {
     "message": "Bookmark All & Clean Other Tabs"
@@ -1789,12 +2392,6 @@
   },
   "tmpl_researchArchiveClean_confirm": {
     "message": "Close only the other tabs that were bookmarked?"
-  },
-  "tmpl_cleanPdfPrint": {
-    "message": "Clean Page Print / PDF"
-  },
-  "tmpl_cleanPdfPrint_desc": {
-    "message": "Reset page zoom, scroll back to the top, and open the browser print / Save as PDF dialog"
   },
   "tmpl_exportAllTabsMarkdown": {
     "message": "Copy All Tabs as Markdown"
@@ -1844,6 +2441,15 @@
   "content_cssRemoved": {
     "message": "Custom CSS removed"
   },
+  "content_notClickable": {
+    "message": "This element cannot be clicked."
+  },
+  "content_fillFailed": {
+    "message": "The field is not editable or did not accept the value."
+  },
+  "content_emptyCss": {
+    "message": "Enter CSS rules first."
+  },
   "content_elementNotFound": {
     "message": "Element not found"
   },
@@ -1865,6 +2471,9 @@
   "history_clear": {
     "message": "Clear History"
   },
+  "history_confirmClear": {
+    "message": "Clear all run history, including entries hidden by filters?"
+  },
   "history_status_success": {
     "message": "Done"
   },
@@ -1874,8 +2483,11 @@
   "history_status_cancelled": {
     "message": "Stopped"
   },
+  "history_status_continued": {
+    "message": "Continued after error"
+  },
   "history_status_stopped": {
-    "message": "Skipped / Cancelled"
+    "message": "Ended early"
   },
   "label_buttonTextFallback": {
     "message": "Button text fallback (optional)"
@@ -1967,10 +2579,1134 @@
   "sidepanel_badge_recent": {
     "message": "Recent"
   },
+  "menu_moreChains": {
+    "message": "More chains"
+  },
+  "quick_pinned": {
+    "message": "Pinned"
+  },
+  "quick_recent": {
+    "message": "Recent"
+  },
+  "quick_templates": {
+    "message": "Templates"
+  },
+  "quick_unpin": {
+    "message": "Unpin from context menu"
+  },
+  "quick_pinHint": {
+    "message": "Use the pin button to add a chain here and to the context menu."
+  },
+  "quick_noRecent": {
+    "message": "Chains you run will appear here."
+  },
+  "quick_search": {
+    "message": "Find a chain, action or shortcut"
+  },
+  "quick_runFirst": {
+    "message": "Run first"
+  },
+  "quick_navigate": {
+    "message": "Navigate"
+  },
   "sidepanel_quickHint": {
     "message": "Click a row or press 1-9 to run"
   },
   "sidepanel_suggestedTemplates": {
     "message": "Suggested templates"
-  }
+  },
+  "keyboard_chainNavigation": {
+    "message": "Use ↑ ↓ to browse chains, ← → to switch between Run and Edit, Enter to activate, and Esc to return to search."
+  },
+  "library_search": {
+    "message": "Search by chain, action or group"
+  },
+  "library_group": {
+    "message": "Group"
+  },
+  "library_allGroups": {
+    "message": "All groups"
+  },
+  "library_ungrouped": {
+    "message": "Ungrouped"
+  },
+  "library_allChains": {
+    "message": "All chains"
+  },
+  "library_groupHint": {
+    "message": "Choose or type a group name"
+  },
+  "library_selectAll": {
+    "message": "Select all results"
+  },
+  "library_reset": {
+    "message": "Clear filters"
+  },
+  "batch_start": {
+    "message": "Select"
+  },
+  "batch_selected": {
+    "message": "Selected: $1"
+  },
+  "batch_clear": {
+    "message": "Clear selection"
+  },
+  "batch_export": {
+    "message": "Export selected"
+  },
+  "batch_deleteConfirm": {
+    "message": "Delete the selected chains ($1)? References to them will also be removed."
+  },
+  "batch_deleted": {
+    "message": "Deleted: $1"
+  },
+  "batch_copied": {
+    "message": "Duplicated: $1. Automatic triggers are off for copies."
+  },
+  "batch_hidden": {
+    "message": "Hidden by filters: $1"
+  },
+  "move_action": {
+    "message": "Move"
+  },
+  "move_handle": {
+    "message": "Drag to reorder or click to move"
+  },
+  "move_top": {
+    "message": "Move to top"
+  },
+  "move_bottom": {
+    "message": "Move to bottom"
+  },
+  "move_before": {
+    "message": "Before"
+  },
+  "move_after": {
+    "message": "After"
+  },
+  "move_position": {
+    "message": "Position"
+  },
+  "move_keep": {
+    "message": "Keep current position"
+  },
+  "move_keepGroup": {
+    "message": "Keep current groups"
+  },
+  "move_drop": {
+    "message": "Drop into group"
+  },
+  "move_done": {
+    "message": "Moved: $1"
+  },
+  "move_changed": {
+    "message": "List changed. Please try again."
+  },
+  "move_tip": {
+    "message": "Drag a handle to reorder or drop onto a group. Click the handle for more options."
+  },
+  "actionName_media_pip": {
+    "message": "Toggle Picture-in-Picture"
+  },
+  "actionName_unlock_copy": {
+    "message": "Unlock copy & right-click"
+  },
+  "helpPurpose_media_pip": {
+    "message": "Pop the active video into a floating Picture-in-Picture window, or exit it when already open."
+  },
+  "helpExample_media_pip": {
+    "message": "Pair with play media so a lecture or live stream keeps floating while you work in other tabs."
+  },
+  "helpPurpose_unlock_copy": {
+    "message": "Re-enable text selection, copying, and the right-click context menu on pages that block them."
+  },
+  "helpExample_unlock_copy": {
+    "message": "Run once on an article that blocks selection, then highlight and copy normally. Reload the page to restore defaults."
+  },
+  "label_stripTracking": {
+    "message": "Strip tracking parameters (utm_*, fbclid, etc.)"
+  },
+  "content_pipEntered": {
+    "message": "Picture-in-Picture enabled"
+  },
+  "content_pipExited": {
+    "message": "Exited Picture-in-Picture"
+  },
+  "content_noVideo": {
+    "message": "No video found on this page"
+  },
+  "content_pipFailed": {
+    "message": "Picture-in-Picture failed. Start the video on the page and try again."
+  },
+  "content_copyUnlocked": {
+    "message": "Copy and selection unlocked"
+  },
+  "tmpl_mediaPip": {
+    "message": "Video Picture-in-Picture"
+  },
+  "tmpl_mediaPip_desc": {
+    "message": "Start video playback and pop it into a floating Picture-in-Picture window; run again to exit"
+  },
+  "tmpl_videoSpeedBoost": {
+    "message": "Video 1.5× speed boost"
+  },
+  "tmpl_videoSpeedBoost_desc": {
+    "message": "Ensure video playback is running and step speed up twice (+0.5×) without altering page colors"
+  },
+  "tmpl_removeOverlay": {
+    "message": "Remove overlay & scroll lock"
+  },
+  "tmpl_removeOverlay_desc": {
+    "message": "Restore page scrolling and hide common modal backdrops and overlays; run again to undo"
+  },
+  "tmpl_cleanShareLink": {
+    "message": "Copy clean Markdown link"
+  },
+  "tmpl_cleanShareLink_desc": {
+    "message": "Strip tracking parameters like utm_* and fbclid before copying a clean Markdown link"
+  },
+  "tmpl_webArchiveSnapshot": {
+    "message": "View Wayback Machine snapshot"
+  },
+  "tmpl_webArchiveSnapshot_desc": {
+    "message": "Open archived snapshots of the current URL on Wayback Machine for broken or changed pages"
+  },
+  "tmpl_askAiSelection": {
+    "message": "Ask AI about selection (branch)"
+  },
+  "tmpl_askAiSelection_desc": {
+    "message": "If text is selected, ask Perplexity in a new tab (no local model needed); otherwise show a reminder"
+  },
+  "tmpl_askAiSelection_else": {
+    "message": "Prompt to select text (branch)"
+  },
+  "tmpl_askAiSelection_else_desc": {
+    "message": "Triggered when no text is selected: reminds the user to highlight text before asking AI"
+  },
+  "tmpl_askAiSelection_elseMsg": {
+    "message": "Select text on the page first to ask AI"
+  },
+  "filePresetGroup": {
+    "message": "Common type presets"
+  },
+  "filePreset_pdf": {
+    "message": "PDF"
+  },
+  "filePreset_documents": {
+    "message": "Documents"
+  },
+  "filePreset_images": {
+    "message": "Images"
+  },
+  "filePreset_archives": {
+    "message": "Archives"
+  },
+  "filePreset_media": {
+    "message": "Audio & video"
+  },
+  "cssPresetGroup": {
+    "message": "Common style presets"
+  },
+  "cssPreset_reader": {
+    "message": "Clean reader"
+  },
+  "cssPreset_overlay": {
+    "message": "Remove overlays"
+  },
+  "cssPreset_hideSticky": {
+    "message": "Unstick headers"
+  },
+  "cssPreset_grayscale": {
+    "message": "Grayscale"
+  },
+  "cssPreset_largeText": {
+    "message": "Larger text"
+  },
+  "selectorPresetGroup": {
+    "message": "Common area presets"
+  },
+  "selectorPreset_article": {
+    "message": "Article body"
+  },
+  "selectorPreset_headings": {
+    "message": "Headings outline"
+  },
+  "selectorPreset_code": {
+    "message": "Code blocks"
+  },
+  "selectorPreset_tables": {
+    "message": "Tables"
+  },
+  "selectorPreset_body": {
+    "message": "Full page text"
+  },
+  "copyPresetGroup": {
+    "message": "Common format presets"
+  },
+  "copyPreset_titleUrl": {
+    "message": "Title + URL"
+  },
+  "copyPreset_markdown": {
+    "message": "Markdown link"
+  },
+  "copyPreset_quote": {
+    "message": "Quote card"
+  },
+  "copyPreset_issue": {
+    "message": "Issue details"
+  },
+  "copyPreset_outputSource": {
+    "message": "Output + source"
+  },
+  "actionName_tile_window": {
+    "message": "Tile window to screen half"
+  },
+  "actionName_pick_color": {
+    "message": "Pick color (Eyedropper)"
+  },
+  "actionName_highlight_text": {
+    "message": "Highlight keywords on page"
+  },
+  "actionName_show_qrcode": {
+    "message": "Show QR code overlay"
+  },
+  "helpPurpose_tile_window": {
+    "message": "Snap the current browser window to the left, right, top, or bottom half of the screen."
+  },
+  "helpExample_tile_window": {
+    "message": "Snap the current window left, move the active tab to a new window, then snap it right for side-by-side viewing."
+  },
+  "helpPurpose_pick_color": {
+    "message": "Open the browser eyedropper to pick any pixel color on screen, copy its hex value, and pass it as {output}."
+  },
+  "helpExample_pick_color": {
+    "message": "Pick an accent color from a design reference and immediately paste {output} into your stylesheet."
+  },
+  "helpPurpose_highlight_text": {
+    "message": "Highlight comma-separated keywords across the page in distinct colors, or run again with the same text or empty input to clear."
+  },
+  "helpExample_highlight_text": {
+    "message": "Pair with prompt input and pass {output} to highlight multiple search terms on a long article."
+  },
+  "helpPurpose_show_qrcode": {
+    "message": "Display a locally generated QR code overlay for the current page URL or custom text without sending data to external servers."
+  },
+  "helpExample_show_qrcode": {
+    "message": "Leave empty to scan the current page on your phone, or enter {output} to encode a cleaned link."
+  },
+  "label_extractFormat": {
+    "message": "Output format"
+  },
+  "option_extractFormat_text": {
+    "message": "Plain text"
+  },
+  "option_extractFormat_markdown": {
+    "message": "Markdown (headings, links, code & tables)"
+  },
+  "label_fullPageScreenshot": {
+    "message": "Capture full scrolling page (stitch PNG)"
+  },
+  "error_captureChanged": {
+    "message": "Screenshot stopped. Keep the target tab active and the page still."
+  },
+  "error_fullPageLimit": {
+    "message": "The page is too large for a full screenshot. Capture the visible area or save as PDF from Print."
+  },
+  "error_pageArchiveFailed": {
+    "message": "Chrome could not save this page as MHTML. Reload the page and try again."
+  },
+  "label_tilePosition": {
+    "message": "Screen half"
+  },
+  "option_tile_left": {
+    "message": "Left half"
+  },
+  "option_tile_right": {
+    "message": "Right half"
+  },
+  "option_tile_top": {
+    "message": "Top half"
+  },
+  "option_tile_bottom": {
+    "message": "Bottom half"
+  },
+  "label_highlightKeywords": {
+    "message": "Keywords to highlight (comma-separated; leave empty to clear)"
+  },
+  "placeholder_highlightKeywords": {
+    "message": "e.g. free, discount or {output}"
+  },
+  "label_qrText": {
+    "message": "QR code content (leave empty for current page URL)"
+  },
+  "content_colorCopied": {
+    "message": "Color copied: $1"
+  },
+  "content_eyeDropperUnsupported": {
+    "message": "EyeDropper is not available in this browser"
+  },
+  "content_eyeDropperFailed": {
+    "message": "Color picker could not open. Try clicking the page first."
+  },
+  "content_highlightsCleared": {
+    "message": "Highlights cleared"
+  },
+  "content_highlightsApplied": {
+    "message": "Highlighted $1 matches"
+  },
+  "content_noMatches": {
+    "message": "No matching text found"
+  },
+  "content_qrTooLong": {
+    "message": "Text is too long to encode as a QR code"
+  },
+  "tmpl_splitScreenTabs": {
+    "message": "Split Screen Side-by-Side"
+  },
+  "tmpl_splitScreenTabs_desc": {
+    "message": "Snap the current window left, pop the active tab into a new window, and snap it right"
+  },
+  "tmpl_smartTranslate": {
+    "message": "Translate Selection or Full Page"
+  },
+  "tmpl_smartTranslate_desc": {
+    "message": "Translates selected text in Google Translate, or translates the full page if nothing is selected (no local AI needed)"
+  },
+  "tmpl_smartTranslate_else": {
+    "message": "Translate Full Page (Branch)"
+  },
+  "tmpl_smartTranslate_else_desc": {
+    "message": "Runs when nothing is selected: opens the full current page in Google Translate"
+  },
+  "tmpl_cleanPdfExport": {
+    "message": "Print Friendly & Clean PDF"
+  },
+  "tmpl_cleanPdfExport_desc": {
+    "message": "Hides sidebars, nav bars, headers, and footers, then opens the browser Print / Save as PDF dialog"
+  },
+  "tmpl_grayscaleFocus": {
+    "message": "Grayscale Anti-Distraction"
+  },
+  "tmpl_grayscaleFocus_desc": {
+    "message": "Turns the page grayscale to lower visual temptation; run again to restore color or pair with URL auto-run"
+  },
+  "tmpl_killStickyBar": {
+    "message": "Kill Sticky Headers & Bars"
+  },
+  "tmpl_killStickyBar_desc": {
+    "message": "Unsticks fixed and sticky headers blocking the viewport; run again to restore"
+  },
+  "tmpl_multiHighlight": {
+    "message": "Multi-Keyword Highlighter"
+  },
+  "tmpl_multiHighlight_desc": {
+    "message": "Prompts for comma-separated keywords and highlights them in distinct colors across the page; leave empty to clear"
+  },
+  "tmpl_multiHighlight_ask": {
+    "message": "Keywords to highlight (comma-separated, empty to clear):"
+  },
+  "tmpl_clipArticleMarkdown": {
+    "message": "Clip Article as Markdown"
+  },
+  "tmpl_clipArticleMarkdown_desc": {
+    "message": "Converts the main article offline into clean Markdown with headings, links, code, tables, and source link"
+  },
+  "tmpl_pageQrCode": {
+    "message": "Page QR Code for Phone"
+  },
+  "tmpl_pageQrCode_desc": {
+    "message": "Strips tracking parameters and shows a local QR code overlay to open the page on your phone with zero external requests"
+  },
+  "tmpl_siteBlockerGuard": {
+    "message": "Distraction Site Blocker"
+  },
+  "tmpl_siteBlockerGuard_desc": {
+    "message": "Pair with URL auto-run on distracting sites: asks before continuing, and closes the tab when you cancel"
+  },
+  "tmpl_siteBlockerGuard_else": {
+    "message": "Close Distracting Tab (Branch)"
+  },
+  "tmpl_siteBlockerGuard_else_desc": {
+    "message": "Runs when you cancel the distraction check: immediately closes the current tab"
+  },
+  "tmpl_siteBlockerGuard_ask": {
+    "message": "Focus time — keep this site open? Cancel to close this tab."
+  },
+  "tmpl_pomodoroTimer": {
+    "message": "Pomodoro & Break Voice Alert"
+  },
+  "tmpl_pomodoroTimer_desc": {
+    "message": "Set a 1500s one-time countdown (Pomodoro) or 20m schedule (eye break) to notify and speak a break reminder"
+  },
+  "tmpl_pomodoroTimer_msg": {
+    "message": "Pomodoro finished! Time to take a 5-minute break."
+  },
+  "tmpl_communityDiscussions": {
+    "message": "Check HN & Reddit Discussions"
+  },
+  "tmpl_communityDiscussions_desc": {
+    "message": "Searches Hacker News and Reddit in parallel for discussions about the current page title"
+  },
+  "tmpl_fullPageScreenshot": {
+    "message": "Full-Page Scrolling Screenshot"
+  },
+  "tmpl_fullPageScreenshot_desc": {
+    "message": "Scrolls through the page, hides sticky bars on extra frames, and saves one stitched full-page PNG"
+  },
+  "tmpl_autoRefreshWatch": {
+    "message": "Scheduled Auto Refresh (URL Guard)"
+  },
+  "tmpl_autoRefreshWatch_desc": {
+    "message": "Checks the URL pattern before reloading; add and set a repeating timer in minutes to keep dashboards fresh"
+  },
+  "tmpl_extractPageTables": {
+    "message": "Extract Tables as Markdown"
+  },
+  "tmpl_extractPageTables_desc": {
+    "message": "Extracts HTML tables on the page and copies them as clean GitHub-flavored Markdown tables"
+  },
+  "tmpl_quickFormFiller": {
+    "message": "Dev Test Form Filler"
+  },
+  "tmpl_quickFormFiller_desc": {
+    "message": "Fills email and name test fields with timestamped values on localhost; customize selectors for your app"
+  },
+  "tmpl_pageSpeedAudit": {
+    "message": "PageSpeed & Core Web Vitals Check"
+  },
+  "tmpl_pageSpeedAudit_desc": {
+    "message": "Opens the current URL in Google PageSpeed Insights to inspect Lighthouse scores and Core Web Vitals"
+  },
+  "tmpl_quickPrivacySweep": {
+    "message": "Quick Privacy Sweep (Confirm First)"
+  },
+  "tmpl_quickPrivacySweep_desc": {
+    "message": "Asks for confirmation, then clears download history and browser cache and closes other tabs"
+  },
+  "tmpl_quickPrivacySweep_ask": {
+    "message": "Clear download history and browser cache, and close other tabs?"
+  },
+  "actionName_open_multiple_urls": {
+    "message": "Open multiple URLs"
+  },
+  "actionName_copy_text_fragment": {
+    "message": "Copy link to highlighted text"
+  },
+  "actionName_count_words": {
+    "message": "Count words & reading time"
+  },
+  "actionName_toggle_bionic_reading": {
+    "message": "Toggle bionic reading"
+  },
+  "actionName_toggle_auto_scroll": {
+    "message": "Toggle auto-scroll"
+  },
+  "actionName_media_toggle_loop": {
+    "message": "Toggle video loop"
+  },
+  "actionName_capture_video_frame": {
+    "message": "Capture video frame (PNG)"
+  },
+  "actionName_format_json_page": {
+    "message": "Format JSON page"
+  },
+  "actionName_resize_window": {
+    "message": "Resize window to viewport"
+  },
+  "actionName_inspect_font": {
+    "message": "Inspect page font"
+  },
+  "actionName_measure_element": {
+    "message": "Measure element size (Ruler)"
+  },
+  "actionName_extract_page_seo": {
+    "message": "Extract page SEO report"
+  },
+  "helpPurpose_open_multiple_urls": {
+    "message": "Extract deduplicated web links from {clipboard} or custom text and open them in background tabs up to the tab limit."
+  },
+  "helpExample_open_multiple_urls": {
+    "message": "Copy a list of links from chat or notes, then run with {clipboard} to open up to 20 tabs at once."
+  },
+  "helpPurpose_copy_text_fragment": {
+    "message": "Build a native text-fragment link to the current selection so opening it scrolls straight to and highlights that passage."
+  },
+  "helpExample_copy_text_fragment": {
+    "message": "Select a key sentence in long documentation and copy a clean highlight link to share in chat or issues."
+  },
+  "helpPurpose_count_words": {
+    "message": "Count words, characters, and estimated reading minutes for the current selection or main article, then pass the summary as {output}."
+  },
+  "helpExample_count_words": {
+    "message": "Check how long an article will take before reading, or append {output} into a note card."
+  },
+  "helpPurpose_toggle_bionic_reading": {
+    "message": "Bold the leading letters of words in the main article to guide eye scanning; run again to restore the original text."
+  },
+  "helpExample_toggle_bionic_reading": {
+    "message": "Run on long technical docs or English articles to scan faster without paying for a separate reader extension."
+  },
+  "helpPurpose_toggle_auto_scroll": {
+    "message": "Smoothly scroll down the page at the selected speed; run again, move the scroll wheel, or press Escape to stop."
+  },
+  "helpExample_toggle_auto_scroll": {
+    "message": "Hands-free scrolling while reading long novels, lyrics, chord sheets, or recipes."
+  },
+  "helpPurpose_media_toggle_loop": {
+    "message": "Toggle automatic loop playback on the active video or audio element on the page."
+  },
+  "helpExample_media_toggle_loop": {
+    "message": "Repeat a music track, language clip, or tutorial video without touching player menus."
+  },
+  "helpPurpose_capture_video_frame": {
+    "message": "Capture the active video element at its native resolution as a clean PNG without player controls and save it to hotkey-chain."
+  },
+  "helpExample_capture_video_frame": {
+    "message": "Grab a crisp slide or diagram frame from a lecture video without cropping out the browser bar."
+  },
+  "helpPurpose_format_json_page": {
+    "message": "Format JSON in place offline. Run again to restore the original text."
+  },
+  "helpExample_format_json_page": {
+    "message": "Inspect an API endpoint directly in Chrome, then chain copy text with {output} to copy the pretty-printed JSON."
+  },
+  "helpPurpose_resize_window": {
+    "message": "Resize the current browser window to a specific width and height in pixels for responsive layout testing."
+  },
+  "helpExample_resize_window": {
+    "message": "Switch to 375 by 812 to preview a mobile layout, or 1440 by 900 for desktop."
+  },
+  "helpPurpose_inspect_font": {
+    "message": "Hover any text on the page to inspect its font family, size, weight, line height, and color; click to copy and pass as {output}."
+  },
+  "helpExample_inspect_font": {
+    "message": "Check the heading font stack on a design reference site and paste {output} straight into your style notes."
+  },
+  "helpPurpose_measure_element": {
+    "message": "Hover any element on the page to see its pixel width, height, and position; click to copy and pass as {output}."
+  },
+  "helpExample_measure_element": {
+    "message": "Verify card dimensions or banner height on a live page without opening DevTools."
+  },
+  "helpPurpose_extract_page_seo": {
+    "message": "Inspect title, meta description, canonical, robots, Open Graph, H1 to H3 counts, missing image alt text, and link counts offline."
+  },
+  "helpExample_extract_page_seo": {
+    "message": "Run on a landing page before launch to copy a complete Markdown SEO checklist."
+  },
+  "label_multiUrlsText": {
+    "message": "Source text with URLs (one per line or mixed text)"
+  },
+  "label_maxTabs": {
+    "message": "Max tabs per run"
+  },
+  "label_scrollSpeed": {
+    "message": "Scroll speed"
+  },
+  "option_scrollSpeed_slow": {
+    "message": "Slow (close reading)"
+  },
+  "option_scrollSpeed_medium": {
+    "message": "Medium (standard)"
+  },
+  "option_scrollSpeed_fast": {
+    "message": "Fast (skimming)"
+  },
+  "viewportPresetGroup": {
+    "message": "Common viewports"
+  },
+  "viewportPreset_mobile": {
+    "message": "Mobile"
+  },
+  "viewportPreset_tablet": {
+    "message": "Tablet"
+  },
+  "viewportPreset_laptop": {
+    "message": "Laptop"
+  },
+  "viewportPreset_desktop": {
+    "message": "Desktop"
+  },
+  "label_windowWidth": {
+    "message": "Width (px)"
+  },
+  "label_windowHeight": {
+    "message": "Height (px)"
+  },
+  "content_noUrlsFound": {
+    "message": "No valid URLs found"
+  },
+  "content_textFragmentCopied": {
+    "message": "Highlight link copied to clipboard"
+  },
+  "content_wordStats": {
+    "message": "$1 words · $2 chars · ~$3 min read"
+  },
+  "content_bionicOn": {
+    "message": "Bionic reading enabled"
+  },
+  "content_bionicOff": {
+    "message": "Bionic reading disabled"
+  },
+  "content_autoScrollStarted": {
+    "message": "Auto-scroll started (scroll or Esc to stop)"
+  },
+  "content_autoScrollStopped": {
+    "message": "Auto-scroll stopped"
+  },
+  "content_mediaLoopOn": {
+    "message": "Video loop enabled"
+  },
+  "content_mediaLoopOff": {
+    "message": "Video loop disabled"
+  },
+  "content_videoFrameProtected": {
+    "message": "This video cannot be captured directly (DRM or cross-origin restricted)"
+  },
+  "content_invalidJson": {
+    "message": "This page does not contain valid JSON"
+  },
+  "content_fontCopied": {
+    "message": "Font info copied to clipboard"
+  },
+  "content_measureCopied": {
+    "message": "Element size copied: $1"
+  },
+  "content_seoCopied": {
+    "message": "SEO report copied to clipboard"
+  },
+  "inspector_fontHint": {
+    "message": "Click text to copy font info · Esc to cancel"
+  },
+  "inspector_measureHint": {
+    "message": "Click element to copy pixel size · Esc to cancel"
+  },
+  "tmpl_warmNightFilter": {
+    "message": "Warm Night Shift Filter"
+  },
+  "tmpl_warmNightFilter_desc": {
+    "message": "Adds a soft warm amber tint without inverting image colors; run again to turn off"
+  },
+  "tmpl_unhookYoutube": {
+    "message": "Distraction-Free YouTube (Hide Feed)"
+  },
+  "tmpl_unhookYoutube_desc": {
+    "message": "Hides YouTube home feed, related sidebar, Shorts shelves, and comments; run again to restore or pair with URL auto-run"
+  },
+  "tmpl_lookupDictionary": {
+    "message": "Look Up Word in Dictionary"
+  },
+  "tmpl_lookupDictionary_desc": {
+    "message": "Requires selected text and opens Cambridge Dictionary in a new tab for definitions, phonetics, and examples"
+  },
+  "tmpl_copyTextFragmentLink": {
+    "message": "Copy Link to Highlighted Text"
+  },
+  "tmpl_copyTextFragmentLink_desc": {
+    "message": "Strips tracking parameters and copies a #:~:text= link that jumps straight to and highlights your selected passage"
+  },
+  "tmpl_scholarSelectionSearch": {
+    "message": "Search Selection on Google Scholar"
+  },
+  "tmpl_scholarSelectionSearch_desc": {
+    "message": "Requires selected text and opens Google Scholar in a new tab to look up papers and citations"
+  },
+  "tmpl_pesticideLayout": {
+    "message": "CSS Layout Outlines (Pesticide)"
+  },
+  "tmpl_pesticideLayout_desc": {
+    "message": "Draws outlines around page elements to spot alignment bugs and horizontal overflow; run again to turn off"
+  },
+  "tmpl_mobileViewportResize": {
+    "message": "Mobile Responsive Viewport (375×812)"
+  },
+  "tmpl_mobileViewportResize_desc": {
+    "message": "Resizes the current window to 375×812 mobile dimensions; switch to tablet, laptop, or desktop presets in the editor"
+  },
+  "tmpl_virusTotalCheck": {
+    "message": "VirusTotal URL Safety Check"
+  },
+  "tmpl_virusTotalCheck_desc": {
+    "message": "Strips tracking parameters and opens VirusTotal in a new tab to inspect phishing and malware reports for this URL"
+  },
+  "varChip_host": {
+    "message": "Site domain"
+  },
+  "actionName_toggle_cinema_dim": {
+    "message": "Toggle cinema lights off"
+  },
+  "actionName_media_transform": {
+    "message": "Mirror or rotate video"
+  },
+  "actionName_speed_read_rsvp": {
+    "message": "RSVP speed reader"
+  },
+  "actionName_toggle_reading_ruler": {
+    "message": "Toggle reading focus ruler"
+  },
+  "actionName_toggle_page_draw": {
+    "message": "Toggle page draw & annotate"
+  },
+  "actionName_pick_image_url": {
+    "message": "Pick page image URL"
+  },
+  "actionName_zap_element": {
+    "message": "Click to remove page elements"
+  },
+  "actionName_extract_emails": {
+    "message": "Extract page email addresses"
+  },
+  "actionName_detect_tech_stack": {
+    "message": "Detect website tech stack"
+  },
+  "actionName_extract_page_svgs": {
+    "message": "Extract page SVG icons"
+  },
+  "actionName_toggle_password_visibility": {
+    "message": "Show or hide password fields"
+  },
+  "actionName_merge_all_windows": {
+    "message": "Merge all windows into current"
+  },
+  "actionName_enable_table_sort": {
+    "message": "Enable click-to-sort on tables"
+  },
+  "helpPurpose_toggle_cinema_dim": {
+    "message": "Dim the page around the active video while keeping the player bright and interactive; click the dark area or press Escape to restore."
+  },
+  "helpExample_toggle_cinema_dim": {
+    "message": "Focus on a lecture or movie without inverting video colors like full-page dark mode."
+  },
+  "helpPurpose_media_transform": {
+    "message": "Flip the active video horizontally, rotate it 90 degrees clockwise, or reset it to normal orientation."
+  },
+  "helpExample_media_transform": {
+    "message": "Mirror a dance or guitar tutorial video, or rotate a sideways mobile clip 90 degrees."
+  },
+  "helpPurpose_speed_read_rsvp": {
+    "message": "Open an offline rapid serial visual presentation reader for the selected text or main article at your chosen speed."
+  },
+  "helpExample_speed_read_rsvp": {
+    "message": "Skim a long newsletter at 350 words per minute using Space to pause and arrow keys to adjust pace."
+  },
+  "helpPurpose_toggle_reading_ruler": {
+    "message": "Overlay a focus strip that follows your pointer and dims lines above and below; press Escape or run again to exit."
+  },
+  "helpExample_toggle_reading_ruler": {
+    "message": "Track wide tables or dense academic papers without losing your line."
+  },
+  "helpPurpose_toggle_page_draw": {
+    "message": "Overlay a transparent drawing canvas with pen, highlighter, undo, and clear controls; press Escape or run again to close."
+  },
+  "helpExample_toggle_page_draw": {
+    "message": "Circle a UI bug during a live screen share, then run screenshot to save the annotated page."
+  },
+  "helpPurpose_pick_image_url": {
+    "message": "Hover and click any image on the page to extract its absolute URL, copy it, and pass it as {output}."
+  },
+  "helpExample_pick_image_url": {
+    "message": "Chain with open URL using {output} to run reverse image search on any clicked picture."
+  },
+  "helpPurpose_zap_element": {
+    "message": "Enter element zapper mode to click and hide unwanted page blocks with undo support; press Escape when done."
+  },
+  "helpExample_zap_element": {
+    "message": "Quickly remove a floating chat widget, sticky promo bar, or sidebar before reading or printing."
+  },
+  "helpPurpose_extract_emails": {
+    "message": "Scan the page text and mailto links offline, deduplicate all email addresses, copy them, and pass them as {output}."
+  },
+  "helpExample_extract_emails": {
+    "message": "Grab all contact addresses from a team or directory page in one click."
+  },
+  "helpPurpose_detect_tech_stack": {
+    "message": "Inspect page globals, scripts, and meta tags locally to identify frameworks, CMS, and tools, then pass them as {output}."
+  },
+  "helpExample_detect_tech_stack": {
+    "message": "Check whether a site runs React, Vue, Next.js, Tailwind CSS, WordPress, or Shopify even on localhost."
+  },
+  "helpPurpose_extract_page_svgs": {
+    "message": "Collect inline SVG graphics on the page into a local preview grid where you can copy markup or download SVG files."
+  },
+  "helpExample_extract_page_svgs": {
+    "message": "Inspect and export vector logos or UI icons from a design system page without digging through DOM markup."
+  },
+  "helpPurpose_toggle_password_visibility": {
+    "message": "Temporarily reveal password inputs as plain text on the current page; run again to mask them back."
+  },
+  "helpExample_toggle_password_visibility": {
+    "message": "Double-check a complex password before submitting a login form that has no eye icon."
+  },
+  "helpPurpose_merge_all_windows": {
+    "message": "Move all tabs from every other normal browser window into the current window while keeping pinned tabs intact."
+  },
+  "helpExample_merge_all_windows": {
+    "message": "Gather scattered windows back into one window after finishing a split-screen session, then group by domain."
+  },
+  "helpPurpose_enable_table_sort": {
+    "message": "Make headers of static HTML tables clickable to sort rows ascending or descending by number or text."
+  },
+  "helpExample_enable_table_sort": {
+    "message": "Sort pricing matrices, benchmark charts, or Wikipedia tables directly on the page without exporting."
+  },
+  "label_videoTransform": {
+    "message": "Video transform"
+  },
+  "option_transform_mirror": {
+    "message": "Mirror horizontally"
+  },
+  "option_transform_rotate90": {
+    "message": "Rotate 90° clockwise"
+  },
+  "option_transform_reset": {
+    "message": "Reset to normal"
+  },
+  "label_rsvpWpm": {
+    "message": "Reading speed (WPM)"
+  },
+  "content_cinemaOn": {
+    "message": "Cinema lights off (click dark area or Esc to exit)"
+  },
+  "content_cinemaOff": {
+    "message": "Cinema lights restored"
+  },
+  "content_videoTransformed": {
+    "message": "Video view updated: $1"
+  },
+  "content_rulerOn": {
+    "message": "Reading ruler enabled (Esc to exit)"
+  },
+  "content_rulerOff": {
+    "message": "Reading ruler disabled"
+  },
+  "content_imageUrlCopied": {
+    "message": "Image URL copied to clipboard"
+  },
+  "content_noEmailsFound": {
+    "message": "No email addresses found on this page"
+  },
+  "content_emailsCopied": {
+    "message": "Email addresses copied to clipboard"
+  },
+  "content_noTechDetected": {
+    "message": "No known tech stack detected"
+  },
+  "content_techDetected": {
+    "message": "Tech stack copied: $1"
+  },
+  "btn_copySvg": {
+    "message": "Copy SVG"
+  },
+  "content_noSvgsFound": {
+    "message": "No inline SVGs found on this page"
+  },
+  "content_noPasswordsFound": {
+    "message": "No password fields found on this page"
+  },
+  "content_passwordsShown": {
+    "message": "Password fields revealed"
+  },
+  "content_passwordsHidden": {
+    "message": "Password fields hidden"
+  },
+  "content_windowsMerged": {
+    "message": "Merged $1 tabs into current window"
+  },
+  "content_noOtherWindows": {
+    "message": "No other windows to merge"
+  },
+  "content_noTablesFound": {
+    "message": "No tables found on this page"
+  },
+  "content_tableSortEnabled": {
+    "message": "Sorting enabled on $1 tables (click headers)"
+  },
+  "inspector_imageHint": {
+    "message": "Click an image to pick its URL · Esc to cancel"
+  },
+  "inspector_zapHint": {
+    "message": "Click any element to remove it · Esc to finish"
+  },
+  "tmpl_searchCurrentSite": {
+    "message": "Search Inside Current Site"
+  },
+  "tmpl_searchCurrentSite_desc": {
+    "message": "Prompts for keywords and opens a Google site: search scoped strictly to the current domain"
+  },
+  "tmpl_searchCurrentSite_ask": {
+    "message": "Search inside this site:"
+  },
+  "tmpl_reverseImageSearch": {
+    "message": "Reverse Image Search (Google Lens)"
+  },
+  "tmpl_reverseImageSearch_desc": {
+    "message": "Click any picture on the page to grab its full image URL and open it directly in Google Lens"
+  },
+  "tmpl_whoisDomainLookup": {
+    "message": "WHOIS & Domain Lookup"
+  },
+  "tmpl_whoisDomainLookup_desc": {
+    "message": "Opens WHOIS registration details, expiry date, and DNS records for the current site domain in a new tab"
+  },
+  "quick_pinWall": {
+    "message": "Quick buttons"
+  },
+  "quick_pinLess": {
+    "message": "Show less"
+  },
+  "dock_title": {
+    "message": "Floating webpage dock"
+  },
+  "dock_enable": {
+    "message": "Show pinned chain icons along the webpage edge"
+  },
+  "dock_edgeLabel": {
+    "message": "Dock edge"
+  },
+  "dock_edgeRight": {
+    "message": "Right"
+  },
+  "dock_edgeLeft": {
+    "message": "Left"
+  },
+  "dock_edgeBottom": {
+    "message": "Bottom"
+  },
+  "dock_modeLabel": {
+    "message": "Dock display"
+  },
+  "dock_modeCollapsed": {
+    "message": "Auto-collapse handle"
+  },
+  "dock_modeExpanded": {
+    "message": "Always expanded"
+  },
+  "dock_hiddenSites": {
+    "message": "Hidden on sites"
+  },
+  "dock_unhideSite": {
+    "message": "Show again"
+  },
+  "dock_filterPinned": {
+    "message": "Floating dock"
+  },
+  "dock_pinChain": {
+    "message": "Pin to floating dock"
+  },
+  "dock_unpinChain": {
+    "message": "Remove from floating dock"
+  },
+  "dock_autoEnabledToast": {
+    "message": "Floating webpage dock enabled. Adjust its edge or turn it off in Settings."
+  },
+  "dock_expand": {
+    "message": "Expand quick dock"
+  },
+  "dock_collapse": {
+    "message": "Collapse quick dock"
+  },
+  "dock_pinOpen": {
+    "message": "Keep dock expanded"
+  },
+  "dock_autoHide": {
+    "message": "Auto-collapse to edge"
+  },
+  "dock_drag": {
+    "message": "Drag to reposition"
+  },
+  "dock_hideSite": {
+    "message": "Hide on this site"
+  },
+  "dock_hideTab": {
+    "message": "Hide on this tab"
+  },
+  "dock_more": {
+    "message": "Dock options"
+  },
+  "icon_pick": {
+    "message": "Choose icon"
+  },
+  "icon_customPlaceholder": {
+    "message": "Custom emoji"
+  },
+  "icon_reset": {
+    "message": "Reset"
+  },
+  "quickAccess_title": {
+    "message": "Quick access"
+  },
+  "quickAccess_pinMenu": {
+    "message": "Pin to popup icon wall & context menu"
+  },
+  "quickAccess_pinDock": {
+    "message": "Pin to webpage floating dock"
+  },
+  "quickAccess_dockMatchOnly": {
+    "message": "Show only on sites matching URL rules"
+  },
+  "quickAccess_addBookmark": {
+    "message": "Add to bookmarks bar"
+  },
+  "quickAccess_bookmarkHint": {
+    "message": "Tip: Middle-click or Ctrl+click the bookmark to run without leaving the current page."
+  },
+  "quickAccess_bookmarkAdded": {
+    "message": "Added to bookmarks bar: $1"
+  },
+  "quickAccess_bookmarkUpdated": {
+    "message": "Updated bookmarks bar button: $1"
+  },
+  "launcher_running": {
+    "message": "Running…"
+  },
+  "launcher_done": {
+    "message": "Completed"
+  },
+  "launcher_notFound": {
+    "message": "Action chain not found"
+  },
+  "label_bypassCache": {
+    "message": "Force reload (ignore cache)"
+  },
+  "label_deduplicateTabs": {
+    "message": "Remove duplicate URLs"
+  },
+  "dock_sizeLabel": {
+    "message": "Button size"
+  },
+  "dock_sizeSm": {
+    "message": "Compact"
+  },
+  "dock_sizeMd": {
+    "message": "Standard"
+  },
+  "dock_sizeLg": {
+    "message": "Large"
+  },
+  "dock_showLabels": {
+    "message": "Show chain names on dock buttons"
+  },
+  "dock_toggleLabelsOn": {
+    "message": "Show names"
+  },
+  "dock_toggleLabelsOff": {
+    "message": "Icons only"
+  },
+  "defaultChain_fullScreenshot": {
+    "message": "Full-page screenshot"
+  },
+  "defaultChain_mediaPip": {
+    "message": "Picture-in-Picture"
+  },
+  "defaultChain_darkMode": {
+    "message": "Dark mode"
+  },
+  "defaultChain_unlockCopy": {
+    "message": "Unlock copy"
+  },
+  "defaultChain_clipArticle": {
+    "message": "Clip article"
+  },
+  "error_discardActiveTab": { "message": "Switch to another existing tab before discarding this tab." },
+  "error_discardFailed": { "message": "Chrome did not discard the tab." }
 }

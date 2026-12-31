@@ -1,9 +1,72 @@
 {
+  "actionName_extract_file_links": {
+    "message": "ดึงลิงก์ไฟล์"
+  },
+  "actionName_batch_download": {
+    "message": "ดาวน์โหลดหลายไฟล์ตามประเภท"
+  },
+  "fileTypes": {
+    "message": "นามสกุลไฟล์คั่นด้วยจุลภาค"
+  },
+  "tmpl_downloadFiles": {
+    "message": "ดาวน์โหลดไฟล์ในหน้า"
+  },
+  "tmpl_downloadFiles_desc": {
+    "message": "ดาวน์โหลดไฟล์ PDF รูปภาพ ไฟล์บีบอัด และอื่นๆ จากหน้านี้ด้วย Chrome เลือกเทมเพลตประเภทที่ใช้บ่อยหรือแก้ไขนามสกุลได้"
+  },
+  "tmpl_pageOutline": {
+    "message": "คัดลอกโครงหน้า"
+  },
+  "tmpl_pageOutline_desc": {
+    "message": "คัดลอกชื่อ URL และหัวข้อสามระดับแรก"
+  },
+  "tmpl_readArticle": {
+    "message": "อ่านบทความออกเสียง"
+  },
+  "tmpl_readArticle_desc": {
+    "message": "อ่านบทความหรือเนื้อหาหลักสูงสุด 10,000 ตัวอักษร"
+  },
+  "tmpl_bugReport": {
+    "message": "บันทึกข้อผิดพลาด"
+  },
+  "tmpl_bugReport_desc": {
+    "message": "บันทึกภาพหน้าจอและคัดลอกชื่อ URL เวลา และข้อความที่เลือก"
+  },
+  "filePresetHint": {
+    "message": "ป้อนนามสกุลไฟล์ก่อนเรียกใช้ เช่น pdf, zip"
+  },
+  "fileSourceHint": {
+    "message": "ขั้นตอนก่อนหน้าควรส่งลิงก์ HTTP หรือ HTTPS บรรทัดละหนึ่งลิงก์ หากต้องการค้นหาไฟล์ในหน้านี้ ให้ดึงลิงก์ก่อน"
+  },
+  "fileNoMatches": {
+    "message": "ไม่พบไฟล์ที่ตรงกัน ลองใช้นามสกุลอื่น"
+  },
+  "downloadsSubmitted": {
+    "message": "ส่งให้ Chrome ดาวน์โหลดแล้ว: $1 / $2"
+  },
+  "downloadsStop": {
+    "message": "หยุดส่ง"
+  },
+  "downloadsUnconfirmed": {
+    "message": "Chrome ยืนยันว่าได้รับคำขอแล้ว $1 / $2 รายการ ตรวจสอบคำขอล่าสุดในหน้าดาวน์โหลด"
+  },
+  "helpExample_extract_file_links": {
+    "message": "เพิ่ม “คัดลอกข้อความ (กำหนดรูปแบบเอง)” ในขั้นตอนถัดไป แล้วป้อน {output} เพื่อคัดลอกรายการลิงก์"
+  },
+  "helpExample_batch_download": {
+    "message": "เทมเพลตจะดาวน์โหลดไฟล์ PDF หากต้องการทั้งสองรูปแบบ ให้เปลี่ยนค่าในช่องเป็น pdf, zip ดูความคืบหน้าได้ในหน้าดาวน์โหลดของ Chrome"
+  },
+  "helpPurpose_extract_file_links": {
+    "message": "แสดง URL แบบ HTTP(S) ในหน้านี้ที่มีนามสกุลไฟล์ในเส้นทาง บรรทัดละหนึ่งรายการโดยไม่ซ้ำกัน"
+  },
+  "helpPurpose_batch_download": {
+    "message": "ส่งลิงก์จากผลลัพธ์ของขั้นตอนก่อนหน้าให้ Chrome ดาวน์โหลด หากนามสกุลไฟล์ในเส้นทาง URL ตรงกับที่เลือกไว้"
+  },
   "extName": {
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "ทางลัดสำหรับเบราว์เซอร์ของคุณ: ร้อยเรียงการกระทำ 111+ รายการแล้วเรียกใช้ด้วยปุ่มลัด แถบที่อยู่ คลิกขวา กำหนดเวลา หรือการจับคู่ URL"
+    "message": "ทางลัดสำหรับเบราว์เซอร์ของคุณ: ร้อยเรียงการกระทำ 142+ รายการแล้วเรียกใช้ด้วยปุ่มลัด แถบที่อยู่ คลิกขวา กำหนดเวลา หรือการจับคู่ URL"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -20,32 +83,71 @@
   "toolbar_add": {
     "message": "ห่วงโซ่ใหม่"
   },
-  "toolbar_export": {
-    "message": "ส่งออก"
+  "transfer_title": {
+    "message": "สำรองและแชร์"
+  },
+  "transfer_backup": {
+    "message": "สำรองข้อมูลทั้งหมด"
+  },
+  "transfer_share": {
+    "message": "แชร์ชุดคำสั่ง"
+  },
+  "transfer_scope": {
+    "message": "รวมชุดคำสั่งทั้งหมด ลำดับ และการกำหนดทางลัด ส่วนชุดปุ่มลัดของเบราว์เซอร์และประวัติการทำงานจะอยู่ในอุปกรณ์นี้"
+  },
+  "transfer_private": {
+    "message": "ตรวจสอบ URL ข้อความ และข้อมูลส่วนตัวในพารามิเตอร์ของการทำงานก่อนแชร์"
+  },
+  "transfer_linked": {
+    "message": "รวมชุดคำสั่งที่เชื่อมโยง"
+  },
+  "transfer_download": {
+    "message": "ดาวน์โหลด JSON"
+  },
+  "transfer_copy": {
+    "message": "คัดลอก JSON"
+  },
+  "transfer_drop": {
+    "message": "เลือกหรือลากไฟล์ JSON มาวางที่นี่"
+  },
+  "transfer_paste": {
+    "message": "วาง JSON"
+  },
+  "transfer_preview": {
+    "message": "ดูตัวอย่างก่อนนำเข้า"
+  },
+  "transfer_add": {
+    "message": "เพิ่มเป็นสำเนา"
+  },
+  "transfer_keep": {
+    "message": "เก็บชุดคำสั่งและการตั้งค่าเดิมไว้"
+  },
+  "transfer_replace": {
+    "message": "แทนที่การตั้งค่าทั้งหมด"
+  },
+  "transfer_triggers": {
+    "message": "เปิดใช้กำหนดเวลาและกฎทริกเกอร์ URL ที่นำเข้า"
+  },
+  "transfer_missing": {
+    "message": "ชุดคำสั่งที่เชื่อมโยงไม่ครบ โปรดตรวจสอบเวิร์กโฟลว์หลังนำเข้า"
+  },
+  "transfer_review": {
+    "message": "ดู JSON"
+  },
+  "transfer_retry": {
+    "message": "เลือกใหม่"
+  },
+  "transfer_failed": {
+    "message": "ดำเนินการไม่สำเร็จ โปรดลองอีกครั้ง"
   },
   "toolbar_import": {
     "message": "นำเข้า"
-  },
-  "toolbar_restoreDefaults": {
-    "message": "คืนค่าเริ่มต้น"
   },
   "toolbar_shortcuts": {
     "message": "ปุ่มลัดแป้นพิมพ์"
   },
   "toolbar_templates": {
     "message": "สร้างจากเทมเพลต"
-  },
-  "tmpl_focusMode": {
-    "message": "โหมดโฟกัส"
-  },
-  "tmpl_tabCleanup": {
-    "message": "ล้างแท็บ"
-  },
-  "tmpl_snapshot": {
-    "message": "ถ่ายภาพและบันทึก"
-  },
-  "tmpl_wrapUp": {
-    "message": "โหมดปิดงาน"
   },
   "extTmpl_genericName": {
     "message": "ส่วนขยายทั่วไป"
@@ -116,6 +218,675 @@
   "extTmpl_reset": {
     "message": "รีเซ็ต"
   },
+  "helpPurpose_execute_command": {
+    "message": "เรียกคำสั่ง Hotkey Chain หรือจัดการส่วนขยายอื่น"
+  },
+  "helpExample_execute_command": {
+    "message": "ในชุดที่ไม่ใช่ค่าเริ่มต้น เลือก Hotkey Chain แล้วเลือกคำสั่งเรียกชุดเริ่มต้น สำหรับส่วนขยายอื่นให้เลือกเปิดหรือปิดใช้งาน"
+  },
+  "helpPurpose_if_url_matches": {
+    "message": "ทำต่อเมื่อ URL ปัจจุบันตรงกับกฎเท่านั้น"
+  },
+  "helpExample_if_url_matches": {
+    "message": "ใส่ https://example.org/docs/* เพื่อใช้ขั้นตอนนี้เฉพาะหน้าเอกสาร แล้วเลือกอีกชุดสำหรับหน้าอื่น"
+  },
+  "helpPurpose_if_has_selection": {
+    "message": "หากมีข้อความที่เลือก ให้ส่งข้อความนั้นเป็นผลลัพธ์แล้วทำต่อ"
+  },
+  "helpExample_if_has_selection": {
+    "message": "ตรวจสอบก่อนอ่านออกเสียง หากไม่ได้เลือกข้อความให้ไปยังชุดที่ขอให้ป้อนข้อความ"
+  },
+  "helpPurpose_if_output_matches": {
+    "message": "ตรวจสอบผลลัพธ์ก่อนหน้าแล้วจึงทำต่อ"
+  },
+  "helpExample_if_output_matches": {
+    "message": "หลังดึงสถานะสินค้า ใส่ “มีสินค้า,พร้อมส่ง” เพื่อหาคำใดคำหนึ่ง เว้นว่างเพื่อตรวจว่ามีข้อความ"
+  },
+  "helpPurpose_prompt_input": {
+    "message": "ขอข้อความแล้วส่งคำตอบให้ขั้นตอนถัดไป"
+  },
+  "helpExample_prompt_input": {
+    "message": "ถามชื่อโครงการโดยใช้ {title} เป็นค่าเริ่มต้น ใช้ {output} ในขั้นถัดไปหรือกำหนดทางเลือกเมื่อยกเลิก"
+  },
+  "helpPurpose_confirm": {
+    "message": "ขอคำยืนยันก่อนทำต่อหรือแยกเส้นทาง"
+  },
+  "helpExample_confirm": {
+    "message": "ก่อนปิดแท็บอื่น ให้ถามว่า “เปิดไว้เฉพาะแท็บนี้ไหม”"
+  },
+  "helpPurpose_run_chain": {
+    "message": "เรียกอีกชุดแล้วกลับมาเมื่อเสร็จ"
+  },
+  "helpExample_run_chain": {
+    "message": "หลังดึงชื่อเรื่อง ให้เรียกชุดจดบันทึกและเปิดการส่งต่อผลลัพธ์เพื่อให้อ่านชื่อจาก {output}"
+  },
+  "helpPurpose_wait": {
+    "message": "พักตามเวลาหน่วงของขั้นตอน หน่วยเป็นมิลลิวินาที"
+  },
+  "helpExample_wait": {
+    "message": "รอ 500 มิลลิวินาทีหลังเปิดเมนูแล้วคลิกรายการ หากเวลาโหลดไม่แน่นอนให้ใช้การรอโหลดหน้า"
+  },
+  "helpPurpose_wait_for_navigation": {
+    "message": "รอจนแท็บโหลดเสร็จหรือหมดเวลา"
+  },
+  "helpExample_wait_for_navigation": {
+    "message": "ตั้งไว้ 10000 มิลลิวินาทีหลังเปิด URL หากโหลดแล้วจะทำต่อทันที เมื่อหมดเวลาก็ทำต่อเช่นกัน"
+  },
+  "helpPurpose_scroll_to_top": {
+    "message": "เลื่อนขึ้นไปต้นหน้าอย่างนุ่มนวล"
+  },
+  "helpExample_scroll_to_top": {
+    "message": "กลับไปดูหัวเรื่องและสารบัญหลังอ่านบทความยาว"
+  },
+  "helpPurpose_scroll_to_bottom": {
+    "message": "เลื่อนลงท้ายเนื้อหาที่โหลดแล้ว"
+  },
+  "helpExample_scroll_to_bottom": {
+    "message": "ไปยังความคิดเห็นท้ายบทความ ฟีดแบบไม่สิ้นสุดอาจโหลดรายการเพิ่ม"
+  },
+  "helpPurpose_scroll_page_up": {
+    "message": "เลื่อนขึ้นประมาณ 90% ของความสูงที่มองเห็น"
+  },
+  "helpExample_scroll_page_up": {
+    "message": "ย้อนดูบทเรียนหน้าก่อนโดยยังเห็นเนื้อหาซ้ำเล็กน้อย"
+  },
+  "helpPurpose_scroll_page_down": {
+    "message": "เลื่อนลงประมาณ 90% ของความสูงที่มองเห็น"
+  },
+  "helpExample_scroll_page_down": {
+    "message": "ตั้งปุ่มลัดอ่านต่อโดยยังเห็นสองสามบรรทัดจากหน้าก่อน"
+  },
+  "helpPurpose_reload_page": {
+    "message": "โหลดแท็บปัจจุบันใหม่ โดยเลือกข้ามแคชของเบราว์เซอร์ได้"
+  },
+  "helpExample_reload_page": {
+    "message": "บันทึกข้อมูลในแบบฟอร์มก่อน รีเฟรชรายงาน รอให้โหลดแล้วดึงตัวเลขล่าสุด"
+  },
+  "helpPurpose_toggle_fullscreen": {
+    "message": "เปิดหรือปิดโหมดเต็มหน้าจอสำหรับหน้าต่าง Chrome ปัจจุบัน"
+  },
+  "helpExample_toggle_fullscreen": {
+    "message": "ซ่อนแถบเครื่องมือขณะนำเสนอ เรียกใช้ซ้ำเพื่อออกจากโหมดเต็มหน้าจอ"
+  },
+  "helpPurpose_toggle_dark_mode": {
+    "message": "เปิดหรือปิดรูปแบบสีเข้มในหน้านี้"
+  },
+  "helpExample_toggle_dark_mode": {
+    "message": "อ่านบทความพื้นสว่างตอนกลางคืนแล้วเรียกอีกครั้งเพื่อคืนสีเดิม"
+  },
+  "helpPurpose_toggle_design_mode": {
+    "message": "เปิดหรือปิดการแก้ไขหน้าเว็บชั่วคราว"
+  },
+  "helpExample_toggle_design_mode": {
+    "message": "แก้หัวเรื่องก่อนจับภาพ โหลดใหม่เพื่อทิ้งการแก้ไขในเครื่อง ข้อความที่เผยแพร่ไม่เปลี่ยน"
+  },
+  "helpPurpose_toggle_site_javascript": {
+    "message": "อนุญาตหรือบล็อก JavaScript ของเว็บไซต์นี้"
+  },
+  "helpExample_toggle_site_javascript": {
+    "message": "โหลดหน้าใหม่เพื่อทดสอบแบบไม่มีสคริปต์ แล้วสลับกลับเมื่อเสร็จ"
+  },
+  "helpPurpose_toggle_site_images": {
+    "message": "อนุญาตหรือบล็อกรูปภาพของเว็บไซต์นี้"
+  },
+  "helpExample_toggle_site_images": {
+    "message": "เมื่อเน็ตจำกัด ให้บล็อกรูปแล้วโหลดใหม่ สลับอีกครั้งเพื่อให้โหลดรูปได้"
+  },
+  "helpPurpose_toggle_site_popups": {
+    "message": "อนุญาตหรือบล็อกป๊อปอัปของเว็บไซต์นี้"
+  },
+  "helpExample_toggle_site_popups": {
+    "message": "อนุญาตให้เว็บที่เชื่อถือได้เปิดหน้าต่างพิมพ์ แล้วสลับกลับ"
+  },
+  "helpPurpose_translate_page": {
+    "message": "เปิดหน้าใน Google แปลภาษาในแท็บใหม่"
+  },
+  "helpExample_translate_page": {
+    "message": "เลือกภาษาสำหรับเอกสารสาธารณะ ค่าอัตโนมัติใช้ภาษาหน้าจอ โดยจะส่ง URL ให้ Google"
+  },
+  "helpPurpose_go_back": {
+    "message": "ย้อนกลับหนึ่งหน้าในประวัติแท็บ"
+  },
+  "helpExample_go_back": {
+    "message": "กลับจากหน้าสินค้าเพื่อเทียบผลค้นหาอื่น"
+  },
+  "helpPurpose_go_forward": {
+    "message": "ไปข้างหน้าหนึ่งหน้าในประวัติแท็บ"
+  },
+  "helpExample_go_forward": {
+    "message": "เปิดหน้าสินค้าเดิมอีกครั้งหลังย้อนดูผลค้นหา"
+  },
+  "helpPurpose_print_page": {
+    "message": "เปิดกล่องพิมพ์หน้าเว็บ"
+  },
+  "helpExample_print_page": {
+    "message": "พิมพ์ใบเสร็จหรือเลือกบันทึกเป็น PDF ในหน้าตัวอย่าง"
+  },
+  "helpPurpose_open_url": {
+    "message": "เปิด URL ในแท็บนี้หรือแท็บใหม่"
+  },
+  "helpExample_open_url": {
+    "message": "ใช้ https://example.org/search?q={selection} ในแท็บใหม่เพื่อค้นหาข้อความที่เลือกโดยคงหน้าเดิมไว้"
+  },
+  "helpPurpose_click_element": {
+    "message": "คลิกองค์ประกอบแรกที่ตรงกับ CSS หรือใช้ข้อความที่เห็นแทน"
+  },
+  "helpExample_click_element": {
+    "message": "ใส่ตัวเลือก #next และข้อความสำรอง “ถัดไป” เพื่อเปลี่ยนหน้า"
+  },
+  "helpPurpose_fill_input": {
+    "message": "กรอกข้อความในช่องที่ตรงกัน"
+  },
+  "helpExample_fill_input": {
+    "message": "ระบุ #search แล้วใส่ {output} เพื่อใช้ผลก่อนหน้า เพิ่มขั้นตอนคลิกหากต้องส่งแบบฟอร์ม"
+  },
+  "helpPurpose_inject_css": {
+    "message": "เปิดหรือปิด CSS ของขั้นตอนนี้ในแท็บปัจจุบัน"
+  },
+  "helpExample_inject_css": {
+    "message": "ใส่ article { line-height: 1.8 } เพื่อเพิ่มระยะบรรทัด ทำซ้ำเพื่อลบรูปแบบ"
+  },
+  "helpPurpose_new_tab": {
+    "message": "เปิดแท็บใหม่แล้วทำต่อในนั้น"
+  },
+  "helpExample_new_tab": {
+    "message": "เริ่มค้นหาโดยยังเปิดแบบฟอร์มไว้"
+  },
+  "helpPurpose_close_tab": {
+    "message": "ปิดแท็บปัจจุบัน"
+  },
+  "helpExample_close_tab": {
+    "message": "คัดลอก URL บทความก่อนปิด"
+  },
+  "helpPurpose_close_other_tabs": {
+    "message": "ปิดแท็บอื่นที่ไม่ได้ปักหมุดในหน้าต่างนี้"
+  },
+  "helpExample_close_other_tabs": {
+    "message": "บันทึกร่างก่อนเพื่อเหลือแท็บประชุมและแท็บปักหมุด"
+  },
+  "helpPurpose_close_tabs_right": {
+    "message": "ปิดแท็บที่ไม่ได้ปักหมุดทางขวา"
+  },
+  "helpExample_close_tabs_right": {
+    "message": "กลับไปที่ผลค้นหาแล้วปิดบทความทางขวา"
+  },
+  "helpPurpose_close_left_tabs": {
+    "message": "ปิดแท็บที่ไม่ได้ปักหมุดทางซ้าย"
+  },
+  "helpExample_close_left_tabs": {
+    "message": "อ่านจากซ้ายไปขวาแล้วปิดเอกสารที่ตรวจแล้ว"
+  },
+  "helpPurpose_close_duplicate_tabs": {
+    "message": "เก็บหนึ่งแท็บต่อ URL ที่ตรงกันทุกตัวในหน้าต่างนี้"
+  },
+  "helpExample_close_duplicate_tabs": {
+    "message": "ปิดสำเนาบทความซ้ำหลังค้นข้อมูล"
+  },
+  "helpPurpose_sort_tabs_by_url": {
+    "message": "เรียงแท็บที่ไม่ได้ปักหมุดตามโฮสต์และ URL"
+  },
+  "helpExample_sort_tabs_by_url": {
+    "message": "จัดหน้าเอกสารที่เกี่ยวข้องไว้ติดกันเพื่อเทียบ"
+  },
+  "helpPurpose_group_tabs_by_domain": {
+    "message": "รวมอย่างน้อยสองแท็บจากโฮสต์เดียวกันที่ยังไม่ปักหมุดหรือจัดกลุ่ม"
+  },
+  "helpExample_group_tabs_by_domain": {
+    "message": "จัดแหล่งข้อมูลแยกกลุ่มตามเว็บ"
+  },
+  "helpPurpose_ungroup_all_tabs": {
+    "message": "ยกเลิกทุกกลุ่มในหน้าต่างโดยไม่ปิดแท็บ"
+  },
+  "helpExample_ungroup_all_tabs": {
+    "message": "จัดหน้าอ้างอิงใหม่หลังจบงาน"
+  },
+  "helpPurpose_collapse_all_groups": {
+    "message": "ยุบกลุ่มแท็บในหน้าต่างนี้"
+  },
+  "helpExample_collapse_all_groups": {
+    "message": "เก็บกลุ่มค้นคว้าก่อนนำเสนอ"
+  },
+  "helpPurpose_expand_all_groups": {
+    "message": "ขยายทุกกลุ่มแท็บในหน้าต่างนี้"
+  },
+  "helpExample_expand_all_groups": {
+    "message": "ดูแท็บทุกโครงการเพื่อหาเอกสาร"
+  },
+  "helpPurpose_duplicate_tab": {
+    "message": "ทำสำเนาแท็บแล้วทำต่อในสำเนา"
+  },
+  "helpExample_duplicate_tab": {
+    "message": "ลองตัวกรองอื่นโดยคงผลเดิมไว้"
+  },
+  "helpPurpose_pin_tab": {
+    "message": "ปักหรือเลิกปักหมุดแท็บนี้"
+  },
+  "helpExample_pin_tab": {
+    "message": "ปักหมุดกล่องจดหมายแล้วทำซ้ำเพื่อเลิกปัก"
+  },
+  "helpPurpose_mute_tab": {
+    "message": "ปิดหรือเปิดเสียงแท็บนี้"
+  },
+  "helpExample_mute_tab": {
+    "message": "ปิดเสียงถ่ายทอดสดแล้วทำซ้ำเพื่อฟัง"
+  },
+  "helpPurpose_mute_all_tabs": {
+    "message": "ปิดเสียงทุกแท็บในหน้าต่างนี้"
+  },
+  "helpExample_mute_all_tabs": {
+    "message": "ปิดเสียงก่อนแชร์หน้าจอ"
+  },
+  "helpPurpose_mute_other_tabs": {
+    "message": "คงแท็บที่มีเสียงไว้แล้วปิดเสียงแท็บอื่นในหน้าต่าง"
+  },
+  "helpExample_mute_other_tabs": {
+    "message": "เปิดบทเรียนก่อน หากไม่มีแท็บส่งเสียงจะไม่เปลี่ยนอะไร"
+  },
+  "helpPurpose_unmute_all_tabs": {
+    "message": "เปิดเสียงทุกแท็บในหน้าต่าง"
+  },
+  "helpExample_unmute_all_tabs": {
+    "message": "คืนเสียงหลังประชุม"
+  },
+  "helpPurpose_reload_all_tabs": {
+    "message": "โหลดทุกแท็บในหน้าต่างใหม่"
+  },
+  "helpExample_reload_all_tabs": {
+    "message": "บันทึกร่างแล้วรีเฟรชแดชบอร์ดเมื่อเน็ตกลับมา"
+  },
+  "helpPurpose_move_tab_left": {
+    "message": "เลื่อนแท็บไปซ้ายหนึ่งตำแหน่ง"
+  },
+  "helpExample_move_tab_left": {
+    "message": "วางแหล่งอ้างอิงข้างรายงาน"
+  },
+  "helpPurpose_move_tab_right": {
+    "message": "เลื่อนแท็บไปขวาหนึ่งตำแหน่ง"
+  },
+  "helpExample_move_tab_right": {
+    "message": "วางหน้าสาธิตหลังบทนำ"
+  },
+  "helpPurpose_move_tab_first": {
+    "message": "ย้ายแท็บไปต้นแถบ"
+  },
+  "helpExample_move_tab_first": {
+    "message": "วางหน้าโครงการไว้แรกสุดเพื่อเปิดง่าย"
+  },
+  "helpPurpose_move_tab_last": {
+    "message": "ย้ายแท็บไปท้ายแถบ"
+  },
+  "helpExample_move_tab_last": {
+    "message": "เลื่อนบทความไปท้ายคิวอ่าน"
+  },
+  "helpPurpose_prev_tab": {
+    "message": "สลับไปแท็บซ้าย จากแท็บแรกจะวนไปสุดท้าย"
+  },
+  "helpExample_prev_tab": {
+    "message": "ย้อนเทียบร่างที่อยู่ติดกัน"
+  },
+  "helpPurpose_next_tab": {
+    "message": "สลับไปแท็บขวา จากแท็บสุดท้ายจะวนไปแรก"
+  },
+  "helpExample_next_tab": {
+    "message": "วนดูแดชบอร์ดตามลำดับ"
+  },
+  "helpPurpose_reopen_closed_tab": {
+    "message": "คืนแท็บหรือหน้าต่างที่ปิดล่าสุด"
+  },
+  "helpExample_reopen_closed_tab": {
+    "message": "เปิดเอกสารที่เผลอปิด"
+  },
+  "helpPurpose_discard_current_tab": {
+    "message": "ขอให้เบราว์เซอร์นำหน้าออกจากหน่วยความจำแต่เก็บแท็บไว้"
+  },
+  "helpExample_discard_current_tab": {
+    "message": "บันทึกก่อน เบราว์เซอร์อาจข้ามแท็บที่ใช้งานอยู่"
+  },
+  "helpPurpose_discard_other_tabs": {
+    "message": "คืนหน่วยความจำจากแท็บเบื้องหลังที่เข้าเกณฑ์และไม่ได้ปักหมุดในหน้าต่าง"
+  },
+  "helpExample_discard_other_tabs": {
+    "message": "เพิ่มพื้นที่ให้โปรแกรมแก้ไขโดยเก็บแท็บอ้างอิง"
+  },
+  "helpPurpose_goto_audible_tab": {
+    "message": "ไปยังแท็บแรกที่มีเสียงและหน้าต่างของแท็บนั้น"
+  },
+  "helpExample_goto_audible_tab": {
+    "message": "หาวิดีโอที่เล่นเองในหน้าต่างอื่น"
+  },
+  "helpPurpose_bookmark_all_tabs": {
+    "message": "บันทึกหน้า HTTP และ HTTPS ในหน้าต่างลงโฟลเดอร์บุ๊กมาร์กที่ระบุเวลา"
+  },
+  "helpExample_bookmark_all_tabs": {
+    "message": "รวบรวมแหล่งข้อมูลก่อนจบการค้นคว้า"
+  },
+  "helpPurpose_open_top_sites": {
+    "message": "เปิดเว็บไซต์ที่เข้าบ่อยในแท็บเบื้องหลัง"
+  },
+  "helpExample_open_top_sites": {
+    "message": "เลือก 1 ถึง 20 เว็บ ค่าเริ่มต้น 5 ตั้งเป็น 3 เพื่อเปิดสามอันดับแรกทุกเช้า"
+  },
+  "helpPurpose_new_window": {
+    "message": "เปิดหน้าต่างใหม่แล้วทำต่อในนั้น"
+  },
+  "helpExample_new_window": {
+    "message": "แยกหน้าต่างสำหรับแดชบอร์ดโครงการ"
+  },
+  "helpPurpose_close_window": {
+    "message": "ปิดหน้าต่างนี้พร้อมทุกแท็บ"
+  },
+  "helpExample_close_window": {
+    "message": "บันทึกงานก่อนปิดหน้าต่างค้นคว้าชั่วคราว"
+  },
+  "helpPurpose_close_other_windows": {
+    "message": "ปิดหน้าต่างเบราว์เซอร์อื่น เหลือหน้าต่างนี้"
+  },
+  "helpExample_close_other_windows": {
+    "message": "บันทึกงานในหน้าต่างอื่นก่อนเหลือเฉพาะงานนำเสนอ"
+  },
+  "helpPurpose_minimize_window": {
+    "message": "ย่อหน้าต่างปัจจุบัน"
+  },
+  "helpExample_minimize_window": {
+    "message": "พักเบราว์เซอร์หลังตรวจแหล่งอ้างอิง"
+  },
+  "helpPurpose_maximize_window": {
+    "message": "ขยายหน้าต่างปัจจุบันให้ใหญ่สุด"
+  },
+  "helpExample_maximize_window": {
+    "message": "เพิ่มพื้นที่ดูตารางกว้าง"
+  },
+  "helpPurpose_open_incognito_window": {
+    "message": "เปิดหน้าต่างไม่ระบุตัวตนโดยเลือกเปิดหน้าปัจจุบันได้"
+  },
+  "helpExample_open_incognito_window": {
+    "message": "เลือกหน้าปัจจุบันเพื่อดูแบบไม่ลงชื่อเข้าใช้ ไม่เลือกเพื่อเปิดหน้าต่างว่าง"
+  },
+  "helpPurpose_open_side_panel": {
+    "message": "เปิดแผงชุดการทำงานด้านข้างในหน้าต่างนี้"
+  },
+  "helpExample_open_side_panel": {
+    "message": "ตั้งเป็นขั้นแรกของปุ่มลัดเพื่อดูชุดข้างหน้าเว็บ"
+  },
+  "helpPurpose_move_tab_to_new_window": {
+    "message": "ย้ายแท็บไปหน้าต่างใหม่"
+  },
+  "helpExample_move_tab_to_new_window": {
+    "message": "แยกวิดีโอคอลไปอีกจอ"
+  },
+  "helpPurpose_duplicate_tab_to_new_window": {
+    "message": "Chrome จะทำสำเนาแท็บปัจจุบันในหน้าต่างใหม่พร้อมประวัติการย้อนกลับและไปข้างหน้า โดยยังเปิดแท็บเดิมไว้"
+  },
+  "helpExample_duplicate_tab_to_new_window": {
+    "message": "วางหน้าต่างเคียงกันเพื่อเปรียบเทียบเนื้อหาสองส่วนในเอกสารเดียวกัน"
+  },
+  "helpPurpose_zoom_in": {
+    "message": "เพิ่มการซูมทีละ 10 จุดเปอร์เซ็นต์ สูงสุด 300%"
+  },
+  "helpExample_zoom_in": {
+    "message": "เรียกสองครั้งจาก 100% เป็น 120% เพื่ออ่านตัวเล็ก"
+  },
+  "helpPurpose_zoom_out": {
+    "message": "ลดการซูมทีละ 10 จุดเปอร์เซ็นต์ ต่ำสุด 25%"
+  },
+  "helpExample_zoom_out": {
+    "message": "ลดจาก 100% เป็น 90% เพื่อดูคอลัมน์เพิ่ม"
+  },
+  "helpPurpose_zoom_reset": {
+    "message": "คืนค่าการซูมหน้าเว็บเป็นค่าเริ่มต้นของ Chrome"
+  },
+  "helpExample_zoom_reset": {
+    "message": "ตรวจเค้าโครงที่ขนาดจริง"
+  },
+  "helpPurpose_media_play_pause": {
+    "message": "พักสื่อที่เล่นอยู่ หรือเล่นเมื่อหยุดอยู่ทั้งหมด"
+  },
+  "helpExample_media_play_pause": {
+    "message": "ใช้ปุ่มลัดเดียวพักบทเรียนเพื่อจดแล้วเล่นต่อ"
+  },
+  "helpPurpose_media_play": {
+    "message": "เริ่มเล่นสื่อโดยไม่หยุดสิ่งที่เล่นอยู่"
+  },
+  "helpExample_media_play": {
+    "message": "เปิดบทเรียนก่อนเข้าเต็มจอโดยไม่เผลอกดพัก"
+  },
+  "helpPurpose_media_speed_up": {
+    "message": "เพิ่มความเร็วทีละ 0.25× สูงสุด 4×"
+  },
+  "helpExample_media_speed_up": {
+    "message": "เพิ่มสองครั้งจากปกติเพื่อทบทวนที่ 1.5×"
+  },
+  "helpPurpose_media_speed_down": {
+    "message": "ลดความเร็วทีละ 0.25× ต่ำสุด 0.25×"
+  },
+  "helpExample_media_speed_down": {
+    "message": "ลดเหลือ 0.75× เพื่อฟังการออกเสียง"
+  },
+  "helpPurpose_media_speed_reset": {
+    "message": "คืนความเร็วปกติ"
+  },
+  "helpExample_media_speed_reset": {
+    "message": "กลับเป็น 1× เมื่อถึงช่วงสาธิต"
+  },
+  "helpPurpose_speak_selection": {
+    "message": "อ่านออกเสียงข้อความที่เลือก โดยเลือกให้ใช้ผลก่อนหน้าได้"
+  },
+  "helpExample_speak_selection": {
+    "message": "หลังแปล ให้ใช้ผลก่อนหน้า เลือกภาษาคำแปลและความเร็ว 0.8×"
+  },
+  "helpPurpose_stop_speaking": {
+    "message": "หยุดการอ่านออกเสียงของเบราว์เซอร์"
+  },
+  "helpExample_stop_speaking": {
+    "message": "แยกเป็นชุดพร้อมปุ่มลัดเพื่อหยุดบทอ่านยาว"
+  },
+  "helpPurpose_speak_text": {
+    "message": "อ่านออกเสียงข้อความที่มีตัวแปร"
+  },
+  "helpExample_speak_text": {
+    "message": "ใส่ “กำลังดู {title}” เลือกภาษาไทยและความเร็ว 1.2× เพื่อฟังชื่อหน้า"
+  },
+  "helpPurpose_copy_url": {
+    "message": "คัดลอก URL หน้าปัจจุบันไปคลิปบอร์ด"
+  },
+  "helpExample_copy_url": {
+    "message": "วางลิงก์บทความในแชต"
+  },
+  "helpPurpose_copy_title": {
+    "message": "คัดลอกชื่อหน้าไปคลิปบอร์ด"
+  },
+  "helpExample_copy_title": {
+    "message": "ใช้เป็นหัวข้อบันทึกการอ่าน"
+  },
+  "helpPurpose_copy_as_markdown": {
+    "message": "คัดลอกชื่อและ URL เป็นลิงก์ Markdown"
+  },
+  "helpExample_copy_as_markdown": {
+    "message": "วางใน README เพื่อให้คลิกชื่อบทความได้"
+  },
+  "helpPurpose_copy_page_html": {
+    "message": "คัดลอก HTML หน้าปัจจุบันรวมการเปลี่ยนแปลงแบบไดนามิก"
+  },
+  "helpExample_copy_page_html": {
+    "message": "ขยายส่วนก่อนเพื่อรวมองค์ประกอบที่เพิ่งโหลด"
+  },
+  "helpPurpose_copy_text": {
+    "message": "แทนค่าตัวแปรแล้วคัดลอกข้อความ"
+  },
+  "helpExample_copy_text": {
+    "message": "ใส่ “{title} — {url}” เพื่อคัดลอกชื่อบทความกับแหล่งที่มา"
+  },
+  "helpPurpose_copy_selected_text": {
+    "message": "คัดลอกข้อความที่เลือกแล้วส่งต่อขั้นถัดไป"
+  },
+  "helpExample_copy_selected_text": {
+    "message": "เลือกคำอ้างก่อนเรียกชุดแล้ววางในบันทึก"
+  },
+  "helpPurpose_search_selection": {
+    "message": "ค้นหาข้อความที่เลือกหรือผลก่อนหน้าด้วยเครื่องมือค้นหาเริ่มต้นในแท็บใหม่"
+  },
+  "helpExample_search_selection": {
+    "message": "หลังดึงพาดหัว ให้ใช้ผลก่อนหน้าเพื่อหาบทความที่เกี่ยวข้อง"
+  },
+  "helpPurpose_bookmark_page": {
+    "message": "บุ๊กมาร์กหน้าหากยังไม่ได้บันทึก URL"
+  },
+  "helpExample_bookmark_page": {
+    "message": "เก็บแหล่งอ้างอิงก่อนปิดแท็บเพื่อกลับมาอ่าน"
+  },
+  "helpPurpose_read_later": {
+    "message": "เพิ่มหน้าในรายการอ่านเป็นยังไม่ได้อ่าน"
+  },
+  "helpExample_read_later": {
+    "message": "เก็บบทความยาวไว้อ่านทีหลังก่อนปิด"
+  },
+  "helpPurpose_ai_summarize": {
+    "message": "ใช้ AI ในตัวสรุปจากข้อความที่เลือก ผลก่อนหน้า หรือเนื้อหาหน้าเว็บ ตามลำดับ"
+  },
+  "helpExample_ai_summarize": {
+    "message": "เลือกภาษาอังกฤษและรูปแบบหัวข้อย่อย ปิดการคัดลอกอัตโนมัติหากขั้นถัดไปจัดรูปแบบสรุป"
+  },
+  "helpPurpose_ai_explain": {
+    "message": "ใช้ AI ในตัวอธิบายข้อความที่เลือกหรือผลก่อนหน้าแล้วคัดลอกคำอธิบาย"
+  },
+  "helpExample_ai_explain": {
+    "message": "เลือกศัพท์ใหม่ ใช้ภาษาอังกฤษและรูปแบบสำหรับผู้เริ่มต้น"
+  },
+  "helpPurpose_ai_translate": {
+    "message": "ใช้ AI ในตัวแปลข้อความที่เลือกหรือผลก่อนหน้าแล้วคัดลอกคำแปล"
+  },
+  "helpExample_ai_translate": {
+    "message": "เลือกย่อหน้าในอีเมล แปลเป็นภาษาอังกฤษแบบเป็นทางการ"
+  },
+  "helpPurpose_extract_all_links": {
+    "message": "ดึงลิงก์พร้อมข้อความบรรทัดละรายการโดยตัดรายการซ้ำ"
+  },
+  "helpExample_extract_all_links": {
+    "message": "ทำรายการอ่านโดยปิดคัดลอกอัตโนมัติแล้วเพิ่มหัวข้อแหล่งที่มาในขั้นถัดไป"
+  },
+  "helpPurpose_extract_all_images": {
+    "message": "รวบรวม URL รูปภาพ HTTP และ HTTPS ที่ไม่ซ้ำกัน"
+  },
+  "helpExample_extract_all_images": {
+    "message": "เปิดคัดลอกอัตโนมัติไว้เพื่อวาง URL จากแกลเลอรีลงตาราง"
+  },
+  "helpPurpose_copy_all_tabs": {
+    "message": "แสดงรายการแท็บในหน้าต่างตามรูปแบบที่เลือกโดยข้ามหน้าส่วนขยาย"
+  },
+  "helpExample_copy_all_tabs": {
+    "message": "เลือก Markdown ตัด URL ซ้ำและเปิดคัดลอกอัตโนมัติเพื่อจดแหล่งข้อมูล"
+  },
+  "helpPurpose_extract_selector": {
+    "message": "ดึงข้อความจากองค์ประกอบที่ตรงกับตัวเลือก CSS"
+  },
+  "helpExample_extract_selector": {
+    "message": "ใส่ article h2 เพื่อดึงหัวข้อย่อย ปิดคัดลอกอัตโนมัติเพื่อประมวลผลต่อ"
+  },
+  "helpPurpose_capture_screenshot": {
+    "message": "บันทึกพื้นที่ที่มองเห็นหรือทั้งหน้าเว็บแบบเลื่อนต่อภาพเป็นไฟล์ PNG"
+  },
+  "helpExample_capture_screenshot": {
+    "message": "เลื่อนไปที่กราฟก่อนจับภาพ แล้วดูในโฟลเดอร์ hotkey-chain ใต้ดาวน์โหลด"
+  },
+  "helpPurpose_save_page_mhtml": {
+    "message": "เก็บหน้าเว็บและทรัพยากรในไฟล์ MHTML เดียว"
+  },
+  "helpExample_save_page_mhtml": {
+    "message": "เก็บแผนเดินทางแล้วเปิดจาก hotkey-chain ในโฟลเดอร์ดาวน์โหลด"
+  },
+  "helpPurpose_show_notification": {
+    "message": "แสดงการแจ้งเตือนระบบ หากเว้นข้อความว่างจะใช้ชื่อหน้า"
+  },
+  "helpExample_show_notification": {
+    "message": "หลังจับภาพ ใส่ “จับภาพแล้ว · {title}” เพื่อระบุหน้า"
+  },
+  "helpPurpose_open_browser_page": {
+    "message": "เปิดหน้า Chrome ที่เลือก หากเปิดอยู่แล้วในหน้าต่างนี้ จะสลับไปที่แท็บนั้น"
+  },
+  "helpExample_open_browser_page": {
+    "message": "เลือกดาวน์โหลดเพื่อดูความคืบหน้าหลังบันทึกหน้า"
+  },
+  "helpPurpose_show_downloads_folder": {
+    "message": "เปิดโฟลเดอร์ดาวน์โหลดเริ่มต้นในตัวจัดการไฟล์"
+  },
+  "helpExample_show_downloads_folder": {
+    "message": "หารายงานที่ดาวน์โหลดมาแล้วเปลี่ยนชื่อ"
+  },
+  "helpPurpose_clear_browsing_cache": {
+    "message": "ล้างแคชทรัพยากรเว็บทั่วเบราว์เซอร์"
+  },
+  "helpExample_clear_browsing_cache": {
+    "message": "ใช้เมื่อหลายเว็บแสดงข้อมูลเก่า ครั้งถัดไปอาจโหลดช้าลง"
+  },
+  "helpPurpose_clear_site_data": {
+    "message": "ล้างแคชและข้อมูลที่เว็บไซต์นี้จัดเก็บไว้ในหน้าต่างปกติ Chrome จะล้างคุกกี้ของโดเมนและโดเมนย่อยด้วย"
+  },
+  "helpExample_clear_site_data": {
+    "message": "ทดสอบการเข้าครั้งแรกโดยบันทึกร่างก่อน อาจต้องลงชื่อเข้าใช้อีกครั้ง"
+  },
+  "helpPurpose_clear_cookies": {
+    "message": "ลบคุกกี้ทุกเว็บในเบราว์เซอร์"
+  },
+  "helpExample_clear_cookies": {
+    "message": "บันทึกงานก่อนรีเซ็ตเซสชัน เพราะอาจถูกออกจากระบบ"
+  },
+  "helpPurpose_clear_downloads_history": {
+    "message": "ล้างประวัติดาวน์โหลดโดยเก็บไฟล์ไว้"
+  },
+  "helpExample_clear_downloads_history": {
+    "message": "บันทึกลิงก์ต้นทางที่ต้องใช้ก่อนล้าง"
+  },
+  "helpPurpose_delete_url_from_history": {
+    "message": "ลบประวัติการเข้าชม URL นี้ทั้งหมด"
+  },
+  "helpExample_delete_url_from_history": {
+    "message": "ลบการเข้าหน้าทดสอบซ้ำโดยเก็บประวัติหน้าอื่นของเว็บไว้"
+  },
+  "helpPurpose_toggle_keep_awake": {
+    "message": "สลับการเปิดหน้าจอค้างไว้"
+  },
+  "helpExample_toggle_keep_awake": {
+    "message": "เปิดก่อนนำเสนอแล้วเรียกซ้ำเพื่อให้พักจอได้"
+  },
+  "helpPurpose_open_options_page": {
+    "message": "เปิดหน้าตั้งค่า Hotkey Chain"
+  },
+  "helpExample_open_options_page": {
+    "message": "ตรวจและแก้ขั้นตอนก่อนเรียกครั้งถัดไป"
+  },
+  "helpPurpose_reload_extension": {
+    "message": "หยุดขั้นตอนถัดไปแล้วโหลด Hotkey Chain ใหม่"
+  },
+  "helpExample_reload_extension": {
+    "message": "วางท้ายสุดเมื่อทดสอบส่วนขยายเพื่อให้ขั้นก่อนหน้าทำเสร็จ"
+  },
+  "helpPurpose_open_action_popup": {
+    "message": "เปิดตัวเรียกด่วน Hotkey Chain"
+  },
+  "helpExample_open_action_popup": {
+    "message": "ตั้งไอคอนแถบเครื่องมือให้เปิดป๊อปอัปก่อน แล้วใช้ขั้นนี้เลือกชุดอื่น"
+  },
+  "helpPurpose_call_extension": {
+    "message": "ส่งข้อความ JSON ไปยังส่วนขยายที่รับข้อความภายนอก"
+  },
+  "helpExample_call_extension": {
+    "message": "เลือกส่วนขยายและใช้รูปแบบที่กำหนด ใช้ {\"type\":\"ping\"} เฉพาะเมื่อรองรับ"
+  },
+  "help_search": {
+    "message": "ค้นหาการทำงาน การใช้งาน หรือตัวอย่าง"
+  },
+  "help_example": {
+    "message": "ตัวอย่าง"
+  },
+  "help_parameters": {
+    "message": "พารามิเตอร์"
+  },
+  "help_delay": {
+    "message": "เวลารอก่อนขั้นตอนนี้เป็นมิลลิวินาที ใส่ 0 เพื่อเริ่มทันที"
+  },
+  "help_create": {
+    "message": "สร้างชุดการทำงานด้วยการทำงานนี้"
+  },
   "help_title": {
     "message": "การกระทำที่ใช้ได้"
   },
@@ -134,8 +905,26 @@
   "info_triggers": {
     "message": "ทริกเกอร์อัตโนมัติ"
   },
+  "trigger_minutes": {
+    "message": "นาที"
+  },
+  "trigger_seconds": {
+    "message": "วินาที"
+  },
+  "trigger_off": {
+    "message": "ปิด"
+  },
+  "trigger_testUrl": {
+    "message": "ทดสอบ URL"
+  },
+  "trigger_match": {
+    "message": "ตรงกัน"
+  },
+  "trigger_noMatch": {
+    "message": "ไม่ตรงกัน"
+  },
   "info_schedule": {
-    "message": "เรียกใช้ทุก ๆ (นาที, 0 = ปิด)"
+    "message": "ทำซ้ำทุก"
   },
   "info_autoRun": {
     "message": "เรียกใช้อัตโนมัติเมื่อโหลดหน้า (รูปแบบ URL)"
@@ -227,23 +1016,14 @@
   "menu_executeDefault": {
     "message": "เรียกใช้ห่วงโซ่การกระทำเริ่มต้น"
   },
-  "menu_options": {
-    "message": "เปิดการตั้งค่า"
-  },
   "settings_language": {
     "message": "ภาษา"
   },
   "language_auto": {
     "message": "ตามเบราว์เซอร์"
   },
-  "defaultChain_reading": {
-    "message": "โหมดอ่าน"
-  },
   "defaultChain_tidyTabs": {
     "message": "จัดระเบียบแท็บ"
-  },
-  "defaultChain_copyMarkdown": {
-    "message": "คัดลอกเป็น Markdown"
   },
   "actionName_scroll_to_top": {
     "message": "เลื่อนขึ้นบนสุด"
@@ -289,9 +1069,6 @@
   },
   "actionName_copy_as_markdown": {
     "message": "คัดลอกเป็นลิงก์ Markdown"
-  },
-  "actionName_clear_cache": {
-    "message": "โหลดซ้ำแบบบังคับ (ข้ามแคช)"
   },
   "actionName_duplicate_tab": {
     "message": "ทำสำเนาแท็บ"
@@ -417,7 +1194,7 @@
     "message": "หยุดอ่าน"
   },
   "actionName_capture_screenshot": {
-    "message": "จับภาพหน้าจอ (พื้นที่ที่มองเห็น)"
+    "message": "จับภาพหน้าจอ"
   },
   "actionName_show_notification": {
     "message": "แสดงการแจ้งเตือน"
@@ -566,6 +1343,9 @@
   "browserPage_clear_browsing_data": {
     "message": "ล้างข้อมูลการท่องเว็บ"
   },
+  "browserPage_site_settings": {
+    "message": "การตั้งค่าเว็บไซต์"
+  },
   "label_pattern": {
     "message": "รูปแบบ URL"
   },
@@ -620,68 +1400,17 @@
   "newChain_defaultName": {
     "message": "ห่วงโซ่ใหม่"
   },
-  "msg_extension_toggled": {
-    "message": "ขณะนี้ $1 $2 แล้ว"
-  },
-  "state_enabled": {
-    "message": "เปิดใช้งาน"
-  },
-  "state_disabled": {
-    "message": "ปิดใช้งาน"
-  },
   "label_extension": {
     "message": "ส่วนขยาย"
-  },
-  "error_toggle_extension_failed": {
-    "message": "สลับสถานะส่วนขยายไม่สำเร็จ"
-  },
-  "error_uninstall_extension_failed": {
-    "message": "ถอนการติดตั้งส่วนขยายไม่สำเร็จ"
-  },
-  "label_extension_name": {
-    "message": "ชื่อส่วนขยาย"
-  },
-  "label_version": {
-    "message": "เวอร์ชัน"
-  },
-  "label_description": {
-    "message": "คำอธิบาย"
-  },
-  "label_type": {
-    "message": "ประเภท"
-  },
-  "label_install_type": {
-    "message": "ประเภทการติดตั้ง"
-  },
-  "label_permissions": {
-    "message": "สิทธิ์"
   },
   "label_none": {
     "message": "ไม่มี"
   },
-  "label_homepage": {
-    "message": "หน้าแรก"
-  },
   "label_error": {
     "message": "ข้อผิดพลาด"
   },
-  "error_get_extension_info_failed": {
-    "message": "ดึงข้อมูลส่วนขยายไม่สำเร็จ"
-  },
-  "label_app": {
-    "message": "แอป"
-  },
-  "error_launch_app_failed": {
-    "message": "เปิดแอปไม่สำเร็จ"
-  },
-  "label_command": {
-    "message": "คำสั่ง"
-  },
   "error_unknown_command": {
     "message": "คำสั่งที่ไม่รู้จัก: $1"
-  },
-  "error_execute_command_failed": {
-    "message": "เรียกใช้คำสั่งไม่สำเร็จ"
   },
   "cmd_toggle_extension_name": {
     "message": "เปิด/ปิดส่วนขยาย"
@@ -706,12 +1435,6 @@
   },
   "cmd_open_details_desc": {
     "message": "ดู $1 ในหน้าส่วนขยาย"
-  },
-  "cmd_show_info_name": {
-    "message": "แสดงข้อมูลส่วนขยาย"
-  },
-  "cmd_show_info_desc": {
-    "message": "แสดงข้อมูลโดยละเอียดของ $1"
   },
   "cmd_open_homepage_name": {
     "message": "เปิดหน้าแรก"
@@ -743,20 +1466,11 @@
   "msg_no_options_page": {
     "message": "$1 ไม่มีหน้าตัวเลือก"
   },
-  "msg_check_console_for_details": {
-    "message": "รายละเอียดของ $1: ตรวจสอบที่คอนโซล"
-  },
   "msg_no_homepage": {
     "message": "$1 ไม่ได้กำหนดค่าหน้าแรกไว้"
   },
-  "msg_dev_extension_reloaded": {
-    "message": "โหลดส่วนขยายสำหรับนักพัฒนา $1 ใหม่แล้ว"
-  },
   "msg_not_dev_extension": {
     "message": "$1 ไม่ใช่ส่วนขยายสำหรับนักพัฒนา จึงไม่สามารถโหลดใหม่ได้"
-  },
-  "msg_app_launched": {
-    "message": "เปิดแอป Chrome $1 แล้ว"
   },
   "msg_not_chrome_app": {
     "message": "$1 ไม่ใช่แอป Chrome จึงไม่สามารถเปิดได้"
@@ -790,12 +1504,6 @@
   },
   "toast_refreshCommandsFailed": {
     "message": "รีเฟรชรายการคำสั่งไม่สำเร็จ"
-  },
-  "toast_chainDuplicated": {
-    "message": "ทำสำเนาห่วงโซ่แล้ว"
-  },
-  "toast_configExported": {
-    "message": "ส่งออกการกำหนดค่าแล้ว"
   },
   "toast_configImported": {
     "message": "นำเข้าการกำหนดค่าแล้ว"
@@ -833,12 +1541,6 @@
   "content_copyFailed": {
     "message": "คัดลอกไม่สำเร็จ โปรดคัดลอกด้วยตนเอง"
   },
-  "content_bookmarkAdded": {
-    "message": "บุ๊กมาร์กหน้านี้แล้ว"
-  },
-  "content_bookmarkExists": {
-    "message": "บุ๊กมาร์กไว้แล้ว"
-  },
   "content_selectionCopied": {
     "message": "คัดลอกข้อความที่เลือกไปยังคลิปบอร์ดแล้ว"
   },
@@ -847,6 +1549,9 @@
   },
   "content_noMedia": {
     "message": "ไม่พบสื่อในหน้านี้"
+  },
+  "content_playbackFailed": {
+    "message": "เล่นไม่สำเร็จ ลองเริ่มเล่นบนหน้าเว็บ"
   },
   "content_playbackRate": {
     "message": "ความเร็วการเล่น: $1x"
@@ -863,29 +1568,17 @@
   "error_incognitoNotAllowed": {
     "message": "อนุญาตส่วนขยายนี้ในโหมดไม่ระบุตัวตนก่อน (chrome://extensions)"
   },
+  "error_regularWindowRequired": {
+    "message": "โปรดล้างข้อมูลในหน้าต่างปกติเพื่อป้องกันการลบข้อมูลการท่องเว็บปกติจากโหมดไม่ระบุตัวตน"
+  },
   "msg_noAudibleTab": {
     "message": "ไม่มีแท็บที่มีเสียง"
   },
   "msg_tabsBookmarked": {
     "message": "บุ๊กมาร์ก $1 แท็บแล้ว"
   },
-  "msg_readLaterAdded": {
-    "message": "เพิ่มลงรายการอ่านแล้ว"
-  },
-  "msg_readLaterExists": {
-    "message": "อยู่ในรายการอ่านแล้ว"
-  },
   "msg_readingListUnsupported": {
     "message": "โบร์เวอรนี้ไม่มีรายการอ่าน"
-  },
-  "msg_cacheCleared": {
-    "message": "ล้างแคชเบราว์เซอร์แล้ว"
-  },
-  "msg_siteDataCleared": {
-    "message": "ล้างข้อมูลเว็บไซต์แล้ว"
-  },
-  "msg_historyDeleted": {
-    "message": "ลบออกจากประวัติแล้ว"
   },
   "msg_keepAwakeOn": {
     "message": "เปิดการป้องกันหน้าจอดับ"
@@ -899,17 +1592,11 @@
   "menu_pageParent": {
     "message": "เรียกใช้ห่วงโซ่การกระทำ"
   },
-  "toast_chainExported": {
-    "message": "ส่งออกห่วงโซ่แล้ว"
-  },
   "toast_chainImported": {
     "message": "นำเข้าห่วงโซ่แล้ว: $1"
   },
   "content_close": {
     "message": "ปิด"
-  },
-  "msg_uninstall_requested": {
-    "message": "ขอถอนการติดตั้งแล้ว"
   },
   "actionName_copy_text": {
     "message": "คัดลอกข้อความ (กำหนดรูปแบบเอง)"
@@ -929,9 +1616,6 @@
   "placeholder_confirmText": {
     "message": "เช่น ปิดแท็บอื่นทั้งหมดหรือไม่"
   },
-  "hint_confirm": {
-    "message": "แสดงกล่องยืนยันบนหน้าเว็บ ชุดคำสั่งจะทำงานต่อเมื่อเลือก «ดำเนินการต่อ» เท่านั้น หากเลือก «ยกเลิก» จะหยุดทั้งชุด หน้าที่แสดงกล่องไม่ได้ (หน้า chrome://) ก็จะหยุดเช่นกัน"
-  },
   "confirm_defaultText": {
     "message": "ดำเนินการต่อหรือไม่"
   },
@@ -950,9 +1634,6 @@
   "tmpl_safeCloseOthers_ask": {
     "message": "ปิดแท็บอื่นทั้งหมดหรือไม่"
   },
-  "confirm_importChain": {
-    "message": "นำเข้าห่วงโซ่ \"$1\" หรือไม่"
-  },
   "actions_count_one": {
     "message": "การกระทำ"
   },
@@ -965,11 +1646,32 @@
   "label_msValue": {
     "message": "$1 มิลลิวินาที"
   },
+  "guide_title": {
+    "message": "คลิกครั้งเดียวเพื่อทำหลายอย่างตามลำดับ"
+  },
+  "guide_body": {
+    "message": "เริ่มจากตัวอย่าง แก้ไขขั้นตอน แล้วลองใช้บนหน้าเว็บ"
+  },
+  "guide_create": {
+    "message": "ใช้ตัวอย่าง"
+  },
+  "guide_example": {
+    "message": "กลับไปด้านบนและซูมเข้า"
+  },
+  "guide_firstStep": {
+    "message": "เลือกการกระทำแรก"
+  },
+  "guide_stepHint": {
+    "message": "ทำงานจากบนลงล่าง ลากเพื่อเปลี่ยนลำดับ"
+  },
+  "guide_noMatch": {
+    "message": "ลองค้นหาชื่อการกระทำหรือล้างการค้นหาเพื่อดูชุดคำสั่งทั้งหมด"
+  },
+  "guide_open": {
+    "message": "เริ่มต้นใช้งาน"
+  },
   "empty_title": {
     "message": "ยังไม่มีชุดคำสั่ง"
-  },
-  "empty_body": {
-    "message": "เริ่มจากเทมเพลตเร็วที่สุด หรือสร้างชุดว่างแล้วเพิ่มการทำงานเอง"
   },
   "footer_source": {
     "message": "ซอร์สโค้ดและข้อเสนอแนะ"
@@ -982,6 +1684,12 @@
   },
   "ai_modelDownloading": {
     "message": "กำลังดาวน์โหลดโมเดล Chrome AI ลงในอุปกรณ์ โปรดลองอีกครั้งในไม่ช้า"
+  },
+  "ai_modelDownloadable": {
+    "message": "โมเดล AI พร้อมให้ดาวน์โหลด แต่ยังไม่ได้ติดตั้ง"
+  },
+  "ai_modelUnavailable": {
+    "message": "ขณะนี้ AI ในตัวของ Chrome ไม่พร้อมใช้งาน"
   },
   "ai_noTextToProcess": {
     "message": "ไม่ได้เลือกข้อความหรือไม่พบข้อความในหน้า"
@@ -997,12 +1705,6 @@
   },
   "ai_translationCopied": {
     "message": "การแปลโดย AI (คัดลอกแล้ว)"
-  },
-  "msg_cookiesCleared": {
-    "message": "ล้างคุกกี้ทั้งหมดแล้ว"
-  },
-  "msg_downloadsCleared": {
-    "message": "ล้างประวัติการดาวน์โหลดแล้ว"
   },
   "actionName_open_side_panel": {
     "message": "เปิดแผงด้านข้าง"
@@ -1033,9 +1735,6 @@
   },
   "actionName_open_options_page": {
     "message": "เปิดหน้าตัวเลือกส่วนขยาย"
-  },
-  "actionName_open_shortcuts_page": {
-    "message": "เปิดการจัดการทางลัด"
   },
   "actionName_reload_extension": {
     "message": "โหลดส่วนขยายใหม่"
@@ -1103,9 +1802,6 @@
   "sidepanel_noChainsFound": {
     "message": "ไม่พบชุดคำสั่ง"
   },
-  "sidepanel_manageChains": {
-    "message": "+ จัดการชุดคำสั่ง"
-  },
   "sidepanel_chainsSuffix": {
     "message": "ชุดคำสั่ง"
   },
@@ -1166,38 +1862,17 @@
   "tmpl_gallery_empty_reset": {
     "message": "รีเซ็ตการค้นหา"
   },
-  "tmpl_aiExplain": {
-    "message": "วิเคราะห์ข้อความที่เลือกอย่างละเอียดด้วย AI"
-  },
   "tmpl_aiTranslate": {
     "message": "แปลข้อความและอ่านออกเสียงด้วย AI"
   },
   "tmpl_tabHibernateClean": {
     "message": "คืนหน่วยความจำและจัดระเบียบแท็บ"
   },
-  "tmpl_webEditor": {
-    "message": "แก้ไขหน้าเว็บบนหน้าจริง"
-  },
   "tmpl_extractMedia": {
     "message": "ดึงลิงก์และรูปภาพจากหน้าเว็บ"
   },
-  "tmpl_cinemaMode": {
-    "message": "เล่นวิดีโอและเต็มหน้าจอ"
-  },
-  "tmpl_privacyWipe": {
-    "message": "ล้างข้อมูลความเป็นส่วนตัวด่วน"
-  },
-  "tmpl_focusMode_desc": {
-    "message": "ปิดเสียงทุกแท็บ สลับเป็นโหมดมืด และเข้าสู่โหมดเต็มหน้าจอ"
-  },
-  "tmpl_tabCleanup_desc": {
-    "message": "ปิดแท็บที่ซ้ำกัน จัดเรียงตาม URL และจัดกลุ่มตามโดเมนอย่างเป็นระเบียบ"
-  },
   "tmpl_safeCloseOthers_desc": {
     "message": "แสดงหน้าต่างยืนยันก่อนปิดแท็บอื่นทั้งหมดเพื่อป้องกันข้อมูลสูญหาย"
-  },
-  "tmpl_aiExplain_desc": {
-    "message": "เลือกข้อความที่ต้องการให้ AI บนอุปกรณ์อธิบายเชิงลึกและคัดลอกลงคลิปบอร์ดอัตโนมัติ"
   },
   "tmpl_aiTranslate_desc": {
     "message": "แปลข้อความที่เลือกด้วย AI และอ่านออกเสียงด้วยระบบเสียงของเบราว์เซอร์"
@@ -1205,26 +1880,8 @@
   "tmpl_tabHibernateClean_desc": {
     "message": "ปิดแท็บที่ซ้ำ พักแท็บที่ไม่ได้ใช้เพื่อประหยัด RAM และจัดกลุ่มตามโดเมน"
   },
-  "tmpl_webEditor_desc": {
-    "message": "แก้ไขข้อความและเลย์เอาต์บนหน้าเว็บได้โดยตรงเหมือนแก้เอกสาร เหมาะสำหรับแต่งหน้าจอก่อนแคป"
-  },
   "tmpl_extractMedia_desc": {
     "message": "แยกรูปภาพและลิงก์ทั้งหมดจากหน้าเว็บปัจจุบันในครั้งเดียว"
-  },
-  "tmpl_cinemaMode_desc": {
-    "message": "ตรวจสอบว่าวิดีโอบนหน้าเว็บกำลังเล่นอยู่ แล้วสลับเป็นเต็มหน้าจอเพื่อรับชมโดยไม่ถูกรบกวน"
-  },
-  "tmpl_privacyWipe_desc": {
-    "message": "ขอการยืนยัน แล้วล้างคุกกี้ทั้งหมดและประวัติการดาวน์โหลดทั้งหมด — ทุกเว็บไซต์ ไม่ใช่แค่เว็บปัจจุบัน"
-  },
-  "tmpl_snapshot_desc": {
-    "message": "จับภาพหน้าจอส่วนที่มองเห็นและบุ๊กมาร์กหน้านี้ไว้ดูภายหลัง"
-  },
-  "tmpl_wrapUp_desc": {
-    "message": "บุ๊กมาร์กแท็บทั้งหมดในหน้าต่างปัจจุบัน ปิดเสียงทั้งหมด และย่อหน้าต่างลงเมื่อเลิกงาน"
-  },
-  "tmpl_privacyWipe_ask": {
-    "message": "การดำเนินการนี้จะล้างคุกกี้และประวัติการดาวน์โหลดของทุกเว็บไซต์ ไม่ใช่แค่เว็บนี้ ดำเนินการต่อหรือไม่"
   },
   "tmpl_gallery_footer_hint": {
     "message": "“เพิ่มเลย” เพิ่มเทมแพลต็อเป็นต้องคา; “เพิ่มและแก้ไข” เปิดตัวแก้ไขด้วย"
@@ -1248,7 +1905,25 @@
     "message": "พิมพ์ 'hc' + เว้นวรรค + ชื่อเชนในช่องที่อยู่เพื่อสั่งทำงาน"
   },
   "shortcut_hint_click": {
-    "message": "คลิกเพื่อเปิดการตั้งค่าปุ่มลัดของ Chrome"
+    "message": "ดูหรือกำหนดแป้นพิมพ์ลัด"
+  },
+  "keys_help": {
+    "message": "เลือกชุดคำสั่งที่นี่ คลิกแป้นพิมพ์ลัดเพื่อเปลี่ยนคีย์ของคำสั่งนั้นใน Chrome"
+  },
+  "keys_auto": {
+    "message": "อัตโนมัติ"
+  },
+  "keys_apply": {
+    "message": "ยืนยัน"
+  },
+  "keys_reassign": {
+    "message": "เปลี่ยน “$1” เป็น “$2”"
+  },
+  "keys_open": {
+    "message": "เปิดการตั้งค่าแป้นพิมพ์ลัดของ Chrome"
+  },
+  "keys_unbound": {
+    "message": "คำสั่งนี้ยังไม่มีแป้นพิมพ์ลัด โปรดกำหนดใน Chrome"
   },
   "empty_cta_templates": {
     "message": "เลือกจากแกลเลอรีเทมเพลต"
@@ -1265,11 +1940,17 @@
   "toast_chainAdded_actionRun": {
     "message": "เรียกใช้ทันที"
   },
+  "workflow_depthLimit": {
+    "message": "ซ้อนชุดคำสั่งได้สูงสุด $1 ระดับ"
+  },
+  "workflow_cycle": {
+    "message": "พบการวนซ้ำ ระบบจะไม่เรียกใช้เชนที่ซ้ำอีก"
+  },
   "workflow_title": {
-    "message": "ส่งต่อให้สงต่อเฉพออัตโนมัติ"
+    "message": "หลังจากเชนนี้"
   },
   "workflow_subtitle": {
-    "message": "เชื่อมต่อไปยังขั้นตอนถัดไปโดยอัตโนมัติพร้อมส่งต่อข้อมูลผลลัพธ์"
+    "message": "ระบบจะทำงานเพียงเส้นทางเดียว หากหยุดเอง ระบบจะข้ามทั้งสองเส้นทาง"
   },
   "workflow_nextChain": {
     "message": "ทำงานเชนถัดไปอัตโนมัติเมื่อสำเร็จ"
@@ -1298,9 +1979,6 @@
   "workflow_incomingTooltip": {
     "message": "โหนดปลายทางของเวิร์กโฟลว์: ถูกเรียกใช้โดยห่วงโซ่อื่น"
   },
-  "workflow_step_current": {
-    "message": "ห่วงโซ่ปัจจุบัน"
-  },
   "workflow_step_next": {
     "message": "ขั้นตอนถัดไป: คลิกเพื่อแก้ไข"
   },
@@ -1311,28 +1989,13 @@
     "message": "สำรอง"
   },
   "workflow_pipeline_active": {
-    "message": "ไพพ์ไลน์ทำงาน: $1 โหนดที่เชื่อมโยง"
+    "message": "ลำดับการทำงาน ($1 เชน)"
   },
   "workflow_pipeline_single": {
-    "message": "ห่วงโซ่เดี่ยว (ไม่มีการเชื่อมโยงถัดไป)"
-  },
-  "workflow_step_end": {
-    "message": "สิ้นสุด"
+    "message": "ไม่มีเชนถัดไป"
   },
   "hint_hasSelection": {
     "message": "ทำงานต่อเมื่อมีข้อความที่เลือกไว้บนหน้า และส่งต่อเป็น {output} ให้ขั้นตอนถัดไป"
-  },
-  "tmpl_workflowAiResearch": {
-    "message": "เวิร์กโฟลว์การสกัดและสรุปด้วย AI"
-  },
-  "tmpl_workflowAiResearch_desc": {
-    "message": "สกัดลิงก์ สร้างบทสรุปด้วย AI และคัดลอกมาร์กดาวน์ลงคลิปบอร์ด"
-  },
-  "tmpl_workflowReadLater": {
-    "message": "ไปป์ไลน์อ่านภายหลังและเก็บถาวร"
-  },
-  "tmpl_workflowReadLater_desc": {
-    "message": "สกัด Markdown ลงคลิปบอร์ดและเพิ่มลงในบุ๊กมาร์กได้ในขั้นตอนเดียว"
   },
   "tmpl_aiKnowledgeCard": {
     "message": "การ์ดความรู้ด้วย AI"
@@ -1344,7 +2007,7 @@
     "message": "ไปป์ไลน์รีเซ็ตสำหรับนักพัฒนาฟรอนต์เอนด์"
   },
   "tmpl_workflowDevClean_desc": {
-    "message": "ล้างข้อมูลไซต์ เคลียร์แคชเบราว์เซอร์ และฮาร์ดรีโหลดเพื่อการดีบักที่ไม่ติดแคช"
+    "message": "ล้างแคช คุกกี้ และข้อมูลของเว็บไซต์นี้แล้วโหลดซ้ำแบบบังคับ โดยไม่ล้างแคชของเว็บไซต์อื่น"
   },
   "tmpl_workflowCleanWorkspace": {
     "message": "แซนด์บ็อกซ์พื้นที่ทำงานเพื่อสมาธิ"
@@ -1409,44 +2072,17 @@
   "msg_noTopSites": {
     "message": "ไม่พบเว็บไซต์ที่เข้าชมบ่อยในประวัติการเข้าชม"
   },
-  "msg_topSitesOpened": {
-    "message": "เปิดไซต์ยอดนิยม $1 ไซต์ในแท็บพื้นหลังแล้ว"
-  },
   "tmpl_pureReader": {
-    "message": "โหมดอ่านแบบไร้สิ่งรบกวน"
+    "message": "เปิด/ปิดการโหลดรูปภาพ"
   },
   "tmpl_pureReader_desc": {
-    "message": "บล็อกป๊อปอัปและรูปภาพ พร้อมเปิดโหมดมืดเพื่อการอ่านข้อความล้วน"
+    "message": "สลับการโหลดรูปภาพของเว็บไซต์ปัจจุบันแล้วรีโหลดทันที รันอีกครั้งเพื่อคืนค่า"
   },
   "tmpl_siteScriptShield": {
-    "message": "เกราะป้องกันสคริปต์และป๊อปอัป"
+    "message": "ป้องกันสคริปต์ของเว็บไซต์"
   },
   "tmpl_siteScriptShield_desc": {
-    "message": "ปิดการทำงานของ JavaScript และบล็อกป๊อปอัปสำหรับไซต์ปัจจุบัน"
-  },
-  "tmpl_workstationLaunch": {
-    "message": "ไปป์ไลน์เปิดพื้นที่ทำงานประจำ"
-  },
-  "tmpl_workstationLaunch_desc": {
-    "message": "เปิดไซต์ที่เข้าบ่อยในแท็บพื้นหลัง จัดการแท็บซ้ำ และจัดกลุ่มตามโดเมน"
-  },
-  "defaultChain_workstation": {
-    "message": "พื้นที่ทำงานยามเช้า"
-  },
-  "defaultChain_workstation_note": {
-    "message": "พื้นที่ทำงานพร้อม: เปิดไซต์และจัดระเบียบแล้ว"
-  },
-  "defaultChain_aiKnowledge": {
-    "message": "การ์ดความรู้ AI"
-  },
-  "defaultChain_pureReader": {
-    "message": "การอ่านบริสุทธิ์ไร้สิ่งรบกวน"
-  },
-  "defaultChain_devReset": {
-    "message": "ไปป์ไลน์รีเซ็ตสำหรับนักพัฒนา"
-  },
-  "defaultChain_focusSandbox": {
-    "message": "แซนด์บ็อกซ์สำหรับมีสมาธิ"
+    "message": "สลับ JavaScript สำหรับเว็บไซต์ปัจจุบันและโหลดหน้าใหม่ เรียกอีกครั้งเพื่อคืนค่าเดิม"
   },
   "label_targetLang": {
     "message": "ภาษาปลายทาง"
@@ -1473,10 +2109,10 @@
     "message": "ความเร็วในการอ่าน"
   },
   "label_preferOutput": {
-    "message": "ให้อ่านผลลัพธ์ของขั้นตอนก่อนหน้าก่อน (เช่น ผลแปล AI)"
+    "message": "ใช้ผลลัพธ์ของขั้นตอนก่อนหน้าเป็นอันดับแรก (เช่น ผลแปล AI)"
   },
   "opt_lang_auto": {
-    "message": "อัตโนมัติ (ตามภาษาของอินเทอร์เฟซเบราว์เซอร์)"
+    "message": "อัตโนมัติ (ใช้ภาษาของส่วนขยายก่อน แล้วจึงใช้ภาษาของเบราว์เซอร์)"
   },
   "opt_format_bullets": {
     "message": "หัวข้อย่อยสำคัญ (แนะนำ)"
@@ -1518,7 +2154,7 @@
     "message": "เปิดหน้าเว็บปัจจุบันในหน้าต่างใหม่"
   },
   "hint_incognitoCurrent": {
-    "message": "หากไม่เลือกจะเปิดเฉพาะหน้าต่างไม่ระบุตัวตนเปล่า ๆ เชนส่งต่อต้องเปิดตัวเลือกนี้ ไม่เช่นนั้นการปิดแท็บเดิมจะทำให้หน้าเว็บหาย"
+    "message": "ไม่ต้องเลือกช่องนี้หากต้องการเปิดหน้าต่างว่าง หากต้องการให้ชุดคำสั่งทำงานต่อหลังเปิดหน้าต่าง ให้อนุญาตส่วนขยายในโหมดไม่ระบุตัวตน"
   },
   "tmpl_pipelineSummarySpeak": {
     "message": "ไปป์ไลน์สรุปและอ่านออกเสียงเนื้อหายาว"
@@ -1532,32 +2168,8 @@
   "tmpl_pipelineSummarySpeak_next_desc": {
     "message": "ถูกเรียกโดยอัตโนมัติจากเชนแรก: อ่านสรุปของขั้นก่อนหน้าออกเสียง"
   },
-  "tmpl_selectionSearch": {
-    "message": "ค้นหาข้อความที่เลือก (แบบมีเงื่อนไข)"
-  },
-  "tmpl_selectionSearch_desc": {
-    "message": "ตรวจสอบก่อนว่ามีข้อความที่เลือกไว้หรือไม่: ถ้ามีจะค้นหา ถ้าไม่มีเชนที่สองจะแจ้งให้เลือกข้อความ"
-  },
-  "tmpl_selectionSearch_else": {
-    "message": "ขอให้เลือกข้อความ (สาขา)"
-  },
-  "tmpl_selectionSearch_else_desc": {
-    "message": "ถูกเรียกโดยการทำงานแบบเงื่อนไขเมื่อไม่เป็นไปตามเงื่อนไข: แจ้งให้ผู้ใช้เลือกข้อความก่อน"
-  },
-  "tmpl_selectionSearch_elseMsg": {
-    "message": "เลือกข้อความบนหน้าเว็บก่อน"
-  },
-  "tmpl_reloadThenExtract": {
-    "message": "ดึงลิงก์หลังโหลดเสร็จ"
-  },
-  "tmpl_reloadThenExtract_desc": {
-    "message": "โหลดหน้าใหม่และรอให้โหลดเสร็จจริง (เหมาะกับ SPA) แล้วดึงและคัดลอกลิงก์ภายนอกทั้งหมด"
-  },
   "ai_contentTooLong": {
     "message": "เนื้อหายาวเกินขีดจำกัดของโมเดลบนอุปกรณ์ โปรดเลือกข้อความให้สั้นลงแล้วลองใหม่"
-  },
-  "progress_starting": {
-    "message": "กำลังเริ่ม…"
   },
   "progress_waitingClose": {
     "message": "กำลังรอการยืนยันจากเบราว์เซอร์…"
@@ -1570,12 +2182,6 @@
   },
   "actions_continueOnError": {
     "message": "ทำต่อเมื่อเกิดข้อผิดพลาด"
-  },
-  "progress_done": {
-    "message": "เสร็จแล้ว"
-  },
-  "progress_failed": {
-    "message": "เสร็จแล้วแต่มีข้อผิดพลาด"
   },
   "hud_stop": {
     "message": "หยุด"
@@ -1614,10 +2220,10 @@
     "message": "ลบชัดเจา $1?"
   },
   "label_delayBefore": {
-    "message": "รอก่อน้าย"
+    "message": "รอก่อนทำงาน"
   },
-  "label_delayAfter": {
-    "message": "รอหลังจาก"
+  "label_navigationTimeout": {
+    "message": "เวลารอโหลดหน้าเว็บสูงสุด"
   },
   "edit_autosave": {
     "message": "เก็ปแทนตรักเซไต้โดยอัตโนเมื่อ"
@@ -1634,17 +2240,11 @@
   "sidepanel_noMatches": {
     "message": "ไม่มีชัดเจาที่กันกับคำคนหา"
   },
-  "empty_restore_hint": {
-    "message": "เคยลบผิด? แก้ไขชัดเจาเครื่องตัว"
-  },
   "toast_removedAction": {
     "message": "ลบขั้นชั้น “$1”"
   },
   "toast_defaultMoved": {
     "message": "ชัดเจาเก็จตัวปัจຈงเป็น $1"
-  },
-  "sidepanel_openInSettings": {
-    "message": "เปิดในค่าตั้งแต่ง"
   },
   "toast_noWebTarget": {
     "message": "ไม่มีหน้าเว็บให้ทำงาน — เปิดแท็บก่อน"
@@ -1665,10 +2265,10 @@
     "message": "ปิดเสียงทุกแท็บในหน้าต่างนี้ ยกเว้นแท็บที่กำลังเล่นเสียง เหลือเพียงเสียงเพลงเบื้องหลัง"
   },
   "info_countdown": {
-    "message": "รันครั้งเดียวหลังนับถอยหลัง (วินาที, 0 = ปิด)"
+    "message": "เรียกใช้ครั้งเดียวหลังจาก"
   },
   "info_countdown_hint": {
-    "message": "จะรันเพียงครั้งเดียวเมื่อถึงเวลา หากต้องการทำซ้ำทุก 25 นาทีให้ใช้ 'ตั้งเวลา' ด้านบน"
+    "message": "ใช้ตัวจับเวลาทั้งสองพร้อมกันได้ ตั้งค่าตัวที่ต้องการปิดเป็น 0"
   },
   "tooltip_pinToMenu": {
     "message": "แสดงในเมนูคลิกขวา"
@@ -1690,9 +2290,6 @@
   },
   "tmpl_gallery_run_now": {
     "message": "ทดลองใช้"
-  },
-  "toast_templateTesting": {
-    "message": "กำลังทดสอบเทมเพลต: $1..."
   },
   "toast_templateSuccess": {
     "message": "ดำเนินการเทมเพลตสำเร็จแล้ว"
@@ -1723,6 +2320,24 @@
   },
   "omnibox_tagTemplate": {
     "message": "เทมเพลต"
+  },
+  "settings_theme": {
+    "message": "ธีม"
+  },
+  "settings_system": {
+    "message": "ตามระบบ"
+  },
+  "settings_light": {
+    "message": "สว่าง"
+  },
+  "settings_dark": {
+    "message": "มืด"
+  },
+  "settings_restoreChains": {
+    "message": "คืนค่าห่วงโซ่เริ่มต้น"
+  },
+  "settings_tools": {
+    "message": "เครื่องมือและข้อมูล"
   },
   "settings_actionClick": {
     "message": "คลิกไอคอนแถบเครื่องมือ"
@@ -1763,23 +2378,11 @@
   "tmpl_bossKey_desc": {
     "message": "ปิดเสียงทุกแท็บในหน้าต่างปัจจุบันและย่อหน้าต่างทันที"
   },
-  "tmpl_bilingualSplit": {
-    "message": "อ่านเทียบคู่กับหน้าแปล"
-  },
-  "tmpl_bilingualSplit_desc": {
-    "message": "เปิดหน้าเว็บเวอร์ชันแปลภาษาและแยกไปยังหน้าต่างใหม่เพื่ออ่านเทียบเคียงกันได้สะดวก"
-  },
   "tmpl_noteClipper": {
     "message": "ตัดข้อความลงโน้ต Markdown"
   },
   "tmpl_noteClipper_desc": {
-    "message": "จัดรูปแบบข้อความที่เลือกพร้อมที่มาและวันที่เป็น Markdown แล้วบันทึกเข้า Reading List"
-  },
-  "tmpl_courseSpeedRead": {
-    "message": "โหมดดูวิดีโอเรียนเร็ว 1.5x"
-  },
-  "tmpl_courseSpeedRead_desc": {
-    "message": "เริ่มเล่นวิดีโอ เร่งความเร็วเป็น 1.5x และเปิดโหมดมืดถนอมสายตา"
+    "message": "ตรวจสอบว่ามีข้อความที่เลือก คัดลอกเป็นคำอ้างอิง Markdown พร้อมชื่อเรื่อง ลิงก์ วันที่ และเพิ่มลงรายการอ่าน"
   },
   "tmpl_researchArchiveClean": {
     "message": "บุ๊กมาร์กทุกแท็บและปิดแท็บอื่น"
@@ -1789,12 +2392,6 @@
   },
   "tmpl_researchArchiveClean_confirm": {
     "message": "ปิดเฉพาะแท็บอื่นที่บันทึกเป็นบุ๊กมาร์กแล้วหรือไม่"
-  },
-  "tmpl_cleanPdfPrint": {
-    "message": "พิมพ์หน้าเว็บ / บันทึกเป็น PDF"
-  },
-  "tmpl_cleanPdfPrint_desc": {
-    "message": "รีเซ็ตการซูม เลื่อนขึ้นบนสุด และเปิดหน้าต่างพิมพ์ / บันทึก PDF"
   },
   "tmpl_exportAllTabsMarkdown": {
     "message": "คัดลอกทุกแท็บเป็นรายการ Markdown"
@@ -1844,6 +2441,15 @@
   "content_cssRemoved": {
     "message": "นำ CSS กำหนดเองออกแล้ว"
   },
+  "content_notClickable": {
+    "message": "คลิกองค์ประกอบนี้ไม่ได้"
+  },
+  "content_fillFailed": {
+    "message": "ช่องนี้แก้ไขไม่ได้หรือไม่ยอมรับค่าที่ป้อน"
+  },
+  "content_emptyCss": {
+    "message": "โปรดป้อนกฎ CSS ก่อน"
+  },
   "content_elementNotFound": {
     "message": "ไม่พบองค์ประกอบที่ระบุ"
   },
@@ -1865,6 +2471,9 @@
   "history_clear": {
     "message": "ล้างประวัติ"
   },
+  "history_confirmClear": {
+    "message": "ล้างประวัติการทำงานทั้งหมด รวมถึงรายการที่ตัวกรองซ่อนไว้หรือไม่"
+  },
   "history_status_success": {
     "message": "สำเร็จ"
   },
@@ -1874,8 +2483,11 @@
   "history_status_cancelled": {
     "message": "หยุดแล้ว"
   },
+  "history_status_continued": {
+    "message": "ทำงานต่อหลังเกิดข้อผิดพลาด"
+  },
   "history_status_stopped": {
-    "message": "ข้าม / ยกเลิกแล้ว"
+    "message": "จบก่อนกำหนด"
   },
   "label_buttonTextFallback": {
     "message": "ข้อความปุ่มสำรอง (ไม่บังคับ)"
@@ -1967,10 +2579,1134 @@
   "sidepanel_badge_recent": {
     "message": "ล่าสุด"
   },
+  "menu_moreChains": {
+    "message": "ชุดคำสั่งเพิ่มเติม"
+  },
+  "quick_pinned": {
+    "message": "ปักหมุด"
+  },
+  "quick_recent": {
+    "message": "ล่าสุด"
+  },
+  "quick_templates": {
+    "message": "เทมเพลต"
+  },
+  "quick_unpin": {
+    "message": "เลิกปักหมุดจากเมนูคลิกขวา"
+  },
+  "quick_pinHint": {
+    "message": "กดไอคอนหมุดเพื่อปักชุดคำสั่งไว้ที่นี่และในเมนูคลิกขวา"
+  },
+  "quick_noRecent": {
+    "message": "ชุดคำสั่งที่คุณเรียกใช้จะปรากฏที่นี่"
+  },
+  "quick_search": {
+    "message": "ค้นหาชุดคำสั่ง การกระทำ หรือแป้นพิมพ์ลัด"
+  },
+  "quick_runFirst": {
+    "message": "เรียกใช้รายการแรก"
+  },
+  "quick_navigate": {
+    "message": "เลือก"
+  },
   "sidepanel_quickHint": {
     "message": "คลิกแถวหรือกด 1-9 เพื่อรัน"
   },
   "sidepanel_suggestedTemplates": {
     "message": "เทมเพลตแนะนำ"
-  }
+  },
+  "keyboard_chainNavigation": {
+    "message": "↑ ↓ เลือกชุดคำสั่ง ← → สลับระหว่างเรียกใช้และแก้ไข Enter เพื่อยืนยัน Esc เพื่อกลับไปค้นหา"
+  },
+  "library_search": {
+    "message": "ค้นหาชุดคำสั่ง การกระทำ หรือกลุ่ม"
+  },
+  "library_group": {
+    "message": "กลุ่ม"
+  },
+  "library_allGroups": {
+    "message": "ทุกกลุ่ม"
+  },
+  "library_ungrouped": {
+    "message": "ไม่มีกลุ่ม"
+  },
+  "library_allChains": {
+    "message": "ชุดคำสั่งทั้งหมด"
+  },
+  "library_groupHint": {
+    "message": "เลือกหรือพิมพ์ชื่อกลุ่ม"
+  },
+  "library_selectAll": {
+    "message": "เลือกผลลัพธ์ทั้งหมด"
+  },
+  "library_reset": {
+    "message": "ล้างตัวกรอง"
+  },
+  "batch_start": {
+    "message": "เลือก"
+  },
+  "batch_selected": {
+    "message": "เลือกแล้ว $1 รายการ"
+  },
+  "batch_clear": {
+    "message": "ล้างการเลือก"
+  },
+  "batch_export": {
+    "message": "ส่งออกรายการที่เลือก"
+  },
+  "batch_deleteConfirm": {
+    "message": "ลบชุดคำสั่งที่เลือก $1 รายการไหม การอ้างอิงถึงชุดคำสั่งเหล่านี้จะถูกลบด้วย"
+  },
+  "batch_deleted": {
+    "message": "ลบแล้ว $1 รายการ"
+  },
+  "batch_copied": {
+    "message": "ทำสำเนาแล้ว $1 รายการ โดยปิดทริกเกอร์อัตโนมัติสำหรับสำเนาไว้"
+  },
+  "batch_hidden": {
+    "message": "ตัวกรองซ่อนไว้ $1 รายการ"
+  },
+  "move_action": {
+    "message": "ย้าย"
+  },
+  "move_handle": {
+    "message": "ลากเพื่อจัดลำดับหรือคลิกเพื่อย้าย"
+  },
+  "move_top": {
+    "message": "ย้ายไปบนสุด"
+  },
+  "move_bottom": {
+    "message": "ย้ายไปล่างสุด"
+  },
+  "move_before": {
+    "message": "ก่อน"
+  },
+  "move_after": {
+    "message": "หลัง"
+  },
+  "move_position": {
+    "message": "ตำแหน่ง"
+  },
+  "move_keep": {
+    "message": "คงตำแหน่งเดิม"
+  },
+  "move_keepGroup": {
+    "message": "คงกลุ่มเดิม"
+  },
+  "move_drop": {
+    "message": "วางในกลุ่ม"
+  },
+  "move_done": {
+    "message": "ย้ายแล้ว $1 รายการ"
+  },
+  "move_changed": {
+    "message": "รายการเปลี่ยนแปลงแล้ว โปรดลองอีกครั้ง"
+  },
+  "move_tip": {
+    "message": "ลากที่จับเพื่อจัดลำดับหรือวางในกลุ่ม คลิกที่จับเพื่อดูตัวเลือกเพิ่มเติม"
+  },
+  "actionName_media_pip": {
+    "message": "สลับโหมดภาพซ้อนภาพ (PiP)"
+  },
+  "actionName_unlock_copy": {
+    "message": "ปลดล็อกการคัดลอกและคลิกขวา"
+  },
+  "helpPurpose_media_pip": {
+    "message": "เปิดวิดีโอในหน้าต่างลอยแบบภาพซ้อนภาพ หรือออกจากโหมดนี้หากเปิดอยู่แล้ว"
+  },
+  "helpExample_media_pip": {
+    "message": "ใช้คู่กับการเล่นสื่อเพื่อให้วิดีโอการสอนหรือไลฟ์ลอยอยู่ขณะทำงานในแท็บอื่น"
+  },
+  "helpPurpose_unlock_copy": {
+    "message": "เปิดใช้งานการเลือกข้อความ คัดลอก และเมนูคลิกขวาอีกครั้งบนหน้าที่บล็อกไว้"
+  },
+  "helpExample_unlock_copy": {
+    "message": "รันหนึ่งครั้งบนบทความที่ห้ามคลุมดำ จากนั้นเลือกและคัดลอกได้ตามปกติ รีโหลดหน้าเพื่อคืนค่าเดิม"
+  },
+  "label_stripTracking": {
+    "message": "ลบพารามิเตอร์ติดตาม (utm_*, fbclid เป็นต้น)"
+  },
+  "content_pipEntered": {
+    "message": "เปิดโหมดภาพซ้อนภาพแล้ว"
+  },
+  "content_pipExited": {
+    "message": "ออกจากโหมดภาพซ้อนภาพแล้ว"
+  },
+  "content_noVideo": {
+    "message": "ไม่พบวิดีโอบนหน้านี้"
+  },
+  "content_pipFailed": {
+    "message": "เปิดภาพซ้อนภาพไม่สำเร็จ กรุณาเริ่มเล่นวิดีโอบนหน้าเว็บแล้วลองอีกครั้ง"
+  },
+  "content_copyUnlocked": {
+    "message": "ปลดล็อกการคัดลอกและเลือกข้อความแล้ว"
+  },
+  "tmpl_mediaPip": {
+    "message": "วิดีโอภาพซ้อนภาพ (PiP)"
+  },
+  "tmpl_mediaPip_desc": {
+    "message": "เริ่มเล่นวิดีโอและเปิดเป็นหน้าต่างลอยภาพซ้อนภาพ รันอีกครั้งเพื่อออก"
+  },
+  "tmpl_videoSpeedBoost": {
+    "message": "เร่งความเร็ววิดีโอ 1.5×"
+  },
+  "tmpl_videoSpeedBoost_desc": {
+    "message": "เริ่มเล่นวิดีโอและเพิ่มความเร็วสองขั้น (+0.5×) โดยไม่เปลี่ยนสีของหน้าเว็บ"
+  },
+  "tmpl_removeOverlay": {
+    "message": "ลบหน้าต่างบังจอและปลดล็อกการเลื่อน"
+  },
+  "tmpl_removeOverlay_desc": {
+    "message": "คืนค่าการเลื่อนหน้าเว็บและซ่อนชั้นบังจอทั่วไป รันอีกครั้งเพื่อยกเลิก"
+  },
+  "tmpl_cleanShareLink": {
+    "message": "คัดลอกลิงก์ Markdown แบบไร้ตัวติดตาม"
+  },
+  "tmpl_cleanShareLink_desc": {
+    "message": "ลบพารามิเตอร์ติดตามอย่าง utm_* และ fbclid ออกก่อนคัดลอกเป็นลิงก์ Markdown"
+  },
+  "tmpl_webArchiveSnapshot": {
+    "message": "ดูภาพย้อนหลังบน Wayback Machine"
+  },
+  "tmpl_webArchiveSnapshot_desc": {
+    "message": "เปิดบันทึกย้อนหลังของหน้าเว็บปัจจุบันบน Wayback Machine สำหรับลิงก์เสียหรือหน้าที่เปลี่ยนไป"
+  },
+  "tmpl_askAiSelection": {
+    "message": "ถาม AI จากข้อความที่เลือก (เงื่อนไข)"
+  },
+  "tmpl_askAiSelection_desc": {
+    "message": "หากเลือกข้อความไว้ จะเปิดถาม Perplexity ในแท็บใหม่ (ไม่ต้องใช้โมเดลในเครื่อง) หากยังไม่เลือกจะแจ้งเตือน"
+  },
+  "tmpl_askAiSelection_else": {
+    "message": "แจ้งเตือนให้เลือกข้อความก่อน (สาขา)"
+  },
+  "tmpl_askAiSelection_else_desc": {
+    "message": "ทำงานเมื่อยังไม่ได้เลือกข้อความ: เตือนให้คลุมดำข้อความก่อนถาม AI"
+  },
+  "tmpl_askAiSelection_elseMsg": {
+    "message": "กรุณาเลือกข้อความบนหน้าเว็บก่อนถาม AI"
+  },
+  "filePresetGroup": {
+    "message": "เทมเพลตประเภทที่ใช้บ่อย"
+  },
+  "filePreset_pdf": {
+    "message": "PDF"
+  },
+  "filePreset_documents": {
+    "message": "เอกสาร"
+  },
+  "filePreset_images": {
+    "message": "รูปภาพ"
+  },
+  "filePreset_archives": {
+    "message": "ไฟล์บีบอัด"
+  },
+  "filePreset_media": {
+    "message": "เสียงและวิดีโอ"
+  },
+  "cssPresetGroup": {
+    "message": "เทมเพลตสไตล์ที่ใช้บ่อย"
+  },
+  "cssPreset_reader": {
+    "message": "อ่านแบบสะอาด"
+  },
+  "cssPreset_overlay": {
+    "message": "ลบหน้าต่างบัง"
+  },
+  "cssPreset_hideSticky": {
+    "message": "ยกเลิกแถบติดด้านบน"
+  },
+  "cssPreset_grayscale": {
+    "message": "โหมดขาวดำ"
+  },
+  "cssPreset_largeText": {
+    "message": "ขยายข้อความ"
+  },
+  "selectorPresetGroup": {
+    "message": "เทมเพลตพื้นที่ที่ใช้บ่อย"
+  },
+  "selectorPreset_article": {
+    "message": "เนื้อหาบทความ"
+  },
+  "selectorPreset_headings": {
+    "message": "โครงร่างหัวข้อ"
+  },
+  "selectorPreset_code": {
+    "message": "บล็อกโค้ด"
+  },
+  "selectorPreset_tables": {
+    "message": "ตาราง"
+  },
+  "selectorPreset_body": {
+    "message": "ข้อความทั้งหน้า"
+  },
+  "copyPresetGroup": {
+    "message": "เทมเพลตรูปแบบที่ใช้บ่อย"
+  },
+  "copyPreset_titleUrl": {
+    "message": "ชื่อหน้า + URL"
+  },
+  "copyPreset_markdown": {
+    "message": "ลิงก์ Markdown"
+  },
+  "copyPreset_quote": {
+    "message": "การ์ดคำอ้างอิง"
+  },
+  "copyPreset_issue": {
+    "message": "ข้อมูลแจ้งปัญหา"
+  },
+  "copyPreset_outputSource": {
+    "message": "ผลลัพธ์ + แหล่งที่มา"
+  },
+  "actionName_tile_window": {
+    "message": "จัดวางหน้าต่างครึ่งหน้าจอ"
+  },
+  "actionName_pick_color": {
+    "message": "ดูดสีจากหน้าเว็บ"
+  },
+  "actionName_highlight_text": {
+    "message": "ไฮไลต์คำสำคัญบนหน้าเว็บ"
+  },
+  "actionName_show_qrcode": {
+    "message": "แสดงคิวอาร์โค้ด"
+  },
+  "helpPurpose_tile_window": {
+    "message": "จัดขนาดหน้าต่างเบราว์เซอร์ปัจจุบันให้ชิดครึ่งซ้าย ขวา บน หรือล่างของหน้าจอ"
+  },
+  "helpExample_tile_window": {
+    "message": "จัดหน้าต่างปัจจุบันไว้ซ้าย ย้ายแท็บที่ใช้งานไปหน้าต่างใหม่ แล้วจัดไว้ขวาเพื่อดูเทียบกัน"
+  },
+  "helpPurpose_pick_color": {
+    "message": "เปิดตัวดูดสีของเบราว์เซอร์เพื่อเลือกสีจากหน้าจอ คัดลอกค่าสีแบบ hex และส่งต่อเป็น {output}"
+  },
+  "helpExample_pick_color": {
+    "message": "ดูดสีเด่นจากงานออกแบบตัวอย่างแล้วนำ {output} ไปวางในไฟล์สไตล์ได้ทันที"
+  },
+  "helpPurpose_highlight_text": {
+    "message": "ไฮไลต์คำสำคัญที่คั่นด้วยจุลภาคบนหน้าเว็บด้วยสีที่ต่างกัน รันซ้ำด้วยคำเดิมหรือเว้นว่างเพื่อล้างออก"
+  },
+  "helpExample_highlight_text": {
+    "message": "ใช้คู่กับกล่องกรอกข้อความแล้วส่ง {output} เพื่อไฮไลต์หลายคำค้นพร้อมกันในบทความยาว"
+  },
+  "helpPurpose_show_qrcode": {
+    "message": "แสดงคิวอาร์โค้ดที่สร้างแบบออฟไลน์สำหรับ URL หน้าปัจจุบันหรือข้อความกำหนดเองโดยไม่ส่งข้อมูลออกภายนอก"
+  },
+  "helpExample_show_qrcode": {
+    "message": "เว้นว่างไว้เพื่อสแกนหน้าปัจจุบันด้วยมือถือ หรือใส่ {output} เพื่อสร้างคิวอาร์โค้ดจากลิงก์ที่ล้างแล้ว"
+  },
+  "label_extractFormat": {
+    "message": "รูปแบบผลลัพธ์"
+  },
+  "option_extractFormat_text": {
+    "message": "ข้อความธรรมดา"
+  },
+  "option_extractFormat_markdown": {
+    "message": "Markdown (หัวข้อ ลิงก์ โค้ด และตาราง)"
+  },
+  "label_fullPageScreenshot": {
+    "message": "จับภาพเต็มหน้าแบบเลื่อนต่อภาพ"
+  },
+  "error_captureChanged": {
+    "message": "หยุดจับภาพหน้าจอแล้ว โปรดเปิดแท็บที่ต้องการจับภาพไว้ด้านหน้าและอย่าเลื่อนหน้าเว็บ"
+  },
+  "error_fullPageLimit": {
+    "message": "หน้าเว็บใหญ่เกินกว่าจะจับภาพทั้งหน้าได้ โปรดจับภาพเฉพาะส่วนที่มองเห็นหรือบันทึกเป็น PDF จากเมนูพิมพ์"
+  },
+  "error_pageArchiveFailed": {
+    "message": "Chrome บันทึกหน้านี้เป็น MHTML ไม่ได้ โปรดโหลดหน้าเว็บซ้ำแล้วลองอีกครั้ง"
+  },
+  "label_tilePosition": {
+    "message": "ตำแหน่งครึ่งหน้าจอ"
+  },
+  "option_tile_left": {
+    "message": "ครึ่งซ้าย"
+  },
+  "option_tile_right": {
+    "message": "ครึ่งขวา"
+  },
+  "option_tile_top": {
+    "message": "ครึ่งบน"
+  },
+  "option_tile_bottom": {
+    "message": "ครึ่งล่าง"
+  },
+  "label_highlightKeywords": {
+    "message": "คำสำคัญที่ต้องการไฮไลต์ (คั่นด้วยจุลภาค เว้นว่างเพื่อล้าง)"
+  },
+  "placeholder_highlightKeywords": {
+    "message": "เช่น ฟรี, ส่วนลด หรือ {output}"
+  },
+  "label_qrText": {
+    "message": "เนื้อหาคิวอาร์โค้ด (เว้นว่างเพื่อใช้ URL หน้าปัจจุบัน)"
+  },
+  "content_colorCopied": {
+    "message": "คัดลอกสีแล้ว: $1"
+  },
+  "content_eyeDropperUnsupported": {
+    "message": "เบราว์เซอร์นี้ไม่รองรับเครื่องมือดูดสี"
+  },
+  "content_eyeDropperFailed": {
+    "message": "ไม่สามารถเปิดตัวดูดสีได้ โปรดคลิกบนหน้าเว็บก่อนแล้วลองใหม่"
+  },
+  "content_highlightsCleared": {
+    "message": "ล้างไฮไลต์แล้ว"
+  },
+  "content_highlightsApplied": {
+    "message": "ไฮไลต์แล้ว $1 ตำแหน่ง"
+  },
+  "content_noMatches": {
+    "message": "ไม่พบข้อความที่ตรงกัน"
+  },
+  "content_qrTooLong": {
+    "message": "ข้อความยาวเกินกว่าจะสร้างคิวอาร์โค้ดได้"
+  },
+  "tmpl_splitScreenTabs": {
+    "message": "แบ่งครึ่งหน้าจอซ้ายขวา"
+  },
+  "tmpl_splitScreenTabs_desc": {
+    "message": "จัดหน้าต่างปัจจุบันไว้ครึ่งซ้าย แยกแท็บที่ใช้งานออกเป็นหน้าต่างใหม่แล้วจัดไว้ครึ่งขวา"
+  },
+  "tmpl_smartTranslate": {
+    "message": "แปลข้อความที่เลือกหรือทั้งหน้า"
+  },
+  "tmpl_smartTranslate_desc": {
+    "message": "แปลข้อความที่เลือกด้วย Google แปลภาษา หรือแปลทั้งหน้าหากไม่ได้เลือกข้อความ (ไม่ต้องใช้ AI ในเครื่อง)"
+  },
+  "tmpl_smartTranslate_else": {
+    "message": "แปลทั้งหน้า (สาขา)"
+  },
+  "tmpl_smartTranslate_else_desc": {
+    "message": "ทำงานเมื่อไม่ได้เลือกข้อความ: เปิดหน้าเว็บทั้งหน้าใน Google แปลภาษา"
+  },
+  "tmpl_cleanPdfExport": {
+    "message": "พิมพ์หน้าเว็บแบบสะอาดและส่งออก PDF"
+  },
+  "tmpl_cleanPdfExport_desc": {
+    "message": "ซ่อนแถบข้าง เมนู และส่วนท้าย จากนั้นเปิดหน้าต่างพิมพ์หรือบันทึกเป็น PDF"
+  },
+  "tmpl_grayscaleFocus": {
+    "message": "โหมดสีเทาลดสิ่งรบกวน"
+  },
+  "tmpl_grayscaleFocus_desc": {
+    "message": "เปลี่ยนหน้าเว็บเป็นสีเทาเพื่อลดสิ่งดึงดูดใจ รันซ้ำเพื่อคืนสีเดิมหรือใช้กับกฎ URL อัตโนมัติ"
+  },
+  "tmpl_killStickyBar": {
+    "message": "ปลดแถบหัวเว็บที่ติดค้าง"
+  },
+  "tmpl_killStickyBar_desc": {
+    "message": "ปลดแถบหัวเว็บแบบลอยหรือติดค้างที่บังหน้าจอ รันซ้ำเพื่อคืนค่า"
+  },
+  "tmpl_multiHighlight": {
+    "message": "ไฮไลต์หลายคำสำคัญ"
+  },
+  "tmpl_multiHighlight_desc": {
+    "message": "ให้กรอกคำสำคัญคั่นด้วยจุลภาคแล้วไฮไลต์แยกสีบนหน้าเว็บ เว้นว่างเพื่อล้างออก"
+  },
+  "tmpl_multiHighlight_ask": {
+    "message": "คำสำคัญที่ต้องการไฮไลต์ (คั่นด้วยจุลภาค เว้นว่างเพื่อล้าง):"
+  },
+  "tmpl_clipArticleMarkdown": {
+    "message": "คัดลอกบทความเป็น Markdown แบบออฟไลน์"
+  },
+  "tmpl_clipArticleMarkdown_desc": {
+    "message": "แปลงบทความหลักเป็น Markdown แบบออฟไลน์พร้อมหัวข้อ ลิงก์ โค้ด ตาราง และลิงก์ที่มา"
+  },
+  "tmpl_pageQrCode": {
+    "message": "คิวอาร์โค้ดหน้าเว็บสำหรับมือถือ"
+  },
+  "tmpl_pageQrCode_desc": {
+    "message": "ล้างพารามิเตอร์ติดตามแล้วแสดงคิวอาร์โค้ดแบบออฟไลน์เพื่อสแกนเปิดบนมือถือโดยไม่ส่งข้อมูลออกภายนอก"
+  },
+  "tmpl_siteBlockerGuard": {
+    "message": "ตัวกั้นเว็บชวนอู้งาน"
+  },
+  "tmpl_siteBlockerGuard_desc": {
+    "message": "ใช้คู่กับการทำงานอัตโนมัติตาม URL สำหรับเว็บชวนเสียสมาธิ: ถามยืนยันก่อนเข้า และปิดแท็บทันทีเมื่อกดยกเลิก"
+  },
+  "tmpl_siteBlockerGuard_else": {
+    "message": "ปิดแท็บที่รบกวนสมาธิ (สาขา)"
+  },
+  "tmpl_siteBlockerGuard_else_desc": {
+    "message": "ทำงานเมื่อคุณกดยกเลิกการยืนยัน: ปิดแท็บปัจจุบันทันที"
+  },
+  "tmpl_siteBlockerGuard_ask": {
+    "message": "เวลาโฟกัส — แน่ใจหรือไม่ว่าจะเปิดเว็บนี้ต่อ? กดยกเลิกเพื่อปิดแท็บนี้"
+  },
+  "tmpl_pomodoroTimer": {
+    "message": "แจ้งเตือนเสียง Pomodoro และพักสายตา"
+  },
+  "tmpl_pomodoroTimer_desc": {
+    "message": "ตั้งนับถอยหลัง 1500 วินาที (Pomodoro) หรือรอบทุก 20 นาทีเพื่อแจ้งเตือนและอ่านเสียงเตือนพักสายตา"
+  },
+  "tmpl_pomodoroTimer_msg": {
+    "message": "หมดเวลา Pomodoro แล้ว! พักเบรก 5 นาทีกันเถอะ"
+  },
+  "tmpl_communityDiscussions": {
+    "message": "ดูบทสนทนาบน HN และ Reddit"
+  },
+  "tmpl_communityDiscussions_desc": {
+    "message": "ค้นหาบทสนทนาเกี่ยวกับชื่อหน้าเว็บปัจจุบันพร้อมกันบน Hacker News และ Reddit"
+  },
+  "tmpl_fullPageScreenshot": {
+    "message": "จับภาพหน้าจอเต็มทั้งหน้า"
+  },
+  "tmpl_fullPageScreenshot_desc": {
+    "message": "เลื่อนจับภาพทั้งหน้าพร้อมซ่อนแถบลอย แล้วต่อเป็นไฟล์ PNG เดียวลงโฟลเดอร์ดาวน์โหลด"
+  },
+  "tmpl_autoRefreshWatch": {
+    "message": "รีเฟรชหน้าเว็บอัตโนมัติตามเวลา"
+  },
+  "tmpl_autoRefreshWatch_desc": {
+    "message": "ตรวจสอบรูปแบบ URL ก่อนรีเฟรช ตั้งเวลาทำซ้ำเป็นนาทีเพื่ออัปเดตหน้าเว็บโดยไม่รีเฟรชแท็บอื่นผิดพลาด"
+  },
+  "tmpl_extractPageTables": {
+    "message": "ดึงตารางบนหน้าเว็บเป็น Markdown"
+  },
+  "tmpl_extractPageTables_desc": {
+    "message": "ดึงตาราง HTML บนหน้าเว็บแล้วแปลงเป็นตาราง Markdown คัดลอกลงคลิปบอร์ด"
+  },
+  "tmpl_quickFormFiller": {
+    "message": "กรอกฟอร์มทดสอบสำหรับนักพัฒนา"
+  },
+  "tmpl_quickFormFiller_desc": {
+    "message": "กรอกอีเมลและชื่อทดสอบพร้อมวันเวลาบน localhost ปรับแก้ตัวเลือก CSS ให้ตรงกับเว็บของคุณได้"
+  },
+  "tmpl_pageSpeedAudit": {
+    "message": "ทดสอบความเร็วเว็บด้วย PageSpeed"
+  },
+  "tmpl_pageSpeedAudit_desc": {
+    "message": "เปิด URL ปัจจุบันใน Google PageSpeed Insights เพื่อตรวจคะแนน Lighthouse และ Core Web Vitals"
+  },
+  "tmpl_quickPrivacySweep": {
+    "message": "ล้างข้อมูลความเป็นส่วนตัวด่วน (ถามยืนยันก่อน)"
+  },
+  "tmpl_quickPrivacySweep_desc": {
+    "message": "ถามยืนยันก่อนล้างประวัติการดาวน์โหลดและแคชเบราว์เซอร์ แล้วปิดแท็บอื่นทั้งหมด"
+  },
+  "tmpl_quickPrivacySweep_ask": {
+    "message": "ล้างประวัติการดาวน์โหลดและแคชเบราว์เซอร์ แล้วปิดแท็บอื่นหรือไม่?"
+  },
+  "actionName_open_multiple_urls": {
+    "message": "เปิดหลาย URL พร้อมกัน"
+  },
+  "actionName_copy_text_fragment": {
+    "message": "คัดลอกลิงก์ไปยังข้อความที่เลือก"
+  },
+  "actionName_count_words": {
+    "message": "นับคำและเวลาในการอ่าน"
+  },
+  "actionName_toggle_bionic_reading": {
+    "message": "สลับโหมดอ่านแบบ Bionic"
+  },
+  "actionName_toggle_auto_scroll": {
+    "message": "สลับการเลื่อนหน้าจออัตโนมัติ"
+  },
+  "actionName_media_toggle_loop": {
+    "message": "สลับการเล่นวิดีโอวนซ้ำ"
+  },
+  "actionName_capture_video_frame": {
+    "message": "จับภาพเฟรมวิดีโอ (PNG)"
+  },
+  "actionName_format_json_page": {
+    "message": "จัดรูปแบบหน้า JSON"
+  },
+  "actionName_resize_window": {
+    "message": "ปรับขนาดหน้าต่าง"
+  },
+  "actionName_inspect_font": {
+    "message": "ตรวจสอบฟอนต์บนหน้าเว็บ"
+  },
+  "actionName_measure_element": {
+    "message": "วัดขนาดพิกเซลขององค์ประกอบ"
+  },
+  "actionName_extract_page_seo": {
+    "message": "ดึงรายงาน SEO ของหน้าเว็บ"
+  },
+  "helpPurpose_open_multiple_urls": {
+    "message": "ดึงลิงก์เว็บที่ไม่ซ้ำจาก {clipboard} หรือข้อความกำหนดเอง แล้วเปิดในแท็บพื้นหลังตามจำนวนสูงสุด"
+  },
+  "helpExample_open_multiple_urls": {
+    "message": "คัดลอกรายการลิงก์จากบันทึกแล้วรันด้วย {clipboard} เพื่อเปิดพร้อมกันได้สูงสุด 20 แท็บ"
+  },
+  "helpPurpose_copy_text_fragment": {
+    "message": "สร้างลิงก์เจาะจงข้อความที่เลือก เพื่อให้ผู้เปิดเลื่อนไปยังและไฮไลต์ข้อความนั้นทันที"
+  },
+  "helpExample_copy_text_fragment": {
+    "message": "เลือกประโยคสำคัญในเอกสารยาว แล้วคัดลอกลิงก์ไฮไลต์ที่ล้างพารามิเตอร์แล้วไปแชร์ทันที"
+  },
+  "helpPurpose_count_words": {
+    "message": "นับจำนวนคำ อักขระ และเวลาอ่านโดยประมาณของข้อความที่เลือกหรือบทความหลัก แล้วส่งต่อเป็น {output}"
+  },
+  "helpExample_count_words": {
+    "message": "เช็กเวลาที่ใช้ในการอ่านบทความล่วงหน้า หรือนำ {output} ไปต่อท้ายการ์ดบันทึก"
+  },
+  "helpPurpose_toggle_bionic_reading": {
+    "message": "ทำตัวหนาช่วงต้นของคำในบทความหลักเพื่อช่วยให้กวาดสายตาอ่านเร็วขึ้น รันซ้ำเพื่อคืนค่าเดิม"
+  },
+  "helpExample_toggle_bionic_reading": {
+    "message": "ใช้งานกับเอกสารเทคนิคหรือบทความภาษาอังกฤษยาวๆ เพื่ออ่านเร็วขึ้นโดยไม่ต้องลงส่วนขยายแยก"
+  },
+  "helpPurpose_toggle_auto_scroll": {
+    "message": "เลื่อนหน้าเว็บลงอย่างนุ่มนวลตามความเร็วที่เลือก รันซ้ำ เลื่อนลูกกลิ้ง หรือกด Escape เพื่อหยุด"
+  },
+  "helpExample_toggle_auto_scroll": {
+    "message": "เลื่อนหน้าจอแบบไม่ต้องใช้มือขณะอ่านนิยายยาว เนื้อเพลง คอร์ด หรือสูตรอาหาร"
+  },
+  "helpPurpose_media_toggle_loop": {
+    "message": "เปิดหรือปิดการเล่นวนซ้ำสำหรับวิดีโอหรือเสียงที่ใช้งานอยู่บนหน้าเว็บ"
+  },
+  "helpExample_media_toggle_loop": {
+    "message": "เล่นซ้ำเพลง คลิปฝึกภาษา หรือวิดีโอสอนโดยไม่ต้องกดเมนูเครื่องเล่น"
+  },
+  "helpPurpose_capture_video_frame": {
+    "message": "จับภาพวิดีโอที่ความละเอียดต้นฉบับเป็นไฟล์ PNG สะอาดไร้ปุ่มควบคุมแล้วบันทึกลง hotkey-chain"
+  },
+  "helpExample_capture_video_frame": {
+    "message": "เก็บภาพสไลด์หรือแผนภาพคมชัดจากวิดีโอบรรยายโดยไม่ต้องครอปขอบเครื่องเล่น"
+  },
+  "helpPurpose_format_json_page": {
+    "message": "จัดรูปแบบ JSON แบบออฟไลน์ในหน้าเดิม เรียกใช้อีกครั้งเพื่อคืนข้อความต้นฉบับ"
+  },
+  "helpExample_format_json_page": {
+    "message": "ตรวจสอบผลลัพธ์ API ใน Chrome ได้ทันที แล้วส่ง {output} ไปคัดลอก JSON ที่จัดรูปแบบแล้ว"
+  },
+  "helpPurpose_resize_window": {
+    "message": "ปรับขนาดหน้าต่างเบราว์เซอร์ปัจจุบันเป็นความกว้างและความสูงพิกเซลที่กำหนดเพื่อทดสอบเลย์เอาต์"
+  },
+  "helpExample_resize_window": {
+    "message": "สลับเป็น 375×812 เพื่อดูเลย์เอาต์มือถือ หรือ 1440×900 สำหรับเดสก์ท็อป"
+  },
+  "helpPurpose_inspect_font": {
+    "message": "ชี้เมาส์บนข้อความใดก็ได้เพื่อดูฟอนต์ ขนาด ความหนา ความสูงบรรทัด และสี แล้วคลิกเพื่อคัดลอกส่งเป็น {output}"
+  },
+  "helpExample_inspect_font": {
+    "message": "ตรวจสอบชุดฟอนต์หัวข้อจากเว็บตัวอย่างแล้ววาง {output} ลงในบันทึกสไตล์ได้ทันที"
+  },
+  "helpPurpose_measure_element": {
+    "message": "ชี้เมาส์บนองค์ประกอบใดก็ได้เพื่อดูความกว้าง ความสูง และตำแหน่งพิกเซล แล้วคลิกเพื่อคัดลอกส่งเป็น {output}"
+  },
+  "helpExample_measure_element": {
+    "message": "ตรวจขนาดการ์ดหรือความสูงแบนเนอร์บนหน้าเว็บจริงได้ทันทีโดยไม่ต้องเปิด DevTools"
+  },
+  "helpPurpose_extract_page_seo": {
+    "message": "ดึงข้อมูลชื่อหน้า คำอธิบาย meta, canonical, robots, Open Graph, จำนวน H1 ถึง H3, รูปที่ขาด alt และลิงก์แบบออฟไลน์"
+  },
+  "helpExample_extract_page_seo": {
+    "message": "รันบนหน้าแลนดิ้งก่อนเผยแพร่เพื่อคัดลอกรายงานตรวจ SEO แบบ Markdown ฉบับสมบูรณ์"
+  },
+  "label_multiUrlsText": {
+    "message": "ข้อความต้นทางที่มี URL (บรรทัดละลิงก์หรือข้อความปนกัน)"
+  },
+  "label_maxTabs": {
+    "message": "จำนวนแท็บสูงสุดต่อครั้ง"
+  },
+  "label_scrollSpeed": {
+    "message": "ความเร็วในการเลื่อน"
+  },
+  "option_scrollSpeed_slow": {
+    "message": "ช้า (อ่านละเอียด)"
+  },
+  "option_scrollSpeed_medium": {
+    "message": "ปานกลาง (มาตรฐาน)"
+  },
+  "option_scrollSpeed_fast": {
+    "message": "เร็ว (อ่านกวาดสายตา)"
+  },
+  "viewportPresetGroup": {
+    "message": "ขนาดหน้าจอยอดนิยม"
+  },
+  "viewportPreset_mobile": {
+    "message": "มือถือ"
+  },
+  "viewportPreset_tablet": {
+    "message": "แท็บเล็ต"
+  },
+  "viewportPreset_laptop": {
+    "message": "แล็ปท็อป"
+  },
+  "viewportPreset_desktop": {
+    "message": "เดสก์ท็อป"
+  },
+  "label_windowWidth": {
+    "message": "ความกว้าง (px)"
+  },
+  "label_windowHeight": {
+    "message": "ความสูง (px)"
+  },
+  "content_noUrlsFound": {
+    "message": "ไม่พบ URL ที่ถูกต้อง"
+  },
+  "content_textFragmentCopied": {
+    "message": "คัดลอกลิงก์ไฮไลต์ลงคลิปบอร์ดแล้ว"
+  },
+  "content_wordStats": {
+    "message": "$1 คำ · $2 อักขระ · อ่านประมาณ $3 นาที"
+  },
+  "content_bionicOn": {
+    "message": "เปิดโหมดอ่านแบบ Bionic แล้ว"
+  },
+  "content_bionicOff": {
+    "message": "ปิดโหมดอ่านแบบ Bionic แล้ว"
+  },
+  "content_autoScrollStarted": {
+    "message": "เริ่มเลื่อนอัตโนมัติแล้ว (เลื่อนเมาส์หรือกด Esc เพื่อหยุด)"
+  },
+  "content_autoScrollStopped": {
+    "message": "หยุดการเลื่อนอัตโนมัติแล้ว"
+  },
+  "content_mediaLoopOn": {
+    "message": "เปิดการเล่นวิดีโอวนซ้ำแล้ว"
+  },
+  "content_mediaLoopOff": {
+    "message": "ปิดการเล่นวิดีโอวนซ้ำแล้ว"
+  },
+  "content_videoFrameProtected": {
+    "message": "ไม่สามารถจับภาพวิดีโอนี้โดยตรงได้เนื่องจากติดสิทธิ์ DRM หรือข้ามโดเมน"
+  },
+  "content_invalidJson": {
+    "message": "หน้านี้ไม่มีข้อมูล JSON ที่ถูกต้อง"
+  },
+  "content_fontCopied": {
+    "message": "คัดลอกข้อมูลฟอนต์แล้ว"
+  },
+  "content_measureCopied": {
+    "message": "คัดลอกขนาดองค์ประกอบแล้ว: $1"
+  },
+  "content_seoCopied": {
+    "message": "คัดลอกรายงาน SEO ลงคลิปบอร์ดแล้ว"
+  },
+  "inspector_fontHint": {
+    "message": "คลิกข้อความเพื่อคัดลอกข้อมูลฟอนต์ · กด Esc เพื่อยกเลิก"
+  },
+  "inspector_measureHint": {
+    "message": "คลิกองค์ประกอบเพื่อคัดลอกขนาดพิกเซล · กด Esc เพื่อยกเลิก"
+  },
+  "tmpl_warmNightFilter": {
+    "message": "ฟิลเตอร์แสงอุ่นถนอมสายตา"
+  },
+  "tmpl_warmNightFilter_desc": {
+    "message": "เพิ่มฟิลเตอร์สีอุ่นนุ่มนวลโดยไม่กลับสีภาพ รันซ้ำเพื่อปิด"
+  },
+  "tmpl_unhookYoutube": {
+    "message": "YouTube ไร้สิ่งรบกวน (ซ่อนวิดีโอแนะนำ)"
+  },
+  "tmpl_unhookYoutube_desc": {
+    "message": "ซ่อนหน้าแรก YouTube วิดีโอแนะนำ Shorts และคอมเมนต์ รันซ้ำเพื่อคืนค่า"
+  },
+  "tmpl_lookupDictionary": {
+    "message": "เปิดพจนานุกรมค้นคำที่เลือก"
+  },
+  "tmpl_lookupDictionary_desc": {
+    "message": "เมื่อเลือกคำศัพท์แล้วจะเปิด Cambridge Dictionary ในแท็บใหม่เพื่อดูความหมาย คำอ่าน และตัวอย่าง"
+  },
+  "tmpl_copyTextFragmentLink": {
+    "message": "คัดลอกลิงก์ไฮไลต์ข้อความที่เลือก"
+  },
+  "tmpl_copyTextFragmentLink_desc": {
+    "message": "ล้างพารามิเตอร์ติดตามและคัดลอกลิงก์ #:~:text= ที่เปิดแล้วเลื่อนไปไฮไลต์ข้อความที่เลือกทันที"
+  },
+  "tmpl_scholarSelectionSearch": {
+    "message": "ค้นข้อความที่เลือกบน Google Scholar"
+  },
+  "tmpl_scholarSelectionSearch_desc": {
+    "message": "เมื่อเลือกหัวข้อหรือคำศัพท์แล้วจะเปิด Google Scholar ในแท็บใหม่เพื่อค้นหางานวิจัยและเอกสารอ้างอิง"
+  },
+  "tmpl_pesticideLayout": {
+    "message": "แสดงเส้นกรอบเลย์เอาต์ CSS"
+  },
+  "tmpl_pesticideLayout_desc": {
+    "message": "วาดเส้นขอบรอบองค์ประกอบเพื่อตรวจหาการจัดวางผิดพลาดหรือล้นหน้าจอ รันซ้ำเพื่อปิด"
+  },
+  "tmpl_mobileViewportResize": {
+    "message": "ปรับขนาดหน้าจอมือถือ (375×812)"
+  },
+  "tmpl_mobileViewportResize_desc": {
+    "message": "ปรับขนาดหน้าต่างเป็น 375×812 สำหรับมือถือ และสลับเป็นแท็บเล็ต แล็ปท็อป หรือเดสก์ท็อปได้ในตัวแก้ไข"
+  },
+  "tmpl_virusTotalCheck": {
+    "message": "ตรวจความปลอดภัย URL ด้วย VirusTotal"
+  },
+  "tmpl_virusTotalCheck_desc": {
+    "message": "ล้างพารามิเตอร์ติดตามแล้วเปิด VirusTotal ในแท็บใหม่เพื่อตรวจรายงานฟิชชิงและมัลแวร์"
+  },
+  "varChip_host": {
+    "message": "โดเมนเว็บไซต์"
+  },
+  "actionName_toggle_cinema_dim": {
+    "message": "สลับโหมดปิดไฟดูวิดีโอ"
+  },
+  "actionName_media_transform": {
+    "message": "กลับด้านหรือหมุนวิดีโอ"
+  },
+  "actionName_speed_read_rsvp": {
+    "message": "ตัวอ่านเร็วทีละคำ RSVP"
+  },
+  "actionName_toggle_reading_ruler": {
+    "message": "สลับแถบช่วยโฟกัสการอ่าน"
+  },
+  "actionName_toggle_page_draw": {
+    "message": "สลับโหมดวาดเขียนบนหน้าเว็บ"
+  },
+  "actionName_pick_image_url": {
+    "message": "เลือกดึง URL รูปภาพบนหน้าเว็บ"
+  },
+  "actionName_zap_element": {
+    "message": "คลิกเพื่อลบองค์ประกอบหน้าเว็บ"
+  },
+  "actionName_extract_emails": {
+    "message": "ดึงที่อยู่อีเมลบนหน้าเว็บ"
+  },
+  "actionName_detect_tech_stack": {
+    "message": "ตรวจสอบเทคโนโลยีของเว็บไซต์"
+  },
+  "actionName_extract_page_svgs": {
+    "message": "ดึงไอคอน SVG บนหน้าเว็บ"
+  },
+  "actionName_toggle_password_visibility": {
+    "message": "แสดงหรือซ่อนช่องรหัสผ่าน"
+  },
+  "actionName_merge_all_windows": {
+    "message": "รวมหน้าต่างทั้งหมดมาไว้หน้าต่างปัจจุบัน"
+  },
+  "actionName_enable_table_sort": {
+    "message": "เปิดการคลิกเรียงลำดับในตาราง HTML"
+  },
+  "helpPurpose_toggle_cinema_dim": {
+    "message": "หรี่ความสว่างรอบวิดีโอโดยให้ตัวเล่นยังคงชัดและกดใช้งานได้ คลิกพื้นที่มืดหรือกด Escape เพื่อคืนค่า"
+  },
+  "helpExample_toggle_cinema_dim": {
+    "message": "โฟกัสกับคลิปเรียนหรือภาพยนตร์โดยไม่ทำให้สีวิดีโอเพี้ยนเหมือนโหมดมืด"
+  },
+  "helpPurpose_media_transform": {
+    "message": "กลับด้านวิดีโอแนวนอน หมุนตามเข็มนาฬิกา 90 องศา หรือรีเซ็ตกลับทิศทางปกติ"
+  },
+  "helpExample_media_transform": {
+    "message": "กลับด้านวิดีโอสอนเต้นหรือกีตาร์ หรือหมุนคลิปมือถือที่เอียงไป 90 องศา"
+  },
+  "helpPurpose_speed_read_rsvp": {
+    "message": "เปิดตัวอ่านเร็วแบบแสดงทีละคำแบบออฟไลน์สำหรับข้อความที่เลือกหรือบทความหลักตามความเร็วที่ตั้ง"
+  },
+  "helpExample_speed_read_rsvp": {
+    "message": "อ่านจดหมายข่าวยาวที่ 350 คำต่อนาที กด Space เพื่อพักและใช้ลูกศรปรับความเร็วได้ทันที"
+  },
+  "helpPurpose_toggle_reading_ruler": {
+    "message": "แสดงแถบโฟกัสตามเมาส์และหรี่บรรทัดบนล่าง กด Escape หรือรันซ้ำเพื่อปิด"
+  },
+  "helpExample_toggle_reading_ruler": {
+    "message": "อ่านตารางกว้างหรือบทความหนาแน่นโดยไม่หลงบรรทัด"
+  },
+  "helpPurpose_toggle_page_draw": {
+    "message": "ซ้อนผืนผ้าใบวาดภาพโปร่งใสพร้อมปากกา ไฮไลต์ เลิกทำ และล้างภาพ กด Escape หรือรันซ้ำเพื่อปิด"
+  },
+  "helpExample_toggle_page_draw": {
+    "message": "วงกลมจุดบกพร่องขณะแชร์หน้าจอ แล้วจับภาพหน้าจอพร้อมคำอธิบายเก็บไว้"
+  },
+  "helpPurpose_pick_image_url": {
+    "message": "ชี้และคลิกรูปภาพใดก็ได้บนหน้าเว็บเพื่อดึง URL เต็ม คัดลอก และส่งต่อเป็น {output}"
+  },
+  "helpExample_pick_image_url": {
+    "message": "ต่อกับคำสั่งเปิด URL โดยใช้ {output} เพื่อค้นหาภาพย้อนกลับจากรูปที่คลิกได้ทันที"
+  },
+  "helpPurpose_zap_element": {
+    "message": "เข้าโหมดยางลบเพื่อคลิกซ่อนส่วนที่ไม่ต้องการบนหน้าเว็บพร้อมปุ่มเลิกทำ กด Escape เมื่อเสร็จ"
+  },
+  "helpExample_zap_element": {
+    "message": "ลบกล่องแชตลอย แบนเนอร์โฆษณา หรือแถบข้างอย่างรวดเร็วก่อนอ่านหรือพิมพ์"
+  },
+  "helpPurpose_extract_emails": {
+    "message": "สแกนข้อความและลิงก์ mailto แบบออฟไลน์ คัดแยกอีเมลไม่ซ้ำ คัดลอก และส่งต่อเป็น {output}"
+  },
+  "helpExample_extract_emails": {
+    "message": "ดึงอีเมลติดต่อทั้งหมดจากหน้าทีมงานหรือหน้าสารบัญได้ในคลิกเดียว"
+  },
+  "helpPurpose_detect_tech_stack": {
+    "message": "ตรวจสอบสคริปต์และแท็กเมตาแบบออฟไลน์เพื่อระบุเฟรมเวิร์ก CMS และเครื่องมือ แล้วส่งออกเป็น {output}"
+  },
+  "helpExample_detect_tech_stack": {
+    "message": "เช็กได้ทันทีว่าเว็บใช้ React, Vue, Next.js, Tailwind CSS, WordPress หรือ Shopify แม้แต่บน localhost"
+  },
+  "helpPurpose_extract_page_svgs": {
+    "message": "รวบรวมกราฟิก SVG แบบอินไลน์บนหน้ามาแสดงเป็นตารางตัวอย่างเพื่อคัดลอกโค้ดหรือดาวน์โหลดไฟล์ SVG"
+  },
+  "helpExample_extract_page_svgs": {
+    "message": "ดูและส่งออกโลโก้เวกเตอร์หรือไอคอน UI ได้ทันทีโดยไม่ต้องไล่หาในโค้ด DOM"
+  },
+  "helpPurpose_toggle_password_visibility": {
+    "message": "แสดงช่องรหัสผ่านเป็นข้อความธรรมดาชั่วคราวบนหน้าปัจจุบัน รันซ้ำเพื่อซ่อนกลับ"
+  },
+  "helpExample_toggle_password_visibility": {
+    "message": "ตรวจทานรหัสผ่านที่ซับซ้อนก่อนกดส่งฟอร์มเข้าสู่ระบบที่ไม่มีปุ่มแสดงรหัสผ่าน"
+  },
+  "helpPurpose_merge_all_windows": {
+    "message": "ย้ายแท็บทั้งหมดจากหน้าต่างปกติอื่นมารวมไว้ในหน้าต่างปัจจุบันโดยคงสถานะแท็บที่ปักหมุดไว้"
+  },
+  "helpExample_merge_all_windows": {
+    "message": "รวบหน้าต่างที่กระจายอยู่กลับมาเป็นหน้าต่างเดียวหลังแบ่งหน้าจอ แล้วจัดกลุ่มตามโดเมนต่อได้"
+  },
+  "helpPurpose_enable_table_sort": {
+    "message": "ทำให้หัวตาราง HTML แบบคงที่คลิกเรียงลำดับแถวจากน้อยไปมากหรือมากไปน้อยตามตัวเลขและข้อความได้"
+  },
+  "helpExample_enable_table_sort": {
+    "message": "เรียงตารางเปรียบเทียบราคา ตารางทดสอบ หรือตารางวิกิพีเดียบนหน้าเว็บได้ทันทีโดยไม่ต้องส่งออก"
+  },
+  "label_videoTransform": {
+    "message": "การแปลงภาพวิดีโอ"
+  },
+  "option_transform_mirror": {
+    "message": "กลับด้านแนวนอน"
+  },
+  "option_transform_rotate90": {
+    "message": "หมุนตามเข็มนาฬิกา 90°"
+  },
+  "option_transform_reset": {
+    "message": "คืนค่าปกติ"
+  },
+  "label_rsvpWpm": {
+    "message": "ความเร็วในการอ่าน (WPM)"
+  },
+  "content_cinemaOn": {
+    "message": "เปิดโหมดปิดไฟดูวิดีโอแล้ว (คลิกพื้นที่มืดหรือกด Esc เพื่อออก)"
+  },
+  "content_cinemaOff": {
+    "message": "ปิดโหมดปิดไฟดูวิดีโอแล้ว"
+  },
+  "content_videoTransformed": {
+    "message": "อัปเดตมุมมองวิดีโอแล้ว: $1"
+  },
+  "content_rulerOn": {
+    "message": "เปิดแถบช่วยโฟกัสการอ่านแล้ว (กด Esc เพื่อออก)"
+  },
+  "content_rulerOff": {
+    "message": "ปิดแถบช่วยโฟกัสการอ่านแล้ว"
+  },
+  "content_imageUrlCopied": {
+    "message": "คัดลอก URL รูปภาพลงคลิปบอร์ดแล้ว"
+  },
+  "content_noEmailsFound": {
+    "message": "ไม่พบที่อยู่อีเมลบนหน้านี้"
+  },
+  "content_emailsCopied": {
+    "message": "คัดลอกที่อยู่อีเมลแล้ว"
+  },
+  "content_noTechDetected": {
+    "message": "ไม่พบเทคโนโลยีที่รู้จักบนหน้านี้"
+  },
+  "content_techDetected": {
+    "message": "คัดลอกเทคโนโลยีเว็บแล้ว: $1"
+  },
+  "btn_copySvg": {
+    "message": "คัดลอก SVG"
+  },
+  "content_noSvgsFound": {
+    "message": "ไม่พบ SVG แบบอินไลน์บนหน้านี้"
+  },
+  "content_noPasswordsFound": {
+    "message": "ไม่พบช่องกรอกรหัสผ่านบนหน้านี้"
+  },
+  "content_passwordsShown": {
+    "message": "แสดงช่องรหัสผ่านแล้ว"
+  },
+  "content_passwordsHidden": {
+    "message": "ซ่อนช่องรหัสผ่านแล้ว"
+  },
+  "content_windowsMerged": {
+    "message": "รวม $1 แท็บมาไว้หน้าต่างปัจจุบันแล้ว"
+  },
+  "content_noOtherWindows": {
+    "message": "ไม่มีหน้าต่างอื่นให้รวม"
+  },
+  "content_noTablesFound": {
+    "message": "ไม่พบตารางบนหน้านี้"
+  },
+  "content_tableSortEnabled": {
+    "message": "เปิดการเรียงลำดับบน $1 ตารางแล้ว (คลิกหัวคอลัมน์)"
+  },
+  "inspector_imageHint": {
+    "message": "คลิกรูปภาพเพื่อดึง URL · กด Esc เพื่อยกเลิก"
+  },
+  "inspector_zapHint": {
+    "message": "คลิกองค์ประกอบใดก็ได้เพื่อลบออก · กด Esc เพื่อเสร็จสิ้น"
+  },
+  "tmpl_searchCurrentSite": {
+    "message": "ค้นหาเฉพาะภายในเว็บไซต์ปัจจุบัน"
+  },
+  "tmpl_searchCurrentSite_desc": {
+    "message": "ให้กรอกคำค้นแล้วเปิดค้นหา Google site: เฉพาะภายในโดเมนปัจจุบัน"
+  },
+  "tmpl_searchCurrentSite_ask": {
+    "message": "ค้นหาภายในเว็บไซต์นี้:"
+  },
+  "tmpl_reverseImageSearch": {
+    "message": "ค้นหาภาพย้อนกลับ (Google Lens)"
+  },
+  "tmpl_reverseImageSearch_desc": {
+    "message": "คลิกรูปใดก็ได้บนหน้าเว็บเพื่อดึง URL ต้นฉบับแล้วเปิดค้นหาใน Google Lens ทันที"
+  },
+  "tmpl_whoisDomainLookup": {
+    "message": "ตรวจสอบข้อมูลโดเมน WHOIS"
+  },
+  "tmpl_whoisDomainLookup_desc": {
+    "message": "เปิดดูข้อมูลจดทะเบียน WHOIS วันหมดอายุ และระเบียน DNS ของโดเมนปัจจุบันในแท็บใหม่"
+  },
+  "quick_pinWall": {
+    "message": "ปุ่มลัด"
+  },
+  "quick_pinLess": {
+    "message": "ย่อลง"
+  },
+  "dock_title": {
+    "message": "แถบลอยบนหน้าเว็บ"
+  },
+  "dock_enable": {
+    "message": "แสดงไอคอนเชนที่ปักหมุดไว้ที่ขอบหน้าเว็บ"
+  },
+  "dock_edgeLabel": {
+    "message": "ตำแหน่งขอบ"
+  },
+  "dock_edgeRight": {
+    "message": "ขวา"
+  },
+  "dock_edgeLeft": {
+    "message": "ซ้าย"
+  },
+  "dock_edgeBottom": {
+    "message": "ล่าง"
+  },
+  "dock_modeLabel": {
+    "message": "รูปแบบการแสดง"
+  },
+  "dock_modeCollapsed": {
+    "message": "พับเก็บอัตโนมัติที่ขอบ"
+  },
+  "dock_modeExpanded": {
+    "message": "เปิดค้างไว้เสมอ"
+  },
+  "dock_hiddenSites": {
+    "message": "เว็บที่ซ่อนไว้"
+  },
+  "dock_unhideSite": {
+    "message": "แสดงอีกครั้ง"
+  },
+  "dock_filterPinned": {
+    "message": "แถบลอย"
+  },
+  "dock_pinChain": {
+    "message": "ปักหมุดบนแถบลอย"
+  },
+  "dock_unpinChain": {
+    "message": "นำออกจากแถบลอย"
+  },
+  "dock_autoEnabledToast": {
+    "message": "เปิดใช้งานแถบลอยบนหน้าเว็บแล้ว ปรับตำแหน่งหรือปิดได้ในการตั้งค่า"
+  },
+  "dock_expand": {
+    "message": "ขยายแถบลัด"
+  },
+  "dock_collapse": {
+    "message": "ย่อแถบลัด"
+  },
+  "dock_pinOpen": {
+    "message": "เปิดค้างไว้"
+  },
+  "dock_autoHide": {
+    "message": "พับเก็บอัตโนมัติ"
+  },
+  "dock_drag": {
+    "message": "ลากเพื่อย้ายตำแหน่ง"
+  },
+  "dock_hideSite": {
+    "message": "ซ่อนในเว็บไซต์นี้"
+  },
+  "dock_hideTab": {
+    "message": "ซ่อนเฉพาะแท็บนี้"
+  },
+  "dock_more": {
+    "message": "ตัวเลือกแถบลอย"
+  },
+  "icon_pick": {
+    "message": "เลือกไอคอน"
+  },
+  "icon_customPlaceholder": {
+    "message": "อิโมจิกำหนดเอง"
+  },
+  "icon_reset": {
+    "message": "ค่าเริ่มต้น"
+  },
+  "quickAccess_title": {
+    "message": "ทางลัดด่วน"
+  },
+  "quickAccess_pinMenu": {
+    "message": "ปักหมุดในปุ่มลัดป๊อปอัปและเมนูคลิกขวา"
+  },
+  "quickAccess_pinDock": {
+    "message": "ปักหมุดบนแถบลอยหน้าเว็บ"
+  },
+  "quickAccess_dockMatchOnly": {
+    "message": "แสดงเฉพาะเว็บไซต์ที่ตรงกับกฎ URL"
+  },
+  "quickAccess_addBookmark": {
+    "message": "เพิ่มลงแถบบุ๊กมาร์ก"
+  },
+  "quickAccess_bookmarkHint": {
+    "message": "เคล็ดลับ: คลิกกลางหรือกด Ctrl+คลิกที่บุ๊กมาร์ก เพื่อรันโดยไม่ออกจากหน้าเว็บปัจจุบัน"
+  },
+  "quickAccess_bookmarkAdded": {
+    "message": "เพิ่มลงแถบบุ๊กมาร์กแล้ว: $1"
+  },
+  "quickAccess_bookmarkUpdated": {
+    "message": "อัปเดตปุ่มแถบบุ๊กมาร์กแล้ว: $1"
+  },
+  "launcher_running": {
+    "message": "กำลังทำงาน…"
+  },
+  "launcher_done": {
+    "message": "เสร็จสิ้น"
+  },
+  "launcher_notFound": {
+    "message": "ไม่พบชุดคำสั่งนี้"
+  },
+  "label_bypassCache": {
+    "message": "โหลดซ้ำแบบบังคับ (ข้ามแคช)"
+  },
+  "label_deduplicateTabs": {
+    "message": "ลบ URL ที่ซ้ำกัน"
+  },
+  "dock_sizeLabel": {
+    "message": "ขนาดปุ่ม"
+  },
+  "dock_sizeSm": {
+    "message": "กะทัดรัด"
+  },
+  "dock_sizeMd": {
+    "message": "มาตรฐาน"
+  },
+  "dock_sizeLg": {
+    "message": "ใหญ่"
+  },
+  "dock_showLabels": {
+    "message": "แสดงชื่อเชนบนปุ่มแถบลอย"
+  },
+  "dock_toggleLabelsOn": {
+    "message": "แสดงชื่อ"
+  },
+  "dock_toggleLabelsOff": {
+    "message": "เฉพาะไอคอน"
+  },
+  "defaultChain_fullScreenshot": {
+    "message": "จับภาพทั้งหน้าเว็บ"
+  },
+  "defaultChain_mediaPip": {
+    "message": "ภาพซ้อนภาพ (PiP)"
+  },
+  "defaultChain_darkMode": {
+    "message": "โหมดมืด"
+  },
+  "defaultChain_unlockCopy": {
+    "message": "ปลดล็อกการคัดลอก"
+  },
+  "defaultChain_clipArticle": {
+    "message": "คัดลอกบทความเป็น Markdown"
+  },
+  "error_discardActiveTab": { "message": "สลับไปยังแท็บอื่นที่มีอยู่ก่อนพักแท็บนี้" },
+  "error_discardFailed": { "message": "Chrome ไม่ได้พักแท็บนี้" }
 }

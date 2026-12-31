@@ -32,7 +32,6 @@ async function measure({ seed, size }) {
   await frame();
   const start = performance.now();
   renderMainView();
-  initializeSortableDragDrop();
   void grid.offsetHeight;
   const build = performance.now() - start;
   const samples = [];
@@ -48,8 +47,8 @@ async function measure({ seed, size }) {
     const cards = [...grid.querySelectorAll(".chain-card")].filter(el => el.offsetHeight);
     const matches = expected[i];
     const label = q ? matches.length + " / " + size : String(size);
-    if (!cards.length || count.textContent !== label || !!Sortable.get(grid) !== !q ||
-        cards.some((el, j) => el.dataset.chainKey !== matches[j] || el.draggable !== !q) ||
+    if (!cards.length || count.textContent !== label || !Sortable.get(grid) ||
+        cards.some((el, j) => el.dataset.chainKey !== matches[j] || !el.querySelector(".drag-handle")?.offsetHeight) ||
         (cards.length < matches.length && (!grid.classList.contains("windowed") ||
           cards.at(-1).getBoundingClientRect().bottom < innerHeight))) {
       throw Error(JSON.stringify({ size, q, label, actual: count.textContent, mounted: cards.length }));

@@ -1,9 +1,72 @@
 {
+  "actionName_extract_file_links": {
+    "message": "提取网页文件链接"
+  },
+  "actionName_batch_download": {
+    "message": "按类型批量下载"
+  },
+  "fileTypes": {
+    "message": "文件扩展名（逗号分隔）"
+  },
+  "tmpl_downloadFiles": {
+    "message": "批量下载网页文件"
+  },
+  "tmpl_downloadFiles_desc": {
+    "message": "使用 Chrome 批量下载本页的 PDF、图片、压缩包等文件。可切换常用类型或自定义扩展名。"
+  },
+  "tmpl_pageOutline": {
+    "message": "复制网页大纲"
+  },
+  "tmpl_pageOutline_desc": {
+    "message": "提取一至三级标题，连同页名和链接复制。"
+  },
+  "tmpl_readArticle": {
+    "message": "朗读文章正文"
+  },
+  "tmpl_readArticle_desc": {
+    "message": "提取文章或主内容区文字并朗读，最多一万字。"
+  },
+  "tmpl_bugReport": {
+    "message": "截图并复制问题信息"
+  },
+  "tmpl_bugReport_desc": {
+    "message": "保存可见区域截图，复制页名、网址、时间和选中文字。"
+  },
+  "filePresetHint": {
+    "message": "运行前请输入文件扩展名，例如 pdf, zip。"
+  },
+  "fileSourceHint": {
+    "message": "上一步应输出 HTTP 或 HTTPS 链接，每行一个。要下载本页文件，请先提取文件链接。"
+  },
+  "fileNoMatches": {
+    "message": "没有匹配的文件，请尝试其他扩展名。"
+  },
+  "downloadsSubmitted": {
+    "message": "已交给 Chrome 下载：$1 / $2"
+  },
+  "downloadsStop": {
+    "message": "停止提交"
+  },
+  "downloadsUnconfirmed": {
+    "message": "Chrome 已确认接收 $1 / $2 个请求，最后一项请在下载记录中核对。"
+  },
+  "helpExample_extract_file_links": {
+    "message": "下一步添加「按格式复制文字」，输入 {output} 即可复制链接清单。"
+  },
+  "helpExample_batch_download": {
+    "message": "模板默认下载 PDF。改为 pdf, zip 可下载两种格式。在 Chrome 下载记录中查看进度。"
+  },
+  "helpPurpose_extract_file_links": {
+    "message": "提取当前页中路径含文件扩展名的 HTTP(S) 链接，去重后每行输出一个。"
+  },
+  "helpPurpose_batch_download": {
+    "message": "从上一步的输出中筛选网址路径符合指定文件扩展名的链接，交给 Chrome 下载。"
+  },
   "extName": {
     "message": "Hotkey Chain"
   },
   "extDescription": {
-    "message": "浏览器里的快捷指令：把 111+ 个动作编排成链，用快捷键、地址栏、右键、定时或网址匹配触发。"
+    "message": "浏览器里的快捷指令：把 142+ 个动作编排成链，用快捷键、地址栏、右键、定时或网址匹配触发。"
   },
   "appName": {
     "message": "Hotkey Chain"
@@ -20,32 +83,71 @@
   "toolbar_add": {
     "message": "新建动作链"
   },
-  "toolbar_export": {
-    "message": "导出"
+  "transfer_title": {
+    "message": "备份与分享"
+  },
+  "transfer_backup": {
+    "message": "完整备份"
+  },
+  "transfer_share": {
+    "message": "分享动作链"
+  },
+  "transfer_scope": {
+    "message": "包含全部动作链、顺序和快捷键分配。浏览器按键和运行记录不随文件迁移。"
+  },
+  "transfer_private": {
+    "message": "分享前请检查动作参数中的网址、文本和私密信息。"
+  },
+  "transfer_linked": {
+    "message": "包含关联动作链"
+  },
+  "transfer_download": {
+    "message": "下载 JSON"
+  },
+  "transfer_copy": {
+    "message": "复制 JSON"
+  },
+  "transfer_drop": {
+    "message": "选择或拖入 JSON 文件"
+  },
+  "transfer_paste": {
+    "message": "粘贴 JSON"
+  },
+  "transfer_preview": {
+    "message": "预览导入"
+  },
+  "transfer_add": {
+    "message": "添加为副本"
+  },
+  "transfer_keep": {
+    "message": "保留现有动作链和设置"
+  },
+  "transfer_replace": {
+    "message": "替换全部配置"
+  },
+  "transfer_triggers": {
+    "message": "启用导入的定时和网址触发规则"
+  },
+  "transfer_missing": {
+    "message": "缺少关联动作链，请在导入后检查工作流。"
+  },
+  "transfer_review": {
+    "message": "查看 JSON"
+  },
+  "transfer_retry": {
+    "message": "重新选择"
+  },
+  "transfer_failed": {
+    "message": "操作失败，请重试。"
   },
   "toolbar_import": {
     "message": "导入"
-  },
-  "toolbar_restoreDefaults": {
-    "message": "恢复默认"
   },
   "toolbar_shortcuts": {
     "message": "快捷键设置"
   },
   "toolbar_templates": {
     "message": "从模板新建"
-  },
-  "tmpl_focusMode": {
-    "message": "专注模式"
-  },
-  "tmpl_tabCleanup": {
-    "message": "标签大扫除"
-  },
-  "tmpl_snapshot": {
-    "message": "截图存档"
-  },
-  "tmpl_wrapUp": {
-    "message": "收工模式"
   },
   "extTmpl_genericName": {
     "message": "通用扩展"
@@ -116,6 +218,675 @@
   "extTmpl_reset": {
     "message": "重置"
   },
+  "helpPurpose_execute_command": {
+    "message": "执行本扩展的动作链命令，或管理其他扩展。"
+  },
+  "helpExample_execute_command": {
+    "message": "在非默认动作链中选择 Hotkey Chain，再选运行默认链。其他扩展可选择启用或停用等管理操作。"
+  },
+  "helpPurpose_if_url_matches": {
+    "message": "当前网址符合任一规则时才继续。"
+  },
+  "helpExample_if_url_matches": {
+    "message": "填入 https://example.org/docs/*，只在文档页执行后续动作。其他页面可转到备用链。"
+  },
+  "helpPurpose_if_has_selection": {
+    "message": "有选中文字时继续，并将选区作为输出。"
+  },
+  "helpExample_if_has_selection": {
+    "message": "在朗读前检查选区。未选中文字时可改走提示输入的动作链。"
+  },
+  "helpPurpose_if_output_matches": {
+    "message": "检查上一步的输出，匹配后继续。"
+  },
+  "helpExample_if_output_matches": {
+    "message": "提取库存文字后填入“有货,可预订”，命中任一词就继续。留空可检查输出是否非空。"
+  },
+  "helpPurpose_prompt_input": {
+    "message": "弹窗收集输入，作为后续动作的输出。"
+  },
+  "helpExample_prompt_input": {
+    "message": "提示填写项目名，默认值设为 {title}。下一步用 {output} 引用输入，取消时可转到另一条链。"
+  },
+  "helpPurpose_confirm": {
+    "message": "确认后继续，取消时停止或执行指定分支。"
+  },
+  "helpExample_confirm": {
+    "message": "关闭其他标签页前询问“只保留当前标签页吗？”"
+  },
+  "helpPurpose_run_chain": {
+    "message": "调用另一条动作链，执行完再返回。"
+  },
+  "helpExample_run_chain": {
+    "message": "提取标题后调用整理笔记的动作链。开启传递输出，让子链用 {output} 读取标题。"
+  },
+  "helpPurpose_wait": {
+    "message": "按“执行前等”设置的毫秒数暂停。"
+  },
+  "helpExample_wait": {
+    "message": "展开菜单后等待 500 毫秒，再点击菜单项。页面加载时间不固定时可用等待页面加载。"
+  },
+  "helpPurpose_wait_for_navigation": {
+    "message": "等到当前标签页加载完成或达到超时上限再继续。"
+  },
+  "helpExample_wait_for_navigation": {
+    "message": "打开网址后设为 10000 毫秒。页面已加载时立即继续，超时后也会继续。"
+  },
+  "helpPurpose_scroll_to_top": {
+    "message": "平滑滚动到网页顶部。"
+  },
+  "helpExample_scroll_to_top": {
+    "message": "阅读长文后回到开头，重新查看标题和目录。"
+  },
+  "helpPurpose_scroll_to_bottom": {
+    "message": "平滑滚动到当前页面底部。"
+  },
+  "helpExample_scroll_to_bottom": {
+    "message": "查看文章末尾的评论。无限滚动页面可能会继续加载内容。"
+  },
+  "helpPurpose_scroll_page_up": {
+    "message": "向上滚动约 90% 屏幕高度。"
+  },
+  "helpExample_scroll_page_up": {
+    "message": "阅读教程时回看上一屏，保留一小段重叠内容。"
+  },
+  "helpPurpose_scroll_page_down": {
+    "message": "向下滚动约 90% 屏幕高度。"
+  },
+  "helpExample_scroll_page_down": {
+    "message": "给长文翻页绑定快捷键，每次保留上一屏末尾几行。"
+  },
+  "helpPurpose_reload_page": {
+    "message": "重新加载当前标签页，可选忽略缓存强制刷新。"
+  },
+  "helpExample_reload_page": {
+    "message": "刷新报表后等待页面加载，再提取最新数据。先保存未提交的表单。"
+  },
+  "helpPurpose_toggle_fullscreen": {
+    "message": "切换当前 Chrome 窗口的全屏模式。"
+  },
+  "helpExample_toggle_fullscreen": {
+    "message": "演示时隐藏工具栏，再次运行即可退出全屏。"
+  },
+  "helpPurpose_toggle_dark_mode": {
+    "message": "为当前网页添加或移除深色样式。"
+  },
+  "helpExample_toggle_dark_mode": {
+    "message": "夜间阅读浅色文章时开启。若颜色不合适，再运行一次即可恢复。"
+  },
+  "helpPurpose_toggle_design_mode": {
+    "message": "开启或关闭网页的临时编辑模式。"
+  },
+  "helpExample_toggle_design_mode": {
+    "message": "截图前临时改写标题。刷新后改动消失，网站原文保持不变。"
+  },
+  "helpPurpose_toggle_site_javascript": {
+    "message": "切换当前网站的 JavaScript 权限。"
+  },
+  "helpExample_toggle_site_javascript": {
+    "message": "测试网页在禁用脚本时的表现。切换后重新加载，测试结束后再切换一次。"
+  },
+  "helpPurpose_toggle_site_images": {
+    "message": "切换当前网站的图片加载权限。"
+  },
+  "helpExample_toggle_site_images": {
+    "message": "在流量有限时阻止图片并刷新页面。再次切换可恢复加载。"
+  },
+  "helpPurpose_toggle_site_popups": {
+    "message": "切换当前网站的弹窗权限。"
+  },
+  "helpExample_toggle_site_popups": {
+    "message": "允许可信网站打开打印窗口，完成后再次切换以恢复原设置。"
+  },
+  "helpPurpose_translate_page": {
+    "message": "在新标签页用 Google 翻译打开当前网页。"
+  },
+  "helpExample_translate_page": {
+    "message": "阅读公开文档时选择目标语言。自动模式跟随界面语言，网页地址会发送给 Google。"
+  },
+  "helpPurpose_go_back": {
+    "message": "返回当前标签页历史记录中的上一页。"
+  },
+  "helpExample_go_back": {
+    "message": "从商品详情返回搜索结果，继续比较其他商品。"
+  },
+  "helpPurpose_go_forward": {
+    "message": "前往当前标签页历史记录中的下一页。"
+  },
+  "helpExample_go_forward": {
+    "message": "返回搜索结果后，重新打开刚才浏览的详情页。"
+  },
+  "helpPurpose_print_page": {
+    "message": "打开当前网页的打印对话框。"
+  },
+  "helpExample_print_page": {
+    "message": "打印订单收据，或在打印预览中选择另存为 PDF。"
+  },
+  "helpPurpose_open_url": {
+    "message": "在当前标签页或新标签页打开指定网址。"
+  },
+  "helpExample_open_url": {
+    "message": "输入 https://example.org/search?q={selection} 并选择新标签页，用选中文字搜索且保留原页。"
+  },
+  "helpPurpose_click_element": {
+    "message": "先用 CSS 选择器定位并点击，找不到时可按文字查找。"
+  },
+  "helpExample_click_element": {
+    "message": "选择器填 #next，备用文字填“下一页”。多个元素匹配时点击第一个。"
+  },
+  "helpPurpose_fill_input": {
+    "message": "将指定文本填入匹配的输入框。"
+  },
+  "helpExample_fill_input": {
+    "message": "用 #search 定位搜索框，填入 {output} 引用上一步结果。需要提交时再添加点击动作。"
+  },
+  "helpPurpose_inject_css": {
+    "message": "在当前标签页添加或移除这一步的自定义样式。"
+  },
+  "helpExample_inject_css": {
+    "message": "填入 article { line-height: 1.8 } 增大文章行距。再次执行同一步骤可移除样式。"
+  },
+  "helpPurpose_new_tab": {
+    "message": "新建标签页，后续动作在新标签页中继续。"
+  },
+  "helpExample_new_tab": {
+    "message": "查资料前先开新标签页，保留正在填写的表单。"
+  },
+  "helpPurpose_close_tab": {
+    "message": "关闭当前标签页。"
+  },
+  "helpExample_close_tab": {
+    "message": "先复制网址，再关闭读完的文章。"
+  },
+  "helpPurpose_close_other_tabs": {
+    "message": "关闭当前窗口中的其他未固定标签页。"
+  },
+  "helpExample_close_other_tabs": {
+    "message": "保存草稿后，只留下会议页面和固定标签页。"
+  },
+  "helpPurpose_close_tabs_right": {
+    "message": "关闭当前标签页右侧所有未固定的标签页。"
+  },
+  "helpExample_close_tabs_right": {
+    "message": "回到搜索结果页，清理右侧已看完的资料。"
+  },
+  "helpPurpose_close_left_tabs": {
+    "message": "关闭当前标签页左侧所有未固定的标签页。"
+  },
+  "helpExample_close_left_tabs": {
+    "message": "从左到右审阅文档时，关闭已审阅的页面。"
+  },
+  "helpPurpose_close_duplicate_tabs": {
+    "message": "在当前窗口中，每个完全相同的网址只保留一个标签页。"
+  },
+  "helpExample_close_duplicate_tabs": {
+    "message": "整理资料时，清理重复打开的同一篇文章。"
+  },
+  "helpPurpose_sort_tabs_by_url": {
+    "message": "按网站域名和完整网址排列当前窗口的未固定标签页。"
+  },
+  "helpExample_sort_tabs_by_url": {
+    "message": "把同一网站的文档排在一起，方便逐页对照。"
+  },
+  "helpPurpose_group_tabs_by_domain": {
+    "message": "将同一网站至少两个未固定、未分组的标签页归为一组。"
+  },
+  "helpExample_group_tabs_by_domain": {
+    "message": "同时查阅多个网站时，按域名整理资料。"
+  },
+  "helpPurpose_ungroup_all_tabs": {
+    "message": "解除当前窗口的所有标签组，保留打开的页面。"
+  },
+  "helpExample_ungroup_all_tabs": {
+    "message": "项目结束后，把不同组的资料重新排列。"
+  },
+  "helpPurpose_collapse_all_groups": {
+    "message": "折叠当前窗口中的标签组。"
+  },
+  "helpExample_collapse_all_groups": {
+    "message": "演示前收起分组，为演示页面腾出位置。"
+  },
+  "helpPurpose_expand_all_groups": {
+    "message": "展开当前窗口中的所有标签组。"
+  },
+  "helpExample_expand_all_groups": {
+    "message": "跨项目查找文档时，一次查看各组的标签页。"
+  },
+  "helpPurpose_duplicate_tab": {
+    "message": "复制当前标签页，后续动作在副本中继续。"
+  },
+  "helpExample_duplicate_tab": {
+    "message": "在副本中尝试另一组筛选条件，保留原结果。"
+  },
+  "helpPurpose_pin_tab": {
+    "message": "切换当前标签页的固定状态。"
+  },
+  "helpExample_pin_tab": {
+    "message": "固定常用邮箱，再次运行可取消固定。"
+  },
+  "helpPurpose_mute_tab": {
+    "message": "切换当前标签页的静音状态。"
+  },
+  "helpExample_mute_tab": {
+    "message": "临时关闭直播声音，再次运行恢复声音。"
+  },
+  "helpPurpose_mute_all_tabs": {
+    "message": "将当前窗口的所有标签页静音。"
+  },
+  "helpExample_mute_all_tabs": {
+    "message": "共享屏幕前，关闭这个窗口中所有网页的声音。"
+  },
+  "helpPurpose_mute_other_tabs": {
+    "message": "保留当前窗口正在发声的标签页，将其余标签页静音。"
+  },
+  "helpExample_mute_other_tabs": {
+    "message": "先播放课程，再运行此动作。没有标签页发声时不会改变静音状态。"
+  },
+  "helpPurpose_unmute_all_tabs": {
+    "message": "取消当前窗口所有标签页的静音。"
+  },
+  "helpExample_unmute_all_tabs": {
+    "message": "会议结束后，恢复之前批量关闭的网页声音。"
+  },
+  "helpPurpose_reload_all_tabs": {
+    "message": "刷新当前窗口中的所有标签页。"
+  },
+  "helpExample_reload_all_tabs": {
+    "message": "网络恢复后，重新加载各个看板。先保存未提交的内容。"
+  },
+  "helpPurpose_move_tab_left": {
+    "message": "将当前标签页向左移动一位。"
+  },
+  "helpExample_move_tab_left": {
+    "message": "把参考资料移到报告旁边，便于来回查看。"
+  },
+  "helpPurpose_move_tab_right": {
+    "message": "将当前标签页向右移动一位。"
+  },
+  "helpExample_move_tab_right": {
+    "message": "按讲解顺序，把示例页移到介绍页之后。"
+  },
+  "helpPurpose_move_tab_first": {
+    "message": "将当前标签页移到标签栏开头。"
+  },
+  "helpExample_move_tab_first": {
+    "message": "把项目首页放在最左侧，方便随时返回。"
+  },
+  "helpPurpose_move_tab_last": {
+    "message": "将当前标签页移到标签栏末尾。"
+  },
+  "helpExample_move_tab_last": {
+    "message": "把稍后阅读的文章放到右侧队尾。"
+  },
+  "helpPurpose_prev_tab": {
+    "message": "切换到左侧标签页，在首个标签页时跳到末尾。"
+  },
+  "helpExample_prev_tab": {
+    "message": "对照相邻两版文稿时，返回上一版。"
+  },
+  "helpPurpose_next_tab": {
+    "message": "切换到右侧标签页，在末尾时回到第一个。"
+  },
+  "helpExample_next_tab": {
+    "message": "按顺序浏览多个看板，再回到第一个。"
+  },
+  "helpPurpose_reopen_closed_tab": {
+    "message": "恢复最近关闭的标签页或窗口。"
+  },
+  "helpExample_reopen_closed_tab": {
+    "message": "误关资料页后，用快捷键找回它。"
+  },
+  "helpPurpose_discard_current_tab": {
+    "message": "尝试卸载当前页面以释放内存，标签页仍会保留。"
+  },
+  "helpExample_discard_current_tab": {
+    "message": "暂时搁置大型文档前先保存改动。浏览器可能跳过活动标签页。"
+  },
+  "helpPurpose_discard_other_tabs": {
+    "message": "尝试卸载当前窗口中未固定的后台标签页以释放内存。"
+  },
+  "helpExample_discard_other_tabs": {
+    "message": "使用大型在线编辑器前，释放其他资料页占用的内存。"
+  },
+  "helpPurpose_goto_audible_tab": {
+    "message": "切换到浏览器找到的第一个正在发声的标签页并聚焦其窗口。"
+  },
+  "helpExample_goto_audible_tab": {
+    "message": "找出其他窗口里自动播放的视频。"
+  },
+  "helpPurpose_bookmark_all_tabs": {
+    "message": "将当前窗口的 HTTP 和 HTTPS 网页保存到带时间戳的书签文件夹。"
+  },
+  "helpExample_bookmark_all_tabs": {
+    "message": "结束调研前，先把打开的资料页集中收藏。"
+  },
+  "helpPurpose_open_top_sites": {
+    "message": "在后台标签页打开浏览器列出的常访网站。"
+  },
+  "helpExample_open_top_sites": {
+    "message": "数量可设为 1 至 20，默认 5。设为 3 可在开工时打开前三个网站。"
+  },
+  "helpPurpose_new_window": {
+    "message": "打开新的浏览器窗口，后续动作在其中继续。"
+  },
+  "helpExample_new_window": {
+    "message": "新建窗口后打开项目看板，和日常浏览分开。"
+  },
+  "helpPurpose_close_window": {
+    "message": "关闭当前窗口及其中的所有标签页。"
+  },
+  "helpExample_close_window": {
+    "message": "保存工作后，一次关闭整个临时调研窗口。"
+  },
+  "helpPurpose_close_other_windows": {
+    "message": "保留当前窗口，关闭其他浏览器窗口。"
+  },
+  "helpExample_close_other_windows": {
+    "message": "演示前先保存其他窗口中的工作，再只留下演示窗口。"
+  },
+  "helpPurpose_minimize_window": {
+    "message": "将当前浏览器窗口最小化。"
+  },
+  "helpExample_minimize_window": {
+    "message": "查完资料后收起浏览器，回到桌面工作。"
+  },
+  "helpPurpose_maximize_window": {
+    "message": "将当前浏览器窗口最大化。"
+  },
+  "helpExample_maximize_window": {
+    "message": "查看宽表格前，先扩大可用空间。"
+  },
+  "helpPurpose_open_incognito_window": {
+    "message": "新建无痕窗口，可同时打开当前网页。"
+  },
+  "helpExample_open_incognito_window": {
+    "message": "勾选打开当前网页，查看访客看到的公开页面。不勾选则打开空白窗口。"
+  },
+  "helpPurpose_open_side_panel": {
+    "message": "在当前窗口打开动作链侧边栏。"
+  },
+  "helpExample_open_side_panel": {
+    "message": "把它放在快捷键触发的第一步，边浏览边选择其他动作链。"
+  },
+  "helpPurpose_move_tab_to_new_window": {
+    "message": "将当前标签页从原窗口移到新窗口。"
+  },
+  "helpExample_move_tab_to_new_window": {
+    "message": "把视频会议移到独立窗口，方便放到第二块屏幕。"
+  },
+  "helpPurpose_duplicate_tab_to_new_window": {
+    "message": "Chrome 将当前标签页连同后退和前进记录复制到新窗口，原标签页保持打开。"
+  },
+  "helpExample_duplicate_tab_to_new_window": {
+    "message": "并排对比同一篇文档的不同段落。"
+  },
+  "helpPurpose_zoom_in": {
+    "message": "将网页缩放比例提高 10 个百分点，最高 300%。"
+  },
+  "helpExample_zoom_in": {
+    "message": "从 100% 连续放大两次，以 120% 阅读小字。"
+  },
+  "helpPurpose_zoom_out": {
+    "message": "将网页缩放比例降低 10 个百分点，最低 25%。"
+  },
+  "helpExample_zoom_out": {
+    "message": "从 100% 缩小到 90%，让表格显示更多列。"
+  },
+  "helpPurpose_zoom_reset": {
+    "message": "恢复 Chrome 设置的默认网页缩放比例。"
+  },
+  "helpExample_zoom_reset": {
+    "message": "检查页面布局前，恢复原始显示比例。"
+  },
+  "helpPurpose_media_play_pause": {
+    "message": "暂停页面中正在播放的音视频，若都已暂停则尝试播放。"
+  },
+  "helpExample_media_play_pause": {
+    "message": "听课时用同一快捷键暂停记笔记，再继续播放。"
+  },
+  "helpPurpose_media_play": {
+    "message": "尝试播放页面中的音视频，已在播放的内容会继续。"
+  },
+  "helpExample_media_play": {
+    "message": "先播放再切换全屏，避免暂停已经开始的课程。"
+  },
+  "helpPurpose_media_speed_up": {
+    "message": "将页面音视频的播放速度提高 0.25 倍速，最高 4 倍速。"
+  },
+  "helpExample_media_speed_up": {
+    "message": "从正常速度连续加速两次，以 1.5 倍速复习课程。"
+  },
+  "helpPurpose_media_speed_down": {
+    "message": "将页面音视频的播放速度降低 0.25 倍速，最低 0.25 倍速。"
+  },
+  "helpExample_media_speed_down": {
+    "message": "从正常速度降到 0.75 倍速，听清外语发音。"
+  },
+  "helpPurpose_media_speed_reset": {
+    "message": "将页面音视频恢复到正常播放速度。"
+  },
+  "helpExample_media_speed_reset": {
+    "message": "快速浏览课程后，切回 1 倍速观看演示。"
+  },
+  "helpPurpose_speak_selection": {
+    "message": "朗读选中文字，也可优先朗读上一步的输出。"
+  },
+  "helpExample_speak_selection": {
+    "message": "接在翻译动作后，勾选优先朗读上一步输出，选择译文语言并将语速设为 0.8 倍。"
+  },
+  "helpPurpose_stop_speaking": {
+    "message": "停止浏览器当前的文字朗读。"
+  },
+  "helpExample_stop_speaking": {
+    "message": "用单独的动作链绑定快捷键，随时中断长文朗读。"
+  },
+  "helpPurpose_speak_text": {
+    "message": "朗读指定文本，支持插入变量。"
+  },
+  "helpExample_speak_text": {
+    "message": "填写「正在查看 {title}」，选择中文和 1.2 倍语速，听取网页标题。"
+  },
+  "helpPurpose_copy_url": {
+    "message": "将当前网页的网址复制到剪贴板。"
+  },
+  "helpExample_copy_url": {
+    "message": "分享文章时，直接把网址粘贴到聊天框。"
+  },
+  "helpPurpose_copy_title": {
+    "message": "将当前网页的标题复制到剪贴板。"
+  },
+  "helpExample_copy_title": {
+    "message": "整理阅读笔记时，用网页标题作为小节标题。"
+  },
+  "helpPurpose_copy_as_markdown": {
+    "message": "将网页标题和网址复制为 Markdown 链接。"
+  },
+  "helpExample_copy_as_markdown": {
+    "message": "在项目文档中粘贴链接，让读者看到文章标题。"
+  },
+  "helpPurpose_copy_page_html": {
+    "message": "复制当前网页的完整 HTML 结构。"
+  },
+  "helpExample_copy_page_html": {
+    "message": "展开折叠内容后再复制，检查动态加载的页面结构。"
+  },
+  "helpPurpose_copy_text": {
+    "message": "把变量替换成实际内容，再复制整段文本。"
+  },
+  "helpExample_copy_text": {
+    "message": "填入「{title} — {url}」，一次复制文章标题和出处。"
+  },
+  "helpPurpose_copy_selected_text": {
+    "message": "复制网页上选中的文字并传给下一步。"
+  },
+  "helpExample_copy_selected_text": {
+    "message": "先选中一句引文，再运行此动作并粘贴到笔记中。"
+  },
+  "helpPurpose_search_selection": {
+    "message": "用默认搜索引擎在新标签页搜索选中文字或上一步的输出。"
+  },
+  "helpExample_search_selection": {
+    "message": "在提取标题后勾选优先使用上一步输出，按标题搜索相关资料。"
+  },
+  "helpPurpose_bookmark_page": {
+    "message": "收藏当前网页，已有相同网址时跳过。"
+  },
+  "helpExample_bookmark_page": {
+    "message": "在关闭参考资料前先加书签，方便下次查阅。"
+  },
+  "helpPurpose_read_later": {
+    "message": "将当前网页作为未读条目添加到阅读清单。"
+  },
+  "helpExample_read_later": {
+    "message": "遇到暂时没空读的长文，先加入清单再关闭标签页。"
+  },
+  "helpPurpose_ai_summarize": {
+    "message": "用浏览器内置 AI 摘要选中文字、上一步输出或网页正文，按此顺序取材。"
+  },
+  "helpExample_ai_summarize": {
+    "message": "选择中文和要点列表。若下一步还要整理摘要，可勾选不自动复制。"
+  },
+  "helpPurpose_ai_explain": {
+    "message": "用浏览器内置 AI 解释选中文字或上一步输出，并复制解释。"
+  },
+  "helpExample_ai_explain": {
+    "message": "选中陌生术语，将语言设为中文，选择通俗浅显的解释风格。"
+  },
+  "helpPurpose_ai_translate": {
+    "message": "用浏览器内置 AI 翻译选中文字或上一步输出，并复制译文。"
+  },
+  "helpExample_ai_translate": {
+    "message": "选中邮件段落，目标语言选英语，风格选正式书面。"
+  },
+  "helpPurpose_extract_all_links": {
+    "message": "逐行列出网页链接，保留链接文字并去除重复条目。"
+  },
+  "helpExample_extract_all_links": {
+    "message": "整理参考文献时，勾选不自动复制，再用下一步添加来源标题。"
+  },
+  "helpPurpose_extract_all_images": {
+    "message": "提取网页中不重复的 HTTP 和 HTTPS 图片网址。"
+  },
+  "helpExample_extract_all_images": {
+    "message": "整理图库时，保留自动复制，将图片网址粘贴到表格中。"
+  },
+  "helpPurpose_copy_all_tabs": {
+    "message": "按指定格式列出当前窗口的标签页，跳过扩展页面。"
+  },
+  "helpExample_copy_all_tabs": {
+    "message": "分享调研资料时选择 Markdown 并勾选网址去重，保留自动复制。"
+  },
+  "helpPurpose_extract_selector": {
+    "message": "提取匹配 CSS 选择器的网页元素文本。"
+  },
+  "helpExample_extract_selector": {
+    "message": "填入 article h2 提取文章小标题。若下一步处理结果，可关闭自动复制。"
+  },
+  "helpPurpose_capture_screenshot": {
+    "message": "将当前可见区域或滚动拼接后的整页保存为 PNG 图片。"
+  },
+  "helpExample_capture_screenshot": {
+    "message": "先滚动到图表位置，再截图。文件保存在下载目录的 hotkey-chain 文件夹中。"
+  },
+  "helpPurpose_save_page_mhtml": {
+    "message": "将当前网页及其资源保存为单个 MHTML 文件。"
+  },
+  "helpExample_save_page_mhtml": {
+    "message": "出发前保存行程页，稍后从下载目录的 hotkey-chain 文件夹打开。"
+  },
+  "helpPurpose_show_notification": {
+    "message": "显示系统通知，内容留空时使用网页标题。"
+  },
+  "helpExample_show_notification": {
+    "message": "在截图动作后填入「已截图 · {title}」，提示已处理的页面。"
+  },
+  "helpPurpose_open_browser_page": {
+    "message": "打开所选的 Chrome 页面。如果当前窗口已打开该页面，直接切换到对应标签页。"
+  },
+  "helpExample_open_browser_page": {
+    "message": "选择下载内容，在保存网页后查看下载进度。"
+  },
+  "helpPurpose_show_downloads_folder": {
+    "message": "在文件管理器中打开浏览器的默认下载目录。"
+  },
+  "helpExample_show_downloads_folder": {
+    "message": "下载报告后，打开目录重命名文件。"
+  },
+  "helpPurpose_clear_browsing_cache": {
+    "message": "清除整个浏览器的网页资源缓存。"
+  },
+  "helpExample_clear_browsing_cache": {
+    "message": "多个网站都显示旧资源时使用。下次加载可能会变慢。"
+  },
+  "helpPurpose_clear_site_data": {
+    "message": "在普通窗口中清除当前网站的缓存和存储数据。Chrome 还会清除该域名及其子域名的 Cookie。"
+  },
+  "helpExample_clear_site_data": {
+    "message": "测试首次访问体验前使用。请先保存草稿，清除后可能需要重新登录。"
+  },
+  "helpPurpose_clear_cookies": {
+    "message": "清除浏览器中所有网站的 Cookie。"
+  },
+  "helpExample_clear_cookies": {
+    "message": "重置多个网站的登录状态时使用。请先保存工作，多个账号可能会退出登录。"
+  },
+  "helpPurpose_clear_downloads_history": {
+    "message": "清空浏览器的下载记录，保留已下载的文件。"
+  },
+  "helpExample_clear_downloads_history": {
+    "message": "整理下载列表前，先确认不再需要记录中的来源链接。"
+  },
+  "helpPurpose_delete_url_from_history": {
+    "message": "从浏览历史中移除当前网址的所有访问记录。"
+  },
+  "helpExample_delete_url_from_history": {
+    "message": "清理反复访问的测试页面时，保留同一网站其他网址的记录。"
+  },
+  "helpPurpose_toggle_keep_awake": {
+    "message": "切换保持屏幕常亮的状态。"
+  },
+  "helpExample_toggle_keep_awake": {
+    "message": "演示前开启，结束后再运行一次，恢复正常休眠。"
+  },
+  "helpPurpose_open_options_page": {
+    "message": "打开 Hotkey Chain 的设置页面。"
+  },
+  "helpExample_open_options_page": {
+    "message": "查看动作链列表，编辑下一次要运行的步骤。"
+  },
+  "helpPurpose_reload_extension": {
+    "message": "停止后续步骤并重新加载 Hotkey Chain。"
+  },
+  "helpExample_reload_extension": {
+    "message": "调试扩展时将此动作放在末尾，确保前面的步骤先执行完。"
+  },
+  "helpPurpose_open_action_popup": {
+    "message": "打开 Hotkey Chain 的快捷启动弹窗。"
+  },
+  "helpExample_open_action_popup": {
+    "message": "先将图标点击行为设为打开快捷选择器，再用此动作选择下一条链。"
+  },
+  "helpPurpose_call_extension": {
+    "message": "向允许接收外部消息的扩展发送 JSON 消息。"
+  },
+  "helpExample_call_extension": {
+    "message": "选择目标扩展并按其文档填写消息。仅在对方支持 ping 时使用 {\"type\":\"ping\"}。"
+  },
+  "help_search": {
+    "message": "搜索动作、用途或示例"
+  },
+  "help_example": {
+    "message": "使用示例"
+  },
+  "help_parameters": {
+    "message": "参数说明"
+  },
+  "help_delay": {
+    "message": "执行此动作前等待的毫秒数，填 0 可立即执行。"
+  },
+  "help_create": {
+    "message": "用此动作新建动作链"
+  },
   "help_title": {
     "message": "可用动作说明"
   },
@@ -134,8 +905,26 @@
   "info_triggers": {
     "message": "自动触发"
   },
+  "trigger_minutes": {
+    "message": "分钟"
+  },
+  "trigger_seconds": {
+    "message": "秒"
+  },
+  "trigger_off": {
+    "message": "关闭"
+  },
+  "trigger_testUrl": {
+    "message": "测试网址"
+  },
+  "trigger_match": {
+    "message": "匹配"
+  },
+  "trigger_noMatch": {
+    "message": "不匹配"
+  },
   "info_schedule": {
-    "message": "定时运行（分钟，0 = 关闭）"
+    "message": "定时循环"
   },
   "info_autoRun": {
     "message": "页面加载时自动运行（网址规则）"
@@ -227,23 +1016,14 @@
   "menu_executeDefault": {
     "message": "执行默认动作链"
   },
-  "menu_options": {
-    "message": "打开设置"
-  },
   "settings_language": {
     "message": "界面语言"
   },
   "language_auto": {
     "message": "跟随浏览器"
   },
-  "defaultChain_reading": {
-    "message": "阅读模式"
-  },
   "defaultChain_tidyTabs": {
     "message": "整理标签页"
-  },
-  "defaultChain_copyMarkdown": {
-    "message": "复制为 Markdown"
   },
   "actionName_scroll_to_top": {
     "message": "滚动到顶部"
@@ -289,9 +1069,6 @@
   },
   "actionName_copy_as_markdown": {
     "message": "复制为 Markdown 链接"
-  },
-  "actionName_clear_cache": {
-    "message": "强制刷新（忽略缓存）"
   },
   "actionName_duplicate_tab": {
     "message": "复制标签页"
@@ -417,7 +1194,7 @@
     "message": "停止朗读"
   },
   "actionName_capture_screenshot": {
-    "message": "截图（可见区域）"
+    "message": "网页截图"
   },
   "actionName_show_notification": {
     "message": "显示系统通知"
@@ -566,6 +1343,9 @@
   "browserPage_clear_browsing_data": {
     "message": "清除浏览数据"
   },
+  "browserPage_site_settings": {
+    "message": "网站设置"
+  },
   "label_pattern": {
     "message": "匹配规则"
   },
@@ -620,68 +1400,17 @@
   "newChain_defaultName": {
     "message": "新动作链"
   },
-  "msg_extension_toggled": {
-    "message": "$1 已$2"
-  },
-  "state_enabled": {
-    "message": "启用"
-  },
-  "state_disabled": {
-    "message": "禁用"
-  },
   "label_extension": {
     "message": "扩展"
-  },
-  "error_toggle_extension_failed": {
-    "message": "切换扩展状态失败"
-  },
-  "error_uninstall_extension_failed": {
-    "message": "扩展卸载失败"
-  },
-  "label_extension_name": {
-    "message": "扩展名称"
-  },
-  "label_version": {
-    "message": "版本"
-  },
-  "label_description": {
-    "message": "描述"
-  },
-  "label_type": {
-    "message": "类型"
-  },
-  "label_install_type": {
-    "message": "安装类型"
-  },
-  "label_permissions": {
-    "message": "权限"
   },
   "label_none": {
     "message": "无"
   },
-  "label_homepage": {
-    "message": "主页"
-  },
   "label_error": {
     "message": "错误"
   },
-  "error_get_extension_info_failed": {
-    "message": "获取扩展信息失败"
-  },
-  "label_app": {
-    "message": "应用"
-  },
-  "error_launch_app_failed": {
-    "message": "启动应用失败"
-  },
-  "label_command": {
-    "message": "命令"
-  },
   "error_unknown_command": {
     "message": "未知命令: $1"
-  },
-  "error_execute_command_failed": {
-    "message": "命令执行失败"
   },
   "cmd_toggle_extension_name": {
     "message": "启用/禁用扩展"
@@ -706,12 +1435,6 @@
   },
   "cmd_open_details_desc": {
     "message": "在扩展管理页面查看 $1 详情"
-  },
-  "cmd_show_info_name": {
-    "message": "显示扩展信息"
-  },
-  "cmd_show_info_desc": {
-    "message": "显示 $1 的详细信息"
   },
   "cmd_open_homepage_name": {
     "message": "打开扩展主页"
@@ -743,20 +1466,11 @@
   "msg_no_options_page": {
     "message": "$1 没有选项页面"
   },
-  "msg_check_console_for_details": {
-    "message": "$1 详细信息请检查控制台"
-  },
   "msg_no_homepage": {
     "message": "$1 没有设置主页"
   },
-  "msg_dev_extension_reloaded": {
-    "message": "开发扩展 $1 已重新加载"
-  },
   "msg_not_dev_extension": {
     "message": "$1 不是开发扩展，无法重新加载"
-  },
-  "msg_app_launched": {
-    "message": "Chrome 应用 $1 已启动"
   },
   "msg_not_chrome_app": {
     "message": "$1 不是 Chrome 应用，无法启动"
@@ -790,12 +1504,6 @@
   },
   "toast_refreshCommandsFailed": {
     "message": "刷新命令列表失败"
-  },
-  "toast_chainDuplicated": {
-    "message": "动作链已复制"
-  },
-  "toast_configExported": {
-    "message": "配置已导出"
   },
   "toast_configImported": {
     "message": "配置已导入"
@@ -833,12 +1541,6 @@
   "content_copyFailed": {
     "message": "复制失败，请手动复制"
   },
-  "content_bookmarkAdded": {
-    "message": "已添加书签"
-  },
-  "content_bookmarkExists": {
-    "message": "页面已在书签中"
-  },
   "content_selectionCopied": {
     "message": "选中文字已复制"
   },
@@ -847,6 +1549,9 @@
   },
   "content_noMedia": {
     "message": "页面中没有可控制的媒体"
+  },
+  "content_playbackFailed": {
+    "message": "播放失败，请尝试在网页上手动播放。"
   },
   "content_playbackRate": {
     "message": "播放速度: $1x"
@@ -863,29 +1568,17 @@
   "error_incognitoNotAllowed": {
     "message": "请先在扩展详情页允许“在无痕模式下启用”"
   },
+  "error_regularWindowRequired": {
+    "message": "请在普通窗口中执行清理，以免在无痕模式下误删普通浏览数据。"
+  },
   "msg_noAudibleTab": {
     "message": "没有正在发声的标签页"
   },
   "msg_tabsBookmarked": {
     "message": "已收藏 $1 个标签页"
   },
-  "msg_readLaterAdded": {
-    "message": "已加入阅读清单"
-  },
-  "msg_readLaterExists": {
-    "message": "已在阅读清单中"
-  },
   "msg_readingListUnsupported": {
     "message": "这个浏览器没有阅读清单功能"
-  },
-  "msg_cacheCleared": {
-    "message": "浏览器缓存已清除"
-  },
-  "msg_siteDataCleared": {
-    "message": "本站数据已清除"
-  },
-  "msg_historyDeleted": {
-    "message": "已从历史记录删除"
   },
   "msg_keepAwakeOn": {
     "message": "保持唤醒已开启"
@@ -899,17 +1592,11 @@
   "menu_pageParent": {
     "message": "运行动作链"
   },
-  "toast_chainExported": {
-    "message": "已导出动作链"
-  },
   "toast_chainImported": {
     "message": "已导入动作链: $1"
   },
   "content_close": {
     "message": "关闭"
-  },
-  "msg_uninstall_requested": {
-    "message": "已请求卸载"
   },
   "actionName_copy_text": {
     "message": "按格式复制文字"
@@ -929,9 +1616,6 @@
   "placeholder_confirmText": {
     "message": "如：确定要关闭其他标签页吗？"
   },
-  "hint_confirm": {
-    "message": "在页面上弹出询问框：点「继续」才执行后面的动作，点「取消」则整条链停止。无法弹框的页面（如 chrome:// 开头的页面）同样会停止。"
-  },
   "confirm_defaultText": {
     "message": "确定要继续吗？"
   },
@@ -950,9 +1634,6 @@
   "tmpl_safeCloseOthers_ask": {
     "message": "确定要关闭其他所有标签页吗？"
   },
-  "confirm_importChain": {
-    "message": "导入动作链「$1」？"
-  },
   "actions_count_one": {
     "message": "个动作"
   },
@@ -965,11 +1646,32 @@
   "label_msValue": {
     "message": "$1ms"
   },
+  "guide_title": {
+    "message": "一次点击，按顺序完成多个动作"
+  },
+  "guide_body": {
+    "message": "用示例创建第一条动作链。可以修改步骤，再到普通网页上试运行。"
+  },
+  "guide_create": {
+    "message": "用示例新建"
+  },
+  "guide_example": {
+    "message": "回到顶部并放大"
+  },
+  "guide_firstStep": {
+    "message": "选择第一个动作"
+  },
+  "guide_stepHint": {
+    "message": "动作从上到下执行，拖动可调整顺序。"
+  },
+  "guide_noMatch": {
+    "message": "试试动作名称，或清除搜索查看全部动作链。"
+  },
+  "guide_open": {
+    "message": "新手引导"
+  },
   "empty_title": {
     "message": "还没有动作链"
-  },
-  "empty_body": {
-    "message": "从模板开始最快，也可以新建一条空链自己添加动作。"
   },
   "footer_source": {
     "message": "源码与反馈"
@@ -982,6 +1684,12 @@
   },
   "ai_modelDownloading": {
     "message": "Chrome AI 模型正在设备上下载，请稍后重试"
+  },
+  "ai_modelDownloadable": {
+    "message": "可下载端侧 AI 模型，当前尚未安装。"
+  },
+  "ai_modelUnavailable": {
+    "message": "Chrome 内置 AI 当前不可用。"
   },
   "ai_noTextToProcess": {
     "message": "未选中文字且页面未找到有效内容"
@@ -997,12 +1705,6 @@
   },
   "ai_translationCopied": {
     "message": "AI 翻译（已复制）"
-  },
-  "msg_cookiesCleared": {
-    "message": "所有 Cookie 已清除"
-  },
-  "msg_downloadsCleared": {
-    "message": "下载记录已清除"
   },
   "actionName_open_side_panel": {
     "message": "打开侧边栏"
@@ -1033,9 +1735,6 @@
   },
   "actionName_open_options_page": {
     "message": "打开扩展设置页"
-  },
-  "actionName_open_shortcuts_page": {
-    "message": "打开快捷键管理"
   },
   "actionName_reload_extension": {
     "message": "重新加载扩展"
@@ -1103,9 +1802,6 @@
   "sidepanel_noChainsFound": {
     "message": "未找到匹配的动作链"
   },
-  "sidepanel_manageChains": {
-    "message": "+ 管理动作链"
-  },
   "sidepanel_chainsSuffix": {
     "message": "条动作链"
   },
@@ -1166,38 +1862,17 @@
   "tmpl_gallery_empty_reset": {
     "message": "重置搜索"
   },
-  "tmpl_aiExplain": {
-    "message": "AI 划词深度解析"
-  },
   "tmpl_aiTranslate": {
     "message": "AI 选区翻译与朗读"
   },
   "tmpl_tabHibernateClean": {
     "message": "内存暴降与标签整理"
   },
-  "tmpl_webEditor": {
-    "message": "网页原地自由编辑"
-  },
   "tmpl_extractMedia": {
     "message": "页面链接与图片提取"
   },
-  "tmpl_cinemaMode": {
-    "message": "视频播放与全屏"
-  },
-  "tmpl_privacyWipe": {
-    "message": "隐私数据极速抹除"
-  },
-  "tmpl_focusMode_desc": {
-    "message": "一键静音所有标签页、切换深色保护眼睛并进入全屏专注"
-  },
-  "tmpl_tabCleanup_desc": {
-    "message": "清理重复标签页，按网址排序并按域名自动归类分组"
-  },
   "tmpl_safeCloseOthers_desc": {
     "message": "弹窗安全二次确认，防止误触关闭其他所有标签页造成数据丢失"
-  },
-  "tmpl_aiExplain_desc": {
-    "message": "选中网页段落，呼叫端侧 AI 进行深度答疑解析并自动复制到剪贴板"
   },
   "tmpl_aiTranslate_desc": {
     "message": "通过端侧 AI 将划选文本翻译为目标语言，并调用系统语音引擎朗读"
@@ -1205,26 +1880,8 @@
   "tmpl_tabHibernateClean_desc": {
     "message": "关闭重复标签，休眠冻结非活跃标签释放内存，并按域名分组折叠"
   },
-  "tmpl_webEditor_desc": {
-    "message": "开启网页自由编辑，像改文档一样直接修改页面文字与排版，方便截图演示"
-  },
   "tmpl_extractMedia_desc": {
     "message": "从当前页面一键解析并提取全部媒体图片与链接清单"
-  },
-  "tmpl_cinemaMode_desc": {
-    "message": "确保页面视频处于播放状态，再切入全屏获得无干扰的观影体验"
-  },
-  "tmpl_privacyWipe_desc": {
-    "message": "经弹窗确认后，清除全部站点的 Cookie 与完整下载记录 —— 不限于当前站点"
-  },
-  "tmpl_snapshot_desc": {
-    "message": "截取可见区域图像，同时将页面添加至书签栏备忘"
-  },
-  "tmpl_wrapUp_desc": {
-    "message": "将当前窗口全部标签页保存为书签防丢失，静音所有声音并最小化窗口准备下班"
-  },
-  "tmpl_privacyWipe_ask": {
-    "message": "这会清除【全部站点】的 Cookie 与下载记录，不只是当前站点。确定继续吗？"
   },
   "tmpl_gallery_footer_hint": {
     "message": "「直接添加」把模板原样放进你的链列表；「添加并改参数」会顺便打开编辑器。"
@@ -1248,7 +1905,25 @@
     "message": "在浏览器地址栏输入 hc + 空格 + 链名即可运行"
   },
   "shortcut_hint_click": {
-    "message": "点击前往 Chrome 快捷键设置页面"
+    "message": "查看或分配快捷键"
+  },
+  "keys_help": {
+    "message": "在这里选择动作链。点击组合键，在 Chrome 中修改对应命令的按键。"
+  },
+  "keys_auto": {
+    "message": "自动"
+  },
+  "keys_apply": {
+    "message": "确认分配"
+  },
+  "keys_reassign": {
+    "message": "将「$1」改为「$2」"
+  },
+  "keys_open": {
+    "message": "打开 Chrome 快捷键设置"
+  },
+  "keys_unbound": {
+    "message": "此命令尚未绑定按键，请在 Chrome 中设置。"
   },
   "empty_cta_templates": {
     "message": "从模板库挑选"
@@ -1265,11 +1940,17 @@
   "toast_chainAdded_actionRun": {
     "message": "立即运行"
   },
+  "workflow_depthLimit": {
+    "message": "动作链最多可嵌套 $1 层。"
+  },
+  "workflow_cycle": {
+    "message": "检测到循环，重复的链不会再次执行。"
+  },
   "workflow_title": {
-    "message": "自动接下一条链"
+    "message": "后续工作流"
   },
   "workflow_subtitle": {
-    "message": "自动衔接下一步工作流，上一步输出数据自动流向下游"
+    "message": "成功和出错只走一条分支。手动停止时，两条都不运行。"
   },
   "workflow_nextChain": {
     "message": "成功后自动运行"
@@ -1298,9 +1979,6 @@
   "workflow_incomingTooltip": {
     "message": "工作流下游节点：由其他动作链触发"
   },
-  "workflow_step_current": {
-    "message": "当前动作链"
-  },
   "workflow_step_next": {
     "message": "后续环节：点击跳转编辑"
   },
@@ -1311,28 +1989,13 @@
     "message": "出错备用"
   },
   "workflow_pipeline_active": {
-    "message": "流水线模式已激活：$1 个关联节点"
+    "message": "执行顺序（$1 条链）"
   },
   "workflow_pipeline_single": {
-    "message": "单动作链（未关联下游）"
-  },
-  "workflow_step_end": {
-    "message": "终点"
+    "message": "未设置后续动作链"
   },
   "hint_hasSelection": {
     "message": "若当前页面有选中文字则继续，并把它作为上一步结果 {output} 传给后续步骤。"
-  },
-  "tmpl_workflowAiResearch": {
-    "message": "AI 提取与总结工作流"
-  },
-  "tmpl_workflowAiResearch_desc": {
-    "message": "自动提取网页链接并由端侧 AI 智能总结要点，格式化写入剪贴板"
-  },
-  "tmpl_workflowReadLater": {
-    "message": "稍后读与正文归档流水线"
-  },
-  "tmpl_workflowReadLater_desc": {
-    "message": "将当前网页提取为干净的 Markdown 存入剪贴板，同时加入书签备忘"
   },
   "tmpl_aiKnowledgeCard": {
     "message": "AI 知识卡片速记"
@@ -1344,7 +2007,7 @@
     "message": "前端开发极速重置流水线"
   },
   "tmpl_workflowDevClean_desc": {
-    "message": "一键清除当前站点存储数据、清空浏览器缓存并强制硬刷新，前端调试零缓存干扰"
+    "message": "清除当前网站的缓存、Cookie 与本地存储并强制硬刷新，不影响其他网站缓存"
   },
   "tmpl_workflowCleanWorkspace": {
     "message": "独占任务专注沙盒"
@@ -1409,44 +2072,17 @@
   "msg_noTopSites": {
     "message": "浏览历史中未找到常用常访站点"
   },
-  "msg_topSitesOpened": {
-    "message": "已在后台标签页打开 $1 个常用站点"
-  },
   "tmpl_pureReader": {
-    "message": "纯净无扰阅读"
+    "message": "省流无图模式"
   },
   "tmpl_pureReader_desc": {
-    "message": "拦截弹窗并屏蔽图片加载，开启深色模式享受极致沉浸式纯文本阅读"
+    "message": "切换当前网站图片加载权限并立即刷新，再次运行恢复图片"
   },
   "tmpl_siteScriptShield": {
-    "message": "极客脚本与弹窗防护"
+    "message": "当前站点脚本防护"
   },
   "tmpl_siteScriptShield_desc": {
-    "message": "一键关闭当前站点的 JavaScript 执行权限并拦截弹窗，抵御恶意脚本追踪"
-  },
-  "tmpl_workstationLaunch": {
-    "message": "常访工作台启航流水线"
-  },
-  "tmpl_workstationLaunch_desc": {
-    "message": "批量在后台打开常用工作台站点，自动整理去重并按域名归类分组"
-  },
-  "defaultChain_workstation": {
-    "message": "工作台一键启航"
-  },
-  "defaultChain_workstation_note": {
-    "message": "工作台已就绪：常访站点已打开并整理"
-  },
-  "defaultChain_aiKnowledge": {
-    "message": "AI 智能速读卡片"
-  },
-  "defaultChain_pureReader": {
-    "message": "纯净无扰阅读"
-  },
-  "defaultChain_devReset": {
-    "message": "前端极速重置"
-  },
-  "defaultChain_focusSandbox": {
-    "message": "独占专注沙盒"
+    "message": "一键关闭当前站点的 JavaScript 并刷新页面，再次运行恢复"
   },
   "label_targetLang": {
     "message": "目标语言"
@@ -1473,10 +2109,10 @@
     "message": "朗读语速"
   },
   "label_preferOutput": {
-    "message": "优先朗读前序动作输出 (如 AI 翻译结果)"
+    "message": "优先使用上一步输出（如 AI 翻译结果）"
   },
   "opt_lang_auto": {
-    "message": "自动（跟随浏览器界面语言）"
+    "message": "自动（优先使用扩展语言，其次使用浏览器语言）"
   },
   "opt_format_bullets": {
     "message": "要点列表 (推荐)"
@@ -1518,7 +2154,7 @@
     "message": "在新窗口中打开当前网页"
   },
   "hint_incognitoCurrent": {
-    "message": "不勾选则只开一个空白无痕窗口。交接类动作链需要勾选，否则原标签关闭后页面就丢了。"
+    "message": "不勾选将打开空白窗口。若要在打开后继续执行动作链，请允许此扩展在无痕模式下运行。"
   },
   "tmpl_pipelineSummarySpeak": {
     "message": "长文提炼与朗读流水线"
@@ -1532,32 +2168,8 @@
   "tmpl_pipelineSummarySpeak_next_desc": {
     "message": "由主链自动触发：把上一步的摘要用系统语音朗读出来"
   },
-  "tmpl_selectionSearch": {
-    "message": "划词即搜（条件分支）"
-  },
-  "tmpl_selectionSearch_desc": {
-    "message": "先判断页面上有没有选中文字：有就用默认搜索引擎搜索，没有则提示你先划词"
-  },
-  "tmpl_selectionSearch_else": {
-    "message": "提示先划词（分支）"
-  },
-  "tmpl_selectionSearch_else_desc": {
-    "message": "由条件动作在不满足时触发：提示用户先选中要搜索的文字"
-  },
-  "tmpl_selectionSearch_elseMsg": {
-    "message": "请先在页面上选中要搜索的文字"
-  },
-  "tmpl_reloadThenExtract": {
-    "message": "加载完成后提取链接"
-  },
-  "tmpl_reloadThenExtract_desc": {
-    "message": "刷新页面并等待加载真正完成（适合单页应用），再提取全部外链并复制"
-  },
   "ai_contentTooLong": {
     "message": "内容超出了端侧模型的处理上限。请少选一点文字后重试。"
-  },
-  "progress_starting": {
-    "message": "准备中…"
   },
   "progress_waitingClose": {
     "message": "等待浏览器关闭确认…"
@@ -1570,12 +2182,6 @@
   },
   "actions_continueOnError": {
     "message": "出错时继续下一步"
-  },
-  "progress_done": {
-    "message": "已完成"
-  },
-  "progress_failed": {
-    "message": "执行完成，但有错误"
   },
   "hud_stop": {
     "message": "停止"
@@ -1614,10 +2220,10 @@
     "message": "删除动作链「$1」？"
   },
   "label_delayBefore": {
-    "message": "开跑前等"
+    "message": "执行前等"
   },
-  "label_delayAfter": {
-    "message": "之后等"
+  "label_navigationTimeout": {
+    "message": "页面加载最长等待时间"
   },
   "edit_autosave": {
     "message": "改动自动保存"
@@ -1634,17 +2240,11 @@
   "sidepanel_noMatches": {
     "message": "没有匹配的动作链"
   },
-  "empty_restore_hint": {
-    "message": "删错了？可以把出厂的链放回来。"
-  },
   "toast_removedAction": {
     "message": "已移除动作「$1」"
   },
   "toast_defaultMoved": {
     "message": "默认链已改为 $1"
-  },
-  "sidepanel_openInSettings": {
-    "message": "在设置中打开"
   },
   "toast_noWebTarget": {
     "message": "没有可作用的网页：请先打开一个网页标签页再运行"
@@ -1665,10 +2265,10 @@
     "message": "静音当前窗口里除正在播放声音以外的所有标签页，让背景音乐独占输出"
   },
   "info_countdown": {
-    "message": "倒计时后运行一次（秒，0 = 关闭）"
+    "message": "倒计时运行一次"
   },
   "info_countdown_hint": {
-    "message": "到点只跑一次。想每 25 分钟循环请用上面的「定时运行」。"
+    "message": "两个计时器可同时开启，填 0 可单独关闭。"
   },
   "tooltip_pinToMenu": {
     "message": "固定到右键菜单"
@@ -1690,9 +2290,6 @@
   },
   "tmpl_gallery_run_now": {
     "message": "试跑"
-  },
-  "toast_templateTesting": {
-    "message": "正在试跑模板：$1..."
   },
   "toast_templateSuccess": {
     "message": "模板已成功执行"
@@ -1723,6 +2320,24 @@
   },
   "omnibox_tagTemplate": {
     "message": "模板"
+  },
+  "settings_theme": {
+    "message": "外观"
+  },
+  "settings_system": {
+    "message": "跟随系统"
+  },
+  "settings_light": {
+    "message": "浅色"
+  },
+  "settings_dark": {
+    "message": "深色"
+  },
+  "settings_restoreChains": {
+    "message": "恢复默认动作链"
+  },
+  "settings_tools": {
+    "message": "工具与数据"
   },
   "settings_actionClick": {
     "message": "扩展图标点击行为"
@@ -1763,23 +2378,11 @@
   "tmpl_bossKey_desc": {
     "message": "一键静音当前窗口所有标签页并最小化窗口，适合开会或临时离席"
   },
-  "tmpl_bilingualSplit": {
-    "message": "外文页面对照阅读"
-  },
-  "tmpl_bilingualSplit_desc": {
-    "message": "打开当前网页的翻译版本并将页面拆出至独立新窗口，方便中英文对照阅读"
-  },
   "tmpl_noteClipper": {
     "message": "双链笔记摘录卡片"
   },
   "tmpl_noteClipper_desc": {
-    "message": "将划选段落与来源标题、网址、日期排版为 Markdown 引用卡片写入剪贴板，并加入阅读清单"
-  },
-  "tmpl_courseSpeedRead": {
-    "message": "网课 / 视频 1.5x 速看"
-  },
-  "tmpl_courseSpeedRead_desc": {
-    "message": "确保视频开始播放、连续加速两次至 1.5x，并切换深色护眼模式"
+    "message": "确认已选中文字后，将摘录与来源标题、网址、日期排版写入剪贴板，并加入阅读清单"
   },
   "tmpl_researchArchiveClean": {
     "message": "调研清场与批量书签归档"
@@ -1789,12 +2392,6 @@
   },
   "tmpl_researchArchiveClean_confirm": {
     "message": "确定要关闭已存为书签的其他标签页吗？"
-  },
-  "tmpl_cleanPdfPrint": {
-    "message": "网页纯净导出 PDF"
-  },
-  "tmpl_cleanPdfPrint_desc": {
-    "message": "重置页面缩放并滚动回顶部，立刻调起浏览器打印 / 另存为 PDF 对话框"
   },
   "tmpl_exportAllTabsMarkdown": {
     "message": "复制全部标签页为 Markdown"
@@ -1844,6 +2441,15 @@
   "content_cssRemoved": {
     "message": "已移除自定义 CSS"
   },
+  "content_notClickable": {
+    "message": "此元素无法点击。"
+  },
+  "content_fillFailed": {
+    "message": "此字段不可编辑，或网页未接受填入的值。"
+  },
+  "content_emptyCss": {
+    "message": "请先填写 CSS 样式规则。"
+  },
   "content_elementNotFound": {
     "message": "未找到匹配的页面元素"
   },
@@ -1865,6 +2471,9 @@
   "history_clear": {
     "message": "清空记录"
   },
+  "history_confirmClear": {
+    "message": "确定清空全部运行记录吗？筛选后隐藏的记录也会被删除。"
+  },
   "history_status_success": {
     "message": "完成"
   },
@@ -1874,8 +2483,11 @@
   "history_status_cancelled": {
     "message": "已停止"
   },
+  "history_status_continued": {
+    "message": "出错后继续"
+  },
   "history_status_stopped": {
-    "message": "未满足条件 / 已取消"
+    "message": "提前结束"
   },
   "label_buttonTextFallback": {
     "message": "按钮文字备选 (可选)"
@@ -1967,10 +2579,1134 @@
   "sidepanel_badge_recent": {
     "message": "最近用过"
   },
+  "menu_moreChains": {
+    "message": "更多动作链"
+  },
+  "quick_pinned": {
+    "message": "已固定"
+  },
+  "quick_recent": {
+    "message": "最近"
+  },
+  "quick_templates": {
+    "message": "模板"
+  },
+  "quick_unpin": {
+    "message": "从右键菜单取消固定"
+  },
+  "quick_pinHint": {
+    "message": "点击图钉，将动作链固定到这里和右键菜单。"
+  },
+  "quick_noRecent": {
+    "message": "运行过的动作链会显示在这里。"
+  },
+  "quick_search": {
+    "message": "搜索动作链、动作或快捷键"
+  },
+  "quick_runFirst": {
+    "message": "运行首项"
+  },
+  "quick_navigate": {
+    "message": "选择"
+  },
   "sidepanel_quickHint": {
     "message": "点整行或按 1-9 直接运行"
   },
   "sidepanel_suggestedTemplates": {
     "message": "推荐模板"
-  }
+  },
+  "keyboard_chainNavigation": {
+    "message": "按 ↑ ↓ 浏览动作链，← → 切换「运行」和「编辑」，Enter 确认，Esc 返回搜索。"
+  },
+  "library_search": {
+    "message": "搜索动作链、动作或分组"
+  },
+  "library_group": {
+    "message": "分组"
+  },
+  "library_allGroups": {
+    "message": "全部分组"
+  },
+  "library_ungrouped": {
+    "message": "未分组"
+  },
+  "library_allChains": {
+    "message": "全部动作链"
+  },
+  "library_groupHint": {
+    "message": "选择或输入分组名"
+  },
+  "library_selectAll": {
+    "message": "全选结果"
+  },
+  "library_reset": {
+    "message": "清除筛选"
+  },
+  "batch_start": {
+    "message": "多选"
+  },
+  "batch_selected": {
+    "message": "已选 $1 条"
+  },
+  "batch_clear": {
+    "message": "清空选择"
+  },
+  "batch_export": {
+    "message": "导出所选"
+  },
+  "batch_deleteConfirm": {
+    "message": "删除选中的 $1 条动作链？其他动作链对它们的引用也将移除。"
+  },
+  "batch_deleted": {
+    "message": "已删除 $1 条"
+  },
+  "batch_copied": {
+    "message": "已复制 $1 条，副本已关闭自动触发。"
+  },
+  "batch_hidden": {
+    "message": "筛选外 $1 条"
+  },
+  "move_action": {
+    "message": "移动"
+  },
+  "move_handle": {
+    "message": "拖动排序，点击移动"
+  },
+  "move_top": {
+    "message": "移到最前"
+  },
+  "move_bottom": {
+    "message": "移到最后"
+  },
+  "move_before": {
+    "message": "移到指定动作链之前"
+  },
+  "move_after": {
+    "message": "移到指定动作链之后"
+  },
+  "move_position": {
+    "message": "位置"
+  },
+  "move_keep": {
+    "message": "保留原位置"
+  },
+  "move_keepGroup": {
+    "message": "保留原分组"
+  },
+  "move_drop": {
+    "message": "拖入分组"
+  },
+  "move_done": {
+    "message": "已移动 $1 条"
+  },
+  "move_changed": {
+    "message": "列表已变化，请重试。"
+  },
+  "move_tip": {
+    "message": "拖动卡片把手排序或移入分组，点击把手可选择位置。"
+  },
+  "actionName_media_pip": {
+    "message": "视频画中画开/关"
+  },
+  "actionName_unlock_copy": {
+    "message": "解除网页禁止复制与右键"
+  },
+  "helpPurpose_media_pip": {
+    "message": "将当前页面视频弹出到悬浮画中画小窗，若已开启则退出画中画。"
+  },
+  "helpExample_media_pip": {
+    "message": "配合「播放媒体」使用，切到其他标签页干活时继续悬浮观看课程或直播。"
+  },
+  "helpPurpose_unlock_copy": {
+    "message": "在限制复制的网页上恢复文字选中、复制和右键菜单。"
+  },
+  "helpExample_unlock_copy": {
+    "message": "在禁止划选的文章页运行一次即可正常选词复制；刷新页面会恢复网站默认行为。"
+  },
+  "label_stripTracking": {
+    "message": "移除追踪参数（utm_*、fbclid 等）"
+  },
+  "content_pipEntered": {
+    "message": "已开启画中画"
+  },
+  "content_pipExited": {
+    "message": "已退出画中画"
+  },
+  "content_noVideo": {
+    "message": "当前页面未找到视频"
+  },
+  "content_pipFailed": {
+    "message": "画中画开启失败，请先在页面播放视频后再试。"
+  },
+  "content_copyUnlocked": {
+    "message": "已解除网页禁止复制与右键"
+  },
+  "tmpl_mediaPip": {
+    "message": "视频画中画"
+  },
+  "tmpl_mediaPip_desc": {
+    "message": "确保页面视频开始播放并切入悬浮画中画小窗，再次运行退出"
+  },
+  "tmpl_videoSpeedBoost": {
+    "message": "视频 1.5x 速看"
+  },
+  "tmpl_videoSpeedBoost_desc": {
+    "message": "确保视频开始播放并连续加速两次（+0.5x），不改变原页面配色"
+  },
+  "tmpl_removeOverlay": {
+    "message": "移除遮罩与解除滚动锁"
+  },
+  "tmpl_removeOverlay_desc": {
+    "message": "恢复页面滚动并隐藏常见全屏弹窗遮罩，再次运行即可还原"
+  },
+  "tmpl_cleanShareLink": {
+    "message": "净化追踪参数并复制链接"
+  },
+  "tmpl_cleanShareLink_desc": {
+    "message": "自动移除 utm_*、fbclid、spm 等追踪参数后，复制干净的 Markdown 链接"
+  },
+  "tmpl_webArchiveSnapshot": {
+    "message": "查看网页历史快照"
+  },
+  "tmpl_webArchiveSnapshot_desc": {
+    "message": "在新标签页打开当前网址的 Wayback Machine 历史存档，应对死链或改版"
+  },
+  "tmpl_askAiSelection": {
+    "message": "划词一键问 AI（条件分支）"
+  },
+  "tmpl_askAiSelection_desc": {
+    "message": "有选中文字就打开 Perplexity 追问（无需本地模型）；未选中则提示先划词"
+  },
+  "tmpl_askAiSelection_else": {
+    "message": "提示先划词（分支）"
+  },
+  "tmpl_askAiSelection_else_desc": {
+    "message": "由条件动作在不满足时触发：提示用户先选中要提问的文字"
+  },
+  "tmpl_askAiSelection_elseMsg": {
+    "message": "请先在页面上选中要提问的文字"
+  },
+  "filePresetGroup": {
+    "message": "常用类型模板"
+  },
+  "filePreset_pdf": {
+    "message": "PDF"
+  },
+  "filePreset_documents": {
+    "message": "文档"
+  },
+  "filePreset_images": {
+    "message": "图片"
+  },
+  "filePreset_archives": {
+    "message": "压缩包"
+  },
+  "filePreset_media": {
+    "message": "音视频"
+  },
+  "cssPresetGroup": {
+    "message": "常用样式模板"
+  },
+  "cssPreset_reader": {
+    "message": "极简阅读"
+  },
+  "cssPreset_overlay": {
+    "message": "移除遮罩"
+  },
+  "cssPreset_hideSticky": {
+    "message": "隐藏固定顶栏"
+  },
+  "cssPreset_grayscale": {
+    "message": "灰度模式"
+  },
+  "cssPreset_largeText": {
+    "message": "放大正文"
+  },
+  "selectorPresetGroup": {
+    "message": "常用区域模板"
+  },
+  "selectorPreset_article": {
+    "message": "文章正文"
+  },
+  "selectorPreset_headings": {
+    "message": "标题大纲"
+  },
+  "selectorPreset_code": {
+    "message": "代码块"
+  },
+  "selectorPreset_tables": {
+    "message": "表格"
+  },
+  "selectorPreset_body": {
+    "message": "整页文字"
+  },
+  "copyPresetGroup": {
+    "message": "常用格式模板"
+  },
+  "copyPreset_titleUrl": {
+    "message": "标题 + 网址"
+  },
+  "copyPreset_markdown": {
+    "message": "Markdown 链接"
+  },
+  "copyPreset_quote": {
+    "message": "摘录引用"
+  },
+  "copyPreset_issue": {
+    "message": "问题反馈"
+  },
+  "copyPreset_outputSource": {
+    "message": "结果 + 来源"
+  },
+  "actionName_tile_window": {
+    "message": "窗口半屏贴靠"
+  },
+  "actionName_pick_color": {
+    "message": "网页吸色滴管"
+  },
+  "actionName_highlight_text": {
+    "message": "页内高亮关键词"
+  },
+  "actionName_show_qrcode": {
+    "message": "生成当前页二维码"
+  },
+  "helpPurpose_tile_window": {
+    "message": "将当前浏览器窗口贴靠到屏幕的左半屏、右半屏、上半屏或下半屏。"
+  },
+  "helpExample_tile_window": {
+    "message": "先将当前窗口贴靠左半屏，再把当前标签移入新窗口并贴靠右半屏，一键实现左右分屏对照。"
+  },
+  "helpPurpose_pick_color": {
+    "message": "启动浏览器原生取色滴管点选屏幕任意像素颜色，复制十六进制色值并作为 {output} 传给下一步。"
+  },
+  "helpExample_pick_color": {
+    "message": "从参考设计稿直接吸取主题色，或把 {output} 传给自定义复制模板拼出 CSS 变量。"
+  },
+  "helpPurpose_highlight_text": {
+    "message": "在当前网页用不同颜色标亮多个逗号分隔的关键词；用相同内容或留空再次运行即可一键清除高亮。"
+  },
+  "helpExample_highlight_text": {
+    "message": "搭配「弹窗输入文本」并填入 {output}，在长文或日志页一次性标亮多个关键词。"
+  },
+  "helpPurpose_show_qrcode": {
+    "message": "在当前页面本地生成并弹出二维码浮层，默认编码当前网址，全程离线不发任何外部请求；再次运行关闭。"
+  },
+  "helpExample_show_qrcode": {
+    "message": "留空即可手机扫码接力浏览当前页，或填入 {output} 为上一步提取或净化的内容生成二维码。"
+  },
+  "label_extractFormat": {
+    "message": "输出格式"
+  },
+  "option_extractFormat_text": {
+    "message": "纯文本"
+  },
+  "option_extractFormat_markdown": {
+    "message": "Markdown（保留标题、链接、代码块与表格）"
+  },
+  "label_fullPageScreenshot": {
+    "message": "滚动拼接整页长截图"
+  },
+  "error_captureChanged": {
+    "message": "截图已停止。截图时请保持目标标签页处于前台，不要滚动页面。"
+  },
+  "error_fullPageLimit": {
+    "message": "页面过大，无法截取整页。请截取可见区域，或在“打印”中选择“另存为 PDF”。"
+  },
+  "error_pageArchiveFailed": {
+    "message": "Chrome 无法将此页面保存为 MHTML。请刷新页面后重试。"
+  },
+  "label_tilePosition": {
+    "message": "贴靠位置"
+  },
+  "option_tile_left": {
+    "message": "左半屏"
+  },
+  "option_tile_right": {
+    "message": "右半屏"
+  },
+  "option_tile_top": {
+    "message": "上半屏"
+  },
+  "option_tile_bottom": {
+    "message": "下半屏"
+  },
+  "label_highlightKeywords": {
+    "message": "高亮关键词（多个用逗号隔开，留空则清除高亮）"
+  },
+  "placeholder_highlightKeywords": {
+    "message": "如：免费, 折扣 或 {output}"
+  },
+  "label_qrText": {
+    "message": "二维码内容（留空则编码当前网页网址）"
+  },
+  "content_colorCopied": {
+    "message": "已复制色值：$1"
+  },
+  "content_eyeDropperUnsupported": {
+    "message": "当前浏览器不支持 EyeDropper 取色接口"
+  },
+  "content_eyeDropperFailed": {
+    "message": "无法打开取色滴管，请先点击一下网页再试。"
+  },
+  "content_highlightsCleared": {
+    "message": "已清除页内高亮"
+  },
+  "content_highlightsApplied": {
+    "message": "已高亮 $1 处匹配"
+  },
+  "content_noMatches": {
+    "message": "页面上未找到匹配文字"
+  },
+  "content_qrTooLong": {
+    "message": "内容过长，无法编码为二维码"
+  },
+  "tmpl_splitScreenTabs": {
+    "message": "左右分屏对照浏览"
+  },
+  "tmpl_splitScreenTabs_desc": {
+    "message": "将当前窗口贴靠左半屏，再把当前标签拆到独立新窗口并贴靠右半屏"
+  },
+  "tmpl_smartTranslate": {
+    "message": "划词或整页谷歌翻译（双模）"
+  },
+  "tmpl_smartTranslate_desc": {
+    "message": "有选中文字就用 Google 翻译选区，未选中则自动翻译整页，无需本地 AI"
+  },
+  "tmpl_smartTranslate_else": {
+    "message": "整页谷歌翻译（分支）"
+  },
+  "tmpl_smartTranslate_else_desc": {
+    "message": "由双模翻译在未选中文字时触发：在新标签页打开当前网页的完整翻译版"
+  },
+  "tmpl_cleanPdfExport": {
+    "message": "纯净网页打印与导出 PDF"
+  },
+  "tmpl_cleanPdfExport_desc": {
+    "message": "先隐藏侧边栏、导航和页脚，再直接唤起打印 / 另存为 PDF 对话框"
+  },
+  "tmpl_grayscaleFocus": {
+    "message": "灰度降噪防沉迷"
+  },
+  "tmpl_grayscaleFocus_desc": {
+    "message": "一键将网页转为黑白灰度降低视觉刺激，再次运行恢复彩色，适合配网址自动运行"
+  },
+  "tmpl_killStickyBar": {
+    "message": "移除吸顶导航与悬浮栏"
+  },
+  "tmpl_killStickyBar_desc": {
+    "message": "取消页面顶部固定或吸顶悬浮栏遮挡，再次运行还原"
+  },
+  "tmpl_multiHighlight": {
+    "message": "网页关键词多色高亮"
+  },
+  "tmpl_multiHighlight_desc": {
+    "message": "弹窗输入多个逗号分隔的关键词并在页内分色标亮，留空或重复输入即可清除"
+  },
+  "tmpl_multiHighlight_ask": {
+    "message": "输入要高亮的关键词（逗号分隔，留空清除）："
+  },
+  "tmpl_clipArticleMarkdown": {
+    "message": "文章转 Markdown 离线剪藏"
+  },
+  "tmpl_clipArticleMarkdown_desc": {
+    "message": "离线把正文标题、链接、代码块和表格转为干净 Markdown 并附来源日期复制"
+  },
+  "tmpl_pageQrCode": {
+    "message": "网页二维码传手机"
+  },
+  "tmpl_pageQrCode_desc": {
+    "message": "净化追踪参数后在本地直接弹出当前网页二维码，扫码传手机且不经过任何第三方服务器"
+  },
+  "tmpl_siteBlockerGuard": {
+    "message": "摸鱼网站拦路虎"
+  },
+  "tmpl_siteBlockerGuard_desc": {
+    "message": "配合网址自动运行绑定分心站点：打开时弹出冷静确认，点取消立即关闭标签"
+  },
+  "tmpl_siteBlockerGuard_else": {
+    "message": "立即关闭分心标签（分支）"
+  },
+  "tmpl_siteBlockerGuard_else_desc": {
+    "message": "由摸鱼网站拦路虎在取消访问时触发：立即关闭当前标签页"
+  },
+  "tmpl_siteBlockerGuard_ask": {
+    "message": "专注时间：确定还要打开这个网站吗？点「取消」立即关闭此标签页。"
+  },
+  "tmpl_pomodoroTimer": {
+    "message": "番茄钟倒计时语音提醒"
+  },
+  "tmpl_pomodoroTimer_desc": {
+    "message": "添加后可设 1500 秒一次性倒计时或每 20 分钟定时循环，到点弹出系统通知并语音提醒休息"
+  },
+  "tmpl_pomodoroTimer_msg": {
+    "message": "番茄钟时间到了，起来活动一下，休息 5 分钟吧。"
+  },
+  "tmpl_communityDiscussions": {
+    "message": "一键看 HN 与 Reddit 讨论"
+  },
+  "tmpl_communityDiscussions_desc": {
+    "message": "按当前网页标题同时在 Hacker News 与 Reddit 搜索社区讨论帖"
+  },
+  "tmpl_fullPageScreenshot": {
+    "message": "整页长截图"
+  },
+  "tmpl_fullPageScreenshot_desc": {
+    "message": "自动滚动隐藏吸顶栏并拼接整页 PNG 长图保存到下载目录"
+  },
+  "tmpl_autoRefreshWatch": {
+    "message": "网页定时自动刷新"
+  },
+  "tmpl_autoRefreshWatch_desc": {
+    "message": "先校验目标网址再刷新，添加后设置每 N 分钟定时触发即可防误刷其他标签"
+  },
+  "tmpl_extractPageTables": {
+    "message": "提取网页表格为 Markdown"
+  },
+  "tmpl_extractPageTables_desc": {
+    "message": "提取当前页面中的 HTML 表格并转换为标准 Markdown 表格复制"
+  },
+  "tmpl_quickFormFiller": {
+    "message": "开发测试表单一键填充"
+  },
+  "tmpl_quickFormFiller_desc": {
+    "message": "仅在本地测试环境填入带日期与时间的测试邮箱和姓名，可按需增改选择器"
+  },
+  "tmpl_pageSpeedAudit": {
+    "message": "一键测速网页性能（PageSpeed）"
+  },
+  "tmpl_pageSpeedAudit_desc": {
+    "message": "在新标签页用 Google PageSpeed Insights 检测当前网址的 Lighthouse 性能与核心指标"
+  },
+  "tmpl_quickPrivacySweep": {
+    "message": "离席隐私清理（先确认）"
+  },
+  "tmpl_quickPrivacySweep_desc": {
+    "message": "二次确认后清除下载记录与浏览器缓存并关闭其他标签页"
+  },
+  "tmpl_quickPrivacySweep_ask": {
+    "message": "确定要清除下载记录和浏览器缓存，并关闭其他标签页吗？"
+  },
+  "actionName_open_multiple_urls": {
+    "message": "批量打开多个网址"
+  },
+  "actionName_copy_text_fragment": {
+    "message": "复制划选高亮定位链接"
+  },
+  "actionName_count_words": {
+    "message": "统计字数与阅读时长"
+  },
+  "actionName_toggle_bionic_reading": {
+    "message": "仿生阅读开/关"
+  },
+  "actionName_toggle_auto_scroll": {
+    "message": "自动匀速滚动开/关"
+  },
+  "actionName_media_toggle_loop": {
+    "message": "视频循环播放开/关"
+  },
+  "actionName_capture_video_frame": {
+    "message": "截取视频原画帧"
+  },
+  "actionName_format_json_page": {
+    "message": "格式化当前 JSON 页面"
+  },
+  "actionName_resize_window": {
+    "message": "调整窗口尺寸"
+  },
+  "actionName_inspect_font": {
+    "message": "网页字体识别"
+  },
+  "actionName_measure_element": {
+    "message": "网页元素像素量尺"
+  },
+  "actionName_extract_page_seo": {
+    "message": "提取网页 SEO 报告"
+  },
+  "helpPurpose_open_multiple_urls": {
+    "message": "从 {clipboard} 或指定文本提取去重后的网页链接，并在上限内批量于后台标签页打开。"
+  },
+  "helpExample_open_multiple_urls": {
+    "message": "从聊天记录或笔记复制一串链接后，用 {clipboard} 一次批量打开最多 20 个标签页。"
+  },
+  "helpPurpose_copy_text_fragment": {
+    "message": "将当前选中文字编码为浏览器原生高亮锚点链接，打开即可直接滚动并标亮该句段。"
+  },
+  "helpExample_copy_text_fragment": {
+    "message": "在长篇文档里划选关键一句，一键复制带净化参数的定位链接发给同事或贴进工单。"
+  },
+  "helpPurpose_count_words": {
+    "message": "统计选中文字（未选中则统计文章正文）的词数、字符数与预计阅读分钟数，弹窗提示并作为 {output} 输出。"
+  },
+  "helpExample_count_words": {
+    "message": "开读长文前先估算阅读耗时，或把 {output} 拼进笔记摘录卡片里。"
+  },
+  "helpPurpose_toggle_bionic_reading": {
+    "message": "本地加粗正文英文单词前半段字母以辅助快速扫读；再次运行即可一键还原原页面。"
+  },
+  "helpExample_toggle_bionic_reading": {
+    "message": "阅读长篇英文技术文档或博客时一键开启，无需单独安装付费仿生阅读扩展。"
+  },
+  "helpPurpose_toggle_auto_scroll": {
+    "message": "按所选速度平滑匀速向下滚动页面；再次运行、拨动滚轮或按 Escape 键立即停止。"
+  },
+  "helpExample_toggle_auto_scroll": {
+    "message": "看长篇小说、歌词、吉他谱或菜谱时解放双手自动滚屏。"
+  },
+  "helpPurpose_media_toggle_loop": {
+    "message": "开启或关闭当前网页正在播放的音视频循环播放属性。"
+  },
+  "helpExample_media_toggle_loop": {
+    "message": "听歌、练外语或看操作演示视频时一键循环播放，不用翻播放器菜单。"
+  },
+  "helpPurpose_capture_video_frame": {
+    "message": "直接抓取当前视频原画分辨率的无控件纯净画面为 PNG，并保存到下载目录 hotkey-chain。"
+  },
+  "helpExample_capture_video_frame": {
+    "message": "从网课或演示视频中一键抓取清晰的幻灯片原画帧，无需事后裁掉播放器和边框。"
+  },
+  "helpPurpose_format_json_page": {
+    "message": "在当前页面离线格式化 JSON，再次运行可恢复原文。"
+  },
+  "helpExample_format_json_page": {
+    "message": "在 Chrome 直接打开 API 接口页后一键美化阅读，也可衔接复制动作通过 {output} 复制格式化后的 JSON。"
+  },
+  "helpPurpose_resize_window": {
+    "message": "将当前浏览器窗口精准调整到指定的像素宽高，便于响应式断点测试。"
+  },
+  "helpExample_resize_window": {
+    "message": "一键切到 375 × 812 预览手机排版，或切到 1440 × 900 恢复桌面宽屏。"
+  },
+  "helpPurpose_inspect_font": {
+    "message": "悬停网页任意文字实时查看字体家族、字号、字重、行高与颜色；点击复制并作为 {output} 输出。"
+  },
+  "helpExample_inspect_font": {
+    "message": "查看参考设计站点的标题字体规格，把 {output} 直接贴进设计规范文档。"
+  },
+  "helpPurpose_measure_element": {
+    "message": "悬停网页任意元素实时显示像素宽高与坐标；点击复制尺寸并作为 {output} 输出。"
+  },
+  "helpExample_measure_element": {
+    "message": "无需打开开发者工具，直接在页面上核对卡片宽度或横幅像素高度。"
+  },
+  "helpPurpose_extract_page_seo": {
+    "message": "离线提取当前页面的标题、描述、Canonical、Robots、Open Graph、H1 至 H3 数量、缺失 alt 图片数与链接统计。"
+  },
+  "helpExample_extract_page_seo": {
+    "message": "落地页上线前一键运行，直接复制一份完整的 Markdown 格式 SEO 检查清单。"
+  },
+  "label_multiUrlsText": {
+    "message": "网址来源文本（每行或文本中的链接）"
+  },
+  "label_maxTabs": {
+    "message": "单次最多打开标签数"
+  },
+  "label_scrollSpeed": {
+    "message": "滚动速度"
+  },
+  "option_scrollSpeed_slow": {
+    "message": "慢速（精读）"
+  },
+  "option_scrollSpeed_medium": {
+    "message": "中速（常规）"
+  },
+  "option_scrollSpeed_fast": {
+    "message": "快速（速览）"
+  },
+  "viewportPresetGroup": {
+    "message": "常用尺寸模板"
+  },
+  "viewportPreset_mobile": {
+    "message": "手机"
+  },
+  "viewportPreset_tablet": {
+    "message": "平板"
+  },
+  "viewportPreset_laptop": {
+    "message": "笔记本"
+  },
+  "viewportPreset_desktop": {
+    "message": "桌面"
+  },
+  "label_windowWidth": {
+    "message": "宽度 (px)"
+  },
+  "label_windowHeight": {
+    "message": "高度 (px)"
+  },
+  "content_noUrlsFound": {
+    "message": "未找到有效的网页链接"
+  },
+  "content_textFragmentCopied": {
+    "message": "已复制高亮定位链接"
+  },
+  "content_wordStats": {
+    "message": "$1 词 · $2 字符 · 约 $3 分钟读完"
+  },
+  "content_bionicOn": {
+    "message": "已开启仿生阅读"
+  },
+  "content_bionicOff": {
+    "message": "已还原正常阅读"
+  },
+  "content_autoScrollStarted": {
+    "message": "已开启自动滚屏（滚动鼠标或按 Esc 停止）"
+  },
+  "content_autoScrollStopped": {
+    "message": "已停止自动滚屏"
+  },
+  "content_mediaLoopOn": {
+    "message": "已开启视频循环播放"
+  },
+  "content_mediaLoopOff": {
+    "message": "已关闭视频循环播放"
+  },
+  "content_videoFrameProtected": {
+    "message": "该视频受 DRM 或跨域保护，无法直接抓取原画帧，请改用网页截图"
+  },
+  "content_invalidJson": {
+    "message": "当前页面不是有效的 JSON 内容"
+  },
+  "content_fontCopied": {
+    "message": "已复制字体信息"
+  },
+  "content_measureCopied": {
+    "message": "已复制元素尺寸：$1"
+  },
+  "content_seoCopied": {
+    "message": "已复制网页 SEO 体检报告"
+  },
+  "inspector_fontHint": {
+    "message": "点击文字复制字体信息 · 按 Esc 退出"
+  },
+  "inspector_measureHint": {
+    "message": "点击元素复制像素尺寸 · 按 Esc 退出"
+  },
+  "tmpl_warmNightFilter": {
+    "message": "暖色护眼防蓝光滤镜"
+  },
+  "tmpl_warmNightFilter_desc": {
+    "message": "为页面叠加柔和暖琥珀色护眼滤镜，不反色不破坏图片配色，再次运行关闭"
+  },
+  "tmpl_unhookYoutube": {
+    "message": "YouTube 极简专注（隐藏推荐）"
+  },
+  "tmpl_unhookYoutube_desc": {
+    "message": "隐藏 YouTube 首页信息流、右侧相关推荐、Shorts 与评论区，再次运行还原，可配网址自动运行"
+  },
+  "tmpl_lookupDictionary": {
+    "message": "划词查权威词典"
+  },
+  "tmpl_lookupDictionary_desc": {
+    "message": "确认已选中单词后，在新标签打开剑桥词典查看释义、音标与例句"
+  },
+  "tmpl_copyTextFragmentLink": {
+    "message": "复制划选高亮定位链接"
+  },
+  "tmpl_copyTextFragmentLink_desc": {
+    "message": "净化追踪参数并生成带 #:~:text= 锚点的分享链接，打开直接滚动高亮到所选句段"
+  },
+  "tmpl_scholarSelectionSearch": {
+    "message": "划词查 Google 学术论文"
+  },
+  "tmpl_scholarSelectionSearch_desc": {
+    "message": "确认已选中标题或术语后，在新标签打开 Google Scholar 检索论文与引用"
+  },
+  "tmpl_pesticideLayout": {
+    "message": "CSS 盒模型轮廓调试"
+  },
+  "tmpl_pesticideLayout_desc": {
+    "message": "为页面元素绘制浅蓝/红色布局轮廓线，快速排查盒模型对齐与横向溢出，再次运行关闭"
+  },
+  "tmpl_mobileViewportResize": {
+    "message": "切换手机响应式视口（375×812）"
+  },
+  "tmpl_mobileViewportResize_desc": {
+    "message": "一键将当前窗口调整为 375×812 移动端尺寸，编辑器内可切换平板/笔记本/桌面预设"
+  },
+  "tmpl_virusTotalCheck": {
+    "message": "VirusTotal 网址安全查毒"
+  },
+  "tmpl_virusTotalCheck_desc": {
+    "message": "净化追踪参数后，在新标签打开 VirusTotal 检测当前网址的钓鱼与恶意安全报告"
+  },
+  "varChip_host": {
+    "message": "网站域名"
+  },
+  "actionName_toggle_cinema_dim": {
+    "message": "影院关灯模式开/关"
+  },
+  "actionName_media_transform": {
+    "message": "视频镜像/旋转"
+  },
+  "actionName_speed_read_rsvp": {
+    "message": "RSVP 逐词闪读器"
+  },
+  "actionName_toggle_reading_ruler": {
+    "message": "阅读聚焦标尺开/关"
+  },
+  "actionName_toggle_page_draw": {
+    "message": "网页画笔批注开/关"
+  },
+  "actionName_pick_image_url": {
+    "message": "点选网页图片获取链接"
+  },
+  "actionName_zap_element": {
+    "message": "点击清除页面元素"
+  },
+  "actionName_extract_emails": {
+    "message": "提取网页邮箱地址"
+  },
+  "actionName_detect_tech_stack": {
+    "message": "探测网站技术栈"
+  },
+  "actionName_extract_page_svgs": {
+    "message": "提取网页 SVG 图标"
+  },
+  "actionName_toggle_password_visibility": {
+    "message": "显示/隐藏密码框明文"
+  },
+  "actionName_merge_all_windows": {
+    "message": "合并所有浏览器窗口"
+  },
+  "actionName_enable_table_sort": {
+    "message": "启用网页表格排序"
+  },
+  "helpPurpose_toggle_cinema_dim": {
+    "message": "将视频之外的周围页面压暗成影院黑幕，保留视频原色高亮与正常操作；点击黑幕或按 Escape 恢复。"
+  },
+  "helpExample_toggle_cinema_dim": {
+    "message": "看电影或网课时一键关灯聚焦画面，不会像全页暗黑模式那样破坏视频配色。"
+  },
+  "helpPurpose_media_transform": {
+    "message": "将当前网页视频水平镜像翻转、顺时针旋转 90 度，或恢复正常方向。"
+  },
+  "helpExample_media_transform": {
+    "message": "跟练舞蹈、健身或吉他教程时水平镜像，或将横竖拍反的手机视频旋转 90 度。"
+  },
+  "helpPurpose_speed_read_rsvp": {
+    "message": "离线弹出逐词居中闪现速读器，按设定速度播放当前选区或文章正文。"
+  },
+  "helpExample_speed_read_rsvp": {
+    "message": "以 350 词/分钟快速扫读长篇通讯，按空格暂停、上下方向键随时调速。"
+  },
+  "helpPurpose_toggle_reading_ruler": {
+    "message": "叠加跟随鼠标移动的高亮阅读横条并压暗上下区域；按 Escape 或再次运行关闭。"
+  },
+  "helpExample_toggle_reading_ruler": {
+    "message": "阅读宽表格或密集论文时防止串行，保持视线聚焦当前行。"
+  },
+  "helpPurpose_toggle_page_draw": {
+    "message": "在网页上叠加透明画布，内置红蓝绿画笔、黄色荧光笔、撤销与清空工具；按 Escape 或再次运行关闭。"
+  },
+  "helpExample_toggle_page_draw": {
+    "message": "屏幕共享讲解时直接圈画重点，再配合截图动作把带批注的画面保存下来。"
+  },
+  "helpPurpose_pick_image_url": {
+    "message": "悬停并点选当前网页任意图片以提取完整图片地址，复制并作为 {output} 传给后续动作。"
+  },
+  "helpExample_pick_image_url": {
+    "message": "搭配「打开网址」并在链接中填入 {output}，实现点选网页任意图片一键以图搜图。"
+  },
+  "helpPurpose_zap_element": {
+    "message": "启动页面元素橡皮擦，点击即可移除不需要的浮窗、广告位或侧栏并支持撤销；按 Escape 结束。"
+  },
+  "helpExample_zap_element": {
+    "message": "阅读或打印前随手点掉浮动客服气泡、促销横幅或遮挡弹窗。"
+  },
+  "helpPurpose_extract_emails": {
+    "message": "离线扫描当前网页正文与 mailto 链接，提取全部去重邮箱地址，复制并作为 {output} 输出。"
+  },
+  "helpExample_extract_emails": {
+    "message": "在团队联系页或名录页面一键提取所有去重联系邮箱。"
+  },
+  "helpPurpose_detect_tech_stack": {
+    "message": "本地检测页面全局变量、脚本与标签以识别前端框架、CMS 与工具，复制并作为 {output} 输出。"
+  },
+  "helpExample_detect_tech_stack": {
+    "message": "一键识别站点使用 React、Vue、Next.js、Tailwind CSS、WordPress 还是 Shopify，连 localhost 内网也适用。"
+  },
+  "helpPurpose_extract_page_svgs": {
+    "message": "收集当前页面所有内联 SVG 图形并在本地弹窗网格预览，支持一键复制代码或下载 SVG 文件。"
+  },
+  "helpExample_extract_page_svgs": {
+    "message": "无需翻找开发者工具 DOM 源码，直接在设计系统或官网页面预览并导出矢量图标与 Logo。"
+  },
+  "helpPurpose_toggle_password_visibility": {
+    "message": "将当前页面的密码输入框临时切换为明文显示以便核对；再次运行恢复星号掩码。"
+  },
+  "helpExample_toggle_password_visibility": {
+    "message": "在没有自带「小眼睛」按钮的登录表单里，提交前核对复杂密码是否输错。"
+  },
+  "helpPurpose_merge_all_windows": {
+    "message": "将其他所有普通浏览器窗口的标签页一键合并到当前窗口，同时保留固定标签状态。"
+  },
+  "helpExample_merge_all_windows": {
+    "message": "分屏对照工作结束后把分散的窗口一键合回单窗口，再接按域名分组整理。"
+  },
+  "helpPurpose_enable_table_sort": {
+    "message": "为页面上的静态 HTML 表格表头启用点击排序，自动识别数字与文本进行升序或降序排列。"
+  },
+  "helpExample_enable_table_sort": {
+    "message": "无需导出到电子表格，直接在网页上对价格对比表、性能跑分表或百科表格按列排序。"
+  },
+  "label_videoTransform": {
+    "message": "画面变换"
+  },
+  "option_transform_mirror": {
+    "message": "水平镜像翻转"
+  },
+  "option_transform_rotate90": {
+    "message": "顺时针旋转 90°"
+  },
+  "option_transform_reset": {
+    "message": "恢复正常"
+  },
+  "label_rsvpWpm": {
+    "message": "阅读速度 (WPM)"
+  },
+  "content_cinemaOn": {
+    "message": "已进入影院关灯模式（点击黑幕或按 Esc 退出）"
+  },
+  "content_cinemaOff": {
+    "message": "已恢复正常亮度"
+  },
+  "content_videoTransformed": {
+    "message": "已更新视频画面：$1"
+  },
+  "content_rulerOn": {
+    "message": "已开启阅读聚焦标尺（按 Esc 退出）"
+  },
+  "content_rulerOff": {
+    "message": "已关闭阅读聚焦标尺"
+  },
+  "content_imageUrlCopied": {
+    "message": "已复制图片链接"
+  },
+  "content_noEmailsFound": {
+    "message": "当前页面未找到邮箱地址"
+  },
+  "content_emailsCopied": {
+    "message": "已复制页面邮箱地址"
+  },
+  "content_noTechDetected": {
+    "message": "未检测到常见前端框架或 CMS 标识"
+  },
+  "content_techDetected": {
+    "message": "已复制网站技术栈：$1"
+  },
+  "btn_copySvg": {
+    "message": "复制 SVG"
+  },
+  "content_noSvgsFound": {
+    "message": "当前页面未找到内联 SVG 图标"
+  },
+  "content_noPasswordsFound": {
+    "message": "当前页面未找到密码输入框"
+  },
+  "content_passwordsShown": {
+    "message": "已临时显示密码框明文"
+  },
+  "content_passwordsHidden": {
+    "message": "已恢复隐藏密码框"
+  },
+  "content_windowsMerged": {
+    "message": "已将其他窗口的 $1 个标签页合并到当前窗口"
+  },
+  "content_noOtherWindows": {
+    "message": "没有其他可合并的浏览器窗口"
+  },
+  "content_noTablesFound": {
+    "message": "当前页面未找到可排序的表格"
+  },
+  "content_tableSortEnabled": {
+    "message": "已为 $1 个表格启用排序（点击表头切换升/降序）"
+  },
+  "inspector_imageHint": {
+    "message": "点击任意图片提取链接 · 按 Esc 退出"
+  },
+  "inspector_zapHint": {
+    "message": "点击任意元素即可移除 · 按 Esc 完成"
+  },
+  "tmpl_searchCurrentSite": {
+    "message": "当前网站精准站内搜索"
+  },
+  "tmpl_searchCurrentSite_desc": {
+    "message": "弹窗输入关键词后，用 Google site: 语法在当前网站域名内精准检索"
+  },
+  "tmpl_searchCurrentSite_ask": {
+    "message": "在当前网站内搜索："
+  },
+  "tmpl_reverseImageSearch": {
+    "message": "点选网页图片以图搜图"
+  },
+  "tmpl_reverseImageSearch_desc": {
+    "message": "点选页面任意图片提取原图链接，直接打开 Google Lens 搜同款或查出处"
+  },
+  "tmpl_whoisDomainLookup": {
+    "message": "一键查域名 WHOIS 信息"
+  },
+  "tmpl_whoisDomainLookup_desc": {
+    "message": "在新标签页查询当前网站域名的 WHOIS 注册信息、到期日与 DNS 记录"
+  },
+  "quick_pinWall": {
+    "message": "快捷按钮"
+  },
+  "quick_pinLess": {
+    "message": "收起"
+  },
+  "dock_title": {
+    "message": "网页悬浮快捷栏"
+  },
+  "dock_enable": {
+    "message": "在网页边缘显示已固定的动作链图标"
+  },
+  "dock_edgeLabel": {
+    "message": "停靠边缘"
+  },
+  "dock_edgeRight": {
+    "message": "右侧"
+  },
+  "dock_edgeLeft": {
+    "message": "左侧"
+  },
+  "dock_edgeBottom": {
+    "message": "底部"
+  },
+  "dock_modeLabel": {
+    "message": "展开方式"
+  },
+  "dock_modeCollapsed": {
+    "message": "贴边自动收起"
+  },
+  "dock_modeExpanded": {
+    "message": "常驻展开"
+  },
+  "dock_hiddenSites": {
+    "message": "已隐藏的网站"
+  },
+  "dock_unhideSite": {
+    "message": "恢复显示"
+  },
+  "dock_filterPinned": {
+    "message": "悬浮栏"
+  },
+  "dock_pinChain": {
+    "message": "固定到网页悬浮栏"
+  },
+  "dock_unpinChain": {
+    "message": "从网页悬浮栏移除"
+  },
+  "dock_autoEnabledToast": {
+    "message": "已自动开启网页悬浮快捷栏，可在设置中调整位置或关闭"
+  },
+  "dock_expand": {
+    "message": "展开悬浮快捷栏"
+  },
+  "dock_collapse": {
+    "message": "收起悬浮快捷栏"
+  },
+  "dock_pinOpen": {
+    "message": "保持常驻展开"
+  },
+  "dock_autoHide": {
+    "message": "贴边自动收起"
+  },
+  "dock_drag": {
+    "message": "拖动调整位置"
+  },
+  "dock_hideSite": {
+    "message": "在此网站隐藏"
+  },
+  "dock_hideTab": {
+    "message": "仅在当前标签页隐藏"
+  },
+  "dock_more": {
+    "message": "悬浮栏选项"
+  },
+  "icon_pick": {
+    "message": "选择图标"
+  },
+  "icon_customPlaceholder": {
+    "message": "自定义 Emoji"
+  },
+  "icon_reset": {
+    "message": "默认"
+  },
+  "quickAccess_title": {
+    "message": "快捷入口"
+  },
+  "quickAccess_pinMenu": {
+    "message": "固定到弹窗图标墙与右键菜单"
+  },
+  "quickAccess_pinDock": {
+    "message": "固定到网页悬浮栏"
+  },
+  "quickAccess_dockMatchOnly": {
+    "message": "仅在匹配网址规则的网站显示"
+  },
+  "quickAccess_addBookmark": {
+    "message": "添加到书签栏"
+  },
+  "quickAccess_bookmarkHint": {
+    "message": "提示：中键或 Ctrl+左键点击书签，可在不离开当前网页的情况下直接运行。"
+  },
+  "quickAccess_bookmarkAdded": {
+    "message": "已添加到书签栏：$1"
+  },
+  "quickAccess_bookmarkUpdated": {
+    "message": "已更新书签栏按钮：$1"
+  },
+  "launcher_running": {
+    "message": "正在运行…"
+  },
+  "launcher_done": {
+    "message": "已完成"
+  },
+  "launcher_notFound": {
+    "message": "未找到该动作链"
+  },
+  "label_bypassCache": {
+    "message": "强制刷新（忽略缓存）"
+  },
+  "label_deduplicateTabs": {
+    "message": "去除重复网址"
+  },
+  "dock_sizeLabel": {
+    "message": "按钮尺寸"
+  },
+  "dock_sizeSm": {
+    "message": "紧凑"
+  },
+  "dock_sizeMd": {
+    "message": "标准"
+  },
+  "dock_sizeLg": {
+    "message": "舒适"
+  },
+  "dock_showLabels": {
+    "message": "在悬浮栏按钮上显示动作链名称"
+  },
+  "dock_toggleLabelsOn": {
+    "message": "显示名称"
+  },
+  "dock_toggleLabelsOff": {
+    "message": "仅显示图标"
+  },
+  "defaultChain_fullScreenshot": {
+    "message": "整页长截图"
+  },
+  "defaultChain_mediaPip": {
+    "message": "视频画中画"
+  },
+  "defaultChain_darkMode": {
+    "message": "深色模式"
+  },
+  "defaultChain_unlockCopy": {
+    "message": "解除复制限制"
+  },
+  "defaultChain_clipArticle": {
+    "message": "正文转 Markdown"
+  },
+  "error_discardActiveTab": { "message": "请先切换到另一个已有标签页，再休眠此标签页。" },
+  "error_discardFailed": { "message": "Chrome 未休眠此标签页。" }
 }

@@ -1,13 +1,48 @@
+function isPlainKey(event) {
+  if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return false;
+  return !event.shiftKey || event.key.length === 1;
+}
+
+let commandShortcuts = new Map();
+let commandLabels = new Map();
+
+async function refreshCommandShortcuts() {
+  try {
+    const all = await chrome.commands.getAll();
+    if (all.length === commandShortcuts.size && all.every(cmd =>
+      commandShortcuts.get(cmd.name) === (cmd.shortcut || "") && commandLabels.get(cmd.name) === cmd.description)) return false;
+    commandShortcuts = new Map(all.map(cmd => [cmd.name, cmd.shortcut || ""]));
+    commandLabels = new Map(all.map(cmd => [cmd.name, cmd.description]));
+    return true;
+  } catch (error) {
+    console.warn("Failed to read registered shortcuts:", error);
+    return false;
+  }
+}
+
+const pendingAdditions = new Set();
+async function requestChainAddition(request) {
+  const key = request.templateKey ?? request.action;
+  if (pendingAdditions.has(key)) return null;
+  pendingAdditions.add(key);
+  try {
+    const result = await chrome.runtime.sendMessage(request);
+    if (!result?.success) throw new Error(result?.error || t("transfer_failed", "Please try again."));
+    return result;
+  } finally {
+    pendingAdditions.delete(key);
+  }
+}
+
 function createChainList(container, createItem, limit = Infinity) {
   const cache = new Map();
-  return (keys, draggable) => {
+  return keys => {
     const wanted = new Set();
     for (const key of keys) {
       const cached = cache.get(key);
       const node = cached && !wanted.has(cached) ? cached : createItem(key);
       cache.delete(key);
       cache.set(key, node);
-      if (draggable !== undefined && node.draggable !== draggable) node.draggable = draggable;
       wanted.add(node);
     }
     while (cache.size > Math.max(limit, keys.length)) cache.delete(cache.keys().next().value);
@@ -25,7 +60,6 @@ function createChainList(container, createItem, limit = Infinity) {
 function createChainGrid(grid) {
   const maxUnwindowedCards = 18;
   let keys = [];
-  let draggable;
   let render;
   let windowed = false;
   let width = 0;
@@ -77,7 +111,7 @@ function createChainGrid(grid) {
     if (start !== first || end !== last) {
       first = start;
       last = end;
-      render(keys.slice(first * columns, last * columns), draggable);
+      render(keys.slice(first * columns, last * columns));
     }
     padding(offsets[first], offsets[rows] - offsets[last]);
   }
@@ -91,7 +125,7 @@ function createChainGrid(grid) {
     const anchor = grid.firstElementChild;
     const before = anchor?.getBoundingClientRect().top;
     padding(0, 0);
-    render(keys, draggable);
+    render(keys);
     if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
   }
 
@@ -103,18 +137,17 @@ function createChainGrid(grid) {
     if (e.target.matches(":focus-visible")) expand();
   });
   grid.addEventListener("pointerdown", e => {
-    if (draggable && e.target.closest(".drag-handle")) expand();
+    if (e.target.closest(".drag-handle")) expand();
   }, true);
   document.addEventListener("keydown", e => {
     if (!windowed || !grid.clientWidth) return;
     if (e.key === "Tab" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f")) expand();
   }, true);
 
-  return (matches, canDrag, show) => {
-    if (matches.length && render === show && canDrag === draggable &&
+  function update(matches, show) {
+    if (matches.length && render === show &&
         matches.length === keys.length && matches.every((key, i) => key === keys[i])) return;
     keys = matches;
-    draggable = canDrag;
     render = show;
     windowed = keys.length > maxUnwindowedCards;
     grid.classList.toggle("windowed", windowed);
@@ -125,7 +158,9 @@ function createChainGrid(grid) {
       layout();
     } else {
       padding(0, 0);
-      render(keys, draggable);
+      render(keys);
     }
-  };
+  }
+
+  return { update, expand };
 }

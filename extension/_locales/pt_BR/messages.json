@@ -75,7 +75,7 @@
     "message": "esta extensão"
   },
   "appTitle": {
-    "message": "Configurações do Hotkey Chain"
+    "message": "Hotkey Chain — Gerenciar cadeias"
   },
   "appSubtitle": {
     "message": "Encadeie ações do navegador e execute com um atalho"
@@ -849,7 +849,7 @@
     "message": "Ative antes de apresentar e repita depois para permitir a suspensão."
   },
   "helpPurpose_open_options_page": {
-    "message": "Abre as configurações do Hotkey Chain."
+    "message": "Abre a página principal de gerenciamento do Hotkey Chain."
   },
   "helpExample_open_options_page": {
     "message": "Revise as cadeias e ajuste os passos para a próxima execução."
@@ -981,7 +981,7 @@
     "message": "(cópia)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - Clique para executar a ação padrão"
+    "message": "Hotkey Chain - Executar ou gerenciar cadeias"
   },
   "cmd_execute_action": {
     "message": "Abrir lançador rápido ou ação do ícone"
@@ -1734,7 +1734,7 @@
     "message": "Fechar outras janelas"
   },
   "actionName_open_options_page": {
-    "message": "Abrir página de opções da extensão"
+    "message": "Abrir gerenciador do Hotkey Chain"
   },
   "actionName_reload_extension": {
     "message": "Recarregar extensão"
@@ -2349,7 +2349,7 @@
     "message": "Executar cadeia padrão"
   },
   "settings_actionClick_options": {
-    "message": "Abrir configurações"
+    "message": "Abrir gerenciador de cadeias"
   },
   "actionName_copy_all_tabs": {
     "message": "Copiar lista de todas as guias"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "Recortar artigo"
   },
-  "error_discardActiveTab": { "message": "Mude para outra aba existente antes de descartar esta." },
-  "error_discardFailed": { "message": "O Chrome não descartou a aba." }
+  "error_discardActiveTab": {
+    "message": "Mude para outra aba existente antes de descartar esta."
+  },
+  "error_discardFailed": {
+    "message": "O Chrome não descartou a aba."
+  },
+  "openManager": {
+    "message": "Gerenciar cadeias"
+  },
+  "sidepanel_manage": {
+    "message": "Gerenciar"
+  },
+  "sidepanel_newChain": {
+    "message": "Nova"
+  }
 }

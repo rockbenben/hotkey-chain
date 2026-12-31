@@ -75,7 +75,7 @@
     "message": "bu uzantı"
   },
   "appTitle": {
-    "message": "Hotkey Chain Ayarları"
+    "message": "Hotkey Chain — Zincir Yönetimi"
   },
   "appSubtitle": {
     "message": "Tarayıcı işlemlerini zincirle, tek kısayolla çalıştır"
@@ -849,7 +849,7 @@
     "message": "Sunumdan önce açın, ardından normal uykuya izin vermek için tekrar çalıştırın."
   },
   "helpPurpose_open_options_page": {
-    "message": "Hotkey Chain ayarlarını açar."
+    "message": "Hotkey Chain ana zincir yönetimi sayfasını açar."
   },
   "helpExample_open_options_page": {
     "message": "Zincirlerinizi inceleyip adımları sonraki çalıştırma için düzenleyin."
@@ -981,7 +981,7 @@
     "message": "(kopya)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - Varsayılan eylemi çalıştırmak için tıklayın"
+    "message": "Hotkey Chain - Zincirleri çalıştır veya yönet"
   },
   "cmd_execute_action": {
     "message": "Hızlı başlatıcıyı veya simge eylemini aç"
@@ -1734,7 +1734,7 @@
     "message": "Diğer pencereleri kapat"
   },
   "actionName_open_options_page": {
-    "message": "Uzantı seçenekleri sayfasını aç"
+    "message": "Hotkey Chain yöneticisini aç"
   },
   "actionName_reload_extension": {
     "message": "Uzantıyı yeniden yükle"
@@ -2349,7 +2349,7 @@
     "message": "Varsayılan zinciri çalıştır"
   },
   "settings_actionClick_options": {
-    "message": "Ayarları aç"
+    "message": "Zincir yöneticisini aç"
   },
   "actionName_copy_all_tabs": {
     "message": "Tüm sekmelerin listesini kopyala"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "Makaleyi Markdown kırp"
   },
-  "error_discardActiveTab": { "message": "Bu sekmeyi askıya almadan önce başka bir mevcut sekmeye geçin." },
-  "error_discardFailed": { "message": "Chrome sekmeyi askıya almadı." }
+  "error_discardActiveTab": {
+    "message": "Bu sekmeyi askıya almadan önce başka bir mevcut sekmeye geçin."
+  },
+  "error_discardFailed": {
+    "message": "Chrome sekmeyi askıya almadı."
+  },
+  "openManager": {
+    "message": "Zincirleri yönet"
+  },
+  "sidepanel_manage": {
+    "message": "Yönet"
+  },
+  "sidepanel_newChain": {
+    "message": "Yeni"
+  }
 }

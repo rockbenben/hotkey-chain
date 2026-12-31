@@ -384,6 +384,9 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   await withConfigWrite(syncScheduleAlarms);
   await syncFloatingDockScript();
   await reapplyKeepAwake();
+  if (reason === "install") {
+    await chrome.runtime.openOptionsPage().catch(() => {});
+  }
 });
 
 chrome.runtime.onStartup.addListener(async () => {
@@ -393,6 +396,9 @@ chrome.runtime.onStartup.addListener(async () => {
   await withConfigWrite(syncScheduleAlarms);
   await syncFloatingDockScript();
   await reapplyKeepAwake();
+  if (reason === "install") {
+    await chrome.runtime.openOptionsPage().catch(() => {});
+  }
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -402,8 +408,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
       const change = changes.hotkeyChainConfig;
       if (change) await withConfigWrite(() => syncScheduleAlarms(change));
       if (changes.localeOverride) await loadLocaleMessages();
-      if (change && change.oldValue?.actionClickBehavior !== change.newValue?.actionClickBehavior) {
-        await syncActionPopup(change.newValue);
+      if ((change && change.oldValue?.actionClickBehavior !== change.newValue?.actionClickBehavior) || changes.localeOverride) {
+        await syncActionPopup(change?.newValue);
       }
       if (change || changes.localeOverride) await buildContextMenus();
       if (change && isDockScriptActive(change.oldValue) !== isDockScriptActive(change.newValue)) {
@@ -484,7 +490,7 @@ async function buildDockPayload(url) {
       drag: t("dock_drag", "Drag to reposition"),
       hideSite: t("dock_hideSite", "Hide on this site"),
       hideTab: t("dock_hideTab", "Hide on this tab"),
-      settings: t("sidepanel_openSettings", "Settings"),
+      settings: t("openManager", "Manage chains"),
       more: t("dock_more", "Dock options"),
       sizeLabel: t("dock_sizeLabel", "Button size"),
       sizeSm: t("dock_sizeSm", "Compact"),
@@ -711,7 +717,10 @@ if (chrome.omnibox) {
 
   chrome.omnibox.onInputEntered.addListener(async text => {
     const query = text.trim().toLowerCase();
-    if (!query) return;
+    if (!query) {
+      await chrome.runtime?.openOptionsPage?.().catch?.(() => {});
+      return;
+    }
     const [tab, config] = await Promise.all([getActiveTab(), getConfig()]);
     if (tab?.id == null) return;
     const target = { tabId: tab.id, config };
@@ -780,10 +789,22 @@ function chainKeyByNumber(config, n) {
   return shortcutTarget(config, getOrderedChainKeys(config), n);
 }
 
+function actionTitleForBehavior(behavior) {
+  const app = t("appName", "Hotkey Chain");
+  if (behavior === "sidePanel") return `${app} - ${t("settings_actionClick_sidePanel", "Open side panel")}`;
+  if (behavior === "defaultChain") return `${app} - ${t("settings_actionClick_defaultChain", "Run default chain")}`;
+  if (behavior === "options") return `${app} - ${t("settings_actionClick_options", "Open chain manager")}`;
+  return t("action_defaultTitle", "Hotkey Chain - Run or manage chains");
+}
+
+let currentActionTitle = "";
+
 async function syncActionPopup(config) {
   try {
     const behavior = normalizeActionClickBehavior((config || await getConfig()).actionClickBehavior);
+    currentActionTitle = actionTitleForBehavior(behavior);
     await chrome.action.setPopup({ popup: behavior === "popup" ? chrome.runtime.getManifest().action.default_popup : "" });
+    await chrome.action.setTitle({ title: currentActionTitle });
     await chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: behavior === "sidePanel" });
   } catch (e) {
     console.warn("Failed to sync toolbar action:", e);
@@ -930,13 +951,13 @@ function badgeChainFinished(hadErrors) {
       badgeReset = setTimeout(() => {
         if (!visibleRun()) {
           chrome.action.setBadgeText({ text: "" }).catch(() => {});
-          chrome.action.setTitle({ title: t("action_defaultTitle", "Hotkey Chain") }).catch(() => {});
+          chrome.action.setTitle({ title: (typeof currentActionTitle === "string" && currentActionTitle) || t("action_defaultTitle", "Hotkey Chain") }).catch(() => {});
         }
       }, 3000);
     } else {
       chrome.action.setBadgeText({ text: "" }).catch(() => {});
       // 恢复默认悬停提示，否则上一次的动作名会一直留在图标上
-      chrome.action.setTitle({ title: t("action_defaultTitle", "Hotkey Chain") }).catch(() => {});
+      chrome.action.setTitle({ title: (typeof currentActionTitle === "string" && currentActionTitle) || t("action_defaultTitle", "Hotkey Chain") }).catch(() => {});
     }
   } catch (e) {
     // badge is cosmetic
@@ -4174,6 +4195,26 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     (async () => {
       try {
         await chrome.runtime.openOptionsPage();
+        sendResponse({ success: true });
+      } catch (e) {
+        sendResponse({ success: false });
+      }
+    })();
+    return true;
+  } else if (request.action === "openNewChain") {
+    (async () => {
+      try {
+        const baseUrl = chrome.runtime.getURL("options.html");
+        const existing = await chrome.tabs.query({ url: `${baseUrl}*` });
+        const tab = existing.find(item => item.id != null);
+        if (tab) {
+          const updateProps = tab.discarded ? { active: true, url: `${baseUrl}?new=1` } : { active: true };
+          await chrome.tabs.update(tab.id, updateProps);
+          if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
+          if (!tab.discarded) await chrome.runtime.sendMessage({ action: "startNewChain" }).catch(() => {});
+        } else {
+          await chrome.tabs.create({ url: `${baseUrl}?new=1` });
+        }
         sendResponse({ success: true });
       } catch (e) {
         sendResponse({ success: false });

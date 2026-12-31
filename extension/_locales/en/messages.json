@@ -75,7 +75,7 @@
     "message": "this extension"
   },
   "appTitle": {
-    "message": "Hotkey Chain Settings"
+    "message": "Hotkey Chain — Manage Chains"
   },
   "appSubtitle": {
     "message": "Chain browser actions and run them with one hotkey"
@@ -849,7 +849,7 @@
     "message": "Turn it on before a presentation and run it again afterward to allow normal sleep."
   },
   "helpPurpose_open_options_page": {
-    "message": "Open the Hotkey Chain options page."
+    "message": "Open the Hotkey Chain manager page."
   },
   "helpExample_open_options_page": {
     "message": "Review your chains and edit steps for your next run."
@@ -981,7 +981,7 @@
     "message": "(copy)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - Click to execute default action"
+    "message": "Hotkey Chain - Run or manage chains"
   },
   "cmd_execute_action": {
     "message": "Open quick launcher or toolbar action"
@@ -1734,7 +1734,7 @@
     "message": "Close other windows"
   },
   "actionName_open_options_page": {
-    "message": "Open extension options page"
+    "message": "Open Hotkey Chain manager"
   },
   "actionName_reload_extension": {
     "message": "Reload extension"
@@ -2349,7 +2349,7 @@
     "message": "Run default chain"
   },
   "settings_actionClick_options": {
-    "message": "Open settings"
+    "message": "Open chain manager"
   },
   "actionName_copy_all_tabs": {
     "message": "Copy all tabs list"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "Clip article"
   },
-  "error_discardActiveTab": { "message": "Switch to another existing tab before discarding this tab." },
-  "error_discardFailed": { "message": "Chrome did not discard the tab." }
+  "error_discardActiveTab": {
+    "message": "Switch to another existing tab before discarding this tab."
+  },
+  "error_discardFailed": {
+    "message": "Chrome did not discard the tab."
+  },
+  "openManager": {
+    "message": "Manage chains"
+  },
+  "sidepanel_manage": {
+    "message": "Manage"
+  },
+  "sidepanel_newChain": {
+    "message": "New"
+  }
 }

@@ -75,7 +75,7 @@
     "message": "ekstensi ini"
   },
   "appTitle": {
-    "message": "Pengaturan Hotkey Chain"
+    "message": "Hotkey Chain — Kelola Rantai"
   },
   "appSubtitle": {
     "message": "Rangkai aksi browser dan jalankan dengan satu pintasan"
@@ -849,7 +849,7 @@
     "message": "Aktifkan sebelum presentasi lalu jalankan lagi agar layar bisa tidur seperti biasa."
   },
   "helpPurpose_open_options_page": {
-    "message": "Buka pengaturan Hotkey Chain."
+    "message": "Buka halaman utama pengelolaan rantai Hotkey Chain."
   },
   "helpExample_open_options_page": {
     "message": "Periksa rantai dan ubah langkah sebelum menjalankannya lagi."
@@ -981,7 +981,7 @@
     "message": "(salinan)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - Klik untuk menjalankan tindakan default"
+    "message": "Hotkey Chain - Jalankan atau kelola rantai"
   },
   "cmd_execute_action": {
     "message": "Buka peluncur cepat atau aksi ikon"
@@ -1734,7 +1734,7 @@
     "message": "Tutup jendela lain"
   },
   "actionName_open_options_page": {
-    "message": "Buka halaman opsi ekstensi"
+    "message": "Buka pengelola Hotkey Chain"
   },
   "actionName_reload_extension": {
     "message": "Muat ulang ekstensi"
@@ -2349,7 +2349,7 @@
     "message": "Jalankan rantai default"
   },
   "settings_actionClick_options": {
-    "message": "Buka pengaturan"
+    "message": "Buka pengelola rantai"
   },
   "actionName_copy_all_tabs": {
     "message": "Salin daftar semua tab"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "Klip artikel Markdown"
   },
-  "error_discardActiveTab": { "message": "Beralih ke tab lain yang sudah ada sebelum menangguhkan tab ini." },
-  "error_discardFailed": { "message": "Chrome tidak menangguhkan tab ini." }
+  "error_discardActiveTab": {
+    "message": "Beralih ke tab lain yang sudah ada sebelum menangguhkan tab ini."
+  },
+  "error_discardFailed": {
+    "message": "Chrome tidak menangguhkan tab ini."
+  },
+  "openManager": {
+    "message": "Kelola rantai"
+  },
+  "sidepanel_manage": {
+    "message": "Kelola"
+  },
+  "sidepanel_newChain": {
+    "message": "Baru"
+  }
 }

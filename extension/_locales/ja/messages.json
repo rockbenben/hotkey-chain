@@ -75,7 +75,7 @@
     "message": "この拡張機能"
   },
   "appTitle": {
-    "message": "Hotkey Chain の設定"
+    "message": "Hotkey Chain — チェーン管理"
   },
   "appSubtitle": {
     "message": "ブラウザ操作をつないで、ショートカット一発で実行"
@@ -849,7 +849,7 @@
     "message": "発表前に有効にし、終わったら再実行して通常のスリープに戻します。"
   },
   "helpPurpose_open_options_page": {
-    "message": "Hotkey Chain の設定画面を開きます。"
+    "message": "Hotkey Chain のチェーン管理ページを開きます。"
   },
   "helpExample_open_options_page": {
     "message": "次の実行に備えてチェーンを確認し、手順を編集します。"
@@ -981,7 +981,7 @@
     "message": "（コピー）"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - クリックでデフォルトアクションを実行"
+    "message": "Hotkey Chain - チェーンを実行・管理"
   },
   "cmd_execute_action": {
     "message": "クイックランチャーまたはツールバー操作を実行"
@@ -1734,7 +1734,7 @@
     "message": "他のウィンドウを閉じる"
   },
   "actionName_open_options_page": {
-    "message": "拡張機能の設定ページを開く"
+    "message": "Hotkey Chain 管理画面を開く"
   },
   "actionName_reload_extension": {
     "message": "拡張機能を再読み込み"
@@ -2349,7 +2349,7 @@
     "message": "デフォルトチェーンを実行"
   },
   "settings_actionClick_options": {
-    "message": "設定を開く"
+    "message": "チェーン管理画面を開く"
   },
   "actionName_copy_all_tabs": {
     "message": "全タブの一覧をコピー"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "記事を Markdown 抽出"
   },
-  "error_discardActiveTab": { "message": "このタブを休止する前に、別の既存タブに切り替えてください。" },
-  "error_discardFailed": { "message": "Chrome はこのタブを休止できませんでした。" }
+  "error_discardActiveTab": {
+    "message": "このタブを休止する前に、別の既存タブに切り替えてください。"
+  },
+  "error_discardFailed": {
+    "message": "Chrome はこのタブを休止できませんでした。"
+  },
+  "openManager": {
+    "message": "チェーンを管理"
+  },
+  "sidepanel_manage": {
+    "message": "管理"
+  },
+  "sidepanel_newChain": {
+    "message": "新規"
+  }
 }

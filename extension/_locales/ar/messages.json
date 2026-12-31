@@ -75,7 +75,7 @@
     "message": "هذه الإضافة"
   },
   "appTitle": {
-    "message": "إعدادات Hotkey Chain"
+    "message": "Hotkey Chain — إدارة سلاسل الإجراءات"
   },
   "appSubtitle": {
     "message": "اربط إجراءات المتصفح ونفّذها باختصار واحد"
@@ -849,7 +849,7 @@
     "message": "فعّله للعرض ثم كرّر الإجراء للسماح بالسكون."
   },
   "helpPurpose_open_options_page": {
-    "message": "افتح إعدادات Hotkey Chain."
+    "message": "يفتح الصفحة الرئيسية لإدارة سلاسل Hotkey Chain."
   },
   "helpExample_open_options_page": {
     "message": "راجع السلاسل وعدّل خطوات التشغيل القادم."
@@ -981,7 +981,7 @@
     "message": "(نسخة)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - انقر لتنفيذ الإجراء الافتراضي"
+    "message": "Hotkey Chain - تشغيل أو إدارة سلاسل الإجراءات"
   },
   "cmd_execute_action": {
     "message": "فتح المشغّل السريع أو إجراء الأيقونة"
@@ -1734,7 +1734,7 @@
     "message": "إغلاق النوافذ الأخرى"
   },
   "actionName_open_options_page": {
-    "message": "فتح صفحة خيارات الإضافة"
+    "message": "فتح صفحة إدارة Hotkey Chain"
   },
   "actionName_reload_extension": {
     "message": "إعادة تحميل الإضافة"
@@ -2349,7 +2349,7 @@
     "message": "تشغيل السلسلة الافتراضية"
   },
   "settings_actionClick_options": {
-    "message": "فتح الإعدادات"
+    "message": "فتح صفحة إدارة السلاسل"
   },
   "actionName_copy_all_tabs": {
     "message": "نسخ قائمة كل علامات التبويب"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "قص المقال بصيغة Markdown"
   },
-  "error_discardActiveTab": { "message": "انتقل إلى علامة تبويب أخرى موجودة قبل استبعاد هذه العلامة." },
-  "error_discardFailed": { "message": "لم يستبعد Chrome علامة التبويب." }
+  "error_discardActiveTab": {
+    "message": "انتقل إلى علامة تبويب أخرى موجودة قبل استبعاد هذه العلامة."
+  },
+  "error_discardFailed": {
+    "message": "لم يستبعد Chrome علامة التبويب."
+  },
+  "openManager": {
+    "message": "إدارة سلاسل الإجراءات"
+  },
+  "sidepanel_manage": {
+    "message": "إدارة"
+  },
+  "sidepanel_newChain": {
+    "message": "جديد"
+  }
 }

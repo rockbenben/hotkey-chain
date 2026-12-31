@@ -75,7 +75,7 @@
     "message": "ส่วนขยายนี้"
   },
   "appTitle": {
-    "message": "การตั้งค่า Hotkey Chain"
+    "message": "Hotkey Chain — จัดการชุดการกระทำ"
   },
   "appSubtitle": {
     "message": "ร้อยการทำงานของเบราว์เซอร์แล้วสั่งด้วยปุ่มลัดเดียว"
@@ -849,7 +849,7 @@
     "message": "เปิดก่อนนำเสนอแล้วเรียกซ้ำเพื่อให้พักจอได้"
   },
   "helpPurpose_open_options_page": {
-    "message": "เปิดหน้าตั้งค่า Hotkey Chain"
+    "message": "เปิดหน้าหลักสำหรับจัดการชุดการกระทำของ Hotkey Chain"
   },
   "helpExample_open_options_page": {
     "message": "ตรวจและแก้ขั้นตอนก่อนเรียกครั้งถัดไป"
@@ -981,7 +981,7 @@
     "message": "(สำเนา)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - คลิกเพื่อเรียกใช้การกระทำเริ่มต้น"
+    "message": "Hotkey Chain - เรียกใช้หรือจัดการชุดการกระทำ"
   },
   "cmd_execute_action": {
     "message": "เปิดตัวเปิดด่วนหรือการทำงานของไอคอน"
@@ -1734,7 +1734,7 @@
     "message": "ปิดหน้าต่างอื่น"
   },
   "actionName_open_options_page": {
-    "message": "เปิดหน้าตัวเลือกส่วนขยาย"
+    "message": "เปิดหน้าจัดการ Hotkey Chain"
   },
   "actionName_reload_extension": {
     "message": "โหลดส่วนขยายใหม่"
@@ -2349,7 +2349,7 @@
     "message": "เรียกใช้ชุดเริ่มต้น"
   },
   "settings_actionClick_options": {
-    "message": "เปิดการตั้งค่า"
+    "message": "เปิดหน้าจัดการชุดการกระทำ"
   },
   "actionName_copy_all_tabs": {
     "message": "คัดลอกรายการแท็บทั้งหมด"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "คัดลอกบทความเป็น Markdown"
   },
-  "error_discardActiveTab": { "message": "สลับไปยังแท็บอื่นที่มีอยู่ก่อนพักแท็บนี้" },
-  "error_discardFailed": { "message": "Chrome ไม่ได้พักแท็บนี้" }
+  "error_discardActiveTab": {
+    "message": "สลับไปยังแท็บอื่นที่มีอยู่ก่อนพักแท็บนี้"
+  },
+  "error_discardFailed": {
+    "message": "Chrome ไม่ได้พักแท็บนี้"
+  },
+  "openManager": {
+    "message": "จัดการชุดการกระทำ"
+  },
+  "sidepanel_manage": {
+    "message": "จัดการ"
+  },
+  "sidepanel_newChain": {
+    "message": "สร้าง"
+  }
 }

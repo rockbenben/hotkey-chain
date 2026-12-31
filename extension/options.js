@@ -999,6 +999,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (urlParams.has("preferences")) {
       openPreferences();
       history.replaceState(null, "", "options.html");
+    } else if (urlParams.has("new")) {
+      history.replaceState(null, "", "options.html");
+      void addNewChain();
     }
     const editParam = urlParams.get("edit");
     if (editParam && currentConfig.chains && currentConfig.chains[editParam]) {
@@ -1050,6 +1053,12 @@ function setupEventListeners() {
   chrome.runtime.onMessage.addListener(request => {
     if (request.action === "showQuickStart" && !document.hidden && !editingChainId &&
         !document.querySelector("dialog[open], .modal.show")) openGuide();
+    if (request.action === "startNewChain") {
+      document.querySelectorAll("dialog[open]").forEach(d => d.close());
+      document.querySelectorAll(".modal.show").forEach(m => bootstrap.Modal.getInstance(m)?.hide());
+      if (batchSelection) setBatchMode(false);
+      void addNewChain();
+    }
   });
   document.getElementById("createExample").addEventListener("click", async event => {
     const button = event.currentTarget;

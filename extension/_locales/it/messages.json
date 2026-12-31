@@ -75,7 +75,7 @@
     "message": "questa estensione"
   },
   "appTitle": {
-    "message": "Impostazioni Hotkey Chain"
+    "message": "Hotkey Chain — Gestisci catene"
   },
   "appSubtitle": {
     "message": "Concatena azioni del browser ed eseguile con una scorciatoia"
@@ -849,7 +849,7 @@
     "message": "Attivala prima di una presentazione e ripeti alla fine per consentire la sospensione."
   },
   "helpPurpose_open_options_page": {
-    "message": "Apre le impostazioni di Hotkey Chain."
+    "message": "Apre la pagina di gestione delle catene di Hotkey Chain."
   },
   "helpExample_open_options_page": {
     "message": "Controlla le catene e modifica i passaggi per la prossima esecuzione."
@@ -981,7 +981,7 @@
     "message": "(copia)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - Clicca per eseguire l'azione predefinita"
+    "message": "Hotkey Chain - Esegui o gestisci le catene"
   },
   "cmd_execute_action": {
     "message": "Apri avvio rapido o azione dell'icona"
@@ -1734,7 +1734,7 @@
     "message": "Chiudi altre finestre"
   },
   "actionName_open_options_page": {
-    "message": "Apri pagina opzioni estensione"
+    "message": "Apri gestione Hotkey Chain"
   },
   "actionName_reload_extension": {
     "message": "Ricarica estensione"
@@ -2349,7 +2349,7 @@
     "message": "Esegui catena predefinita"
   },
   "settings_actionClick_options": {
-    "message": "Apri impostazioni"
+    "message": "Apri gestione catene"
   },
   "actionName_copy_all_tabs": {
     "message": "Copia elenco di tutte le schede"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "Salva articolo in Markdown"
   },
-  "error_discardActiveTab": { "message": "Passa a un’altra scheda esistente prima di sospendere questa." },
-  "error_discardFailed": { "message": "Chrome non ha sospeso la scheda." }
+  "error_discardActiveTab": {
+    "message": "Passa a un’altra scheda esistente prima di sospendere questa."
+  },
+  "error_discardFailed": {
+    "message": "Chrome non ha sospeso la scheda."
+  },
+  "openManager": {
+    "message": "Gestisci catene"
+  },
+  "sidepanel_manage": {
+    "message": "Gestisci"
+  },
+  "sidepanel_newChain": {
+    "message": "Nuova"
+  }
 }

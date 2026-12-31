@@ -75,7 +75,7 @@
     "message": "本擴充功能"
   },
   "appTitle": {
-    "message": "Hotkey Chain 設定"
+    "message": "Hotkey Chain — 管理動作鏈"
   },
   "appSubtitle": {
     "message": "把瀏覽器操作串成一條鏈，一個快速鍵跑完"
@@ -849,7 +849,7 @@
     "message": "演示前開啟，結束後再執行一次，恢復正常休眠。"
   },
   "helpPurpose_open_options_page": {
-    "message": "開啟 Hotkey Chain 的設定頁面。"
+    "message": "開啟 Hotkey Chain 動作鏈管理主頁。"
   },
   "helpExample_open_options_page": {
     "message": "檢視動作鏈列表，編輯下一次要執行的步驟。"
@@ -981,7 +981,7 @@
     "message": "（副本）"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain － 點擊以執行預設動作"
+    "message": "Hotkey Chain - 執行或管理動作鏈"
   },
   "cmd_execute_action": {
     "message": "開啟快捷選擇器或擴充功能圖示動作"
@@ -1734,7 +1734,7 @@
     "message": "關閉其他視窗"
   },
   "actionName_open_options_page": {
-    "message": "開啟擴充功能設定頁"
+    "message": "開啟 Hotkey Chain 主頁"
   },
   "actionName_reload_extension": {
     "message": "重新載入擴充功能"
@@ -2349,7 +2349,7 @@
     "message": "執行預設動作鏈"
   },
   "settings_actionClick_options": {
-    "message": "開啟設定頁面"
+    "message": "開啟管理主頁"
   },
   "actionName_copy_all_tabs": {
     "message": "複製全部標籤頁清單"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "內文轉 Markdown"
   },
-  "error_discardActiveTab": { "message": "請先切換到另一個現有分頁，再休眠此分頁。" },
-  "error_discardFailed": { "message": "Chrome 未休眠此分頁。" }
+  "error_discardActiveTab": {
+    "message": "請先切換到另一個現有分頁，再休眠此分頁。"
+  },
+  "error_discardFailed": {
+    "message": "Chrome 未休眠此分頁。"
+  },
+  "openManager": {
+    "message": "管理動作鏈"
+  },
+  "sidepanel_manage": {
+    "message": "管理"
+  },
+  "sidepanel_newChain": {
+    "message": "新增"
+  }
 }

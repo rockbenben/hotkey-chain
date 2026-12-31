@@ -3,13 +3,20 @@ const { chromium } = require(process.env.PLAYWRIGHT_CORE || "playwright-core");
 const ext = require("node:path").resolve(process.env.EXTENSION_PATH || "extension");
 
 async function check(context, base) {
+  const optionsUrl = new URL("options.html", base).href;
+  let page;
+  const deadline = Date.now() + 5000;
+  while (Date.now() < deadline) {
+    page = context.pages().find(p => p.url() === optionsUrl);
+    if (page) break;
+    await new Promise(r => setTimeout(r, 40));
+  }
+  assert.ok(page, "First install should open options.html");
   const panel = await context.newPage();
   await panel.goto(new URL("sidepanel.html", base).href);
   await panel.locator("#startGuide").waitFor();
-  const [page] = await Promise.all([
-    context.waitForEvent("page"),
-    panel.locator("#startGuide").click(),
-  ]);
+  await panel.locator("#startGuide").click();
+  await page.waitForFunction(async () => (await chrome.tabs.getCurrent()).active);
   const config = () => page.evaluate(async () => (await chrome.storage.local.get("hotkeyChainConfig")).hotkeyChainConfig);
   const guide = page.locator("#quickStart");
   const importButton = guide.locator("#emptyImportBtn");

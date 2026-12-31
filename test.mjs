@@ -5871,3 +5871,143 @@ test("已有独立内容脚本监听消息返回 undefined 时，sendToContent �
   assert.equal(injected, true);
   assert.equal(calls.length, 2);
 });
+
+test("主功能页入口去设置化，首次安装自动打开主页，地址栏空回车与新建链直达接线完整", async () => {
+  // 1. UI 入口去设置化检查
+  const sidepanelHtml = read("extension/sidepanel.html");
+  assert.ok(sidepanelHtml.includes('id="brandHomeBtn"'), "sidepanel.html 缺少品牌回主页按钮");
+  assert.ok(sidepanelHtml.includes('id="newChainBtn"'), "sidepanel.html 缺少新建动作链按钮");
+  assert.ok(sidepanelHtml.includes('data-i18n="sidepanel_newChain"'), "sidepanel.html 缺少新建按钮短文案");
+  assert.ok(sidepanelHtml.includes('data-i18n="sidepanel_manage"'), "sidepanel.html 缺少管理按钮短文案");
+  assert.ok(sidepanelHtml.includes('data-i18n-title="openManager"'), "sidepanel.html 应使用管理主页提示文案");
+  assert.ok(!sidepanelHtml.includes("sidepanel_openSettings"), "sidepanel.html 不应把主功能页标成设置");
+
+  const runHtml = read("extension/run.html");
+  assert.ok(runHtml.includes('data-i18n="openManager"'), "run.html 入口应标为管理动作链");
+  assert.ok(!runHtml.includes("sidepanel_openSettings"), "run.html 不应把主功能页标成设置");
+
+  const optionsHtml = read("extension/options.html");
+  assert.ok(optionsHtml.includes('value="options"'), "options.html 应保留图标点击打开主页选项");
+  assert.ok(optionsHtml.includes('id="preferencesDropdownBtn"'), "options.html 应保留偏好设置按钮");
+  const optionsJs = read("extension/options.js");
+  assert.ok(optionsJs.includes('urlParams.has("new")'), "options.js 应支持 ?new=1 直达新建动作链");
+  assert.ok(optionsJs.includes('request.action === "startNewChain"'), "options.js 应响应 startNewChain 消息");
+
+  // 2. 首次安装自动打开主功能页，升级不打扰
+  let onInstalled;
+  const opened = [];
+  const installCtx = vm.createContext({
+    chrome: {
+      runtime: {
+        onInstalled: { addListener: fn => { onInstalled = fn; } },
+        onStartup: { addListener: () => {} },
+        openOptionsPage: async () => opened.push("options"),
+      },
+      storage: {
+        local: { get: async () => ({ hotkeyChainConfig: { chains: {} } }), set: async () => {} },
+        sync: { get: async () => ({}), remove: async () => {} },
+        onChanged: { addListener: () => {} },
+      },
+    },
+    createDefaultConfig: () => ({ chains: {} }),
+    loadLocaleMessages: async () => {},
+    syncActionPopup: async () => {},
+    buildContextMenus: async () => {},
+    withConfigWrite: async fn => fn(),
+    syncScheduleAlarms: async () => {},
+    syncFloatingDockScript: async () => {},
+    reapplyKeepAwake: async () => {},
+  });
+  vm.runInContext(backgroundBetween("// Initialize extension", "const DOCK_SCRIPT_ID ="), installCtx);
+  await onInstalled({ reason: "install" });
+  await onInstalled({ reason: "update" });
+  assert.deepEqual(opened, ["options"]);
+
+  // 3. syncActionPopup 按行为动态同步悬停标题
+  const titles = [];
+  const popups = [];
+  const syncCtx = vm.createContext({
+    console,
+    t: (key, fallback) => fallback || key,
+    chrome: {
+      action: {
+        setPopup: async data => popups.push(data.popup),
+        setTitle: async data => titles.push(data.title),
+      },
+      sidePanel: { setPanelBehavior: async () => {} },
+      runtime: { getManifest: () => ({ action: { default_popup: "sidepanel.html?mode=popup" } }) },
+    },
+    getConfig: async () => ({ actionClickBehavior: "popup" }),
+  });
+  vm.runInContext(read("extension/shortcuts.js"), syncCtx);
+  vm.runInContext(backgroundBetween("function actionTitleForBehavior(", "// Chrome owns popup display"), syncCtx);
+  for (const behavior of ["popup", "sidePanel", "defaultChain", "options"]) {
+    await syncCtx.syncActionPopup({ actionClickBehavior: behavior });
+  }
+  assert.deepEqual(popups, ["sidepanel.html?mode=popup", "", "", ""]);
+  assert.deepEqual(titles, [
+    "Hotkey Chain - Run or manage chains",
+    "Hotkey Chain - Open side panel",
+    "Hotkey Chain - Run default chain",
+    "Hotkey Chain - Open chain manager",
+  ]);
+
+  // 4. 地址栏 hc 直接回车打开主功能页
+  let omniboxEnter;
+  const omniOpened = [];
+  const omniCtx = vm.createContext({
+    console, CHAIN_TEMPLATES_METAS: [], t: (_, fallback) => fallback,
+    chrome: {
+      omnibox: {
+        onInputChanged: { addListener: () => {} },
+        onInputEntered: { addListener: fn => { omniboxEnter = fn; } },
+      },
+      runtime: { openOptionsPage: async () => omniOpened.push("options") },
+    },
+    getActiveTab: async () => ({ id: 1 }),
+    getConfig: async () => ({ chains: {} }),
+  });
+  vm.runInContext(read("extension/shortcuts.js"), omniCtx);
+  vm.runInContext(backgroundBetween("const chainDisplayName =", "async function buildContextMenus(") +
+    backgroundBetween("// --- Omnibox trigger", "// Handle context menu clicks"), omniCtx);
+  await omniboxEnter("   ");
+  assert.deepEqual(omniOpened, ["options"]);
+
+  // 5. openNewChain 复用已有主页标签页，未打开或已休眠时正确打开 ?new=1
+  let onMessage;
+  let existingTabs = [];
+  const tabOps = [];
+  const msgCtx = vm.createContext({
+    chrome: {
+      runtime: {
+        id: "test",
+        onMessage: { addListener: fn => { onMessage = fn; } },
+        getURL: path => `chrome-extension://test/${path}`,
+        sendMessage: async msg => tabOps.push(["msg", msg]),
+      },
+      tabs: {
+        query: async () => existingTabs,
+        create: async opts => tabOps.push(["create", opts]),
+        update: async (id, opts) => tabOps.push(["update", id, opts]),
+      },
+      windows: {
+        update: async (id, opts) => tabOps.push(["window", id, opts]),
+      },
+    },
+  });
+  vm.runInContext(background.slice(background.indexOf("chrome.runtime.onMessage.addListener(")), msgCtx);
+  const sendNew = () => new Promise(resolve => onMessage({ action: "openNewChain" }, { id: "test" }, resolve));
+  assert.equal((await sendNew()).success, true);
+  existingTabs = [{ id: 11, windowId: 2, discarded: false }];
+  assert.equal((await sendNew()).success, true);
+  existingTabs = [{ id: 12, windowId: 3, discarded: true }];
+  assert.equal((await sendNew()).success, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(tabOps)), [
+    ["create", { url: "chrome-extension://test/options.html?new=1" }],
+    ["update", 11, { active: true }],
+    ["window", 2, { focused: true }],
+    ["msg", { action: "startNewChain" }],
+    ["update", 12, { active: true, url: "chrome-extension://test/options.html?new=1" }],
+    ["window", 3, { focused: true }],
+  ]);
+});

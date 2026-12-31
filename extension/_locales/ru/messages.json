@@ -75,7 +75,7 @@
     "message": "это расширение"
   },
   "appTitle": {
-    "message": "Hotkey Chain — настройки"
+    "message": "Hotkey Chain — Управление цепочками"
   },
   "appSubtitle": {
     "message": "Соедините действия браузера и запускайте одной клавишей"
@@ -849,7 +849,7 @@
     "message": "Включите перед презентацией и повторите после неё для возврата обычного режима сна."
   },
   "helpPurpose_open_options_page": {
-    "message": "Открывает настройки Hotkey Chain."
+    "message": "Открывает главную страницу управления цепочками Hotkey Chain."
   },
   "helpExample_open_options_page": {
     "message": "Просмотрите цепочки и измените шаги перед следующим запуском."
@@ -981,7 +981,7 @@
     "message": "(копия)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain — нажмите для выполнения действия по умолчанию"
+    "message": "Hotkey Chain — запуск и управление цепочками"
   },
   "cmd_execute_action": {
     "message": "Открыть быстрый запуск или действие значка"
@@ -1734,7 +1734,7 @@
     "message": "Закрыть другие окна"
   },
   "actionName_open_options_page": {
-    "message": "Открыть страницу настроек расширения"
+    "message": "Открыть менеджер Hotkey Chain"
   },
   "actionName_reload_extension": {
     "message": "Перезагрузить расширение"
@@ -2349,7 +2349,7 @@
     "message": "Выполнить цепочку по умолчанию"
   },
   "settings_actionClick_options": {
-    "message": "Открыть настройки"
+    "message": "Открыть менеджер цепочек"
   },
   "actionName_copy_all_tabs": {
     "message": "Копировать список всех вкладок"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "Статья в Markdown"
   },
-  "error_discardActiveTab": { "message": "Переключитесь на другую существующую вкладку, прежде чем выгрузить эту." },
-  "error_discardFailed": { "message": "Chrome не выгрузил вкладку." }
+  "error_discardActiveTab": {
+    "message": "Переключитесь на другую существующую вкладку, прежде чем выгрузить эту."
+  },
+  "error_discardFailed": {
+    "message": "Chrome не выгрузил вкладку."
+  },
+  "openManager": {
+    "message": "Управление цепочками"
+  },
+  "sidepanel_manage": {
+    "message": "Управление"
+  },
+  "sidepanel_newChain": {
+    "message": "Создать"
+  }
 }

@@ -75,7 +75,7 @@
     "message": "本扩展"
   },
   "appTitle": {
-    "message": "Hotkey Chain 设置"
+    "message": "Hotkey Chain — 管理动作链"
   },
   "appSubtitle": {
     "message": "把浏览器操作串成一条链，一个快捷键跑完"
@@ -849,7 +849,7 @@
     "message": "演示前开启，结束后再运行一次，恢复正常休眠。"
   },
   "helpPurpose_open_options_page": {
-    "message": "打开 Hotkey Chain 的设置页面。"
+    "message": "打开 Hotkey Chain 动作链管理主页。"
   },
   "helpExample_open_options_page": {
     "message": "查看动作链列表，编辑下一次要运行的步骤。"
@@ -981,7 +981,7 @@
     "message": "(副本)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - 点击执行默认动作链"
+    "message": "Hotkey Chain - 运行或管理动作链"
   },
   "cmd_execute_action": {
     "message": "打开快捷选择器或扩展图标动作"
@@ -1734,7 +1734,7 @@
     "message": "关闭其他窗口"
   },
   "actionName_open_options_page": {
-    "message": "打开扩展设置页"
+    "message": "打开 Hotkey Chain 主页"
   },
   "actionName_reload_extension": {
     "message": "重新加载扩展"
@@ -2349,7 +2349,7 @@
     "message": "执行默认动作链"
   },
   "settings_actionClick_options": {
-    "message": "打开设置页面"
+    "message": "打开管理主页"
   },
   "actionName_copy_all_tabs": {
     "message": "复制全部标签页清单"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "正文转 Markdown"
   },
-  "error_discardActiveTab": { "message": "请先切换到另一个已有标签页，再休眠此标签页。" },
-  "error_discardFailed": { "message": "Chrome 未休眠此标签页。" }
+  "error_discardActiveTab": {
+    "message": "请先切换到另一个已有标签页，再休眠此标签页。"
+  },
+  "error_discardFailed": {
+    "message": "Chrome 未休眠此标签页。"
+  },
+  "openManager": {
+    "message": "管理动作链"
+  },
+  "sidepanel_manage": {
+    "message": "管理"
+  },
+  "sidepanel_newChain": {
+    "message": "新建"
+  }
 }

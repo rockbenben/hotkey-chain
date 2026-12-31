@@ -75,7 +75,7 @@
     "message": "यह एक्सटेंशन"
   },
   "appTitle": {
-    "message": "Hotkey Chain सेटिंग्स"
+    "message": "Hotkey Chain — चेन प्रबंधन"
   },
   "appSubtitle": {
     "message": "ब्राउज़र क्रियाओं को जोड़ें और एक शॉर्टकट से चलाएँ"
@@ -849,7 +849,7 @@
     "message": "प्रस्तुति से पहले चालू करें और बाद में फिर चलाकर स्लीप बहाल करें।"
   },
   "helpPurpose_open_options_page": {
-    "message": "Hotkey Chain की सेटिंग खोलें।"
+    "message": "Hotkey Chain का मुख्य चेन प्रबंधन पृष्ठ खोलें।"
   },
   "helpExample_open_options_page": {
     "message": "अगली बार के लिए चरण बदलें।"
@@ -981,7 +981,7 @@
     "message": "(कॉपी)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - डिफ़ॉल्ट क्रिया चलाने के लिए क्लिक करें"
+    "message": "Hotkey Chain - चेन चलाएं या प्रबंधित करें"
   },
   "cmd_execute_action": {
     "message": "त्वरित लॉन्चर या टूलबार क्रिया खोलें"
@@ -1734,7 +1734,7 @@
     "message": "अन्य विंडो बंद करें"
   },
   "actionName_open_options_page": {
-    "message": "एक्सटेंशन विकल्प पृष्ठ खोलें"
+    "message": "Hotkey Chain प्रबंधक खोलें"
   },
   "actionName_reload_extension": {
     "message": "एक्सटेंशन पुनः लोड करें"
@@ -2349,7 +2349,7 @@
     "message": "डिफ़ॉल्ट श्रृंखला चलाएं"
   },
   "settings_actionClick_options": {
-    "message": "सेटिंग्स खोलें"
+    "message": "चेन प्रबंधक खोलें"
   },
   "actionName_copy_all_tabs": {
     "message": "सभी टैब सूची कॉपी करें"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "लेख क्लिप करें"
   },
-  "error_discardActiveTab": { "message": "इस टैब को निष्क्रिय करने से पहले किसी अन्य मौजूदा टैब पर जाएँ।" },
-  "error_discardFailed": { "message": "Chrome ने टैब को निष्क्रिय नहीं किया।" }
+  "error_discardActiveTab": {
+    "message": "इस टैब को निष्क्रिय करने से पहले किसी अन्य मौजूदा टैब पर जाएँ।"
+  },
+  "error_discardFailed": {
+    "message": "Chrome ने टैब को निष्क्रिय नहीं किया।"
+  },
+  "openManager": {
+    "message": "चेन प्रबंधित करें"
+  },
+  "sidepanel_manage": {
+    "message": "प्रबंधन"
+  },
+  "sidepanel_newChain": {
+    "message": "नया"
+  }
 }

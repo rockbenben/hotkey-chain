@@ -31,7 +31,7 @@
     more: '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3.5" r="1.35"/><circle cx="8" cy="8" r="1.35"/><circle cx="8" cy="12.5" r="1.35"/></svg>',
     tag: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="12" height="8" rx="2"/><path d="M5 8h6"/></svg>',
     eyeOff: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l12 12"/><path d="M6.4 6.5a2.3 2.3 0 0 0 3.1 3.1"/><path d="M3.5 5.2C2.4 6.2 1.7 7.4 1.5 8c.9 2.3 3.4 4.2 6.5 4.2 1.1 0 2.1-.2 3-.6"/><path d="M6.1 3.9c.6-.1 1.2-.2 1.9-.2 3.1 0 5.6 1.9 6.5 4.3-.3.8-.9 1.6-1.6 2.3"/></svg>',
-    gear: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.5M8 12.7v1.5M1.8 8h1.5M12.7 8h1.5M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1"/></svg>',
+    manage: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1"/><rect x="9.2" y="9.2" width="4.6" height="4.6" rx="1"/></svg>',
     close: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
   };
 
@@ -988,7 +988,7 @@
       dismissedForTab = true;
       render();
     });
-    addMenuItem(UI_SVGS.gear, labels.settings || "Settings", () => {
+    addMenuItem(UI_SVGS.manage, labels.settings || "Manage chains", () => {
       render();
       void chrome.runtime.sendMessage({ action: "openOptionsPage" }).catch(() => {});
     });

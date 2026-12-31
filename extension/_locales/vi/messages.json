@@ -75,7 +75,7 @@
     "message": "tiện ích này"
   },
   "appTitle": {
-    "message": "Cài đặt Hotkey Chain"
+    "message": "Hotkey Chain — Quản lý chuỗi"
   },
   "appSubtitle": {
     "message": "Nối các thao tác trình duyệt và chạy bằng một phím tắt"
@@ -849,7 +849,7 @@
     "message": "Bật trước khi trình bày rồi chạy lại sau đó để màn hình ngủ bình thường."
   },
   "helpPurpose_open_options_page": {
-    "message": "Mở trang cài đặt Hotkey Chain."
+    "message": "Mở trang chính quản lý chuỗi hành động của Hotkey Chain."
   },
   "helpExample_open_options_page": {
     "message": "Xem lại chuỗi và sửa các bước cho lần chạy sau."
@@ -981,7 +981,7 @@
     "message": "(bản sao)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - Nhấp để thực thi hành động mặc định"
+    "message": "Hotkey Chain - Chạy hoặc quản lý chuỗi"
   },
   "cmd_execute_action": {
     "message": "Mở trình chạy nhanh hoặc thao tác biểu tượng"
@@ -1734,7 +1734,7 @@
     "message": "Đóng các cửa sổ khác"
   },
   "actionName_open_options_page": {
-    "message": "Mở trang tùy chọn tiện ích"
+    "message": "Mở trang quản lý Hotkey Chain"
   },
   "actionName_reload_extension": {
     "message": "Tải lại tiện ích"
@@ -2349,7 +2349,7 @@
     "message": "Chạy chuỗi mặc định"
   },
   "settings_actionClick_options": {
-    "message": "Mở cài đặt"
+    "message": "Mở trang quản lý chuỗi"
   },
   "actionName_copy_all_tabs": {
     "message": "Sao chép danh sách tất cả thẻ"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "Lưu bài viết Markdown"
   },
-  "error_discardActiveTab": { "message": "Chuyển sang một thẻ hiện có khác trước khi tạm ngưng thẻ này." },
-  "error_discardFailed": { "message": "Chrome chưa tạm ngưng thẻ này." }
+  "error_discardActiveTab": {
+    "message": "Chuyển sang một thẻ hiện có khác trước khi tạm ngưng thẻ này."
+  },
+  "error_discardFailed": {
+    "message": "Chrome chưa tạm ngưng thẻ này."
+  },
+  "openManager": {
+    "message": "Quản lý chuỗi"
+  },
+  "sidepanel_manage": {
+    "message": "Quản lý"
+  },
+  "sidepanel_newChain": {
+    "message": "Mới"
+  }
 }

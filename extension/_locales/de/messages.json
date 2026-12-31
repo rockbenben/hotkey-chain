@@ -75,7 +75,7 @@
     "message": "diese Erweiterung"
   },
   "appTitle": {
-    "message": "Hotkey Chain – Einstellungen"
+    "message": "Hotkey Chain — Ketten verwalten"
   },
   "appSubtitle": {
     "message": "Browser-Aktionen verketten und mit einem Kürzel ausführen"
@@ -849,7 +849,7 @@
     "message": "Aktiviere es vor einer Präsentation und erlaube danach durch erneutes Ausführen wieder den Ruhezustand."
   },
   "helpPurpose_open_options_page": {
-    "message": "Öffnet die Einstellungen von Hotkey Chain."
+    "message": "Öffnet die Hotkey Chain-Verwaltungsseite."
   },
   "helpExample_open_options_page": {
     "message": "Prüfe deine Ketten und passe Schritte für den nächsten Lauf an."
@@ -981,7 +981,7 @@
     "message": "(Kopie)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - Klicken, um Standardaktion auszuführen"
+    "message": "Hotkey Chain - Ketten ausführen oder verwalten"
   },
   "cmd_execute_action": {
     "message": "Schnellstarter oder Symbolleisten-Aktion öffnen"
@@ -1734,7 +1734,7 @@
     "message": "Andere Fenster schließen"
   },
   "actionName_open_options_page": {
-    "message": "Erweiterungsoptionen öffnen"
+    "message": "Hotkey Chain-Verwaltung öffnen"
   },
   "actionName_reload_extension": {
     "message": "Erweiterung neu laden"
@@ -2349,7 +2349,7 @@
     "message": "Standardkette ausführen"
   },
   "settings_actionClick_options": {
-    "message": "Einstellungen öffnen"
+    "message": "Kettenverwaltung öffnen"
   },
   "actionName_copy_all_tabs": {
     "message": "Liste aller Tabs kopieren"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "Artikel als Markdown"
   },
-  "error_discardActiveTab": { "message": "Wechsle vor dem Verwerfen dieses Tabs zu einem anderen vorhandenen Tab." },
-  "error_discardFailed": { "message": "Chrome hat diesen Tab nicht verworfen." }
+  "error_discardActiveTab": {
+    "message": "Wechsle vor dem Verwerfen dieses Tabs zu einem anderen vorhandenen Tab."
+  },
+  "error_discardFailed": {
+    "message": "Chrome hat diesen Tab nicht verworfen."
+  },
+  "openManager": {
+    "message": "Ketten verwalten"
+  },
+  "sidepanel_manage": {
+    "message": "Verwalten"
+  },
+  "sidepanel_newChain": {
+    "message": "Neu"
+  }
 }

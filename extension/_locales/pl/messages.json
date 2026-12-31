@@ -75,7 +75,7 @@
     "message": "to rozszerzenie"
   },
   "appTitle": {
-    "message": "Ustawienia Hotkey Chain"
+    "message": "Hotkey Chain — Zarządzaj łańcuchami"
   },
   "appSubtitle": {
     "message": "Połącz działania przeglądarki i uruchom jednym skrótem"
@@ -849,7 +849,7 @@
     "message": "Włącz przed prezentacją i powtórz po niej, aby przywrócić usypianie."
   },
   "helpPurpose_open_options_page": {
-    "message": "Otwiera ustawienia Hotkey Chain."
+    "message": "Otwiera główną stronę zarządzania łańcuchami Hotkey Chain."
   },
   "helpExample_open_options_page": {
     "message": "Przejrzyj łańcuchy i dostosuj kroki przed kolejnym uruchomieniem."
@@ -981,7 +981,7 @@
     "message": "(kopia)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - Kliknij, aby wykonać domyślną akcję"
+    "message": "Hotkey Chain - Uruchamiaj lub zarządzaj łańcuchami"
   },
   "cmd_execute_action": {
     "message": "Otwórz szybki wybór lub akcję ikony"
@@ -1734,7 +1734,7 @@
     "message": "Zamknij inne okna"
   },
   "actionName_open_options_page": {
-    "message": "Otwórz stronę opcji rozszerzenia"
+    "message": "Otwórz menedżer Hotkey Chain"
   },
   "actionName_reload_extension": {
     "message": "Przeładuj rozszerzenie"
@@ -2349,7 +2349,7 @@
     "message": "Uruchom domyślny łańcuch"
   },
   "settings_actionClick_options": {
-    "message": "Otwórz ustawienia"
+    "message": "Otwórz menedżer łańcuchów"
   },
   "actionName_copy_all_tabs": {
     "message": "Kopiuj listę wszystkich kart"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "Zapisz artykuł jako Markdown"
   },
-  "error_discardActiveTab": { "message": "Przełącz się na inną istniejącą kartę przed uśpieniem tej karty." },
-  "error_discardFailed": { "message": "Chrome nie uśpił karty." }
+  "error_discardActiveTab": {
+    "message": "Przełącz się na inną istniejącą kartę przed uśpieniem tej karty."
+  },
+  "error_discardFailed": {
+    "message": "Chrome nie uśpił karty."
+  },
+  "openManager": {
+    "message": "Zarządzaj łańcuchami"
+  },
+  "sidepanel_manage": {
+    "message": "Zarządzaj"
+  },
+  "sidepanel_newChain": {
+    "message": "Nowy"
+  }
 }

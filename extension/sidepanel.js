@@ -622,6 +622,9 @@ function switchTab(tab, focusSearch = true) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+  document.getElementById("openOptionsBtn").onclick = () => chrome.runtime.openOptionsPage();
+  document.getElementById("brandHomeBtn").onclick = () => chrome.runtime.openOptionsPage();
+  document.getElementById("newChainBtn").onclick = () => chrome.runtime.sendMessage({ action: "openNewChain" });
   if (isPopupMode) {
     document.querySelector("#tabMyChains span").dataset.i18n = "sidepanel_filterAll";
     document.querySelector("#tabTemplates span").dataset.i18n = "quick_templates";
@@ -742,8 +745,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       target.focus();
     });
   });
-
-  document.getElementById("openOptionsBtn").onclick = () => chrome.runtime.openOptionsPage();
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "local") {

@@ -137,10 +137,14 @@ async function main() {
     await until(() => reopened.read("document.activeElement?.id"), "searchInput");
     await reopened.click("#tabPinned");
     await until(() => reopened.read("document.querySelector('#chainsList .chain-item')?.dataset.chainKey"), "b");
-    const [settings] = await Promise.all([
-      context.waitForEvent("page", { timeout: 5000 }),
-      reopened.click("#openOptionsBtn"),
-    ]);
+    const optionsUrl = new URL("options.html", worker.url()).href;
+    let settings;
+    await until(async () => {
+      settings = context.pages().find(p => p.url() === optionsUrl);
+      return !!settings;
+    }, true);
+    await reopened.click("#openOptionsBtn");
+    await settings.waitForFunction(async () => (await chrome.tabs.getCurrent()).active);
     await settings.locator("#preferencesDropdownBtn").click({ timeout: 5000 });
     await settings.locator("#preferencesDialog[open]").waitFor({ timeout: 5000 });
     assert.equal(await settings.locator("#defaultChainSelect").inputValue(), "a");
@@ -159,7 +163,13 @@ async function main() {
     await until(() => blocked.read("document.activeElement?.id"), "searchInput");
     await blocked.click('#chainsList [data-chain-key="b"] .btn-run');
     await until(() => blocked.read("document.querySelector('#statusToast').textContent.includes(t('toast_noWebTarget'))"), true);
-    console.log("Popup order, pin persistence, templates, recent search, keyboard execution, stop, preferences and guide reuse passed");
+    await page.bringToFront();
+    const createPopup = await attachPopup(cdp, worker);
+    await until(() => createPopup.read("document.activeElement?.id"), "searchInput");
+    await createPopup.click("#newChainBtn");
+    await settings.locator("#edit-view").waitFor({ state: "visible", timeout: 5000 });
+    await settings.locator("#chainNameInput:focus").waitFor({ timeout: 5000 });
+    console.log("Popup order, pin persistence, templates, recent search, keyboard execution, stop, preferences, new chain and guide reuse passed");
   } finally {
     await context.close();
   }

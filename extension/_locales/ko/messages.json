@@ -75,7 +75,7 @@
     "message": "이 확장 프로그램"
   },
   "appTitle": {
-    "message": "Hotkey Chain 설정"
+    "message": "Hotkey Chain — 동작 체인 관리"
   },
   "appSubtitle": {
     "message": "브라우저 동작을 이어 붙여 단축키 하나로 실행"
@@ -849,7 +849,7 @@
     "message": "발표 전에 켜고 끝나면 다시 실행해 절전을 허용하세요."
   },
   "helpPurpose_open_options_page": {
-    "message": "Hotkey Chain 설정을 엽니다."
+    "message": "Hotkey Chain 동작 체인 관리 페이지를 엽니다."
   },
   "helpExample_open_options_page": {
     "message": "다음 실행 전에 체인과 단계를 검토하고 수정하세요."
@@ -981,7 +981,7 @@
     "message": "(복사본)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - 클릭하여 기본 동작 실행"
+    "message": "Hotkey Chain - 동작 체인 실행 또는 관리"
   },
   "cmd_execute_action": {
     "message": "빠른 실행기 또는 도구 모음 작업 실행"
@@ -1734,7 +1734,7 @@
     "message": "다른 창 닫기"
   },
   "actionName_open_options_page": {
-    "message": "확장 프로그램 옵션 페이지 열기"
+    "message": "Hotkey Chain 관리 화면 열기"
   },
   "actionName_reload_extension": {
     "message": "확장 프로그램 새로고침"
@@ -2349,7 +2349,7 @@
     "message": "기본 체인 실행"
   },
   "settings_actionClick_options": {
-    "message": "설정 열기"
+    "message": "체인 관리 화면 열기"
   },
   "actionName_copy_all_tabs": {
     "message": "모든 탭 목록 복사"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "본문 마크다운 저장"
   },
-  "error_discardActiveTab": { "message": "이 탭을 절전 모드로 전환하기 전에 다른 기존 탭으로 이동하세요." },
-  "error_discardFailed": { "message": "Chrome이 이 탭을 절전 모드로 전환하지 못했습니다." }
+  "error_discardActiveTab": {
+    "message": "이 탭을 절전 모드로 전환하기 전에 다른 기존 탭으로 이동하세요."
+  },
+  "error_discardFailed": {
+    "message": "Chrome이 이 탭을 절전 모드로 전환하지 못했습니다."
+  },
+  "openManager": {
+    "message": "동작 체인 관리"
+  },
+  "sidepanel_manage": {
+    "message": "관리"
+  },
+  "sidepanel_newChain": {
+    "message": "새 체인"
+  }
 }

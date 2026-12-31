@@ -75,7 +75,7 @@
     "message": "cette extension"
   },
   "appTitle": {
-    "message": "Paramètres de Hotkey Chain"
+    "message": "Hotkey Chain — Gérer les chaînes"
   },
   "appSubtitle": {
     "message": "Enchaînez des actions du navigateur et lancez-les d'un raccourci"
@@ -849,7 +849,7 @@
     "message": "Activez-le avant une présentation puis répétez pour autoriser la veille."
   },
   "helpPurpose_open_options_page": {
-    "message": "Ouvre les paramètres de Hotkey Chain."
+    "message": "Ouvre la page de gestion des chaînes Hotkey Chain."
   },
   "helpExample_open_options_page": {
     "message": "Vérifiez les chaînes et ajustez vos prochaines étapes."
@@ -981,7 +981,7 @@
     "message": "(copie)"
   },
   "action_defaultTitle": {
-    "message": "Hotkey Chain - Cliquez pour exécuter l'action par défaut"
+    "message": "Hotkey Chain - Exécuter ou gérer vos chaînes"
   },
   "cmd_execute_action": {
     "message": "Ouvrir le lanceur rapide ou l'action d'icône"
@@ -1734,7 +1734,7 @@
     "message": "Fermer les autres fenêtres"
   },
   "actionName_open_options_page": {
-    "message": "Ouvrir la page des options de l'extension"
+    "message": "Ouvrir le gestionnaire Hotkey Chain"
   },
   "actionName_reload_extension": {
     "message": "Recharger l'extension"
@@ -2349,7 +2349,7 @@
     "message": "Exécuter la chaîne par défaut"
   },
   "settings_actionClick_options": {
-    "message": "Ouvrir les paramètres"
+    "message": "Ouvrir le gestionnaire"
   },
   "actionName_copy_all_tabs": {
     "message": "Copier la liste de tous les onglets"
@@ -3707,6 +3707,19 @@
   "defaultChain_clipArticle": {
     "message": "Capturer l'article"
   },
-  "error_discardActiveTab": { "message": "Passez à un autre onglet existant avant de décharger celui-ci." },
-  "error_discardFailed": { "message": "Chrome n’a pas déchargé cet onglet." }
+  "error_discardActiveTab": {
+    "message": "Passez à un autre onglet existant avant de décharger celui-ci."
+  },
+  "error_discardFailed": {
+    "message": "Chrome n’a pas déchargé cet onglet."
+  },
+  "openManager": {
+    "message": "Gérer les chaînes"
+  },
+  "sidepanel_manage": {
+    "message": "Gérer"
+  },
+  "sidepanel_newChain": {
+    "message": "Nouveau"
+  }
 }

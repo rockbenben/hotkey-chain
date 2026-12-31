@@ -110,7 +110,7 @@ html.is-popup[dir="rtl"] .sidepanel-container { direction: rtl; }
 .quick-pin-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 5px;
 }
 @media (max-width: 300px) {
   .quick-pin-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -122,7 +122,7 @@ html.is-popup[dir="rtl"] .sidepanel-container { direction: rtl; }
   justify-content: center;
   gap: 4px;
   min-width: 0;
-  padding: 7px 5px 6px;
+  padding: 7px 3px 6px;
   border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--card);

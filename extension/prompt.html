@@ -5,9 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hotkey Chain</title>
     <link rel="stylesheet" href="assets/bootstrap.min.css" />
+    <link rel="stylesheet" href="theme.css" />
     <script src="theme.js"></script>
     <script src="direction.js" defer></script>
     <script src="prompt.js" defer></script>
+    <style>
+      .form-control {
+        background-color: var(--card);
+        border-color: var(--line-3);
+        color: var(--ink);
+        border-radius: 9px;
+      }
+      .form-control:focus {
+        background-color: var(--card);
+        border-color: var(--focus);
+        color: var(--ink);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 22%, transparent);
+      }
+      .btn {
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      .btn-primary {
+        background-color: var(--brand);
+        border-color: var(--brand);
+      }
+      .btn-primary:hover {
+        background-color: var(--brand-2);
+        border-color: var(--brand-2);
+      }
+      .btn-outline-secondary {
+        background-color: var(--card);
+        border-color: var(--line);
+        color: var(--ink);
+      }
+      .btn-outline-secondary:hover {
+        background-color: var(--bg-hover);
+        border-color: var(--line-3);
+        color: var(--ink);
+      }
+    </style>
   </head>
   <body>
     <main class="container p-4">

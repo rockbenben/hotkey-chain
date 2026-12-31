@@ -192,14 +192,14 @@ body:has(#preferencesDialog[open]) { overflow: hidden; }
 .pref-theme { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pref-theme label, .pref-tools button { justify-content: center; }
 .pref-tools { border-top: 1px solid var(--line); padding-top: 16px; }
-.pref-tools > div { display: flex; gap: 8px; flex-wrap: wrap; }
-.pref-tools button { flex: auto; padding: 8px 10px; }
+.pref-tools > div { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pref-tools button { flex: 1 1 auto; justify-content: center; padding: 8px 12px; }
 #aiReport { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: var(--bg-tint); }
 #aiReport summary { font-weight: 600; color: var(--brand-ink); }
 #aiReport pre { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; user-select: text; }
-#restoreDefaultsBtn { margin-top: 8px; border-color: transparent; color: var(--danger); font-weight: 500; }
-html[data-bs-theme="dark"] #restoreDefaultsBtn { color: #ff9696; }
-#restoreDefaultsBtn:hover { background: var(--danger-soft); }
+#restoreDefaultsBtn { border-color: color-mix(in srgb, var(--danger) 28%, transparent); color: var(--danger); font-weight: 600; }
+html[data-bs-theme="dark"] #restoreDefaultsBtn { color: #ff9696; border-color: rgba(255, 150, 150, 0.25); }
+#restoreDefaultsBtn:hover { background: var(--danger-soft); border-color: var(--danger); }
 @media (max-width: 480px) {
   #preferencesDialog header {
     display: grid;
@@ -621,8 +621,7 @@ html[data-bs-theme="dark"] .guide-flow span:last-child i { background: #173b35; 
 .guide-buttons button { font-size: .85rem; padding: 8px 12px; border-radius: 9px; }
 #emptyLibrary { flex-basis: 100%; margin: 0; border-top: 1px solid var(--line); padding-top: 16px; }
 #emptyRestoreBtn { color: var(--ink-3); }
-#openGuide { display: inline-flex; border-color: transparent; margin-top: 8px; }
-#restoreDefaultsBtn { display: inline-flex; }
+#openGuide, #restoreDefaultsBtn { display: inline-flex; }
 #firstStep {
   padding: 26px 14px;
   margin-bottom: 14px;
